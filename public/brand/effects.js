@@ -26,11 +26,17 @@ const layers = previews.map((el,i) => distortion(el.querySelector('canvas'),el.q
 }));
 
 function settings() {
-  return { mode:clean ? 'clean' : mode, intensity:+$('#amount').value, motion:$('#pulse').checked };
+  return {
+    mode: clean ? 'clean' : mode,
+    intensity: +$('#amount').value,
+    pointerIntensity: +$('#pointer').value,
+    motion: $('#pulse').checked,
+  };
 }
 function refresh() {
   const values = settings();
   $('#level').value = values.intensity + '%';
+  $('#pointerLevel').value = values.pointerIntensity + '%';
   $('#notice').textContent = values.motion && matchMedia('(prefers-reduced-motion: reduce)').matches
     ? 'Motion paused by your device settings.' : '';
   $('#original').setAttribute('aria-pressed',clean);
@@ -72,7 +78,7 @@ buttons.forEach(button => button.onclick = () => {
 $('#original').onclick = () => { clean=!clean; refresh(); };
 $('#shuffle').onclick = () => { seed=Math.floor(Math.random()*4294967296); clean=false; refresh(); };
 $('#subject').onchange = scene;
-$('#amount').oninput = () => { clean=false; refresh(); };
+$('#amount').oninput = $('#pointer').oninput = () => { clean=false; refresh(); };
 $('#pulse').onchange = refresh;
 $('#compare').onclick = () => compare(!document.body.classList.contains('compare'));
 function save() {
@@ -87,6 +93,7 @@ $('#apply').onclick = save;
 $('#reset').onclick = () => {
   mode=defaultEffect.mode; clean=false;
   $('#amount').value = defaultEffect.intensity;
+  $('#pointer').value = defaultEffect.pointerIntensity;
   $('#pulse').checked = defaultEffect.motion;
   compare(false);
   refresh();
