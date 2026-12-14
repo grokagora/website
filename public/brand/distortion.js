@@ -54,14 +54,32 @@ const reserves = {
   forum: [[.11,.26,.055]],
 };
 
-function drawLayer(ctx, image, { mode, intensity, zone }, { x: cx, y: cy, radius }, seed) {
+// Positions in the visible frame keep resting marks off the type and recorded paths.
+const accents = {
+  terrain: [[.07,.55],[.23,.69],[.37,.82],[.586,.79],[.708,.63],[.92,.74]],
+  mobile: [[.07,.67],[.34,.81],[.63,.69],[.89,.52]],
+  crossing: [[.065,.6],[.26,.46],[.44,.78],[.72,.66],[.93,.48]],
+  'crossing-mobile': [[.09,.61],[.35,.76],[.67,.66],[.91,.54]],
+  lift: [[.1,.4],[.26,.76],[.7,.73],[.88,.34]],
+  'lift-wide': [[.08,.44],[.26,.66],[.38,.83],[.64,.71],[.88,.63]],
+  transfer: [[.12,.34],[.39,.81],[.8,.51],[.86,.79]],
+  'transfer-wide': [[.09,.7],[.29,.82],[.47,.38],[.73,.54],[.91,.28]],
+  detour: [[.12,.33],[.24,.66],[.77,.76],[.9,.45]],
+  'detour-wide': [[.09,.55],[.28,.25],[.33,.81],[.67,.67],[.87,.78]],
+  forum: [[.13,.66],[.56,.45],[.83,.73]],
+};
+
+function artwork(image) {
+  return image.dataset.art || (image.currentSrc || image.src).split('/').pop().split('.')[0];
+}
+
+function drawLayer(ctx, image, { mode, intensity, zone, alignX = .5 }, { x: cx, y: cy, radius }, seed) {
   const { width: w, height: h } = ctx.canvas;
   const amount = intensity / 100;
   const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
   const iw = image.naturalWidth * scale, ih = image.naturalHeight * scale;
-  const ox = (w - iw) / 2, oy = (h - ih) / 2;
-  const key = image.dataset.art || (image.currentSrc || image.src).split('/').pop().split('.')[0];
-  const safe = reserves[key] || [];
+  const ox = (w - iw) * alignX, oy = (h - ih) / 2;
+  const safe = reserves[artwork(image)] || [];
   const random = stream(seed);
   const size = radius / maxRadius;
   const unit = Math.max(1, Math.round(size));
@@ -164,7 +182,32 @@ export function distortion(canvas, image, options = {}) {
   const events = new AbortController();
   const passive = { passive: true, signal: events.signal };
   const ctx = canvas.getContext('2d');
+  const base = canvas.cloneNode(false);
+  canvas.before(base);
   let focus, seed = settings.seed, nextChange = 0;
+  let baseSeed = options.seed ?? 872143;
+
+  function paint() {
+    clear();
+    const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height || !image.complete || !image.naturalWidth ||
+        settings.mode === 'clean' || !settings.intensity) {
+      base.width = 0;
+      return;
+    }
+    const scale = Math.min(2, devicePixelRatio, 2200 / box.width);
+    base.width = Math.round(box.width * scale);
+    base.height = Math.round(box.height * scale);
+    base.style.opacity = Math.sqrt(settings.intensity / 100);
+    const background = base.getContext('2d');
+    if (!background) return;
+    const points = accents[artwork(image)] ?? accents['detour-wide'];
+    const radius = Math.min(102, Math.max(50, box.width * .078), box.height * .27) * scale;
+    points.forEach(([u,v], i) => {
+      const spot = { x: u * base.width, y: v * base.height, radius };
+      drawLayer(background, image, settings, spot, baseSeed + i * 7919);
+    });
+  }
 
   function clear() {
     if (!focus) return;
@@ -215,23 +258,29 @@ export function distortion(canvas, image, options = {}) {
   window.addEventListener('blur', clear, passive);
   window.addEventListener('resize', clear, passive);
   document.addEventListener('visibilitychange', clear, passive);
-  image.addEventListener('load', clear, passive);
+  const observer = new ResizeObserver(paint);
+  observer.observe(canvas);
+  image.addEventListener('load', paint, passive);
+  image.addEventListener('error', paint, passive);
   still.addEventListener('change', clear, passive);
   if (!options.mode) {
     window.addEventListener('storage', event => {
       if (event.key !== storageKey) return;
       Object.assign(settings, artPreferences());
-      clear();
+      paint();
     }, passive);
   }
 
   return {
     update(next) {
       Object.assign(settings, next);
-      clear();
+      baseSeed = next.seed ?? baseSeed;
+      paint();
     },
     dispose() {
       events.abort();
+      observer.disconnect();
+      base.remove();
       clear();
     },
   };

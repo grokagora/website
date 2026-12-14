@@ -21,9 +21,10 @@ html {
 }
 body {
   background: var(--paper);
-  font: 16px/1.63 var(--sans);
+  font: 300 16px/1.63 var(--sans);
   color: var(--ink);
   letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
 }
 body:has(dialog[open]),
 body.menu-open {
@@ -45,6 +46,7 @@ a {
   cursor: pointer;
 }
 a {
+  font-weight: 400;
   color: inherit;
   text-decoration: none;
 }
@@ -107,7 +109,7 @@ figcaption,
   gap: 16px;
 }
 .brand .lockup {
-  width: clamp(164px, 13vw, 198px);
+  width: clamp(148px, 11.4vw, 178px);
   height: auto;
 }
 .slash {
@@ -116,9 +118,7 @@ figcaption,
   font-size: 23px;
 }
 .docs {
-  font: 500 12px/1.4 var(--mono);
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
+  font-size: 14px;
   color: var(--brass-ink);
 }
 .spacer {
@@ -126,9 +126,10 @@ figcaption,
 }
 #open-search,
 .cta {
+  height: 38px;
   font-size: 14px;
   line-height: 1.15;
-  font-weight: 560;
+  font-weight: 400;
   letter-spacing: -0.01em;
   gap: 12px;
   white-space: nowrap;
@@ -138,14 +139,12 @@ figcaption,
     color 0.15s;
 }
 #open-search {
-  height: 42px;
   width: 230px;
   border: 1px solid var(--line);
   background: #fffdf6;
   justify-content: start;
   padding: 0 12px 0 17px;
   color: var(--muted);
-  font-weight: 450;
 }
 #open-search:hover {
   border-color: var(--sea);
@@ -165,12 +164,11 @@ kbd {
   margin-left: auto;
 }
 .cta {
-  padding: 0 21px;
+  padding: 0 16px;
   background: var(--sage);
   border: 1px solid var(--sage-edge);
   box-shadow: var(--press-edge);
   color: var(--ink);
-  height: 42px;
 }
 .cta:hover {
   background: var(--sage-hover);
@@ -227,9 +225,8 @@ kbd {
 #rail a {
   color: var(--body);
   gap: 10px;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.42;
-  font-weight: 440;
 }
 .navigation a {
   padding: 9px 0 9px 14px;
@@ -246,7 +243,6 @@ kbd {
   background: linear-gradient(90deg, #f1e4c9, transparent);
   color: var(--ink);
   box-shadow: inset 2px 0 var(--brass-ink);
-  font-weight: 640;
 }
 .navigation a[aria-current] svg {
   color: var(--brass-ink);
@@ -257,7 +253,6 @@ kbd {
   background-color: var(--wash);
 }
 #rail a {
-  font-size: 14px;
   gap: 8px;
   line-height: 1.5;
 }
@@ -286,9 +281,6 @@ kbd {
 }
 #toc a[aria-current]::before {
   background: var(--brass-ink);
-}
-#toc a[aria-current] {
-  font-weight: 640;
 }
 #rail section {
   border-top: 1px solid var(--line);
@@ -329,8 +321,8 @@ kbd {
 h1,
 h2 {
   color: var(--ink);
-  font: 430 clamp(46px, 4.65vw, 72px)/1.02 var(--serif);
-  letter-spacing: -0.046em;
+  font: 300 clamp(46px, 4.65vw, 72px)/1.02 var(--serif);
+  letter-spacing: -0.036em;
   text-wrap: balance;
 }
 h1 {
@@ -357,10 +349,9 @@ article h1 + p {
 }
 article strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 article :where(p, li, .note, dd) a {
-  font-weight: 530;
   color: #1d6259;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -390,12 +381,6 @@ h2:hover .permalink,
   gap: 10px;
   margin-top: 22px;
 }
-.buttons .cta {
-  font-size: 14px;
-  padding: 0 18px;
-  height: 42px;
-  gap: 10px;
-}
 .secondary {
   background: transparent;
   color: var(--ink);
@@ -419,14 +404,15 @@ h2:hover .permalink,
   max-height: 100%;
   z-index: -1;
   background:
-    linear-gradient(270deg, var(--paper) 42%, transparent 76%),
+    linear-gradient(270deg, var(--paper) 48%, transparent 78%),
     linear-gradient(var(--paper), transparent 13%),
     url('/assets/forum.webp') left bottom / auto 100% no-repeat;
   transform: scaleX(-1);
 }
-.front h1 {
+.front h1,
+em {
   font-style: italic;
-  letter-spacing: -0.04em;
+  font-weight: 400;
 }
 .front p {
   max-width: 55%;
@@ -502,7 +488,7 @@ dd {
 }
 dt {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   padding-right: 15px;
 }
 dt kbd {
@@ -554,7 +540,7 @@ pre code {
 }
 .inline-copy {
   gap: 5px;
-  font: 550 13px var(--sans);
+  font: 400 13px var(--sans);
   color: var(--ink);
   padding: 5px 6px;
 }
@@ -578,7 +564,7 @@ pre code {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 480 21px/1.25 var(--serif);
+  font: 400 21px/1.25 var(--serif);
   letter-spacing: -0.02em;
 }
 #pager small {
@@ -606,7 +592,7 @@ pre code {
 .choices button {
   font-size: 13px;
   line-height: 1.2;
-  font-weight: 550;
+  font-weight: 400;
   padding: 8px 11px;
 }
 .choices button:hover {
@@ -644,7 +630,7 @@ figcaption {
 }
 figcaption output {
   color: var(--ink);
-  font-weight: 560;
+  font-weight: 400;
 }
 #search {
   padding: 0;
@@ -694,14 +680,13 @@ figcaption output {
   justify-content: space-between;
   gap: 14px;
   line-height: 1.45;
-  font-weight: 520;
   padding: 11px 12px;
   font-size: 14px;
 }
 #results small {
   display: block;
   color: var(--muted);
-  font-weight: 420;
+  font-weight: 300;
   margin-top: 2px;
 }
 #results a:is(:hover, :focus-visible, .current) {
@@ -810,7 +795,6 @@ figcaption output {
   .top .cta {
     height: 36px;
     padding: 0 12px;
-    font-size: 12.5px;
   }
 }
 @media (max-width: 600px) {
@@ -829,9 +813,8 @@ figcaption output {
     display: none;
   }
   .top .cta {
-    font-size: 12px;
-    gap: 4px;
-    padding: 0 11px;
+    gap: 5px;
+    padding: 0 9px;
   }
   .top .cta svg {
     width: 14px;
@@ -947,13 +930,13 @@ figcaption output {
 }
 @media (max-width: 365px) {
   .brand .lockup {
-    width: 104px;
+    width: clamp(88px, 28vw, 104px);
   }
   .top .cta svg {
     display: none;
   }
   .top .cta {
-    font-size: 11px;
+    padding-inline: 6px;
   }
   #rail a {
     gap: 5px;

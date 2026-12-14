@@ -47,13 +47,14 @@ film.onclick=e=>{
 
 distortion($('.plate canvas'), $('.panorama'), {zone:'sky'});
 distortion($('.crossing canvas'), $('.crossing img'), {zone:'sky'});
+distortion($('.study-art canvas'), $('.study-art img'), {alignX:0});
 
 const art=$('#art img'), source=$('#art source'), layer=$('#art .digital-effect');
 const replay=$('#replay'), trail=$('#trail');
 const cases=[
   {
     name:'Straight lift', layout:'straight', query:'run=seed',
-    caption:'Follow the gold marker as the cube clears a taller divider.',
+    caption:'Watch the gold cube clear a taller divider.',
     wide:'/assets/lift-wide.webp', square:'/assets/lift.webp', alt:art.alt,
   },
   {
@@ -73,6 +74,7 @@ let example=0, effect, projection, recordings, frames, request;
 function stop(){
   cancelAnimationFrame(request);
   request=null;
+  trail.style.removeProperty('opacity');
   replay.querySelector('span').textContent='Play motion';
   replay.querySelector('use').setAttribute('href','#play');
 }
@@ -102,7 +104,7 @@ function drawMotion(){
   $('#view').textContent=(example+1)+' / '+cases.length+' · '+record.wall+' cm divider';
   trail.setAttribute('aria-label',name+', recorded path at a '+record.wall+' cm divider');
   frames=record.frames;
-  projection.load(record, record.wall, {layout});
+  projection.load(record, record.wall, {layout, poster:true});
 }
 function step(n){example=(example+n+cases.length)%cases.length;drawMotion();}
 $('#backMotion').onclick=()=>step(-1);
@@ -115,8 +117,16 @@ replay.onclick=()=>{
   replay.querySelector('span').textContent='Stop motion';
   replay.querySelector('use').setAttribute('href','#halt');
   const start=performance.now();
+  const fade=matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 110;
   function move(now){
-    const t=Math.max(0,(now-start)/40),i=Math.floor(t);
+    const elapsed=now-start;
+    if(fade && elapsed<fade*2)trail.style.opacity=Math.abs(1-elapsed/fade);
+    else trail.style.removeProperty('opacity');
+    if(elapsed<fade){
+      request=requestAnimationFrame(move);
+      return;
+    }
+    const t=elapsed/40,i=Math.floor(t);
     if(i>=frames.length-1){projection.frame(frames.at(-1));stop();return;}
     const block=frames[i].block.map((v,n)=>v+(t-i)*(frames[i+1].block[n]-v));
     projection.frame({block});
