@@ -74,7 +74,6 @@ let example=0, effect, projection, recordings, frames, request;
 function stop(){
   cancelAnimationFrame(request);
   request=null;
-  trail.style.removeProperty('opacity');
   replay.querySelector('span').textContent='Play motion';
   replay.querySelector('use').setAttribute('href','#play');
 }
@@ -117,22 +116,15 @@ replay.onclick=()=>{
   replay.querySelector('span').textContent='Stop motion';
   replay.querySelector('use').setAttribute('href','#halt');
   const start=performance.now();
-  const fade=matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 110;
   function move(now){
-    const elapsed=now-start;
-    if(fade && elapsed<fade*2)trail.style.opacity=Math.abs(1-elapsed/fade);
-    else trail.style.removeProperty('opacity');
-    if(elapsed<fade){
-      request=requestAnimationFrame(move);
-      return;
-    }
-    const t=elapsed/40,i=Math.floor(t);
+    const t=Math.max(0,now-start)/40,i=Math.floor(t);
     if(i>=frames.length-1){projection.frame(frames.at(-1));stop();return;}
-    const block=frames[i].block.map((v,n)=>v+(t-i)*(frames[i+1].block[n]-v));
-    projection.frame({block});
+    const from=frames[i],to=frames[i+1];
+    const interpolate=key=>from[key].map((v,n)=>v+(t-i)*(to[key][n]-v));
+    projection.frame({block:interpolate('block'),grip:interpolate('grip')});
     request=requestAnimationFrame(move);
   }
-  request=requestAnimationFrame(move);
+  move(start);
 };
 
 // The compact website recordings use centimetres. The laboratory viewer uses metres.
@@ -140,9 +132,9 @@ const metres=point=>point.map(v=>v/100);
 drawMotion();
 fetch('/results/motions.json').then(r=>r.json()).then(data=>{
   projection=viewer(trail);
-  recordings=data.map(({layout,wall,points,target})=>{
+  recordings=data.map(({layout,wall,points,grips,target})=>{
     const goal=metres(target);
-    const frames=points.map(p=>({block:metres(p),target:goal}));
+    const frames=points.map((p,i)=>({block:metres(p),grip:metres(grips[i]),target:goal}));
     return {layout,wall,frames};
   });
   drawMotion();

@@ -94,7 +94,7 @@ function scheduleChange() {
       const scenes = [...activeScenes];
       scenes[Math.floor(Math.random() * scenes.length)]();
       scheduleChange();
-    }, 4000 + Math.random() * 3000);
+    }, 3000 + Math.random() * 2500);
   }
 }
 

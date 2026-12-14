@@ -35,9 +35,13 @@ for file in ROOT.rglob('*'):
                 raise ValueError('Damaged identity archive')
 
 for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.html', 'scout/index.html',
-             'assets/grokagora-demo.mp4', 'assets/grokagora-demo.webm', 'measurements.js'):
+             'assets/replay.webp', 'assets/grokagora-demo.mp4', 'assets/grokagora-demo.webm', 'measurements.js'):
     if not (ROOT / path).is_file():
         raise FileNotFoundError(path)
+
+for motion in json.loads((ROOT / 'results/motions.json').read_text()):
+    if not motion['points'] or len(motion['points']) != len(motion['grips']):
+        raise ValueError(f"Unpaired cube and gripper samples in {motion['layout']}")
 
 if set(json.loads((ROOT / 'api/benchmarks.json').read_text())) != {'holdout', 'stress', 'bypass'}:
     raise ValueError('Incomplete benchmark snapshot')

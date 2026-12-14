@@ -3,30 +3,108 @@ const clamp = (x, min, max) => Math.max(min, Math.min(x, max));
 // Coordinates in the uncropped paintings. Start and target lie on the stone or water.
 const wide = {
   straight: {
+    shoulder: [778, 417], scale: .76, patch: [650, 250], sleeve: [294, 676, 302],
     start: [887, 469], target: [1065, 465], grip: [972, 411], size: 28, height: 45,
     fingers: 'M916 381L935 386Q969 399 961 408Q956 411 935 399L917 396Z M962 382Q971 405 986 403L984 386Z',
     divider: 'M929 454L996 424L1012 422L1013 449L949 485L929 485Z',
   },
   diagonal: {
+    shoulder: [978, 295], scale: .754, patch: [540, 140],
     start: [849, 528], target: [620, 563], grip: [641, 545], size: 28, height: 39,
     fingers: 'M685 487Q638 529 649 538Q654 540 663 525L699 493Z M614 500L621 530Q638 547 639 519L634 501Z',
   },
-  left: { start: [762, 765], target: [974, 709], size: 35, height: 76 },
-  right: { start: [915, 760], target: [693, 748], size: 39, height: 80 },
+  left: {
+    shoulder: [706, 333], scale: .647, patch: [510, 280],
+    start: [762, 765], target: [974, 709], size: 35, height: 76,
+  },
+  right: {
+    shoulder: [1083, 325], scale: .707, patch: [830, 260],
+    start: [915, 760], target: [693, 748], size: 39, height: 80,
+  },
 };
 const square = {
   straight: {
+    shoulder: [475, 540], scale: 1, patch: [400, 390], sleeve: [20, 360, 412],
     start: [608, 617], target: [837, 615], grip: [748, 548], size: 36, height: 52,
     fingers: 'M670 520Q746 531 736 547Q734 551 713 547L670 545Z M717 506Q742 537 757 532L758 515Z',
     divider: 'M664 601L749 564L773 562L773 592L688 645L664 645Z',
   },
   diagonal: {
+    shoulder: [665, 382], scale: 1, patch: [160, 250],
     start: [489, 711], target: [207, 746], grip: [242, 708], size: 36, height: 51,
     fingers: 'M300 642Q242 692 257 700Q262 702 274 680L314 645Z M205 649L216 693Q238 706 238 675L230 650Z',
   },
-  left: { start: [533, 1058], target: [824, 969], size: 54, height: 115 },
-  right: { start: [673, 976], target: [409, 926], size: 55, height: 106 },
+  left: {
+    shoulder: [452, 377], scale: 1, patch: [160, 310],
+    start: [533, 1058], target: [824, 969], size: 54, height: 115,
+  },
+  right: {
+    shoulder: [918, 365], scale: 1, patch: [500, 265],
+    start: [673, 976], target: [409, 926], size: 55, height: 106,
+  },
 };
+
+// Each column of replay.webp contains two background patches followed by
+// the upper arm, forearm and hand. Joint offsets are in the sprite's pixels.
+const arms = {
+  straight: { source: 0, upper: 48, lower: 122, wrist: [-100,-13], turn: [.37,.34] },
+  diagonal: { source: 576, upper: 202, lower: 203, wrist: [87,-88], turn: [-.27,.06], bend: -1 },
+  left: { source: 1152, upper: 310, lower: 215, wrist: [-81,-131], turn: [0,-.46], bend: 1, pin: true },
+  right: { source: 1728, upper: 216, lower: 257, wrist: [85,-114], turn: [0,.48], bend: -1, pin: true },
+};
+
+function drawArm(pen, atlas, art, { handX, handY }) {
+  const { arm, shoulder: [sx, sy], scale, start, target, sleeve } = art;
+  const { source, wrist: [wx, wy], turn, upper, lower } = arm;
+  const travel = clamp((handX - start[0]) / (target[0] - start[0]), 0, 1);
+  const angle = turn[0] + (turn[1] - turn[0]) * travel;
+  const wristX = handX + scale * (wx * Math.cos(angle) - wy * Math.sin(angle));
+  const wristY = handY + scale * (wx * Math.sin(angle) + wy * Math.cos(angle));
+  const dx = wristX - sx, dy = wristY - sy;
+  let elbowX, elbowY;
+  if (sleeve) {
+    // At the balustrade the elbow slides along the stone, behind the sleeve.
+    elbowX = sx + dx * .49 - 30 * scale;
+    elbowY = sy + 25 * scale + dy * .25;
+  } else {
+    const extension = Math.hypot(dx, dy) / ((upper + lower) * scale);
+    const flex = arm.bend * clamp((1.22 - extension) * .78, .06, .46);
+    const ratio = upper / (upper + lower);
+    elbowX = sx + dx * ratio - dy * flex;
+    elbowY = sy + dy * ratio + dx * flex;
+  }
+
+  function segment(offset, length, x, y, endX, endY, pin) {
+    const dx = endX - x, dy = endY - y;
+    const distance = Math.hypot(dx, dy) / scale;
+    pen.save();
+    pen.translate(x, y);
+    pen.rotate(Math.atan2(dy, dx) - Math.PI / 2);
+    pen.scale(scale, scale);
+    if (pin) {
+      // Keep the shoulder medallion round when the upper arm foreshortens.
+      pen.drawImage(atlas, source, 1280, 156, 121, -78, -80, 156, 121);
+      pen.drawImage(atlas, source, 1400, 156, 328, -78, 40, 156, 328 * (distance - 40) / (length - 40));
+    } else {
+      pen.scale(1, distance / length);
+      pen.drawImage(atlas, source + offset, 1280, 156, 448, -78, -80, 156, 448);
+    }
+    pen.restore();
+  }
+
+  segment(0, upper, sx, sy, elbowX, elbowY, arm.pin);
+  segment(156, lower, elbowX, elbowY, wristX, wristY);
+  if (sleeve) {
+    const [offset, x, y] = sleeve;
+    pen.drawImage(atlas, offset, 430, 250, 258, x, y, 250, 258);
+  }
+  pen.save();
+  pen.translate(handX, handY);
+  pen.rotate(angle);
+  pen.scale(scale, scale);
+  pen.drawImage(atlas, source + 312, 1280, 264, 448, -132, -240, 264, 448);
+  pen.restore();
+}
 
 function project(run, { layout, adapted }, landscape) {
   const { frames, side } = run;
@@ -43,7 +121,7 @@ function project(run, { layout, adapted }, landscape) {
   const half = size * .47;
   const bias = layout === 'straight' ? art.grip[0] - (start[0] + target[0]) / 2 : 0;
 
-  function point({ block }) {
+  function point({ block, grip }) {
     const u = progress(block[1]);
     const lift = Math.max(0, (block[2] - z0) / rise);
     const offset = across(block);
@@ -53,7 +131,13 @@ function project(run, { layout, adapted }, landscape) {
     const x = start[0] + (target[0] - start[0]) * t + bias * arc * lift;
     const floor = start[1] + (target[1] - start[1]) * t + (around ? height * bend : 38 * offset);
     const altitude = lift * (around ? size * .32 : height * (.66 + .34 * arc));
-    return { x, y: floor - half - altitude, floor, water: pool && u > .44, lift };
+    const y = floor - half - altitude;
+
+    // Allow for the measured offset between the gripper and cube centers during contact.
+    const gap = Math.max(0, grip[2] - block[2] - .015);
+    const clearance = gap * size / (pool ? .06 : .08);
+    const shift = (grip[1] - block[1]) * (target[0] - start[0]) / (ty - y0) * clamp(gap / .04, 0, 1);
+    return { x, y, floor, water: pool && u > .44, lift, handX: x + shift, handY: y - clearance };
   }
 
   const poster = point(frames[0]);
@@ -62,7 +146,7 @@ function project(run, { layout, adapted }, landscape) {
     const floor = start[1] + (target[1] - start[1]) * (x - start[0]) / (target[0] - start[0]);
     Object.assign(poster, { x, y, floor, lift: Math.max(0, (floor - y - half) / height) });
   }
-  return { ...art, point, poster, width: landscape ? 1774 : 1254, height: landscape ? 887 : 1254 };
+  return { ...art, arm: arms[key], point, poster, width: landscape ? 1774 : 1254, height: landscape ? 887 : 1254 };
 }
 
 function shadow(pen, { x, floor, water, lift }, size) {
@@ -119,7 +203,8 @@ function cube(pen, { x, y }, size) {
   pen.restore();
 }
 
-export function viewer(el) {
+export function viewer(el, sprites = '/assets/replay.webp') {
+  const atlas = new Image();
   const painting = el.closest('.stage')?.querySelector('#tableau');
   const canvas = document.createElement('canvas');
   const pen = canvas.getContext('2d', { alpha: true });
@@ -137,8 +222,16 @@ export function viewer(el) {
     pen.clearRect(0, 0, width, height);
     pen.translate(left + x0 * scale, top + y0 * scale);
     pen.scale(pixel * scale, pixel * scale);
+    const moving = sample && atlas.complete && atlas.naturalWidth;
     pen.save();
-    if (foreground) pen.clip(foreground, 'evenodd');
+    if (moving) {
+      const [x, y] = art.patch;
+      const row = art.width > art.height ? 768 : 0;
+      const h = art.sleeve ? 240 : (row ? 512 : 768);
+      pen.drawImage(atlas, art.arm.source, row, 576, h, x, y, 576, h);
+    } else if (foreground) {
+      pen.clip(foreground, 'evenodd');
+    }
     if (show) {
       pen.lineWidth = Math.max(1.6, 1.45 / (pixel * scale));
       pen.strokeStyle = '#784315ad';
@@ -152,6 +245,7 @@ export function viewer(el) {
     shadow(pen, block, art.size);
     pen.restore();
     cube(pen, block, art.size);
+    if (moving) drawArm(pen, atlas, art, block);
     pen.restore();
   }
 
@@ -227,6 +321,8 @@ export function viewer(el) {
     zoom(Math.exp(-e.deltaY * .002), e.offsetX, e.offsetY);
   }, { passive: false });
 
+  atlas.addEventListener('load', draw);
+  atlas.src = sprites;
   new ResizeObserver(resize).observe(el);
   resize();
   return {
