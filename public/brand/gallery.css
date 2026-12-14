@@ -194,7 +194,6 @@ em {
 }
 .stage {
   position: relative;
-  filter: saturate(.55) brightness(1.05);
   width: min(94%, 33vw, 530px);
   aspect-ratio: 1;
 }
@@ -215,6 +214,7 @@ em {
   border-radius: 50%;
 }
 .pivot canvas {
+  filter: saturate(.55) brightness(1.05);
   display: block;
   outline: none;
   opacity: 0;
@@ -384,6 +384,10 @@ h3 {
 }
 .row .text {
   margin-top: 8px;
+}
+.coin-art {
+  display: block;
+  margin-top: 20px;
 }
 .descriptions a {
   justify-content: space-between;

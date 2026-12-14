@@ -9,6 +9,12 @@ PUBLIC = Path(__file__).resolve().parent / 'public'
 
 def refresh(html):
     head, script = html.split('const viewer=(()=>{\n')
+    for tag, filename in (('<link rel="icon" href="', 'mark.svg'), ('<img class="lockup" src="', 'logo.svg')):
+        start = head.index(tag + 'data:image/svg+xml;base64,') + len(tag)
+        end = head.index('"', start)
+        image = base64.b64encode((PUBLIC / filename).read_bytes()).decode('ascii')
+        head = head[:start] + 'data:image/svg+xml;base64,' + image + head[end:]
+
     icons = script[script.index('const paths = '):script.index('const patterns = ')]
     embedded = script.split('const paintings=', 1)[1]
     images, tail = embedded.split(';\n', 1)
