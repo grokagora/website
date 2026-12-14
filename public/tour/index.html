@@ -2700,8 +2700,26 @@ function artwork(image) {
   return image.dataset.art || (image.currentSrc || image.src).split('/').pop().split('.')[0];
 }
 
-function drawLayer(ctx, image, { mode, zone, alignX = .5 }, { x: cx, y: cy, radius }, seed, intensity) {
-  const { width: w, height: h } = ctx.canvas;
+// Share the clock so adjacent scenes never change in quick succession.
+const activeScenes = new Set();
+let changeTimer;
+
+function scheduleChange() {
+  if (!activeScenes.size) {
+    clearTimeout(changeTimer);
+    changeTimer = undefined;
+  } else if (changeTimer === undefined) {
+    changeTimer = setTimeout(() => {
+      changeTimer = undefined;
+      const scenes = [...activeScenes];
+      scenes[Math.floor(Math.random() * scenes.length)]();
+      scheduleChange();
+    }, 4000 + Math.random() * 3000);
+  }
+}
+
+function drawLayer(ctx, image, { mode, zone, alignX = .5 }, { x: cx, y: cy, radius }, seed, intensity, frame = ctx.canvas) {
+  const { width: w, height: h } = frame;
   const amount = intensity / 100;
   const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
   const iw = image.naturalWidth * scale, ih = image.naturalHeight * scale;
@@ -2814,26 +2832,78 @@ export function distortion(canvas, image, options = {}) {
   let focus, seed = settings.seed, nextChange = 0;
   let baseSeed = options.seed ?? 872143;
 
+  const background = base.getContext('2d');
+  let visible = false, spots = [], animation;
+
+  function syncMotion() {
+    if (visible && spots.length && settings.motion && !still.matches && !document.hidden) {
+      activeScenes.add(shift);
+    } else {
+      activeScenes.delete(shift);
+      cancelAnimationFrame(animation);
+    }
+    scheduleChange();
+  }
+
+  function shift() {
+    const spot = spots[Math.floor(Math.random() * spots.length)];
+    const { x, y, radius } = spot;
+    const left = Math.floor(x - radius), top = Math.floor(y - radius);
+    const side = Math.ceil(2 * radius) + 1;
+    const before = document.createElement('canvas');
+    before.width = before.height = side;
+    const after = before.cloneNode(false);
+    before.getContext('2d').drawImage(base, -left, -top);
+
+    // Rebuild only this patch, preserving neighboring marks on narrow screens.
+    const patch = after.getContext('2d');
+    patch.translate(-left, -top);
+    spot.seed = Math.floor(Math.random() * 4294967296);
+    for (const mark of spots) {
+      if (Math.abs(mark.x - x) > side || Math.abs(mark.y - y) > side) continue;
+      drawLayer(patch, image, settings, mark, mark.seed, settings.intensity, base);
+    }
+    const start = performance.now();
+    function blend(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / 850));
+      const amount = t * t * (3 - 2 * t);
+      background.save();
+      background.clearRect(left, top, side, side);
+      background.globalAlpha = 1 - amount;
+      background.drawImage(before, left, top);
+      background.globalCompositeOperation = 'lighter';
+      background.globalAlpha = amount;
+      background.drawImage(after, left, top);
+      background.restore();
+      if (t < 1) animation = requestAnimationFrame(blend);
+    }
+    animation = requestAnimationFrame(blend);
+  }
+
   function paint() {
     clear();
+    cancelAnimationFrame(animation);
     const box = canvas.getBoundingClientRect();
-    if (!box.width || !box.height || !image.complete || !image.naturalWidth ||
+    if (!background || !box.width || !box.height || !image.complete || !image.naturalWidth ||
         settings.mode === 'clean' || !settings.intensity) {
       base.width = 0;
+      spots = [];
+      syncMotion();
       return;
     }
     const scale = Math.min(2, devicePixelRatio, 2200 / box.width);
     base.width = Math.round(box.width * scale);
     base.height = Math.round(box.height * scale);
     base.style.opacity = Math.sqrt(settings.intensity / 100);
-    const background = base.getContext('2d');
-    if (!background) return;
     const points = accents[artwork(image)] ?? accents['detour-wide'];
     const radius = Math.min(102, Math.max(50, box.width * .078), box.height * .27) * scale;
-    points.forEach(([u,v], i) => {
-      const spot = { x: u * base.width, y: v * base.height, radius };
-      drawLayer(background, image, settings, spot, baseSeed + i * 7919, settings.intensity);
-    });
+    spots = points.map(([u,v], i) => ({
+      x: u * base.width, y: v * base.height, radius, seed: baseSeed + i * 7919,
+    }));
+    for (const spot of spots) {
+      drawLayer(background, image, settings, spot, spot.seed, settings.intensity);
+    }
+    syncMotion();
   }
 
   function clear() {
@@ -2884,12 +2954,19 @@ export function distortion(canvas, image, options = {}) {
   window.addEventListener('scroll', clear, { ...passive, capture: true });
   window.addEventListener('blur', clear, passive);
   window.addEventListener('resize', clear, passive);
+  document.addEventListener('visibilitychange', syncMotion, passive);
   document.addEventListener('visibilitychange', clear, passive);
+  const viewport = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncMotion();
+  });
+  viewport.observe(canvas);
   const observer = new ResizeObserver(paint);
   observer.observe(canvas);
   image.addEventListener('load', paint, passive);
   image.addEventListener('error', paint, passive);
   still.addEventListener('change', clear, passive);
+  still.addEventListener('change', syncMotion, passive);
   if (!options.mode) {
     window.addEventListener('storage', event => {
       if (event.key !== storageKey) return;
@@ -2907,6 +2984,9 @@ export function distortion(canvas, image, options = {}) {
     dispose() {
       events.abort();
       observer.disconnect();
+      viewport.disconnect();
+      visible = false;
+      syncMotion();
       base.remove();
       clear();
     },
