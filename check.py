@@ -1,5 +1,6 @@
 """Check the published tree without starting the research service."""
 
+import base64
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -7,6 +8,17 @@ from urllib.parse import urlsplit
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent / 'public'
+KIT_FILES = {
+    'logo.svg': 'logos/Grokagora-lockup.svg',
+    'mark.svg': 'logos/icon-small.svg',
+    'brand/files/lockup.svg': 'logos/Grokagora-lockup.svg',
+    'brand/files/lockup-reverse.svg': 'logos/Grokagora-lockup-light.svg',
+    'brand/files/Grokagora-coin.svg': 'logos/coin-etched.svg',
+    'brand/files/Grokagora-coin.png': 'logos/coin-etched.png',
+    'brand/files/Grokagora-X-profile.svg': 'social/Grokagora-X-profile.svg',
+    'brand/files/Grokagora-X-profile.png': 'social/Grokagora-X-profile.png',
+    'assets/grokagora-share.png': 'social/Grokagora-share.png',
+}
 
 
 class Links(HTMLParser):
@@ -33,6 +45,14 @@ for file in ROOT.rglob('*'):
         with ZipFile(file) as kit:
             if kit.testzip() is not None:
                 raise ValueError('Damaged identity archive')
+            for asset, entry in KIT_FILES.items():
+                if kit.read('Grokagora-identity/' + entry) != (ROOT / asset).read_bytes():
+                    raise ValueError(f'Brand kit differs from {asset}')
+
+tour = (ROOT / 'tour/index.html').read_bytes()
+for asset in ('logo.svg', 'mark.svg'):
+    if base64.b64encode((ROOT / asset).read_bytes()) not in tour:
+        raise ValueError(f'Run sync_tour.py to refresh {asset}')
 
 for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.html', 'scout/index.html',
              'assets/replay.webp', 'assets/grokagora-demo.mp4', 'assets/grokagora-demo.webm', 'measurements.js'):
