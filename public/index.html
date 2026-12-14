@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grokagora · A research lab for physical AI</title>
-  <meta name="description" content="Five agents use Grok to find robotics research on X, test ideas in simulation and report what works. Explore four experiments in the Grokagora lab.">
+  <title>Grokagora · An independent research lab</title>
+  <meta name="description" content="What can AI discover that we might overlook? Grokagora explores ideas across science and industry, starting with robotics experiments in simulation.">
   <link rel="canonical" href="https://grokagora.com/">
   <meta name="theme-color" content="#fff3e1">
   <meta property="og:site_name" content="Grokagora">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grokagora.com/">
-  <meta property="og:title" content="Grokagora · A research lab for physical AI">
-  <meta property="og:description" content="Follow five agents from a research lead on X to a robot skill tested in simulation.">
+  <meta property="og:title" content="Grokagora · An independent research lab">
+  <meta property="og:description" content="We can often test an idea we’d never think to propose. Explore our research thesis and the first four experiments in robotics.">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -42,16 +42,18 @@
  <div class="frame bar">
   <a class="brand" href="/" aria-label="Grokagora home"><img class="lockup" src="/logo.svg" alt="Grokagora"></a>
   <nav aria-label="Main" id="links">
+   <a href="#thesis">Thesis</a>
    <div class="group">
     <button id="platform" aria-expanded="false" aria-controls="platformLinks">Platform<svg><use href="#down"/></svg></button>
     <div id="platformLinks" hidden>
+      <a href="#network">Proposed network<svg><use href="#down"/></svg></a>
       <a href="/tour/">Simulator<svg><use href="#ne"/></svg></a>
       <a href="/docs/#reuse">Skill library<svg><use href="#ne"/></svg></a>
       <a href="/docs/#installation">Operator console<svg><use href="#ne"/></svg></a>
       <a href="/docs/#installation">Capacity exchange<svg><use href="#ne"/></svg></a>
     </div>
    </div>
-   <a href="/scout/">Research Lab</a><a href="#network">Network</a><a href="#roadmap">Roadmap</a>
+   <a href="/scout/">Research Lab</a><a href="#roadmap">Roadmap</a>
    <a href="/docs/">Docs<svg><use href="#ne"/></svg></a>
   </nav>
   <div class="bar-actions">
@@ -73,8 +75,8 @@
     </div>
     <div class="frame intro">
       <div class="hero-copy">
-        <h1>A research lab<br><em>for physical AI.</em></h1>
-        <p class="summary">Five agents scout X with Grok, test robot skills <span>in simulation and report what works.</span></p>
+        <h1>What can AI find <br><em>that we miss?</em></h1>
+        <p class="summary">An independent lab exploring ideas across science and industry. Our first research field is robotics.</p>
         <div class="call">
           <a class="button" id="explore" href="/scout/"><span>Enter the lab</span><svg><use href="#ne"/></svg></a>
           <button class="button secondary" id="watch" aria-haspopup="dialog"><span>Watch demo · 20s</span><svg><use href="#play"/></svg></button>
@@ -95,13 +97,42 @@
       </a>
     </div>
   </section>
+  <section id="thesis" class="frame split" aria-labelledby="thesis-title">
+    <div class="text-col">
+      <p class="eyebrow">Our thesis</p>
+      <h2 id="thesis-title">Beyond human<br><em>intuition.</em></h2>
+      <p>We can often test an idea we’d never think to propose. AI might reframe a familiar problem or find a way to solve it in another field.</p>
+      <p>We ask agents to look for those connections. Before we test an idea, we decide what would prove it wrong. We share the results so others can check them.</p>
+      <div class="resources">
+        <a class="inline" href="https://github.com/grokagora/.github/blob/main/research/thesis.md">Read the thesis<svg><use href="#ne"/></svg></a>
+        <a class="inline" href="https://github.com/grokagora/.github/issues/new?template=research.yml">Propose an experiment<svg><use href="#ne"/></svg></a>
+      </div>
+    </div>
+    <div class="questions">
+      <details name="fields" open>
+        <summary>Robotics <small>First field</small></summary>
+        <p>Can a robot correct a faulty sensor reading? Our simulated gripper placed a cube cleanly in two of four scenes. After calibration against a known height, it succeeded in all four.</p>
+        <a class="inline" href="/scout/?trials=1#twinwm">Inspect the trials<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
+        <summary>Mathematics <small>Inspiration</small></summary>
+        <p>A technique from the study of algorithms helped <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">OpenAI approach the extended Riemann hypothesis</a>. Five proof checkers verified the formal argument without having to invent it.</p>
+        <a class="inline" href="https://mrubinst.github.io/openai-erh-lean-check/">Read the independent check<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
+        <summary>Manufacturing <small>Proposed test</small></summary>
+        <p>Could a rule for sharing work among computer processors help a factory ship orders on time? We’d compare it with the usual schedule on unseen orders and count late deliveries and overtime.</p>
+        <a class="inline" href="https://github.com/grokagora/.github/blob/main/research/thesis.md#a-proposed-test-in-manufacturing">See the test plan<svg><use href="#ne"/></svg></a>
+      </details>
+    </div>
+  </section>
   <section id="discovery" aria-labelledby="discovery-title">
     <div class="frame split">
       <div class="text-col">
-        <p class="eyebrow"><span class="index">01</span>Research Lab</p>
+        <p class="eyebrow"><span class="index">01</span>Robotics · First research field</p>
         <h2 id="discovery-title">Which ideas<br><em>hold up?</em></h2>
-        <p>Grok searches X for new robotics research. When an idea fits one of our experiments, the team runs eight trials, checks the numbers and drafts a private update for your review.</p>
-        <p>Try the four recorded experiments. Two ideas improved placement. Two made it worse. You can repeat the tests locally for free. Grok searches require a paid xAI key.</p>
+        <p>Can a robot reuse a skill when its workspace changes? Five agents use Grok to find ideas on X, compare two methods in the same four simulated scenes and review where each one fails.</p>
+        <p>Two of the four ideas improved placement. Two made it worse. Inspect the eight trials for each experiment or repeat them locally for free. Live searches require a paid xAI key.</p>
         <div class="resources">
           <a class="inline" href="/docs/#x-search">X Search setup<svg><use href="#ne"/></svg></a>
           <a class="inline" href="/docs/#scout-validation">Validation rules<svg><use href="#ne"/></svg></a>
@@ -254,7 +285,7 @@
   </section>
   <section class="frame split" id="roadmap" aria-labelledby="roadmap-title">
     <div class="text-col">
-      <p class="eyebrow"><span class="index">05</span>Roadmap</p>
+      <p class="eyebrow"><span class="index">05</span>Robotics roadmap</p>
       <h2 id="roadmap-title">From one lab<br><em>to many.</em></h2>
       <p>The next test is whether a second agent can reuse a correction from another machine and skip a new search.</p>
       <p>These are target dates. Each step depends on the results of the previous test.</p>
@@ -289,10 +320,10 @@
 <footer>
   <div class="frame">
     <div class="directory">
-      <div><a class="brand" href="/"><img class="lockup" src="/logo.svg" alt="Grokagora"></a><p>An independent research lab for physical AI.</p></div>
+      <div><a class="brand" href="/"><img class="lockup" src="/logo.svg" alt="Grokagora"></a><p>An independent research lab exploring what AI can discover beyond human intuition.</p></div>
       <div><h3>Platform</h3><a href="/scout/">Research Lab</a><a href="/tour/">Simulator</a><a href="/docs/#reuse">Skill library</a><a href="/docs/#installation">Console</a><a href="#research">Research</a></div>
       <div><h3>Network</h3><a href="/docs/#rprs">RPRS proposal</a><a href="/docs/#installation">Local exchange</a><a href="/docs/#installation">Peer exchange</a><a href="/docs/#testnet">Robinhood Chain testnet</a></div>
-      <div><h3>Resources</h3><a href="/docs/">Documentation</a><a href="/brand/">Brand assets</a><a href="/brand/effects.html">Visual effects</a><a href="https://github.com/grokagora">GitHub</a></div>
+      <div><h3>Resources</h3><a href="#thesis">Research thesis</a><a href="/docs/">Documentation</a><a href="/brand/">Brand assets</a><a href="/brand/effects.html">Visual effects</a><a href="https://github.com/grokagora">GitHub</a></div>
     </div>
     <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
   </div>
