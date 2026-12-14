@@ -1,0 +1,34 @@
+"""Refresh the shared graphics in the standalone replay, preserving its recorded trials."""
+
+import base64
+import json
+from pathlib import Path
+
+PUBLIC = Path(__file__).resolve().parent / 'public'
+
+
+def refresh(html):
+    head, script = html.split('const viewer=(()=>{\n')
+    icons = script[script.index('const paths = '):script.index('const patterns = ')]
+    embedded = script.split('const paintings=', 1)[1]
+    images, tail = embedded.split(';\n', 1)
+    paintings = {}
+    for key in json.loads(images):
+        data = (PUBLIC / 'assets' / f'{key}.webp').read_bytes()
+        paintings[key] = 'data:image/webp;base64,' + base64.b64encode(data).decode('ascii')
+
+    viewer = (PUBLIC / 'viewer.js').read_text().strip()
+    effects = (PUBLIC / 'brand/distortion.js').read_text().strip()
+    if 'export function viewer(el)' not in viewer or '</script' in (viewer + effects).lower():
+        raise ValueError('Viewer and effects must be safe to embed in the tour')
+    viewer = viewer.replace('export function viewer(el)', 'function viewer(el)', 1)
+    return (
+        head + 'const viewer=(()=>{\n' + viewer + '\nreturn viewer;\n})();\n'
+        + icons + effects + '\n\nconst paintings='
+        + json.dumps(paintings, separators=(',', ':')) + ';\n' + tail
+    )
+
+
+if __name__ == '__main__':
+    tour = PUBLIC / 'tour/index.html'
+    tour.write_text(refresh(tour.read_text()))

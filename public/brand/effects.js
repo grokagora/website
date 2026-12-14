@@ -11,8 +11,8 @@ const scenes = {
 };
 const captions = {
   mix: $('#description').textContent,
-  tear: 'Hover to shift narrow strips of the scene and reveal pale green and copper edges.',
-  cipher: 'Hover to reveal short strings of hexadecimal type around the cursor.',
+  tear: 'Narrow strips of the scene shift sideways, exposing pale green and copper edges.',
+  cipher: 'Short strings of hexadecimal type appear across the print and follow your pointer.',
 };
 const buttons = [...document.querySelectorAll('[data-treatment]')];
 const previews = [...document.querySelectorAll('.print')];
