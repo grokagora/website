@@ -47,7 +47,7 @@ film.onclick=e=>{
 
 distortion($('.plate canvas'), $('.panorama'), {zone:'sky'});
 distortion($('.crossing canvas'), $('.crossing img'), {zone:'sky'});
-distortion($('.study-art canvas'), $('.study-art img'), {alignX:0});
+distortion($('#research canvas'), $('#research img'), {alignX:0});
 
 const art=$('#art img'), source=$('#art source'), layer=$('#art .digital-effect');
 const replay=$('#replay'), trail=$('#trail');
