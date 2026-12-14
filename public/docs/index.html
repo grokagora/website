@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quickstart · Grokagora Docs</title>
-  <meta name="description" content="Use Grokagora to find robotics research with Grok, compare motions in MuJoCo and review the evidence. Set up the lab, run local experiments and explore the API.">
+  <meta name="description" content="Explore how Grokagora tests ideas across disciplines, starting with robotics. Compare simulated motions in MuJoCo, review the evidence and run the lab locally.">
   <link rel="canonical" href="https://grokagora.com/docs/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Quickstart · Grokagora Docs">
-  <meta property="og:description" content="Use Grokagora to find robotics research with Grok, compare motions in MuJoCo and review the evidence. Set up the lab, run local experiments and explore the API.">
+  <meta property="og:description" content="Explore how Grokagora tests ideas across disciplines, starting with robotics. Compare simulated motions in MuJoCo, review the evidence and run the lab locally.">
   <meta property="og:url" content="https://grokagora.com/docs/">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
   <meta property="og:image:alt" content="The Grokagora wordmark over a valley of marble robots and floating temples.">
@@ -61,7 +61,7 @@
       <article id="quickstart">
         <div class="front">
           <h1>Quickstart</h1>
-          <p>Raise a divider by 9 cm. Watch a robot’s old lift fail, then let an agent rehearse four alternatives in simulation.</p>
+          <p>Robotics is our first research field. Raise a divider by 9 cm and watch an agent test four ways to adapt a robot’s lift in simulation.</p>
           <div class="buttons">
             <a class="cta primary" href="/tour/">Explore simulations<i data-icon="arrow-up-right"></i></a>
             <a class="cta secondary" href="#installation">Set up locally<i data-icon="arrow-right"></i></a>
@@ -221,8 +221,12 @@
       </article>
       <article id="grok">
         <h1>Research Lab</h1>
-        <p>Grokagora is an independent robotics research lab. Scout and Researcher can use Grok to find leads and check sources. The simulator, numerical review and drafting tools run locally. Explore four curated reports on the public site or repeat the experiments on your computer.</p>
+        <p>Grokagora is an independent lab exploring what AI can discover beyond human intuition. Our first experiments ask whether robots can adapt a skill when their workspace changes.</p>
+        <p>Scout uses Grok to look for ideas in robotics and other fields. Researcher checks sources and identifies what must hold for a method to transfer. The simulator, numerical review and drafting tools run locally. Explore four curated reports on the public site or repeat the experiments on your computer.</p>
         <div class="buttons"><a class="cta primary" href="/scout/">Open Research Lab<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="#installation">Local setup<i data-icon="arrow-right"></i></a></div>
+        <h2 id="thesis">Research thesis</h2>
+        <p>Does looking beyond one field help AI find better solutions? We plan to give two teams the same problem and budget. One will search within its own field, the other across disciplines. We’ll compare the proposed solutions on fresh examples. Our current robotics trials test motions, so this question remains open.</p>
+        <p>Read the <a href="/#thesis">working thesis</a> or <a href="https://github.com/grokagora/.github/issues/new?template=research.yml">propose an experiment</a>. Describe what you expect and what evidence would change your mind.</p>
         <h2 id="scout-start">Read a recorded experiment</h2>
         <ol class="steps">
           <li>Open <a href="/scout/#twinwm">TwinWM</a>. The paper uses digital twins to train a video model. Grokagora asks a narrower question. Can a reference measurement correct a biased sensor?</li>
@@ -231,7 +235,7 @@
         </ol>
         <h2 id="scout-routing">Meet the team</h2>
         <dl>
-          <dt>Scout</dt><dd>Finds robotics leads with Grok X Search when you request a scan or enable a schedule.</dd>
+          <dt>Scout</dt><dd>Searches X with Grok for robotics research and methods from other fields that might apply to manipulation. You can request a scan or enable a schedule.</dd>
           <dt>Researcher</dt><dd>Automatically prepares a local test brief. You can request a separate web search to check the sources for one lead.</dd>
           <dt>Tester</dt><dd>Compares a candidate with a baseline in eight MuJoCo trials. A second batch on fresh placements costs one simulated RPRS.</dd>
           <dt>Reviewer</dt><dd>Checks the trial numbers locally and explains what changed, including regressions.</dd>
@@ -360,7 +364,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
       </article>
       <article id="research">
         <h1>Research limits</h1>
-        <p>Grokagora studies how an existing motion can guide a new placement. Every measured placement here comes from a MuJoCo simulation.</p>
+        <p>Our first robotics study asks how an existing motion can guide a new placement. Every measured placement here comes from a MuJoCo simulation.</p>
         <div class="buttons"><a class="cta secondary" href="/downloads/report.pdf">Read report<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/downloads/study.html">Explore study<i data-icon="arrow-up-right"></i></a></div>
         <h2 id="evidence">What the tests show</h2>
         <dl>
