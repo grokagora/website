@@ -251,6 +251,8 @@ export function viewer(el, sprites = '/assets/replay.webp') {
 
   // The trace and the painting share the same crop, even while the user pans.
   function move(x, y) {
+    el.classList.toggle('pannable', scale > 1);
+    if (scale === 1 && drag) canvas.releasePointerCapture(drag.id);
     left = clamp(x, width * (1 - scale), 0);
     top = clamp(y, height * (1 - scale), 0);
     if (painting) {
@@ -309,12 +311,17 @@ export function viewer(el, sprites = '/assets/replay.webp') {
   canvas.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0 || scale <= 1) return;
     canvas.setPointerCapture(e.pointerId);
-    drag = { x: e.clientX - left, y: e.clientY - top };
+    drag = { id: e.pointerId, x: e.clientX - left, y: e.clientY - top };
+    canvas.classList.add('dragging');
   });
   canvas.addEventListener('pointermove', e => {
-    if (drag && canvas.hasPointerCapture(e.pointerId)) move(e.clientX - drag.x, e.clientY - drag.y);
+    if (drag?.id === e.pointerId && canvas.hasPointerCapture(e.pointerId)) move(e.clientX - drag.x, e.clientY - drag.y);
   });
-  canvas.addEventListener('lostpointercapture', () => { drag = null; });
+  canvas.addEventListener('lostpointercapture', e => {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    canvas.classList.remove('dragging');
+  });
   canvas.addEventListener('wheel', e => {
     if (scale === 1 && e.deltaY >= 0) return;
     e.preventDefault();

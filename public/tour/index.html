@@ -398,11 +398,14 @@ footer,
 #scene.preview ~ .hint {
   display: none;
 }
-#scene canvas {
+#scene:not(.pannable) ~ .hint .pan-hint {
+  display: none;
+}
+#scene.pannable canvas {
   touch-action: none;
   cursor: grab;
 }
-#scene canvas:active {
+#scene.pannable canvas.dragging {
   cursor: grabbing;
 }
 #divider-label,
@@ -1859,7 +1862,7 @@ details[open] summary:after {
     <div class="diagram">
       <div id="scene" role="img" aria-label="Recorded cube motion from pickup toward the target"></div>
       <span id="divider-label"></span>
-      <div class="hint"><i data-i="mouse"></i><span>Scroll to zoom · Drag to pan</span></div>
+      <div class="hint"><i data-i="mouse"></i><span>Scroll to zoom<span class="pan-hint"> · Drag to pan</span></span></div>
     </div>
     <div class="load" hidden id="load" role="status"><div><span class="spin"></span><b>Simulating</b><span id="loadtext">Trying four different lifts…</span></div></div>
    </div></div>
@@ -2620,6 +2623,8 @@ function viewer(el, sprites = '/assets/replay.webp') {
 
   // The trace and the painting share the same crop, even while the user pans.
   function move(x, y) {
+    el.classList.toggle('pannable', scale > 1);
+    if (scale === 1 && drag) canvas.releasePointerCapture(drag.id);
     left = clamp(x, width * (1 - scale), 0);
     top = clamp(y, height * (1 - scale), 0);
     if (painting) {
@@ -2678,12 +2683,17 @@ function viewer(el, sprites = '/assets/replay.webp') {
   canvas.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0 || scale <= 1) return;
     canvas.setPointerCapture(e.pointerId);
-    drag = { x: e.clientX - left, y: e.clientY - top };
+    drag = { id: e.pointerId, x: e.clientX - left, y: e.clientY - top };
+    canvas.classList.add('dragging');
   });
   canvas.addEventListener('pointermove', e => {
-    if (drag && canvas.hasPointerCapture(e.pointerId)) move(e.clientX - drag.x, e.clientY - drag.y);
+    if (drag?.id === e.pointerId && canvas.hasPointerCapture(e.pointerId)) move(e.clientX - drag.x, e.clientY - drag.y);
   });
-  canvas.addEventListener('lostpointercapture', () => { drag = null; });
+  canvas.addEventListener('lostpointercapture', e => {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    canvas.classList.remove('dragging');
+  });
   canvas.addEventListener('wheel', e => {
     if (scale === 1 && e.deltaY >= 0) return;
     e.preventDefault();
