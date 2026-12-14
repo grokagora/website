@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quickstart · Grokagora Docs</title>
-  <meta name="description" content="Explore how Grokagora tests ideas across disciplines, starting with robotics. Compare simulated motions in MuJoCo, review the evidence and run the lab locally.">
+  <meta name="description" content="Learn how Grokbot supports Grokagora’s automated research lab. Configure discovery on X, run MuJoCo trials and review the evidence for each result.">
   <link rel="canonical" href="https://grokagora.com/docs/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Quickstart · Grokagora Docs">
-  <meta property="og:description" content="Explore how Grokagora tests ideas across disciplines, starting with robotics. Compare simulated motions in MuJoCo, review the evidence and run the lab locally.">
+  <meta property="og:description" content="Learn how Grokbot supports Grokagora’s automated research lab. Configure discovery on X, run MuJoCo trials and review the evidence for each result.">
   <meta property="og:url" content="https://grokagora.com/docs/">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
   <meta property="og:image:alt" content="The Grokagora wordmark over a valley of marble robots and floating temples.">
@@ -61,7 +61,7 @@
       <article id="quickstart">
         <div class="front">
           <h1>Quickstart</h1>
-          <p>Robotics is our first research field. Raise a divider by 9 cm and watch an agent test four ways to adapt a robot’s lift in simulation.</p>
+          <p>Grokagora is an automated research lab running on <a href="#grok">Grokbot</a>. This example compares four lift heights after a 9 cm change to a robot’s workspace.</p>
           <div class="buttons">
             <a class="cta primary" href="/tour/">Explore simulations<i data-icon="arrow-up-right"></i></a>
             <a class="cta secondary" href="#installation">Set up locally<i data-icon="arrow-right"></i></a>
@@ -221,8 +221,8 @@
       </article>
       <article id="grok">
         <h1>Research Lab</h1>
-        <p>Grokagora is an independent lab exploring what AI can discover beyond human intuition. Our first experiments ask whether robots can adapt a skill when their workspace changes.</p>
-        <p>Scout uses Grok to look for ideas in robotics and other fields. Researcher checks sources and identifies what must hold for a method to transfer. The simulator, numerical review and drafting tools run locally. Explore four curated reports on the public site or repeat the experiments on your computer.</p>
+        <p>Grokbot is the five-agent system that runs Grokagora’s automated research lab. Grok powers searches on X and optional source checks. The simulator, numerical checks and drafting tools run locally.</p>
+        <p>Operators choose when to search and what to publish. Grokbot automatically tests leads that match an existing experiment. The public lab shows four recorded comparisons based on sources we selected by hand.</p>
         <div class="buttons"><a class="cta primary" href="/scout/">Open Research Lab<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="#installation">Local setup<i data-icon="arrow-right"></i></a></div>
         <h2 id="thesis">Research thesis</h2>
         <p>Does looking beyond one field help AI find better solutions? We plan to give two teams the same problem and budget. One will search within its own field, the other across disciplines. We’ll compare the proposed solutions on fresh examples. Our current robotics trials test motions, so this question remains open.</p>
@@ -233,13 +233,13 @@
           <li>Inspect the eight trials. Each of four scenes runs twice, once per method. Calibration raised the clean placement count from two to four.</li>
           <li>Compare <a href="/scout/#robotskills">bounded skill transfer</a>, which gained one clean placement, with <a href="/scout/#egoexowm">learned clearance</a> and <a href="/scout/#live-imitation">feedback control</a>, which each lost one. These results apply to the simulated placements. Grokagora did not run the original models.</li>
         </ol>
-        <h2 id="scout-routing">Meet the team</h2>
+        <h2 id="scout-routing">Grokbot’s five roles</h2>
         <dl>
           <dt>Scout</dt><dd>Searches X with Grok for robotics research and methods from other fields that might apply to manipulation. You can request a scan or enable a schedule.</dd>
           <dt>Researcher</dt><dd>Automatically prepares a local test brief. You can request a separate web search to check the sources for one lead.</dd>
           <dt>Tester</dt><dd>Compares a candidate with a baseline in eight MuJoCo trials. A second batch on fresh placements costs one simulated RPRS.</dd>
           <dt>Reviewer</dt><dd>Checks the trial numbers locally and explains what changed, including regressions.</dd>
-          <dt>Marketer</dt><dd>Drafts an X post and a short brief from the recorded evidence. You decide what to approve and copy. Grokagora never publishes.</dd>
+          <dt>Marketer</dt><dd>Drafts an X post and a short brief from the recorded evidence. The operator reviews each draft and publishes manually.</dd>
         </dl>
         <h2 id="scout-local">Run a comparison locally</h2>
         <p>Start the <a href="#installation">local server</a> and open <code>http://127.0.0.1:3000/scout/</code> on the same computer. Select a starter lead and choose <strong>Repeat comparison</strong>. You can run all eight trials, check the numbers and draft a summary offline without an API key.</p>

@@ -1,6 +1,6 @@
 # Grokagora website
 
-[Grokagora](https://grokagora.com) is an independent research lab exploring what AI can discover beyond human intuition. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. Robotics is our first field.
+[Grokagora](https://grokagora.com) is an automated research lab running on Grokbot. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. Robotics is our first field.
 
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 
