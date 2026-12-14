@@ -1,0 +1,6 @@
+.DS_Store
+.env
+.env.*
+.renderctl.json
+.venv/
+__pycache__/

@@ -1,0 +1,47 @@
+"""Check the published tree without starting the research service."""
+
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parent / 'public'
+
+
+class Links(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name not in ('href', 'src', 'poster') or not value or not value.startswith('/'):
+                continue
+            path = urlsplit(value).path
+            target = ROOT / path.lstrip('/')
+            if target.is_dir():
+                target /= 'index.html'
+            if not target.is_file() or not target.resolve().is_relative_to(ROOT):
+                raise ValueError(f'Invalid public link {path}')
+
+
+for file in ROOT.rglob('*'):
+    if file.is_symlink() or file.name.startswith('.') or file.suffix in {'.py', '.db', '.pem', '.key', '.sqlite'}:
+        raise ValueError(f'Unexpected publication path {file.name}')
+    if file.suffix == '.html':
+        Links().feed(file.read_text())
+    if file.suffix == '.zip':
+        if file.relative_to(ROOT).as_posix() != 'brand/files/Grokagora-identity.zip':
+            raise ValueError('Only the brand kit can be distributed as an archive')
+        with ZipFile(file) as kit:
+            if kit.testzip() is not None:
+                raise ValueError('Damaged identity archive')
+
+for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.html', 'scout/index.html',
+             'assets/grokagora-demo.mp4', 'assets/grokagora-demo.webm', 'measurements.js'):
+    if not (ROOT / path).is_file():
+        raise FileNotFoundError(path)
+
+if set(json.loads((ROOT / 'api/benchmarks.json').read_text())) != {'holdout', 'stress', 'bypass'}:
+    raise ValueError('Incomplete benchmark snapshot')
+for experiment in json.loads((ROOT / 'scout/briefs.json').read_text()):
+    if len(experiment['report']['trials']) != 4:
+        raise ValueError('Incomplete trial pairs')
+print('Public pages, research snapshots and brand kit verified')

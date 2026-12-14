@@ -1,0 +1,113 @@
+{
+  "holdout": {
+    "learned": {
+      "count": 48,
+      "placed": 48,
+      "clean": 48,
+      "avg_path_cm": 119.57,
+      "avg_clean_path_cm": 119.57
+    },
+    "replay": {
+      "count": 48,
+      "placed": 35,
+      "clean": 24,
+      "avg_path_cm": 111.1,
+      "avg_clean_path_cm": 119.36
+    },
+    "fixed_high": {
+      "count": 48,
+      "placed": 48,
+      "clean": 48,
+      "avg_path_cm": 138.5,
+      "avg_clean_path_cm": 138.5
+    },
+    "geometry": {
+      "count": 48,
+      "placed": 48,
+      "clean": 48,
+      "avg_path_cm": 121.7,
+      "avg_clean_path_cm": 121.7
+    },
+    "tight_geometry": {
+      "count": 48,
+      "placed": 48,
+      "clean": 40,
+      "avg_path_cm": 118.7,
+      "avg_clean_path_cm": 118.07
+    },
+    "uncorrected": {
+      "count": 48,
+      "placed": 48,
+      "clean": 37,
+      "avg_path_cm": 118.82,
+      "avg_clean_path_cm": 118.56
+    }
+  },
+  "stress": {
+    "learned": {
+      "count": 96,
+      "placed": 96,
+      "clean": 96,
+      "avg_path_cm": 119.29,
+      "avg_clean_path_cm": 119.29
+    },
+    "empirical": {
+      "count": 96,
+      "placed": 96,
+      "clean": 96,
+      "avg_path_cm": 118.91,
+      "avg_clean_path_cm": 118.91
+    },
+    "extra_quarter": {
+      "count": 96,
+      "placed": 96,
+      "clean": 96,
+      "avg_path_cm": 119.41,
+      "avg_clean_path_cm": 119.41
+    },
+    "fixed_margin": {
+      "count": 96,
+      "placed": 96,
+      "clean": 96,
+      "avg_path_cm": 121.42,
+      "avg_clean_path_cm": 121.42
+    }
+  },
+  "bypass": {
+    "high": {
+      "count": 48,
+      "placed": 1,
+      "clean": 0,
+      "avg_path_cm": 89.94,
+      "avg_clean_path_cm": null
+    },
+    "over": {
+      "count": 48,
+      "placed": 48,
+      "clean": 48,
+      "avg_path_cm": 149.37,
+      "avg_clean_path_cm": 149.37
+    },
+    "replay_x": {
+      "count": 48,
+      "placed": 40,
+      "clean": 39,
+      "avg_path_cm": 110.07,
+      "avg_clean_path_cm": 113.13
+    },
+    "near_end": {
+      "count": 48,
+      "placed": 48,
+      "clean": 48,
+      "avg_path_cm": 109.08,
+      "avg_clean_path_cm": 109.08
+    },
+    "search": {
+      "count": 48,
+      "placed": 48,
+      "clean": 48,
+      "avg_path_cm": 109.12,
+      "avg_clean_path_cm": 109.12
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Grokagora website
+
+[Grokagora](https://grokagora.com) is an independent robotics research lab. This repository contains the public site, recorded simulation replays, research measurements and brand assets.
+
+## Local preview
+
+Run `python3 -m http.server 3030 --bind 127.0.0.1 --directory public` from the repository root. Open [the site](http://127.0.0.1:3030/) to check the landing page, [simulation replay](http://127.0.0.1:3030/tour/) and [research](http://127.0.0.1:3030/scout/).
+
+The site loads public measurements from the API and falls back to the bundled results for offline previews. The simulation operator, private research records and service credentials live outside this repository.
+
+## Publishing
+
+Run `python3 -I check.py` before submitting a change. Render serves only the `public` directory. Check the motion controls, media playback, links and narrow layouts when updating a page.
+
+Read the [contribution guide](https://github.com/grokagora/.github/blob/main/CONTRIBUTING.md) and [security policy](https://github.com/grokagora/.github/blob/main/SECURITY.md). See the [research notes](https://github.com/grokagora/.github/tree/main/research) for the method behind the paired trials.

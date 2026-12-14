@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grokagora · Digital interference</title>
+  <meta property="og:title" content="Grokagora · Digital interference">
+  <meta property="og:description" content="Explore the interactive effects on Grokagora’s engraved scenes of Arcadia.">
+  <meta property="og:url" content="https://grokagora.com/brand/effects.html">
+  <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
+  <meta property="og:image:alt" content="The Grokagora wordmark over a valley of marble robots and floating temples.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://grokagora.com/brand/effects.html">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/brand/effects.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/logo.svg" class="lockup" alt="Grokagora"></a>
+    <span class="edition">Visual studies</span>
+    <a href="/brand/#illustrations">Artwork</a>
+    <a class="lab" href="/tour/">Open replay ↗</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1>Digital <em>interference</em></h1>
+      <div class="switches">
+        <label for="subject">Scene</label>
+        <select id="subject">
+          <option value="lift-wide">Olive courtyard</option>
+          <option value="transfer-wide">Harbor</option>
+          <option value="detour-wide">Sacred spring</option>
+          <option value="detour-right-wide">Far bank</option>
+          <option value="crossing">Aqueduct</option>
+          <option value="forum">Forum</option>
+        </select>
+        <button id="compare" aria-pressed="false">Compare all</button>
+      </div>
+    </div>
+    <section class="study" aria-label="Effect preview">
+      <div class="print main-print">
+        <img alt="Illustration preview" src="/assets/lift-wide.webp">
+        <canvas aria-hidden="true" class="digital-effect"></canvas>
+      </div>
+      <aside>
+        <div class="title">
+          <span id="number">01 / 03</span>
+          <button id="original" aria-pressed="false">Disable effect</button>
+        </div>
+        <div class="caption" aria-live="polite">
+          <h2 id="name">Live mix</h2>
+          <p id="description">Move the pointer over the artwork to reveal a shifting mix of scanlines and code around the cursor.</p>
+        </div>
+        <div class="controls">
+          <label for="amount">Intensity <output for="amount" id="level">47%</output></label>
+          <input type="range" min="0" max="100" value="47" id="amount">
+          <div class="switches">
+            <label><input id="pulse" type="checkbox" checked>Vary on move</label>
+            <button id="shuffle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2c6 0 8 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 3-2 5-5m3-5c2-3 3-4 6-4h2m-4-4 4 4-4 4"/></svg>Shuffle</button>
+          </div>
+        </div>
+        <button id="apply">Use on this browser</button>
+        <span role="status" id="notice"></span>
+      </aside>
+    </section>
+    <section id="proofs" aria-label="Choose a treatment">
+      <button data-treatment="mix" aria-pressed="true">
+        <span class="print"><img alt="" src="/assets/lift-wide.webp"><canvas class="digital-effect" aria-hidden="true"></canvas></span>
+        <span class="label"><small>01</small>Live mix</span>
+      </button>
+      <button data-treatment="tear" aria-pressed="false">
+        <span class="print"><img alt="" src="/assets/lift-wide.webp"><canvas class="digital-effect" aria-hidden="true"></canvas></span>
+        <span class="label"><small>02</small>Signal tear</span>
+      </button>
+      <button data-treatment="cipher" aria-pressed="false">
+        <span class="print"><img alt="" src="/assets/lift-wide.webp"><canvas class="digital-effect" aria-hidden="true"></canvas></span>
+        <span class="label"><small>03</small>Ciphertext</span>
+      </button>
+    </section>
+    <footer><span>Hover over a scene to preview its effect</span><button id="reset">Reset to site default</button></footer>
+  </main>
+  <script type="module" src="/brand/effects.js"></script>
+</body>
+</html>

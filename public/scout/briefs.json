@@ -1,0 +1,682 @@
+[
+  {
+    "id": "egoexowm",
+    "title": "EgoExoWM",
+    "date": "2026-12-08",
+    "track": "factorized",
+    "source": "https://arxiv.org/abs/2612.13857",
+    "summary": "Separate the robot’s predictable motion from the harder problem of learning how objects respond.",
+    "report": {
+      "protocol": "reprise-scout-v1",
+      "track": "factorized",
+      "title": "Geometry + learned clearance",
+      "replication": false,
+      "hypothesis": "Can separating wall geometry from contact risk shorten the lift?",
+      "method": "Add clearance to the true wall height. Compare a pooled 3.25 cm margin with 0.25 cm above the largest failed clearance at the two nearest training heights for that layout. Both rules use the same 400 archived trials.",
+      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "count": 4,
+      "trials": [
+        {
+          "seed": 8843,
+          "wall_cm": 8.7,
+          "layout": "straight",
+          "baseline": {
+            "seed": 8843,
+            "carry_cm": 11.95,
+            "lift_peak_cm": 11.925,
+            "path_cm": 95.44,
+            "contact_sample": 0,
+            "final_error_cm": 0.631,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8843,
+            "carry_cm": 11.95,
+            "lift_peak_cm": 11.925,
+            "path_cm": 95.44,
+            "contact_sample": 0,
+            "final_error_cm": 0.631,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8801,
+          "wall_cm": 12.1,
+          "layout": "diagonal",
+          "baseline": {
+            "seed": 8801,
+            "carry_cm": 15.35,
+            "lift_peak_cm": 15.33,
+            "path_cm": 128.49,
+            "contact_sample": 0,
+            "final_error_cm": 0.894,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8801,
+            "carry_cm": 15.1,
+            "lift_peak_cm": 15.079,
+            "path_cm": 127.99,
+            "contact_sample": 0,
+            "final_error_cm": 0.854,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8328,
+          "wall_cm": 17.3,
+          "layout": "straight",
+          "baseline": {
+            "seed": 8328,
+            "carry_cm": 20.55,
+            "lift_peak_cm": 20.529,
+            "path_cm": 116.47,
+            "contact_sample": 0,
+            "final_error_cm": 0.888,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8328,
+            "carry_cm": 20.3,
+            "lift_peak_cm": 20.281,
+            "path_cm": 115.97,
+            "contact_sample": 1,
+            "final_error_cm": 0.869,
+            "success": 1,
+            "clean": false
+          }
+        },
+        {
+          "seed": 8850,
+          "wall_cm": 21.7,
+          "layout": "diagonal",
+          "baseline": {
+            "seed": 8850,
+            "carry_cm": 24.95,
+            "lift_peak_cm": 24.894,
+            "path_cm": 145.46,
+            "contact_sample": 0,
+            "final_error_cm": 1.237,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8850,
+            "carry_cm": 24.95,
+            "lift_peak_cm": 24.894,
+            "path_cm": 145.46,
+            "contact_sample": 0,
+            "final_error_cm": 1.237,
+            "success": 1,
+            "clean": true
+          }
+        }
+      ],
+      "verdict": "regressed",
+      "baseline": {
+        "name": "Fixed clearance",
+        "clean": 4,
+        "mean_clean_path_cm": 121.47
+      },
+      "candidate": {
+        "name": "Local clearance",
+        "clean": 3,
+        "mean_clean_path_cm": 122.96
+      }
+    },
+    "team": {
+      "plan": {
+        "track": "factorized",
+        "question": "Can separating wall geometry from contact risk shorten the lift?",
+        "design": "Add clearance to the true wall height. Compare a pooled 3.25 cm margin with 0.25 cm above the largest failed clearance at the two nearest training heights for that layout. Both rules use the same 400 archived trials.",
+        "baseline": "Fixed clearance",
+        "candidate": "Local clearance",
+        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+      },
+      "audit": {
+        "status": "regressed",
+        "headline": "The candidate performed worse in the initial comparison.",
+        "findings": [
+          "Initial test recorded 3/4 clean placements for the candidate and 4/4 for the baseline."
+        ],
+        "checks": [
+          {
+            "label": "Initial test used four pairs on the selected protocol",
+            "passed": true
+          },
+          {
+            "label": "Initial test paired seeds, contacts and placements agree",
+            "passed": true
+          },
+          {
+            "label": "Initial test clean counts, mean travel and verdict agree",
+            "passed": true
+          }
+        ],
+        "limitations": [
+          "Each round compares two methods on four simulated cube placements.",
+          "These tests do not reproduce external research or demonstrate physical robot performance.",
+          "This preliminary result has not been replicated."
+        ],
+        "can_draft": true
+      }
+    }
+  },
+  {
+    "id": "twinwm",
+    "title": "TwinWM",
+    "date": "2026-12-04",
+    "track": "twin",
+    "source": "https://arxiv.org/abs/2612.08422",
+    "summary": "Use a calibrated digital twin during training to ground a video model in physical contact.",
+    "report": {
+      "protocol": "reprise-scout-v1",
+      "track": "twin",
+      "title": "Reference calibration",
+      "replication": false,
+      "hypothesis": "Does a known reference restore clean placements under sensor bias?",
+      "method": "Run the same Lift 2 planner with raw and corrected heights. A simulated 19.5 cm reference shares the target sensor’s offset of −1.5 or +1.5 cm.",
+      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "count": 4,
+      "trials": [
+        {
+          "seed": 8920,
+          "wall_cm": 10.3,
+          "layout": "straight",
+          "reading_cm": 8.8,
+          "reference_reading_cm": 18.0,
+          "baseline": {
+            "seed": 8920,
+            "carry_cm": 12.25,
+            "lift_peak_cm": 12.227,
+            "path_cm": 83.06,
+            "contact_sample": 1,
+            "final_error_cm": 0.438,
+            "success": 1,
+            "clean": false
+          },
+          "candidate": {
+            "seed": 8920,
+            "carry_cm": 13.75,
+            "lift_peak_cm": 13.727,
+            "path_cm": 86.05,
+            "contact_sample": 0,
+            "final_error_cm": 0.524,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8124,
+          "wall_cm": 13.5,
+          "layout": "diagonal",
+          "reading_cm": 15.0,
+          "reference_reading_cm": 21.0,
+          "baseline": {
+            "seed": 8124,
+            "carry_cm": 18.5,
+            "lift_peak_cm": 18.478,
+            "path_cm": 126.44,
+            "contact_sample": 0,
+            "final_error_cm": 0.926,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8124,
+            "carry_cm": 17.0,
+            "lift_peak_cm": 16.981,
+            "path_cm": 123.45,
+            "contact_sample": 0,
+            "final_error_cm": 0.902,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8138,
+          "wall_cm": 16.1,
+          "layout": "straight",
+          "reading_cm": 17.6,
+          "reference_reading_cm": 21.0,
+          "baseline": {
+            "seed": 8138,
+            "carry_cm": 21.0,
+            "lift_peak_cm": 20.979,
+            "path_cm": 109.22,
+            "contact_sample": 0,
+            "final_error_cm": 0.759,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8138,
+            "carry_cm": 19.5,
+            "lift_peak_cm": 19.479,
+            "path_cm": 106.22,
+            "contact_sample": 0,
+            "final_error_cm": 0.724,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8662,
+          "wall_cm": 21.7,
+          "layout": "diagonal",
+          "reading_cm": 20.2,
+          "reference_reading_cm": 18.0,
+          "baseline": {
+            "seed": 8662,
+            "carry_cm": 23.5,
+            "lift_peak_cm": 23.43,
+            "path_cm": 140.3,
+            "contact_sample": 1,
+            "final_error_cm": 0.706,
+            "success": 1,
+            "clean": false
+          },
+          "candidate": {
+            "seed": 8662,
+            "carry_cm": 25.0,
+            "lift_peak_cm": 24.94,
+            "path_cm": 143.38,
+            "contact_sample": 0,
+            "final_error_cm": 1.265,
+            "success": 1,
+            "clean": true
+          }
+        }
+      ],
+      "verdict": "improved",
+      "baseline": {
+        "name": "Raw reading",
+        "clean": 2,
+        "mean_clean_path_cm": 117.83
+      },
+      "candidate": {
+        "name": "Calibrated reading",
+        "clean": 4,
+        "mean_clean_path_cm": 114.78
+      }
+    },
+    "team": {
+      "plan": {
+        "track": "twin",
+        "question": "Does a known reference restore clean placements under sensor bias?",
+        "design": "Run the same Lift 2 planner with raw and corrected heights. A simulated 19.5 cm reference shares the target sensor’s offset of −1.5 or +1.5 cm.",
+        "baseline": "Raw reading",
+        "candidate": "Calibrated reading",
+        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+      },
+      "audit": {
+        "status": "promising",
+        "headline": "The initial comparison favors the candidate.",
+        "findings": [
+          "Initial test recorded 4/4 clean placements for the candidate and 2/4 for the baseline."
+        ],
+        "checks": [
+          {
+            "label": "Initial test used four pairs on the selected protocol",
+            "passed": true
+          },
+          {
+            "label": "Initial test paired seeds, contacts and placements agree",
+            "passed": true
+          },
+          {
+            "label": "Initial test clean counts, mean travel and verdict agree",
+            "passed": true
+          }
+        ],
+        "limitations": [
+          "Each round compares two methods on four simulated cube placements.",
+          "These tests do not reproduce external research or demonstrate physical robot performance.",
+          "This preliminary result has not been replicated."
+        ],
+        "can_draft": true
+      }
+    }
+  },
+  {
+    "id": "robotskills",
+    "title": "Unitree RobotSkills",
+    "date": "2026-12-11",
+    "track": "skills",
+    "source": "https://github.com/unitreerobotics/unitree_robotskills",
+    "summary": "Give an agent a set of bounded robot tools and instructions for composing them into tasks.",
+    "report": {
+      "protocol": "reprise-scout-v1",
+      "track": "skills",
+      "title": "Bounded skill transfer",
+      "replication": false,
+      "hypothesis": "Can a bounded lift command reuse a correction at a different height?",
+      "method": "From the eight archived practice trials at 19.5 cm, take the lowest lift that passed both starts. Compare replaying that height with preserving its clearance at the new wall. Limit the relative lift to 8–30 cm.",
+      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "count": 4,
+      "trials": [
+        {
+          "seed": 8133,
+          "wall_cm": 9.9,
+          "layout": "straight",
+          "baseline": {
+            "seed": 8133,
+            "carry_cm": 23.978,
+            "lift_peak_cm": 23.959,
+            "path_cm": 116.04,
+            "contact_sample": 0,
+            "final_error_cm": 0.844,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8133,
+            "carry_cm": 14.378,
+            "lift_peak_cm": 14.355,
+            "path_cm": 96.83,
+            "contact_sample": 0,
+            "final_error_cm": 0.63,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8226,
+          "wall_cm": 11.7,
+          "layout": "diagonal",
+          "baseline": {
+            "seed": 8226,
+            "carry_cm": 23.978,
+            "lift_peak_cm": 23.919,
+            "path_cm": 144.34,
+            "contact_sample": 0,
+            "final_error_cm": 1.222,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8226,
+            "carry_cm": 16.178,
+            "lift_peak_cm": 16.159,
+            "path_cm": 128.69,
+            "contact_sample": 0,
+            "final_error_cm": 0.925,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8444,
+          "wall_cm": 15.3,
+          "layout": "straight",
+          "baseline": {
+            "seed": 8444,
+            "carry_cm": 23.978,
+            "lift_peak_cm": 23.958,
+            "path_cm": 132.65,
+            "contact_sample": 0,
+            "final_error_cm": 1.088,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8444,
+            "carry_cm": 19.778,
+            "lift_peak_cm": 19.757,
+            "path_cm": 124.32,
+            "contact_sample": 0,
+            "final_error_cm": 0.974,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8029,
+          "wall_cm": 22.1,
+          "layout": "diagonal",
+          "baseline": {
+            "seed": 8029,
+            "carry_cm": 23.978,
+            "lift_peak_cm": 23.907,
+            "path_cm": 138.4,
+            "contact_sample": 1,
+            "final_error_cm": 0.363,
+            "success": 1,
+            "clean": false
+          },
+          "candidate": {
+            "seed": 8029,
+            "carry_cm": 26.578,
+            "lift_peak_cm": 26.522,
+            "path_cm": 143.68,
+            "contact_sample": 0,
+            "final_error_cm": 1.305,
+            "success": 1,
+            "clean": true
+          }
+        }
+      ],
+      "verdict": "improved",
+      "baseline": {
+        "name": "Fixed replay",
+        "clean": 3,
+        "mean_clean_path_cm": 131.01
+      },
+      "candidate": {
+        "name": "Relative lift",
+        "clean": 4,
+        "mean_clean_path_cm": 123.38
+      }
+    },
+    "team": {
+      "plan": {
+        "track": "skills",
+        "question": "Can a bounded lift command reuse a correction at a different height?",
+        "design": "From the eight archived practice trials at 19.5 cm, take the lowest lift that passed both starts. Compare replaying that height with preserving its clearance at the new wall. Limit the relative lift to 8–30 cm.",
+        "baseline": "Fixed replay",
+        "candidate": "Relative lift",
+        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+      },
+      "audit": {
+        "status": "promising",
+        "headline": "The initial comparison favors the candidate.",
+        "findings": [
+          "Initial test recorded 4/4 clean placements for the candidate and 3/4 for the baseline."
+        ],
+        "checks": [
+          {
+            "label": "Initial test used four pairs on the selected protocol",
+            "passed": true
+          },
+          {
+            "label": "Initial test paired seeds, contacts and placements agree",
+            "passed": true
+          },
+          {
+            "label": "Initial test clean counts, mean travel and verdict agree",
+            "passed": true
+          }
+        ],
+        "limitations": [
+          "Each round compares two methods on four simulated cube placements.",
+          "These tests do not reproduce external research or demonstrate physical robot performance.",
+          "This preliminary result has not been replicated."
+        ],
+        "can_draft": true
+      }
+    }
+  },
+  {
+    "id": "live-imitation",
+    "title": "Live Imitation",
+    "date": "2026-12-10",
+    "track": "feedback",
+    "source": "https://arxiv.org/abs/2612.16126",
+    "summary": "Update a control policy while an operator demonstrates a task and corrects mistakes.",
+    "report": {
+      "protocol": "reprise-scout-v1",
+      "track": "feedback",
+      "title": "Feedback-guided rehearsal",
+      "replication": false,
+      "hypothesis": "Can feedback from previous placements reduce travel without adding contacts?",
+      "method": "Start both policies at 3.25 cm clearance. Before the next placement, lower the adaptive margin by 0.25 cm after a clean trial or raise it by 0.5 cm otherwise. Keep it between 2.5 and 4.5 cm. Reset for each batch.",
+      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "count": 4,
+      "trials": [
+        {
+          "seed": 8323,
+          "wall_cm": 9.1,
+          "layout": "straight",
+          "baseline": {
+            "seed": 8323,
+            "carry_cm": 12.35,
+            "lift_peak_cm": 12.327,
+            "path_cm": 102.4,
+            "contact_sample": 0,
+            "final_error_cm": 0.718,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8323,
+            "carry_cm": 12.35,
+            "lift_peak_cm": 12.327,
+            "path_cm": 102.4,
+            "contact_sample": 0,
+            "final_error_cm": 0.718,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8469,
+          "wall_cm": 13.7,
+          "layout": "diagonal",
+          "baseline": {
+            "seed": 8469,
+            "carry_cm": 16.95,
+            "lift_peak_cm": 16.916,
+            "path_cm": 131.52,
+            "contact_sample": 0,
+            "final_error_cm": 0.965,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8469,
+            "carry_cm": 16.7,
+            "lift_peak_cm": 16.671,
+            "path_cm": 131.02,
+            "contact_sample": 0,
+            "final_error_cm": 0.924,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8490,
+          "wall_cm": 17.5,
+          "layout": "straight",
+          "baseline": {
+            "seed": 8490,
+            "carry_cm": 20.75,
+            "lift_peak_cm": 20.729,
+            "path_cm": 113.7,
+            "contact_sample": 0,
+            "final_error_cm": 0.704,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8490,
+            "carry_cm": 20.25,
+            "lift_peak_cm": 20.23,
+            "path_cm": 112.7,
+            "contact_sample": 0,
+            "final_error_cm": 0.729,
+            "success": 1,
+            "clean": true
+          }
+        },
+        {
+          "seed": 8900,
+          "wall_cm": 21.3,
+          "layout": "diagonal",
+          "baseline": {
+            "seed": 8900,
+            "carry_cm": 24.55,
+            "lift_peak_cm": 24.512,
+            "path_cm": 150.23,
+            "contact_sample": 0,
+            "final_error_cm": 1.498,
+            "success": 1,
+            "clean": true
+          },
+          "candidate": {
+            "seed": 8900,
+            "carry_cm": 23.8,
+            "lift_peak_cm": 23.758,
+            "path_cm": 148.75,
+            "contact_sample": 1,
+            "final_error_cm": 1.125,
+            "success": 1,
+            "clean": false
+          }
+        }
+      ],
+      "verdict": "regressed",
+      "baseline": {
+        "name": "Fixed clearance",
+        "clean": 4,
+        "mean_clean_path_cm": 124.46
+      },
+      "candidate": {
+        "name": "Adaptive clearance",
+        "clean": 3,
+        "mean_clean_path_cm": 115.37
+      }
+    },
+    "team": {
+      "plan": {
+        "track": "feedback",
+        "question": "Can feedback from previous placements reduce travel without adding contacts?",
+        "design": "Start both policies at 3.25 cm clearance. Before the next placement, lower the adaptive margin by 0.25 cm after a clean trial or raise it by 0.5 cm otherwise. Keep it between 2.5 and 4.5 cm. Reset for each batch.",
+        "baseline": "Fixed clearance",
+        "candidate": "Adaptive clearance",
+        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+      },
+      "audit": {
+        "status": "regressed",
+        "headline": "The candidate performed worse in the initial comparison.",
+        "findings": [
+          "Initial test recorded 3/4 clean placements for the candidate and 4/4 for the baseline."
+        ],
+        "checks": [
+          {
+            "label": "Initial test used four pairs on the selected protocol",
+            "passed": true
+          },
+          {
+            "label": "Initial test paired seeds, contacts and placements agree",
+            "passed": true
+          },
+          {
+            "label": "Initial test clean counts, mean travel and verdict agree",
+            "passed": true
+          }
+        ],
+        "limitations": [
+          "Each round compares two methods on four simulated cube placements.",
+          "These tests do not reproduce external research or demonstrate physical robot performance.",
+          "This preliminary result has not been replicated."
+        ],
+        "can_draft": true
+      }
+    }
+  }
+]

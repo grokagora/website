@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grokagora · A research lab for physical AI</title>
+  <meta name="description" content="Five agents use Grok to find robotics research on X, test ideas in simulation and report what works. Explore four experiments in the Grokagora lab.">
+  <link rel="canonical" href="https://grokagora.com/">
+  <meta name="theme-color" content="#fff3e1">
+  <meta property="og:site_name" content="Grokagora">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grokagora.com/">
+  <meta property="og:title" content="Grokagora · A research lab for physical AI">
+  <meta property="og:description" content="Follow five agents from a research lead on X to a robot skill tested in simulation.">
+  <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The italic Grokagora wordmark above an engraved valley framed by two marble robots.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/terrain.webp" media="(min-width: 701px)" as="image" fetchpriority="high">
+  <link rel="preload" href="/assets/mobile.webp" media="(max-width: 700px)" as="image" fetchpriority="high">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" crossorigin>
+  <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/home.css">
+  <script>if(['#lab','#skills','#exchange'].includes(location.hash))location.replace('/docs/#installation')</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke-linejoin="miter"/></symbol>
+  <symbol id="halt" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header id="top">
+ <div class="frame bar">
+  <a class="brand" href="/" aria-label="Grokagora home"><img class="lockup" src="/logo.svg" alt="Grokagora"></a>
+  <nav aria-label="Main" id="links">
+   <div class="group">
+    <button id="platform" aria-expanded="false" aria-controls="platformLinks">Platform<svg><use href="#down"/></svg></button>
+    <div id="platformLinks" hidden>
+      <a href="/tour/">Simulator<svg><use href="#ne"/></svg></a>
+      <a href="/docs/#reuse">Skill library<svg><use href="#ne"/></svg></a>
+      <a href="/docs/#installation">Operator console<svg><use href="#ne"/></svg></a>
+      <a href="/docs/#installation">Capacity exchange<svg><use href="#ne"/></svg></a>
+    </div>
+   </div>
+   <a href="/scout/">Research Lab</a><a href="#network">Network</a><a href="#roadmap">Roadmap</a>
+   <a href="/docs/">Docs<svg><use href="#ne"/></svg></a>
+  </nav>
+  <div class="bar-actions">
+    <a class="button secondary" href="/docs/#installation"><span>Set up console</span><svg><use href="#ne"/></svg></a>
+    <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg><use href="#bars"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="content">
+  <section class="vista">
+    <div class="plate">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/assets/mobile.webp">
+        <img class="panorama" alt="Two marble figures overlook a valley of Roman villas, cypress trees and floating temples." width="2172" height="724" src="/assets/terrain.webp" fetchpriority="high">
+      </picture>
+      <img class="temple" src="/assets/temple.webp" alt="" width="317" height="230">
+      <img class="outpost" src="/assets/outpost.webp" alt="" width="116" height="76">
+      <canvas class="digital-effect" aria-hidden="true"></canvas>
+    </div>
+    <div class="frame intro">
+      <div class="hero-copy">
+        <h1>A research lab<br><em>for physical AI.</em></h1>
+        <p class="summary">Five agents scout X with Grok, test robot skills <span>in simulation and report what works.</span></p>
+        <div class="call">
+          <a class="button" id="explore" href="/scout/"><span>Enter the lab</span><svg><use href="#ne"/></svg></a>
+          <button class="button secondary" id="watch" aria-haspopup="dialog"><span>Watch demo · 20s</span><svg><use href="#play"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="route-band" aria-label="Platform tools">
+    <div class="frame tools">
+      <a class="step" href="#discovery">
+        <div><h2>Compare ideas</h2><p>Four recorded experiments</p></div><svg><use href="#down"/></svg>
+      </a>
+      <a class="step" id="launch" href="/tour/">
+        <div><h2>Explore replay</h2><p>See one skill in three layouts</p></div><svg><use href="#ne"/></svg>
+      </a>
+      <a class="step" href="/docs/#video">
+        <div><h2>Teach a skill</h2><p>Start with a video demonstration</p></div><svg><use href="#ne"/></svg>
+      </a>
+    </div>
+  </section>
+  <section id="discovery" aria-labelledby="discovery-title">
+    <div class="frame split">
+      <div class="text-col">
+        <p class="eyebrow"><span class="index">01</span>Research Lab</p>
+        <h2 id="discovery-title">Which ideas<br><em>hold up?</em></h2>
+        <p>Grok searches X for new robotics research. When an idea fits one of our experiments, the team runs eight trials, checks the numbers and drafts a private update for your review.</p>
+        <p>Try the four recorded experiments. Two ideas improved placement. Two made it worse. You can repeat the tests locally for free. Grok searches require a paid xAI key.</p>
+        <div class="resources">
+          <a class="inline" href="/docs/#x-search">X Search setup<svg><use href="#ne"/></svg></a>
+          <a class="inline" href="/docs/#scout-validation">Validation rules<svg><use href="#ne"/></svg></a>
+        </div>
+      </div>
+      <div class="findings">
+        <div class="tabs" role="group" aria-label="Recorded experiment" hidden>
+          <button data-idea="twinwm" data-question="Can a known height correct a faulty sensor reading?" aria-pressed="true">Sensor bias</button>
+          <button data-idea="robotskills" data-question="Can a robot reuse a lift at a new height?" aria-pressed="false">Skill transfer</button>
+          <button data-idea="egoexowm" data-question="Does learning the clearance beat a fixed gap?" aria-pressed="false">Clearance</button>
+          <button data-idea="live-imitation" data-question="Can feedback from one lift improve the next?" aria-pressed="false">Feedback</button>
+        </div>
+        <div id="comparison" aria-live="polite" hidden>
+          <h3></h3>
+          <table aria-label="Clean placements at four divider heights in centimeters">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+          <div class="key"><span>✓ Clean placement</span><span>× Contact or miss</span></div>
+        </div>
+        <div class="resources">
+          <a class="inline" id="report-link" href="/scout/"><span>Explore the recorded results</span><svg><use href="#ne"/></svg></a>
+          <a class="inline" id="idea-source" target="_blank" rel="noopener noreferrer" hidden><span></span><svg><use href="#ne"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <nav class="frame team" aria-label="Research team for the selected experiment">
+      <a data-role="scout" href="/scout/?role=scout#twinwm"><b>Scout</b><span>Find the source</span><svg><use href="#ne"/></svg></a>
+      <a data-role="researcher" href="/scout/?role=researcher#twinwm"><b>Researcher</b><span>Read the test plan</span><svg><use href="#ne"/></svg></a>
+      <a data-role="tester" href="/scout/?role=tester#twinwm"><b>Tester</b><span>Compare trials</span><svg><use href="#ne"/></svg></a>
+      <a data-role="reviewer" href="/scout/?role=reviewer#twinwm"><b>Reviewer</b><span>Check the evidence</span><svg><use href="#ne"/></svg></a>
+      <a data-role="marketer" href="/scout/?role=marketer#twinwm"><b>Marketer</b><span>Review private drafts</span><svg><use href="#ne"/></svg></a>
+    </nav>
+  </section>
+  <section id="practice" data-motion="straight" aria-labelledby="practice-title">
+    <figure id="art">
+      <picture>
+        <source media="(max-width: 740px)" srcset="/assets/lift.webp">
+        <img src="/assets/lift-wide.webp" loading="lazy" alt="Beneath an olive tree, a marble muse lifts a gold cube over a ridge on the garden balustrade." width="1774" height="887">
+      </picture>
+      <canvas class="digital-effect" aria-hidden="true"></canvas>
+      <div id="trail" role="img" aria-label="Recorded cube path over the divider"></div>
+    </figure>
+    <div class="practice-copy">
+      <p class="eyebrow"><span class="index">02</span>Simulation lab</p>
+      <h2 id="practice-title">One skill. <em>Three layouts.</em></h2>
+      <p id="motion-caption">Follow the gold marker as the cube clears a taller divider.</p>
+    </div>
+    <div class="motion frame" role="group" aria-label="Recorded motions">
+      <div class="motion-control">
+        <button class="page-arrow" id="backMotion" aria-label="Previous motion"><svg><use href="#go"/></svg></button>
+        <div class="motion-title" aria-live="polite" aria-atomic="true"><span id="motion-name">Straight lift</span><small id="view">1 of 3</small></div>
+        <button class="page-arrow" id="nextMotion" aria-label="Next motion"><svg><use href="#go"/></svg></button>
+      </div>
+      <button id="replay" class="button" disabled><span>Play motion</span><svg><use href="#play"/></svg></button>
+      <a class="inline" id="scene-launch" href="/tour/">Open replay<svg><use href="#ne"/></svg></a>
+    </div>
+  </section>
+  <section id="rehearsal" aria-labelledby="job-title">
+   <div class="frame split">
+    <div class="text-col">
+      <p class="eyebrow"><span class="index">03</span>MuJoCo simulation · Seed 107</p>
+      <h2 id="job-title">A 9 cm rise.<br><em>A 5 cm fix.</em></h2>
+      <p>When the divider rose from 10.5 to 19.5 cm, the original lift hit it. An agent tested four higher lifts from two starting positions. Lifting the cube 5 cm higher cleared the divider with the least travel.</p>
+      <div class="errors" aria-label="Placement error on a third starting position">
+        <div><small>Replay error</small><strong>22.665 <span>cm</span></strong></div>
+        <svg aria-hidden="true"><use href="#go"/></svg>
+        <div><small>After rehearsal</small><strong>0.856 <span>cm</span></strong></div>
+      </div>
+      <a class="inline" href="/docs/#calibration">Test reuse at six new heights<svg><use href="#ne"/></svg></a>
+    </div>
+    <div class="job">
+      <div class="tabs" role="group" aria-label="Recorded rehearsal">
+        <button data-record="request" aria-pressed="false">Request</button>
+        <button data-record="trials" aria-pressed="true">Eight trials</button>
+        <button data-record="receipt" aria-pressed="false">Receipt</button>
+      </div>
+      <div id="record" aria-live="polite">Loading the recorded rehearsal…</div>
+      <a class="inline" href="/results/rehearsal.json" download>Download the record <small>JSON</small><svg><use href="#get"/></svg></a>
+    </div>
+   </div>
+   <details class="frame" id="benchmarks">
+    <summary>Compare strategies across more placements<svg><use href="#down"/></svg></summary>
+    <div class="split">
+     <div class="text-col">
+      <h3>Simulation benchmarks</h3>
+      <p>A clean run lands within 5 cm of the target without touching the divider at any sampled instant. These tests compare the agent with simpler rules on the same placements.</p>
+      <div class="resources">
+        <a class="inline" href="/downloads/report.pdf" target="_blank" rel="noopener">Field report<svg><use href="#ne"/></svg></a>
+        <a class="inline" href="/docs/#evidence">Methods and limits<svg><use href="#ne"/></svg></a>
+      </div>
+     </div>
+     <div class="measurements">
+      <div role="group" aria-label="Benchmark dataset" class="tabs">
+        <button data-set="stress" aria-pressed="true">New heights</button>
+        <button data-set="bypass" aria-pressed="false">Detours</button>
+        <button data-set="holdout" aria-pressed="false">Lift model</button>
+      </div>
+      <div id="plot" aria-live="polite">Loading results…</div>
+      <div class="chart-footer"><small id="countLabel"></small>
+        <a class="inline" download id="raw" href="/results/stress.csv">Download CSV<svg><use href="#get"/></svg></a>
+      </div>
+     </div>
+    </div>
+   </details>
+  </section>
+  <section id="network">
+    <div class="crossing">
+      <picture>
+        <source media="(max-width: 740px)" srcset="/assets/crossing-mobile.webp">
+        <img src="/assets/crossing.webp" alt="" loading="lazy" width="2172" height="724">
+      </picture>
+      <canvas class="digital-effect" aria-hidden="true"></canvas>
+    </div>
+    <div class="frame">
+      <p class="eyebrow"><span class="index">04</span>Proposed network</p>
+      <h2>Spare compute.<br><em>Shared skills.</em></h2>
+      <p>In the proposed Grokagora network, operators would stake $RPRS to offer spare simulation time. An agent could book a rehearsal on another team’s simulator and share the resulting skill with its fleet.</p>
+      <div class="call">
+        <a class="button" href="/docs/#rprs"><span>Network design</span><svg><use href="#ne"/></svg></a>
+        <a class="inline" href="/docs/#settlement">Why Robinhood Chain?<svg><use href="#ne"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section id="booking" aria-labelledby="booking-title">
+   <div class="frame split">
+    <div class="text-col">
+      <p class="eyebrow">Local validation · Test credits</p>
+      <h2 id="booking-title">One test RPRS.<br><em>Eight trials.</em></h2>
+      <p>In the local lab, spend one simulated credit to repeat a comparison on four fresh placements. If the new method improves on the baseline and clears every placement in both batches, you can save the final motion to your skill library.</p>
+      <div class="resources">
+        <a class="inline" href="/scout/#robotskills">Explore skill transfer<svg><use href="#ne"/></svg></a>
+        <a class="inline" href="/docs/#scout-validation">How to book<svg><use href="#ne"/></svg></a>
+      </div>
+    </div>
+    <div class="allocation">
+      <div class="tabs" role="group" aria-label="Booking examples">
+        <button data-outcome="search" aria-pressed="true">Validation</button>
+        <button data-outcome="reuse" aria-pressed="false">Proposed reuse</button>
+        <button data-outcome="timeout" aria-pressed="false">Timeout</button>
+      </div>
+      <div id="payment" aria-live="polite">
+        <div class="shares" aria-hidden="true"></div>
+        <dl></dl>
+        <p></p>
+      </div>
+      <small id="payment-note">Test credits · No real funds</small>
+    </div>
+   </div>
+  </section>
+  <section class="frame split" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="text-col">
+      <p class="eyebrow"><span class="index">05</span>Roadmap</p>
+      <h2 id="roadmap-title">From one lab<br><em>to many.</em></h2>
+      <p>The next test is whether a second agent can reuse a correction from another machine and skip a new search.</p>
+      <p>These are target dates. Each step depends on the results of the previous test.</p>
+    </div>
+    <ol class="milestones">
+      <li><time datetime="2026-12-18">18 Dec 2026</time><span>Release the captioned simulation demo</span></li>
+      <li><time datetime="2027-01-08">08 Jan 2027</time><span>Book a rehearsal through an agent tool</span></li>
+      <li><time datetime="2027-01-22">22 Jan 2027</time><span>Open-source the simulator and skill format</span></li>
+      <li><time datetime="2027-02-12">12 Feb 2027</time><span>Repeat the job with an external team</span></li>
+      <li><time datetime="2027-03-05">05 Mar 2027</time><span>Test a second manipulation task</span></li>
+      <li><time datetime="2027-03-26">26 Mar 2027</time><span>Compare simulation with a physical robot</span></li>
+      <li><time datetime="2027-04-23">23 Apr 2027</time><span>Test bookings across three operators</span></li>
+      <li><time datetime="2027-05-28">28 May 2027</time><span>Earliest mainnet trial, subject to legal review, an audit and a working service</span></li>
+    </ol>
+  </section>
+  <section id="research" aria-labelledby="study-title">
+   <div class="frame split">
+    <div class="text-col">
+      <p class="eyebrow"><span class="index">06</span>Independent research</p>
+      <h2 id="study-title">Which moments<br><em>teach a robot?</em></h2>
+      <p>Keep the movement the same and change the narration. Could Meta’s TRIBE v2 help identify the few seconds another robot needs to see?</p>
+      <p>The study uses synthetic video and narration. We haven’t run TRIBE v2 yet.</p>
+      <div class="resources">
+        <a class="inline" href="/downloads/study.html">Explore the study<svg><use href="#ne"/></svg></a>
+        <a class="inline" href="/docs/#tribe">Research plan<svg><use href="#ne"/></svg></a>
+      </div>
+    </div>
+    <img class="study-art" src="/assets/forum.webp" width="2172" height="724" alt="A marble scribe studying a tablet at the forum." loading="lazy">
+   </div>
+  </section>
+</main>
+<footer>
+  <div class="frame">
+    <div class="directory">
+      <div><a class="brand" href="/"><img class="lockup" src="/logo.svg" alt="Grokagora"></a><p>An independent research lab for physical AI.</p></div>
+      <div><h3>Platform</h3><a href="/scout/">Research Lab</a><a href="/tour/">Simulator</a><a href="/docs/#reuse">Skill library</a><a href="/docs/#installation">Console</a><a href="#research">Research</a></div>
+      <div><h3>Network</h3><a href="/docs/#rprs">RPRS proposal</a><a href="/docs/#installation">Local exchange</a><a href="/docs/#installation">Peer exchange</a><a href="/docs/#testnet">Robinhood Chain testnet</a></div>
+      <div><h3>Resources</h3><a href="/docs/">Documentation</a><a href="/brand/">Brand assets</a><a href="/brand/effects.html">Visual effects</a><a href="https://github.com/grokagora">GitHub</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-head"><span id="film-title">Robot rehearsal in simulation</span><button aria-label="Close demo" id="closeFilm"><svg><use href="#cross"/></svg></button></div>
+  <video id="video" playsinline controls preload="none" aria-label="Robot rehearsal in simulation">
+   <source src="/assets/grokagora-demo.mp4" type="video/mp4">
+   <source src="/assets/grokagora-demo.webm" type="video/webm">
+   <track src="/assets/demo.vtt" kind="captions" srclang="en" label="English" default>
+  </video>
+  <p id="film-error" role="status" hidden>Playback couldn’t start. Try the player controls or <a href="/assets/grokagora-demo.mp4" download>download the video</a>.</p>
+  <a href="/tour/" class="inline">Explore simulations<svg><use href="#ne"/></svg></a>
+</dialog>
+<script type="module" src="/home.js"></script>
+</body></html>

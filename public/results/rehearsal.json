@@ -1,0 +1,29 @@
+{
+  "token": "RUN",
+  "standard": "ERC-20",
+  "request": {"wallMm":195,"seed":107,"diagonal":false},
+  "result": {"adapted":{"carry_cm":23.978,"contact_sample":0,"final_error_cm":0.856,"lift_peak_cm":23.958,"path_cm":120.5,"seed":107,"success":1},"baseline":{"carry_cm":18.978,"contact_sample":1,"final_error_cm":22.665,"lift_peak_cm":18.956,"path_cm":76.15,"seed":107,"success":0},"request":{"diagonal":false,"seed":107,"wallMm":195},"trials":[{"carry_cm":23.978,"contact_sample":0,"final_error_cm":0.744,"lift_peak_cm":23.958,"option":0,"path_cm":111.99,"seed":40,"success":1},{"carry_cm":23.978,"contact_sample":0,"final_error_cm":0.988,"lift_peak_cm":23.959,"option":0,"path_cm":120.07,"seed":41,"success":1},{"carry_cm":25.978,"contact_sample":0,"final_error_cm":0.781,"lift_peak_cm":25.959,"option":1,"path_cm":115.99,"seed":40,"success":1},{"carry_cm":25.978,"contact_sample":0,"final_error_cm":1.027,"lift_peak_cm":25.96,"option":1,"path_cm":124.05,"seed":41,"success":1},{"carry_cm":27.978,"contact_sample":0,"final_error_cm":0.826,"lift_peak_cm":27.96,"option":2,"path_cm":119.99,"seed":40,"success":1},{"carry_cm":27.978,"contact_sample":0,"final_error_cm":1.071,"lift_peak_cm":27.96,"option":2,"path_cm":128.01,"seed":41,"success":1},{"carry_cm":28.0,"contact_sample":0,"final_error_cm":0.827,"lift_peak_cm":27.982,"option":3,"path_cm":120.03,"seed":40,"success":1},{"carry_cm":28.0,"contact_sample":0,"final_error_cm":1.071,"lift_peak_cm":27.982,"option":3,"path_cm":128.05,"seed":41,"success":1}],"winner":0},
+  "receipt": {
+    "network": "Isolated Hardhat EVM (31337), simulated assets only",
+    "job": 1,
+    "request": {
+      "wallMm": 195,
+      "seed": 107,
+      "diagonal": false
+    },
+    "trials": 8,
+    "selectedOption": 0,
+    "replayErrorCm": 22.665,
+    "adaptedErrorCm": 0.856,
+    "adaptedSuccess": true,
+    "resultHash": "0x4d63f54a7f3b9fa6db32da9bfbc130f1f435829b8fb647e2e94b062ce9b93a07",
+    "supplyBefore": "4.0",
+    "supplyAfter": "3.0",
+    "localTransactions": {
+      "trade": "0x26590a40305e6b1034b70d6f12f2cfdf216663f7fdbf6f945d5267aa3ebd3c4c",
+      "reserve": "0x034a1f5303deb8e028d7f82f83c14607cb47a936255241fb1f3a6feb9fa01b44",
+      "report": "0xa14e2f9b44188adb0fb2f3f826b30ebb652602cbd25c58dd2d535a372f786399",
+      "acknowledge": "0x4b9077772e06d6273af18abbf0a30d3eb34b400468d650419b96de623d0571b9"
+    }
+  }
+}

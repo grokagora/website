@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-static>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Lab · Grokagora</title>
+  <meta name="description" content="Explore four robotics experiments from Grokagora, an independent research lab. Search with Grok, test ideas in MuJoCo and review results before sharing.">
+  <link rel="canonical" href="https://grokagora.com/scout/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:title" content="Research Lab · Grokagora">
+  <meta property="og:description" content="Explore four robotics experiments from Grokagora, an independent research lab. Search with Grok, test ideas in MuJoCo and review results before sharing.">
+  <meta property="og:url" content="https://grokagora.com/scout/">
+  <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
+  <meta property="og:image:alt" content="The Grokagora wordmark over a valley of marble robots and floating temples.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/scout/scout.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to experiments</a>
+<header class="wrap">
+  <a href="/" aria-label="Grokagora home"><img class="lockup" src="/logo.svg" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Workspace"><a href="/tour/">Simulator</a><a href="/docs/#installation">Console</a><a href="/docs/#grok">Field guide ↗</a></nav>
+</header>
+<main>
+  <section class="banner">
+    <div class="wrap">
+      <small>Grokagora · Independent robotics research</small>
+      <h1>Research <em>Lab</em></h1>
+      <p>Follow a robotics idea from its source to a simulation result. In the local lab, use Grok to find new leads and check sources.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="controls" aria-label="Grok search settings">
+      <div class="status">
+        <b id="state" role="status">Opening the research desk…</b>
+        <p id="usage"></p>
+      </div>
+      <div class="actions">
+        <a class="button" id="setup" href="/docs/#installation">Run locally ↗</a>
+        <button id="options" hidden>Search settings</button>
+        <button class="primary" id="scan" hidden>Search X now</button>
+      </div>
+    </section>
+    <p id="message" role="alert" hidden></p>
+    <div class="grid" id="workspace">
+      <section class="queue" aria-label="Research leads">
+        <div class="row"><h2>Leads <span id="count"></span></h2>
+          <select aria-label="Filter leads" id="filter">
+            <option value="all">All leads</option>
+            <option value="live" data-local>From X</option>
+            <option value="review" data-local>Needs review</option>
+            <option value="improved">Improved</option>
+            <option value="regressed">Regressed</option>
+            <option value="ready" data-local>Skills ready</option>
+          </select>
+        </div>
+        <div id="leads"></div>
+        <p id="context"></p>
+      </section>
+      <article id="experiment" hidden>
+        <button id="back" type="button">↑ Back to leads</button>
+        <div class="row meta"><small id="origin"></small><span id="links"></span></div>
+        <h2 id="title" tabindex="-1"></h2>
+        <p id="summary"></p>
+        <div id="team" role="group" aria-label="View a team member’s work">
+          <button data-role="scout" data-icon="search">Scout<span></span></button>
+          <button data-role="researcher" data-icon="lightbulb">Researcher<span></span></button>
+          <button data-role="tester" data-icon="flask-conical">Tester<span></span></button>
+          <button data-role="reviewer" data-icon="circle-check">Reviewer<span></span></button>
+          <button data-role="marketer" data-icon="send">Marketer<span></span></button>
+        </div>
+        <section class="desk" data-desk="scout" hidden>
+          <small>Scout · Discovery</small>
+          <h3 id="discovery"></h3>
+          <p id="provenance"></p>
+          <a id="origin-link" rel="noopener noreferrer" target="_blank"></a>
+          <div class="note">
+            <b>Find more leads with Grok</b>
+            <p>Scan the last three days on X for robotics papers, releases and demos. The team tests new leads automatically when a local experiment fits. xAI charges apply.</p>
+            <button id="manage" hidden>Search settings</button>
+            <a href="/docs/#x-search">X Search setup ↗</a>
+          </div>
+        </section>
+        <section class="desk" data-desk="researcher" hidden>
+          <small>Researcher · Local test plan</small>
+          <h3 id="question"></h3>
+          <p id="design"></p>
+          <dl id="plan"></dl>
+          <div class="note">
+            <b>Primary sources · Grok Web Search</b>
+            <div id="research"></div>
+            <p id="cost"></p>
+            <button id="check-sources" hidden>Check sources</button>
+          </div>
+        </section>
+        <section data-desk="tester" hidden>
+        <p id="review" hidden>This idea needs a new experiment. Review the source and proposed test before using it. No simulation or booking has run.</p>
+        <p id="pending" hidden></p>
+        <div id="results" hidden>
+          <div class="row experiment-head"><small>Tester · MuJoCo</small><span id="protocol"></span></div>
+          <h3 id="hypothesis"></h3>
+          <p id="method"></p>
+          <div id="batches" class="row" role="group" aria-label="Select batch">
+            <button data-view="report" aria-pressed="true">First comparison</button>
+            <button data-view="validation" aria-pressed="false">Fresh cases</button>
+          </div>
+          <div class="row result"><b id="verdict"></b><span>Clean placements</span></div>
+          <div id="chart"></div>
+          <details id="details">
+            <summary>Inspect all eight trials</summary>
+            <table><thead><tr><th>Seed</th><th>Wall</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody></tbody></table>
+            <p>Each pair uses the same scene. Values show final placement error in cm. A cross marks a failed placement or divider contact.</p>
+          </details>
+          <p id="limit"></p>
+        </div>
+        <aside id="booking" hidden>
+          <small id="pass"></small>
+          <h3 id="offer"></h3>
+          <p id="terms"></p>
+          <div class="actions">
+            <button id="book" class="primary">Book for 1 test RPRS</button>
+            <a id="open" class="button primary" hidden>Review in lab ↗</a>
+            <a id="skill" download hidden>Download skill ↓</a>
+          </div>
+          <details id="receipt" hidden>
+            <summary>Emulator receipt</summary>
+            <dl></dl>
+            <a id="exact" download>Download the hashed result ↓</a>
+          </details>
+        </aside>
+        </section>
+        <section class="desk" data-desk="reviewer" hidden>
+          <small>Reviewer · Evidence checks</small>
+          <h3 id="headline"></h3>
+          <div id="findings"></div>
+          <ul id="checks"></ul>
+          <p id="limits"></p>
+        </section>
+        <section class="desk" data-desk="marketer" hidden>
+          <small>Marketer · Private drafts</small>
+          <h3 id="draft-status"></h3>
+          <p id="policy"></p>
+          <div id="drafts" hidden>
+            <div class="copy">
+              <div class="row"><b>X post</b><button data-copy="post">Copy post</button></div>
+              <p id="post"></p>
+            </div>
+            <div class="copy">
+              <div class="row"><b>Research brief</b><button data-copy="brief">Copy brief</button></div>
+              <p id="brief"></p>
+            </div>
+            <p id="copied" role="status"></p>
+            <button id="approval" class="primary">Approve drafts</button>
+          </div>
+          <a id="draft-setup" href="/docs/#installation">Run locally ↗</a>
+        </section>
+        <p id="job" role="status" hidden></p>
+        <div class="actions tail">
+          <button id="next"></button>
+          <button id="test" hidden>Run local comparison</button>
+          <a id="download" download>Export evidence ↓</a>
+          <a href="/docs/#grok">How it works ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+<dialog id="settings" aria-labelledby="setting-title">
+  <div class="row"><h2 id="setting-title">Grok searches</h2><button id="close" aria-label="Close settings">×</button></div>
+  <form id="connect">
+    <label for="key">xAI API key</label>
+    <input id="key" type="password" minlength="16" maxlength="512" autocomplete="off" spellcheck="false" required>
+    <p>The local server holds the key in memory for this session. You can also set <code>XAI_API_KEY</code> before starting Grokagora.</p>
+    <button class="primary">Connect for this session</button>
+  </form>
+  <form id="schedule" hidden>
+    <p id="provider"></p>
+    <label for="minutes">Automatic X Search</label>
+    <select id="minutes"><option value="0">Off</option><option value="15">Every 15 minutes</option><option value="60">Every hour</option><option value="360">Every 6 hours</option></select>
+    <label class="follow-up" for="auto-research"><input type="checkbox" id="auto-research" disabled>Check the first new lead with Grok Web Search on each scheduled scan. Adds up to one paid request per scan.</label>
+    <p>Enabling a schedule runs a scan now and repeats while the server is running. Stopping it leaves the current job running.</p>
+    <div class="actions"><button class="primary">Apply</button><button type="button" id="disconnect">Disconnect</button></div>
+  </form>
+  <p>Each X scan can add six leads. X and Web Search use paid xAI tools and share a limit of 24 requests per UTC day. This limit does not cap costs.</p>
+  <p id="form-error" role="alert"></p>
+  <a href="/docs/#grok">Read the setup guide ↗</a>
+</dialog>
+<script type="module" src="/scout/scout.js"></script>
+</body>
+</html>

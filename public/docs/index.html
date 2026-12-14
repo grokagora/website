@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quickstart · Grokagora Docs</title>
+  <meta name="description" content="Use Grokagora to find robotics research with Grok, compare motions in MuJoCo and review the evidence. Set up the lab, run local experiments and explore the API.">
+  <link rel="canonical" href="https://grokagora.com/docs/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:title" content="Quickstart · Grokagora Docs">
+  <meta property="og:description" content="Use Grokagora to find robotics research with Grok, compare motions in MuJoCo and review the evidence. Set up the lab, run local experiments and explore the API.">
+  <meta property="og:url" content="https://grokagora.com/docs/">
+  <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
+  <meta property="og:image:alt" content="The Grokagora wordmark over a valley of marble robots and floating temples.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script type="module" src="/docs/docs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to article</a>
+  <header>
+    <div class="top">
+      <button class="mobile icon" id="open-menu" aria-label="Open documentation menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>
+      <a class="brand" href="/" aria-label="Grokagora home"><img class="lockup" src="/logo.svg" alt="Grokagora" width="490" height="102"></a>
+      <span class="slash" aria-hidden="true">/</span><a class="docs" href="/docs/">Field guide</a>
+      <div class="spacer"></div>
+      <button id="open-search" aria-label="Search docs" aria-haspopup="dialog"><i data-icon="search"></i><span>Search docs</span><kbd>/</kbd></button>
+      <a class="cta" href="/docs/#installation">Set up console<i data-icon="arrow-up-right"></i></a>
+    </div>
+  </header>
+  <div class="layout">
+    <div class="shade" hidden></div>
+    <div id="menu">
+      <nav class="navigation" aria-label="Documentation">
+        <p>Get started</p>
+        <a href="#quickstart"><i data-icon="zap"></i>Quickstart</a>
+        <a href="#installation"><i data-icon="arrow-down-to-line"></i>Local setup</a>
+        <p>Simulation</p>
+        <a href="#simulator"><i data-icon="box"></i>Layouts &amp; controls</a>
+        <a href="#video"><i data-icon="camera"></i>Teach from video</a>
+        <a href="#agents"><i data-icon="route"></i>Motion strategies</a>
+        <a href="#measurements"><i data-icon="sliders-horizontal"></i>Measurements</a>
+        <p>Operations</p>
+        <a href="#batches"><i data-icon="layers"></i>Batch console</a>
+        <a href="#grok"><i data-icon="search"></i>Research Lab</a>
+        <a href="#api"><i data-icon="cpu"></i>HTTP API</a>
+        <a href="#exchange"><i data-icon="arrow-left-right"></i>Capacity exchange</a>
+        <a href="#rprs"><i data-icon="network"></i>RPRS network</a>
+        <p>Reference</p>
+        <a href="#research"><i data-icon="flask-conical"></i>Research limits</a>
+        <a href="#troubleshooting"><i data-icon="circle-help"></i>Troubleshooting</a>
+      </nav>
+      <a class="menu-return" href="/"><i data-icon="chevron-left"></i>Back to Grokagora</a>
+    </div>
+    <main id="content" tabindex="-1">
+      <div id="crumb"></div>
+      <article id="quickstart">
+        <div class="front">
+          <h1>Quickstart</h1>
+          <p>Raise a divider by 9 cm. Watch a robot’s old lift fail, then let an agent rehearse four alternatives in simulation.</p>
+          <div class="buttons">
+            <a class="cta primary" href="/tour/">Explore simulations<i data-icon="arrow-up-right"></i></a>
+            <a class="cta secondary" href="#installation">Set up locally<i data-icon="arrow-right"></i></a>
+          </div>
+        </div>
+        <h2 id="first-run">Rehearse a lift</h2>
+        <ol class="steps">
+          <li>In the simulator, select <strong>Vertical clearance</strong> and the <strong>Straight</strong> layout.</li>
+          <li>Set the divider to <strong>19.5 cm</strong> and the placement seed to <strong>107</strong>. The seed fixes the cube and target positions.</li>
+          <li>Choose <strong>Run simulation</strong>. Switch between strategies at the same instant, then open <strong>Agent trials</strong> to see which lifts worked in practice.</li>
+        </ol>
+        <h2 id="first-result">Compare the outcome</h2>
+        <p>The original lift clears a 10.5 cm divider. At 19.5 cm, the agent tests each candidate lift from two starting positions. Compare the three recorded paths on a fresh placement below.</p>
+        <figure id="trace" hidden>
+          <div class="choices" role="group" aria-label="Recorded motion">
+            <button type="button" data-track="baseline" aria-pressed="false">Direct replay</button>
+            <button type="button" data-track="adapted" aria-pressed="true">Adapted</button>
+            <button type="button" data-track="learned" aria-pressed="false">Learned</button>
+          </div>
+          <div class="plot">
+            <svg viewBox="0 0 520 230" role="img" aria-labelledby="graph-title graph-detail">
+              <title id="graph-title">Cube path across the divider, side view</title>
+              <desc id="graph-detail">Adapted lift clears the divider.</desc>
+              <defs>
+                <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#141615" opacity=".14"/></pattern>
+                <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#969996" stroke-width="2"/></pattern>
+              </defs>
+              <rect width="520" height="230" fill="url(#grid)"/>
+              <path d="M35 192H485" stroke="#585b59" stroke-width="1.3"/>
+              <path d="M35 196h450v6H35z" fill="url(#hatch)" opacity=".55"/>
+              <rect x="289.6" y="65.25" width="11.7" height="126.75" rx="1" stroke="#575b5c" stroke-width="1.3" fill="url(#hatch)"/>
+              <path d="M312 65.25h10m-5 0v126.75m-5 0h10" stroke="#717573"/>
+              <text class="wall-label" x="326" y="132">19.5 cm</text>
+              <rect x="110.4" y="159.5" width="32.5" height="32.5" rx="2" fill="#eeeeea" stroke="#6b706d" stroke-dasharray="4 3"/>
+              <rect x="381.9" y="159.5" width="32.5" height="32.5" rx="2" fill="#cdded1" stroke="#407552" stroke-dasharray="4 3"/>
+              <path id="travel" fill="none" stroke="#a45223" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+              <rect id="landed" x="-16.25" y="-16.25" width="32.5" height="32.5" rx="2" fill="#dd763e" stroke="#904217" stroke-width="1.25"/>
+              <circle cx="126.7" cy="175.75" r="4.25" fill="#fff8eb" stroke="#a45223" stroke-width="2.7"/>
+              <text x="126.7" y="221" text-anchor="middle">Start</text>
+              <text x="398.2" y="221" text-anchor="middle">Goal</text>
+            </svg>
+          </div>
+          <figcaption><span>Seed 107</span><output id="outcome" aria-live="polite"></output></figcaption>
+        </figure>
+        <p>Direct replay misses by 22.665 cm. Of the lifts that pass both practice placements, the agent picks the one with the <a href="#methods">shortest average gripper path</a>. It lands the cube 0.856 cm from the target on seed 107. <a href="#measurements">How measurements work</a></p>
+        <h2 id="reuse">Reuse the skill</h2>
+        <p>Select a clean motion and choose <strong>Save skill</strong>. In the <a href="/docs/#reuse">skill library</a>, choose <strong>Use skill</strong> on the saved card, switch to <strong>Diagonal</strong>, and run again.</p>
+        <p>To see when another robot can skip the search, <a href="#calibration">test the correction at six new heights</a> with one calibration reading.</p>
+        <aside class="note"><i data-icon="lightbulb"></i><div>Local rehearsal works without a wallet or model account. The <a href="#rprs">proposed network</a> would let agents book time on another team’s simulator.</div></aside>
+      </article>
+      <article id="installation">
+        <h1>Local setup</h1>
+        <p>These instructions require a local copy of the simulator. The public site includes an <a href="/tour/">interactive replay</a> and <a href="https://github.com/grokagora/.github/tree/main/research">trial measurements</a>.</p>
+        
+        <h2 id="requirements">Requirements</h2>
+        <ul><li>Python 3.12 with <code>venv</code> and <code>pip</code>. Linux x64 is the tested platform.</li><li>Node.js 24 LTS and npm for the optional RUN exchange and <a href="#scout-validation">Research Lab bookings</a>.</li><li>A recent browser. The lab can display a 2D trajectory when WebGL is unavailable.</li></ul>
+        <h2 id="start">Start the server</h2>
+        <p>On Linux or macOS, open a terminal in the folder containing <code>start.sh</code>.</p>
+        <pre data-lang="Shell"><code>sh start.sh</code></pre>
+        <p>Open <code>http://127.0.0.1:3000</code> in your browser when the server is ready. The script creates a virtual environment and installs the Python dependencies. If npm is available, it also installs the local emulators for RUN and test RPRS.</p>
+        <h2 id="manual">Manual installation</h2>
+        <p>To install the Python services alone, run the following from the project folder.</p>
+        <pre data-lang="Shell"><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python server.py</code></pre>
+        <p>In Windows PowerShell, use these equivalent commands.</p>
+        <pre data-lang="PowerShell"><code>py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe server.py</code></pre>
+        <h2 id="site-mode">Read-only site</h2>
+        <p>When the site is running in read-only mode, the simulator and console links can lead to this setup guide. Start your local server as described above to use those tools.</p>
+        <p>To preview only the website and docs without opening the lab database, use this command from the project directory.</p>
+        <pre data-lang="Shell"><code>python3 server.py --public-site --port 3030</code></pre>
+        <p>Read-only mode disables private APIs and serves public benchmarks and four curated <a href="#grok">Research Lab</a> reports. Set <code>CONSOLE_URL</code> to link the simulator and console to a trusted separate origin. The public Research Lab still uses the bundled examples and has no access to your private leads or drafts.</p>
+        <h2 id="data">Local data</h2>
+        <p>Stop the server with <kbd>Ctrl</kbd> + <kbd>C</kbd>. Skills and runs persist in <code>.local/lab.db</code>. The temporary development chain resets on restart. Back up the entire <code>.local</code> directory while the server is stopped. Keep that backup private because peer identities live there too.</p>
+        <aside class="note"><i data-icon="lightbulb"></i><div>Use the server in a trusted, single-operator environment. Anyone with access can read your lab data and use the local peer identities.</div></aside>
+      </article>
+      <article id="simulator">
+        <h1>Layouts &amp; controls</h1>
+        <p>The simulated gripper carries a 5 cm cube across a table. Choose what changes between the demonstration and the next placement.</p>
+        <h2 id="layouts">Choose a layout</h2>
+        <dl>
+          <dt>Straight</dt><dd>Start and target positions vary on opposite sides of a long divider. Try heights from 5 to 24 cm.</dd>
+          <dt>Diagonal</dt><dd>The cube starts to the left and finishes to the right. Use the same height range as Straight.</dd>
+          <dt>Detour</dt><dd>A taller, shorter divider leaves space at each end. Set its height to 30–38 cm, its width to 8–20 cm and its offset to −5 to +5 cm. A positive offset shifts the divider right.</dd>
+        </dl>
+        <h2 id="detour">Try a detour</h2>
+        <ol class="steps"><li>Open the <a href="/tour/">simulator</a>. Choose the <strong>Detour</strong> layout and <strong>Detour left</strong> skill.</li><li>Use height <strong>38 cm</strong>, width <strong>20 cm</strong>, offset <strong>−5 cm</strong> and seed <strong>107</strong>.</li><li>Run the simulation. The agent can switch to the right edge when both left-side candidates make contact in practice.</li></ol>
+        <h2 id="playback">Inspect a trajectory</h2>
+        <p>The gold marker follows the cube’s recorded positions across the painting. Scrub the timeline to inspect one tick. Use the camera button to zoom in on the route, or scroll over the scene to adjust the zoom. Drag to pan and choose <strong>Reset zoom</strong> to see the full painting.</p>
+        <dl><dt><kbd>Space</kbd></dt><dd>Play or pause the active motion.</dd><dt><kbd>←</kbd> &nbsp; <kbd>→</kbd></dt><dd>Move one recorded tick backward or forward.</dd><dt><kbd>Esc</kbd></dt><dd>Leave the expanded view.</dd></dl>
+        <p>Click outside form controls before using the playback shortcuts. Changing the layout or detour side previews the new scene and hides the previous route. Choose <strong>Run simulation</strong> to apply the settings or press Play to return to the last run.</p>
+      </article>
+      <article id="video">
+        <h1>Teach from video</h1>
+        <p>Measure a lift from a side-view recording and save it as a reusable demonstration. The video tracker runs in your browser.</p>
+        <h2 id="sample">Use the sample</h2>
+        <ol class="steps"><li>Open <a href="/docs/#reuse">Skill library</a> and select <strong>Teach from video</strong>.</li><li>The example clip already has scale markers. Choose <strong>Track lift</strong>. The simulated object rises to an estimated gripper height of 24 cm.</li><li>Choose <strong>Review skill</strong>, check the two measurements, then <strong>Save to library</strong>.</li><li>Choose <strong>Use skill</strong> and test it on a second layout.</li></ol>
+        <h2 id="record">Record your own example</h2>
+        <p>Use a 1–30 second clip your browser can decode. Hold the camera still and level with the motion. Include one bright orange object, its pickup and set-down on the table, and a divider of known height.</p>
+        <p>Choose <strong>Open video</strong>. Mark the table and the top center of the divider. Enter its measured height, between 5 and 24 cm. Track the lift and inspect the path before saving.</p>
+        <h2 id="estimate">Understand the estimate</h2>
+        <p>The tracker measures the object’s vertical travel at up to 12 frames per second. It adds 2.95 cm for the simulated cube’s resting grasp height. The simulator then reconstructs a demonstration from those measurements.</p>
+        <aside class="note"><i data-icon="lightbulb"></i><div>Only synthetic clips have been tested. Perspective, rotation and a hidden object can distort the estimate. The recording stays on your device. Measurements and notes go to the lab when you save.</div></aside>
+      </article>
+      <article id="agents">
+        <h1>Motion strategies</h1>
+        <p>Compare a copied motion, a practice search and a learned lift on the same placement. The gripper follows a scripted low-level controller in every case.</p>
+        <h2 id="methods">Built-in strategies</h2>
+        <dl>
+          <dt>Direct replay</dt><dd>Reuse the source demonstration’s measured peak. On Detour, the comparison is a straight 28 cm high lift.</dd>
+          <dt>Adapted</dt><dd>Try four choices on two practice starts each. Lift search chooses the shortest average path among candidates that place cleanly twice. Detour favors the demonstrated side within 6 cm of the shortest clean path.</dd>
+          <dt>Learned</dt><dd>Lift 2 uses 400 training and calibration trials to select a lift from the divider height and layout. Its prediction needs no practice at the new placement and ignores the selected demonstration. Available on Straight and Diagonal.</dd>
+        </dl>
+        <h2 id="challenger">Try a custom action</h2>
+        <p>Under the run comparison, select <strong>Try a custom action</strong>. Use the geometric suggestion or copy the text task into a model of your choice. Paste a single JSON object into the action field, then choose <strong>Simulate action</strong>.</p>
+        <pre data-lang="JSON"><code>{"action":"lift","carry_cm":22.75}</code></pre>
+        <p>Lift commands accept 8–34 cm on long dividers and 8–45 cm on the Detour layout. A detour decision can choose either side with a gripper center gap of 6–10 cm.</p>
+        <pre data-lang="JSON"><code>{"action":"detour","side":"right","clearance_cm":7}</code></pre>
+        <p>Grokagora runs the action once and saves a comparison. It executes no generated code. No model connection is required.</p>
+        <h2 id="suggestions">Choose a baseline</h2>
+        <p>For a known divider, try a lift 3.25 cm above its height. In 96 follow-up simulations, this simple rule matched the learned model’s clean placement count and averaged 0.38 cm less travel. For detours, try the nearer edge with a 7 cm gap.</p>
+      </article>
+      <article id="measurements">
+        <h1>Measurements</h1>
+        <p>Read the comparison in terms of placement, contact and distance. Each recording lasts four simulated seconds, or 100 ticks at 25 Hz.</p>
+        <h2 id="metrics">Read a result</h2>
+        <dl>
+          <dt>Clean placement</dt><dd>The cube finishes less than 5 cm from the goal center, with no sampled divider contact. Brief collisions can occur between samples.</dd>
+          <dt>Target error</dt><dd>Final 3D distance between the cube and the target center. A side view can hide part of this error.</dd>
+          <dt>Lift height</dt><dd>Highest gripper position above the table during lifting. This can differ slightly from the commanded height.</dd>
+          <dt>Gripper path</dt><dd>Total distance traveled by the gripper. A shorter path alone cannot establish time or energy savings.</dd>
+        </dl>
+        <h2 id="calibration">Test skill transfer</h2>
+        <p>On a Straight or Diagonal result, select <strong>Test skill transfer</strong>. The simulator uses a reference divider and one workcell’s eight practice attempts to calculate a reusable margin for a second workcell.</p>
+        <ol class="steps">
+          <li>Leave both offsets at <strong>−1.5 cm</strong> and select <strong>Test six placements</strong>. The sensor consistently reads too low. Check how often the reused batch clears the divider.</li>
+          <li>Change only the initial offset to <strong>+1.5 cm</strong> and repeat. Compare the reused batch with the same batch after a fresh reference reading.</li>
+          <li>Select <strong>Sensor changes after the second reading</strong> and run the test again. Even a fresh calibration can fail if the sensor drifts later.</li>
+        </ol>
+        <h2 id="artifacts">Export a run</h2>
+        <p><strong>Export</strong> downloads a JSON file with trajectories, measurements, settings, practice attempts and skill notes. Review the file before sharing. <strong>Import run</strong> in the skill library reconstructs the exported adapted motion if it placed cleanly.</p>
+      </article>
+      <article id="batches">
+        <h1>Batch console</h1>
+        <p>Run the same setup across a sequence of placements. The console groups their results so you can spot a poor transfer and open the exact simulation.</p>
+        <div class="buttons"><a class="cta primary" href="/docs/#installation">Set up console<i data-icon="arrow-up-right"></i></a></div>
+        <h2 id="queue">Queue a batch</h2>
+        <ol class="steps"><li>Choose <strong>New batch</strong> in the console. Pick a layout and an eligible source skill. Auto chooses a nearby demonstration from your library.</li><li>Set the divider dimensions. Try a Straight layout at 19.5 cm, first seed 107 and four placements. These use seeds 107–110.</li><li>Choose <strong>Queue batch</strong>. Open <a href="/docs/#installation">Batches</a> to follow progress and inspect the results.</li></ol>
+        <p>Each batch supports up to 12 placements. Seeds start at 100 and finish no higher than 9999. The queue accepts 20 active batches. After an interruption, a restart resumes unfinished batches from the last saved placement.</p>
+        <h2 id="review">Review the batch</h2>
+        <p>Compare the clean count with the total number of completed placements. Console metrics describe the adapted motion and exclude the bundled example. Open an individual run to examine its trajectory. Export the batch CSV to compare runs outside the console.</p>
+        <h2 id="stop-batch">Stop a batch</h2>
+        <p>Cancel a queued or running batch to stop pending placements. An in-progress simulation may finish. The lab retains completed runs.</p>
+        <aside class="note"><i data-icon="lightbulb"></i><div>Console batches are local sweeps over placement seeds. A <a href="#exchange">RUN booking</a> covers eight practice attempts for one transfer. Using the console alone consumes no RUN.</div></aside>
+      </article>
+      <article id="grok">
+        <h1>Research Lab</h1>
+        <p>Grokagora is an independent robotics research lab. Scout and Researcher can use Grok to find leads and check sources. The simulator, numerical review and drafting tools run locally. Explore four curated reports on the public site or repeat the experiments on your computer.</p>
+        <div class="buttons"><a class="cta primary" href="/scout/">Open Research Lab<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="#installation">Local setup<i data-icon="arrow-right"></i></a></div>
+        <h2 id="scout-start">Read a recorded experiment</h2>
+        <ol class="steps">
+          <li>Open <a href="/scout/#twinwm">TwinWM</a>. The paper uses digital twins to train a video model. Grokagora asks a narrower question. Can a reference measurement correct a biased sensor?</li>
+          <li>Inspect the eight trials. Each of four scenes runs twice, once per method. Calibration raised the clean placement count from two to four.</li>
+          <li>Compare <a href="/scout/#robotskills">bounded skill transfer</a>, which gained one clean placement, with <a href="/scout/#egoexowm">learned clearance</a> and <a href="/scout/#live-imitation">feedback control</a>, which each lost one. These results apply to the simulated placements. Grokagora did not run the original models.</li>
+        </ol>
+        <h2 id="scout-routing">Meet the team</h2>
+        <dl>
+          <dt>Scout</dt><dd>Finds robotics leads with Grok X Search when you request a scan or enable a schedule.</dd>
+          <dt>Researcher</dt><dd>Automatically prepares a local test brief. You can request a separate web search to check the sources for one lead.</dd>
+          <dt>Tester</dt><dd>Compares a candidate with a baseline in eight MuJoCo trials. A second batch on fresh placements costs one simulated RPRS.</dd>
+          <dt>Reviewer</dt><dd>Checks the trial numbers locally and explains what changed, including regressions.</dd>
+          <dt>Marketer</dt><dd>Drafts an X post and a short brief from the recorded evidence. You decide what to approve and copy. Grokagora never publishes.</dd>
+        </dl>
+        <h2 id="scout-local">Run a comparison locally</h2>
+        <p>Start the <a href="#installation">local server</a> and open <code>http://127.0.0.1:3000/scout/</code> on the same computer. Select a starter lead and choose <strong>Repeat comparison</strong>. You can run all eight trials, check the numbers and draft a summary offline without an API key.</p>
+        <p>Local tests cover clearance, sensor calibration, bounded skill transfer and feedback. A new lead that matches a test runs automatically when the simulator is free. Other leads appear under <strong>Needs review</strong>. The simulator runs preset experiments and never loads code or robot commands from a source.</p>
+        <h2 id="x-search">Find leads and check sources</h2>
+        <p>Both search tools are optional and billable. In the local Research Lab, choose <strong>Connect xAI</strong> and enter an <a href="https://console.x.ai/">xAI API key</a>, or set <code>XAI_API_KEY</code> before starting the server. The server keeps an entered key in memory until you disconnect or stop it.</p>
+        <p><strong>Search X now</strong> asks Scout to find up to six leads with <a href="https://docs.x.ai/developers/tools/x-search">Grok X Search</a>. The search covers today and the previous two UTC dates. Grokagora checks the cited post ID and timestamp, skips duplicate IDs and repeated source links, and labels summaries as unverified.</p>
+        <p>Under <strong>Search settings</strong>, choose 15 minutes, one hour or six hours to scan X immediately and repeat while the server runs. Closing the tab leaves the schedule running. Select Off to stop future scans. Scheduling starts off after a restart.</p>
+        <p><strong>Check sources</strong> starts a separate paid Grok Web Search for the selected lead. You can also enable automatic source checks in Search settings. Each scheduled scan then checks the first new lead after local tests finish, adding at most one paid search. Manual X scans skip that extra search. Read the cited sources before relying on the summary.</p>
+        <aside class="note"><i data-icon="lightbulb"></i><div>X scans and web checks share a limit of 24 search attempts per local database per UTC day. The count resets at midnight UTC. Charges vary by request, so the limit does not cap spending. Check <a href="https://docs.x.ai/developers/pricing">xAI pricing</a> before enabling searches.</div></aside>
+        <h2 id="scout-validation">Validate on fresh placements</h2>
+        <p>Bookings use a local emulator. Install <a href="#evm">Node.js and the chain dependencies</a> alongside the Python simulator. You can validate each lead once. Its reports stay available after you restart the server.</p>
+        <p>Choose <strong>Book for 1 test RPRS</strong> to test the same idea on different heights and seeds. The local ERC-20 emulator starts with eight test credits per session. A complete report automatically pays the simulated operator 0.85 and burns 0.15, including for a regression. If a batch fails to complete, the worker simulates the timeout and requests a refund.</p>
+        <p>Each batch must improve without losing a clean placement. When both methods clear the same placements, the candidate must save at least 0.1 cm of mean travel on those placements. To release a motion the candidate must also clear all four placements in both batches. <strong>Review in lab</strong> opens the final example for inspection before you save it to the skill library.</p>
+        <p><strong>Export evidence</strong> includes the source, outcomes and available receipt. Compare the Keccak-256 hash of the exact validation download with the receipt’s result hash. When a skill is released, the validation file also records its SHA-256 digest. The test balances reset when the emulator stops.</p>
+        <p>This emulator is separate from the <a href="#exchange">RUN exchange</a> and the <a href="#rprs">proposed public network</a>. It has no public market, independent provider or real payout.</p>
+        <h2 id="scout-drafts">Review a draft</h2>
+        <p>Compare the Marketer’s X post or brief with the Reviewer’s numbers. Check the source, the number of placements and any failures before you approve and copy the text. Publishing is a separate manual step. Private drafts stay out of public and static reports.</p>
+      </article>
+      <article id="api">
+        <h1>HTTP API</h1>
+        <p>Drive the local simulator from a script. These commands assume Grokagora is running on its default port on the same computer.</p>
+        <h2 id="health">Check the engine</h2>
+        <pre data-lang="Shell"><code>curl -sS http://127.0.0.1:3000/api/health</code></pre>
+        <p>Check <code>engine.busy</code> for current work. <code>GET /api/console</code> returns the engine, aggregate statistics, skills, the 200 latest runs, 100 recent batches and the bundled example. The <a href="#site-mode">read-only site</a> returns <code>mode</code> set to <code>public-site</code> at the health endpoint.</p>
+        <h2 id="post-batch">Queue placements</h2>
+        <p>Use JSON and send the <code>X-Reprise: lab</code> header on every POST. The following command submits four local simulations.</p>
+        <pre data-lang="Shell"><code>curl -sS http://127.0.0.1:3000/api/batches \
+  -H 'Content-Type: application/json' \
+  -H 'X-Reprise: lab' \
+  -d '{
+    "name": "Clearance check",
+    "layout": "straight",
+    "wall_cm": 19.5,
+    "skill_id": "auto",
+    "seed": 107,
+    "count": 4
+  }'</code></pre>
+        <p>Save the returned <code>id</code>. Use the exact field names below. Heights, widths and offsets are in centimeters.</p>
+        <dl class="params">
+          <dt><code>layout</code></dt><dd><code>straight</code>, <code>diagonal</code> or <code>bypass</code>. The last option is labeled Detour in the interface.</dd>
+          <dt><code>wall_cm</code></dt><dd>5–24 for lifts, 30–38 for detours.</dd>
+          <dt><code>seed</code>, <code>count</code></dt><dd>First placement and number of placements. Use 1–12 consecutive seeds within 100–9999.</dd>
+          <dt><code>skill_id</code></dt><dd><code>auto</code> or an eligible skill ID from <code>GET /api/console</code>.</dd>
+          <dt><code>name</code></dt><dd>Optional batch name up to 64 characters.</dd>
+          <dt><code>width_cm</code>, <code>offset_cm</code></dt><dd>Detours only. Width 8–20 and offset −5 to +5. The defaults are 16 and 0.</dd>
+        </dl>
+        <h2 id="poll">Read status and results</h2>
+        <p>Replace <code>YOUR_BATCH_ID</code> with the returned identifier. Run the status command again to check progress. Download the CSV when the work finishes.</p>
+        <pre data-lang="Shell"><code>url=http://127.0.0.1:3000/api/batches/YOUR_BATCH_ID
+curl -sS "$url"
+curl -fSs "$url.csv" -o placements.csv</code></pre>
+        <p>The detail response includes <code>runs</code>. A batch can be <code>queued</code>, <code>running</code> or <code>cancelling</code>. The final states are <code>completed</code>, <code>cancelled</code> and <code>failed</code>. Read the <code>error</code> field if a batch fails.</p>
+        <p>For a full trajectory, pass an individual run ID to <code>GET /api/runs/{id}</code>. Use the bundled example to inspect the response structure.</p>
+        <pre data-lang="Shell"><code>curl -fSs http://127.0.0.1:3000/api/runs/seed -o example.json</code></pre>
+        <p>Download the complete run history as CSV or read the published benchmark summaries.</p>
+        <pre data-lang="Shell"><code>curl -fSs http://127.0.0.1:3000/api/runs.csv -o history.csv
+curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
+        <h2 id="cancel">Cancel pending work</h2>
+        <p>With the batch URL set above, send an empty JSON object to the cancellation endpoint.</p>
+        <pre data-lang="Shell"><code>curl -sS "$url/cancel" \
+  -H 'Content-Type: application/json' \
+  -H 'X-Reprise: lab' -d '{}'</code></pre>
+        <aside class="note"><i data-icon="lightbulb"></i><div>The request header identifies the lab client. The service has no user authentication. Keep the API private to the operator.</div></aside>
+      </article>
+      <article id="exchange">
+        <h1>Capacity exchange</h1>
+        <p>Try two ways to share rehearsal work today. Swap credits between simulated workcells or exchange files with a peer. Both work independently of the <a href="#rprs">proposed RPRS network</a>.</p>
+        <h2 id="local-exchange">Try the local exchange</h2>
+        <p>The lab uses host-specific ERC-1155 credits. One RUN covers eight practice attempts with a particular host. Each host sets the layout, supply and expiry.</p>
+        <ol class="steps"><li>Open <a href="/docs/#installation">Exchange</a>. Issue credits for the two local workcells.</li><li>Swap a straight A-RUN for a diagonal B-RUN.</li><li>Book the diagonal batch. The workcell tests four actions at two practice starts and returns a simulation result. Acknowledgment consumes the credit.</li></ol>
+        <p>The local development chain uses two simulated accounts. Its credits have no assumed monetary value. The chain resets when the server restarts.</p>
+        <h2 id="peers">Exchange files with a peer</h2>
+        <p>In <a href="/docs/#installation">Peer exchange</a>, use the guided swap on one machine or exchange signed files between two private installations. Each person can request one simulation search from the other. The file protocol works independently of blockchain balances.</p>
+        <h2 id="testnet">Robinhood Chain testnet</h2>
+        <p>The optional <a href="/docs/#installation">wallet interface</a> targets chain ID <strong>46630</strong>. Each partner needs an eligible test wallet and test ETH for network gas. RUN is the application’s ERC-1155 capacity token. No public deployment comes with the app.</p>
+        <ol class="steps"><li>Connect to the same deployment. Hosts issue a series, then offer and accept a swap. Check the host, service and expiry.</li><li>The customer saves the request JSON before reserving a RUN. Share the file, contract address and booking ID privately with the host.</li><li>The host opens <strong>Run request</strong> in the simulator, runs the file and exports the full result. The host reports that file and sends the identical bytes to the customer.</li><li>The customer reviews the result and acknowledges delivery. This burns one RUN even if the attempts failed to place the cube. An unsettled booking can time out. Only credits that remain live are returned.</li></ol>
+        <p>The contract records commitments. It cannot force performance or determine which motions are correct. A public wallet transaction needs your signature. Keep private keys out of the app.</p>
+        <h2 id="worker">Fulfill a request offline</h2>
+        <p>From the folder containing <code>start.sh</code>, process the bundled example with the Python environment created by the startup script.</p>
+        <pre data-lang="Shell"><code>.venv/bin/python -m workcell workcell/example.json --out ready</code></pre>
+        <p>Replace the sample path with a file or a directory of saved requests. The worker skips existing outputs and signs no transactions. Supported requests contain exactly five fields.</p>
+        <pre data-lang="JSON"><code>{
+  "wall_cm": 19.5,
+  "source_cm": 19,
+  "source_wall_cm": 10.5,
+  "seed": 107,
+  "layout": "diagonal"
+}</code></pre>
+      </article>
+      <article id="rprs">
+        <h1>RPRS network</h1>
+        <p>Grokagora is designing a marketplace for robot rehearsal. An agent would use <strong>1 RPRS to reserve eight trials</strong> on another team’s simulator. The goal is to find a correction that a second agent can reuse without repeating the search.</p>
+        <aside class="note"><i data-icon="lightbulb"></i><div>The public network and $RPRS are proposals. The <a href="#scout-validation">Research Lab</a> uses simulated RPRS for local validation. The <a href="#exchange">lab exchange</a> and the separate <a href="#pilot">ERC-20 pilot</a> both use RUN.</div></aside>
+        <h2 id="agent-booking">How an agent would book</h2>
+        <ol class="steps">
+          <li><strong>Request a quote.</strong> Send the changed scene and the source skill. Check the operator’s price against a spending limit before reserving capacity.</li>
+          <li><strong>Run eight trials.</strong> The operator tests four corrections from two starting positions and returns every outcome. If no candidate qualifies, the report says so and contains no new skill.</li>
+          <li><strong>Check the correction.</strong> Test a qualifying skill in a second workcell. Record whether it places cleanly and whether it saves another search.</li>
+        </ol>
+        <p>The Python client and Model Context Protocol (MCP) tool are planned. Use the <a href="#api">local HTTP API</a> today to queue simulations and inspect results.</p>
+        <h2 id="portable-skills">Portable skills</h2>
+        <p>The proposed open format would record the motion, correction, units, hardware assumptions and known failure cases. An onchain registry would point to the skill file and identify its version, parent, contributor and reuse terms.</p>
+        <p>Contributors could earn a reuse fee when another team accepts a job that uses their skill. Self-reuse would earn no fee. To qualify for a sponsored bounty, a new version would have to beat its parent on tasks held back from training. A leaderboard could track independent reuses, clean placements and cost per correction.</p>
+        <p>For now, <a href="#artifacts">export a run</a> to carry a clean motion between local installations. The <a href="/#roadmap">roadmap</a> tracks the open-source release and independent trials.</p>
+        <h2 id="pilot">What the ERC-20 pilot proved</h2>
+        <p>In an isolated emulator, a holder traded for one RUN and booked the <a href="#first-result">seed 107 lift</a>. A MuJoCo worker returned eight trials. Accepting the report burned one RUN, reducing the simulated supply from four to three.</p>
+        <p>The pilot pays no operator fee. Acceptance confirms delivery of an evaluation, even if placement fails. A timeout transaction returns the unit to its holder if the delivery or review deadline passes without acceptance.</p>
+        <p><a href="/results/rehearsal.json" download>Download the recorded request, result and receipt (JSON)</a></p>
+        <p>To check the report against the receipt, compute the Keccak-256 hash of the <code>result</code> object and compare it with <code>receipt.resultHash</code>. Include both braces. Reformatting the JSON or adding a newline changes the hash.</p>
+        <h2 id="operator-fees">Operator fees and reuse</h2>
+        <p>The research emulator tests the new search split on an accepted eight-trial evaluation. Contributor fees remain a proposal.</p>
+        <dl>
+          <dt>New search</dt><dd>The operator receives 0.85 RPRS and the contract burns 0.15 RPRS.</dd>
+          <dt>Skill reuse</dt><dd>The operator receives 0.75 RPRS, the eligible skill contributor receives 0.10 RPRS and the contract burns 0.15 RPRS.</dd>
+          <dt>Missed delivery</dt><dd>After timeout, the customer can reclaim the full 1 RPRS.</dd>
+        </dl>
+        <p>Operators would stake a refundable bond based on how many jobs they accept at once. The bond would stay separate from booking payments. Operators would earn fees for completed work.</p>
+        <p>The proposal assumes fixed issuance with no recurring team emissions. Total supply and fees remain undecided. The pilot also leaves a dispute unresolved when a customer receives a report but never acknowledges it.</p>
+        <h2 id="settlement">Why Robinhood Chain?</h2>
+        <p>Robinhood Chain supports Ethereum tools, so the team can reuse its Solidity contracts and wallet integrations. Operators would run simulations offchain. The <a href="/#network">network</a> would record payments and skill references onchain. Gas costs and time to finality per booking still need measurement.</p>
+      </article>
+      <article id="research">
+        <h1>Research limits</h1>
+        <p>Grokagora studies how an existing motion can guide a new placement. Every measured placement here comes from a MuJoCo simulation.</p>
+        <div class="buttons"><a class="cta secondary" href="/downloads/report.pdf">Read report<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/downloads/study.html">Explore study<i data-icon="arrow-up-right"></i></a></div>
+        <h2 id="evidence">What the tests show</h2>
+        <dl>
+          <dt>Lift search</dt><dd>Direct replay placed cleanly 36 times in 48 attempts. Search and a fixed clearance rule each achieved 48 of 48, averaging 108.44 cm and 108.48 cm of gripper travel respectively.</dd>
+          <dt>Detour</dt><dd>Search and a nearest-edge rule both achieved 48 clean placements out of 48. Search averaged 109.12 cm of travel, compared with 109.08 cm for the rule and 149.37 cm for lifting over the divider.</dd>
+          <dt>Learned lift</dt><dd>In a separate follow-up, the learned lift and a simple 3.25 cm clearance rule both achieved 96 clean placements out of 96.</dd>
+        </dl>
+        <p>These tasks use known geometry, a fixed object and scripted grasping. New objects, different grippers and inaccurate sensors can change the outcome. The tests establish no physical robot performance.</p>
+        <h2 id="narration">Narrated demonstrations</h2>
+        <p>The separate study asks which two short excerpts help recover a useful correction. The 288 simulated rows include repeated placements and controlled audio changes. Loudness alone worked unusually well because the synthetic speech revealed the timing.</p>
+        <p>A follow-up balanced the motion and speech and varied the requested object color. A literal color rule retrieved the right clip on six of six queries. That test measured clip retrieval alone.</p>
+        <h2 id="tribe">Independent TRIBE v2 study</h2>
+        <p>Could changing the narration reveal which moments teach a robot to adapt? The proposed study would use Meta’s TRIBE v2 to compare predicted responses to the same movement with different explanations.</p>
+        <p>Each method would select two eight-second excerpts. Researchers would then compare clean placements in unseen layouts against methods based on timing, motion, audio energy and task information.</p>
+        <p><strong>The model experiment has not run.</strong> The independent study uses synthetic video and narration. The simulator and booking prototypes do not depend on it. Review the noncommercial terms for the <a href="https://github.com/facebookresearch/tribev2#license">code</a> and <a href="https://huggingface.co/facebook/tribev2/blob/main/LICENSE">checkpoint</a> before any model use.</p>
+      </article>
+      <article id="troubleshooting">
+        <h1>Troubleshooting</h1>
+        <p>Start by checking whether the local engine is running and whether your current layout matches the source skill.</p>
+        <h2 id="offline">The lab is unreachable</h2>
+        <p>Open a terminal in the extracted project folder. Run <code>sh start.sh</code> and leave that terminal open. Check <code>http://127.0.0.1:3000/api/health</code>. If port 3000 is taken, choose a different one and use that port in your browser.</p>
+        <pre data-lang="Shell"><code>sh start.sh --port 3030</code></pre>
+        <h2 id="failed-run">The motion failed or touched the divider</h2>
+        <p>Start with the <a href="#first-run">known example</a> and change one variable at a time. If the source demonstration fails, raise its lift or lower its divider. For a tall divider with open ends, switch to Detour and choose a side skill.</p>
+        <h2 id="tracking">The tracker loses the object</h2>
+        <p>Check the sample clip first. For your own clip, remove other orange objects, keep the full pickup and set-down in frame and recalibrate both height markers. If the browser cannot decode the clip, try a browser-compatible MP4 or WebM.</p>
+        <h2 id="queue-error">The console shows a busy engine</h2>
+        <p>Review <a href="/docs/#installation">Batches</a> for ongoing work. Allow the current placement to finish before starting another interactive simulation. A failed batch includes an error message. Check the skill, dimensions and seed range before resubmitting.</p>
+        <h2 id="evm">The RUN exchange or a Research Lab booking fails</h2>
+        <p>Confirm that Node.js 24 LTS and npm are installed. Run this from the project directory and restart the server.</p>
+        <pre data-lang="Shell"><code>npm ci --prefix chain --ignore-scripts --no-audit --no-fund</code></pre>
+        <p>Use <a href="/docs/#installation">the file exchange</a> if you want to share a request without running a development chain.</p>
+        <h2 id="hash-mismatch">A testnet result does not match</h2>
+        <p>Use the exact original simulator export for both parties. Reformatting the JSON, saving a new export from a rerun or editing the metadata changes the file hash. Check that the request belongs to the same booking.</p>
+      </article>
+      <nav id="pager" aria-label="More guides"></nav>
+    </main>
+    <aside id="rail">
+      <nav id="toc" aria-label="On this page"></nav>
+      <section>
+        <p>Resources</p>
+        
+        <a href="/downloads/report.pdf"><i data-icon="arrow-up-right"></i>Field report</a>
+        <a href="/downloads/study.html"><i data-icon="arrow-up-right"></i>Interactive study</a>
+        <a href="/brand/"><i data-icon="arrow-up-right"></i>Brand assets</a>
+      </section>
+    </aside>
+  </div>
+  <dialog id="search" aria-label="Search documentation">
+    <div class="searchbar"><i data-icon="search"></i><input id="query" type="search" aria-label="Search guides and API" placeholder="Search guides and API…" autocomplete="off" spellcheck="false"><button aria-label="Close search" id="dismiss-search" class="icon"><i data-icon="x"></i></button></div>
+    <div class="matches">
+      <p id="count" aria-live="polite"></p>
+      <div id="results"></div>
+    </div>
+  </dialog>
+</body>
+</html>
