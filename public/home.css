@@ -409,8 +409,10 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .temple{--drift:clamp(2px,.32vw,6px);animation:float 5.8s ease-in-out -2.2s infinite alternate}
-  .outpost{--drift:clamp(1.5px,.22vw,4px);animation:float 4.6s ease-in-out -1.65s infinite alternate-reverse}
+  /* A quarter cycle apart keeps one island moving as the other turns. */
+  .temple,.outpost{animation:float 5.8s ease-in-out infinite alternate}
+  .temple{--drift:clamp(2px,.32vw,6px);animation-delay:-2.2s}
+  .outpost{--drift:clamp(1.5px,.22vw,4px);animation-delay:-5.1s}
   @keyframes float{
     from{transform:translateY(calc(-1 * var(--drift)))}
     to{transform:translateY(var(--drift))}

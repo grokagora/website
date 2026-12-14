@@ -19,9 +19,9 @@ def refresh(html):
 
     viewer = (PUBLIC / 'viewer.js').read_text().strip()
     effects = (PUBLIC / 'brand/distortion.js').read_text().strip()
-    if 'export function viewer(el)' not in viewer or '</script' in (viewer + effects).lower():
+    if 'export function viewer(' not in viewer or '</script' in (viewer + effects).lower():
         raise ValueError('Viewer and effects must be safe to embed in the tour')
-    viewer = viewer.replace('export function viewer(el)', 'function viewer(el)', 1)
+    viewer = viewer.replace('export function viewer(', 'function viewer(', 1)
     return (
         head + 'const viewer=(()=>{\n' + viewer + '\nreturn viewer;\n})();\n'
         + icons + effects + '\n\nconst paintings='
