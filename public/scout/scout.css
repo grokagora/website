@@ -2,19 +2,17 @@
 [hidden]{display:none!important}
 body,h1,h2,h3,p{margin:0}
 body{background:var(--paper);color:var(--ink);font:300 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-a,button,input,select{font:inherit;color:inherit}
+a,button,select{font:inherit;color:inherit}
 a{font-weight:400;text-underline-offset:4px}
 button,.button,select{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 14px;font-weight:400;font-size:14px;cursor:pointer;background:var(--paper);border:1px solid var(--sea);text-decoration:none}
-button:disabled{opacity:.55;cursor:wait}
-.primary{background:var(--ink);color:var(--paper)}
-button:enabled:hover,.button:hover{background:var(--sage);color:var(--ink)}
+button:hover,.button:hover{background:var(--sage);color:var(--ink)}
 a:hover,summary:hover{color:var(--brass)}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 .skip{position:absolute;top:-10em}
 .skip:focus{top:0;background:white;z-index:2}
 .wrap{width:min(90%,1250px);margin:auto}
-header,nav,.row,.actions,.controls,.meta span{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header,.row,.controls{justify-content:space-between}
+header,nav,.row,.tail,.reports{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,.row,.reports{justify-content:space-between}
 header{height:80px;border-bottom:1px solid var(--hairline)}
 .lockup{width:clamp(148px,11.4vw,178px)}
 nav{gap:32px;font-size:14px}
@@ -26,15 +24,12 @@ h1{font-size:clamp(54px,6.6vw,96px);margin:12px 0 6px}
 em{font-weight:400;color:var(--sea)}
 .banner p{max-width:min(470px,45%);font-size:clamp(16px,1.35vw,19px);text-wrap:pretty}
 small,#protocol,#count{font:500 11px/1.5 var(--mono);letter-spacing:.07em;color:var(--brass);text-transform:uppercase}
-.controls{padding:21px 0;border-block:1px solid var(--hairline)}
-.status{flex:1 1 420px;max-width:640px}
-.status b{font-weight:500;letter-spacing:-.01em}
-.status b:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass);margin-right:9px}
-.status b.on:before{background:#318359}
-#usage,#context,#limit,details p,#terms,dialog p,.tail{font-size:14px;color:var(--sea);text-wrap:pretty}
-.actions{gap:12px 19px}
-#message,#form-error{color:#943b23}
-#message{padding-top:16px}
+.reports{padding:21px 0;border-block:1px solid var(--hairline)}
+.reports div{flex:1 1 420px;max-width:640px}
+.reports b{font-weight:500;letter-spacing:-.01em}
+.reports b:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass);margin-right:9px}
+.reports p,#context,#limit,details p,.tail{font-size:14px;color:var(--sea);text-wrap:pretty}
+.error{color:#943b23}
 .grid{display:grid;grid-template-columns:34% 1fr;gap:clamp(30px,5vw,82px);padding:44px 0 80px}
 .queue{border-right:1px solid var(--hairline);padding-right:clamp(22px,3vw,54px);min-width:0}
 #count{vertical-align:middle}
@@ -49,7 +44,6 @@ select{padding:6px 12px;border-color:var(--hairline)}
 #back{display:none}
 #title{font-size:clamp(39px,4vw,60px);margin:14px 0 8px;outline:none}
 #title,#summary{overflow-wrap:anywhere}
-#review,#pending{padding:18px;background:#e5eee5}
 #summary{font-size:18px;text-wrap:pretty}
 .meta{font-size:14px}
 .experiment-head{margin-bottom:15px}
@@ -65,25 +59,16 @@ select{padding:6px 12px;border-color:var(--hairline)}
 .desk a{font-size:14px}
 .desk dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
 .desk dt{font-weight:400}
-.desk dd{font:inherit;margin:0}
+.desk dd{margin:0}
 .note,#checks{padding:22px 24px;margin:26px 0 20px;background:#e5eee5;border-top:1px solid var(--sage-edge);font-size:15px}
-.note button{margin-right:12px}
-#research a{display:block;margin:6px 0}
-#research b{font-weight:500}
 #checks{list-style:none}
 #checks li+li{margin-top:8px}
 #checks:empty{display:none}
 #checks .fail{color:#943b23}
-#limits,#job,#copied{font-size:14px;color:var(--sea)}
-.copy,.tail{border-top:1px solid var(--hairline);padding-top:18px;margin-top:22px}
-.copy button{padding:5px 12px;min-height:36px;font-size:14px}
-.copy p{user-select:text}
-#job{margin:16px 0}
+#limits{font-size:14px;color:var(--sea)}
+.tail{gap:12px 19px;border-top:1px solid var(--hairline);padding-top:18px;margin-top:22px}
 h3{font-size:clamp(26px,2.2vw,34px);line-height:1.13;text-wrap:pretty}
 #method{margin:12px 0;color:#31544f}
-#batches{justify-content:flex-start;border-bottom:1px solid var(--hairline);margin:24px 0 0}
-#batches button{border:0;border-bottom:2px solid transparent;padding:8px 0;box-shadow:none}
-#batches [aria-pressed=true]{border-color:var(--ink)}
 .result{margin:24px 0 12px;font-size:14px}
 #verdict{font-size:17px}
 [data-verdict=regressed],[data-verdict=mixed]{color:#923e1c}
@@ -99,20 +84,6 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;marg
 th{font-weight:400}
 td,th{text-align:right;padding:8px 0;border-bottom:1px solid var(--hairline)}
 td:first-child,th:first-child{text-align:left}
-#booking{margin:28px 0 24px;padding:26px;background:#e5eee5;border-top:1px solid var(--sage-edge)}
-#offer{margin:10px 0}
-#booking .actions{margin-top:20px}
-#receipt{margin-bottom:0}
-dd{font:12px/1.6 var(--mono);margin:4px 0 10px;overflow-wrap:anywhere}
-dialog{background:var(--paper);color:var(--ink);border:1px solid var(--sea);width:min(92%,490px);padding:28px}
-dialog::backdrop{background:#102e2db8}
-dialog p,dialog form{margin:16px 0}
-dialog label{font-weight:400;display:block;margin:10px 0}
-dialog input,dialog select{width:100%;padding:10px;background:white;border:1px solid var(--sea)}
-.follow-up{display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:400;margin-top:16px}
-.follow-up input{width:18px;height:18px;flex:none;margin:2px 0;accent-color:var(--ink)}
-.follow-up:has(:disabled){color:var(--sea)}
-#close{background:transparent;border:0;font-size:28px;padding:0 8px}
 @media(max-width:900px){
  .grid{grid-template-columns:38% 1fr;gap:28px}
  .banner:before{left:36%;background-position:78% center}
@@ -122,12 +93,11 @@ dialog input,dialog select{width:100%;padding:10px;background:white;border:1px s
  header{height:65px}
  .lockup{width:124px}
  nav{gap:16px}
- nav a:nth-child(2){display:none}
  .banner{padding:32px 0 52px}
  h1{font-size:clamp(44px,12vw,66px)}
  .banner:before{inset:0 0 0 34%;opacity:.58;background-position:80% center;mask-image:linear-gradient(90deg,transparent 18%,black)}
  .banner p{max-width:76%;font-size:15px}
- .controls{gap:12px;padding:16px 0}
+ .reports{gap:12px;padding:16px 0}
  .grid{display:block;padding:28px 0 50px}
  .queue{border:0;padding:0;margin-bottom:32px}
  #leads{max-height:305px;margin:14px 0}
@@ -136,8 +106,7 @@ dialog input,dialog select{width:100%;padding:10px;background:white;border:1px s
  #back{display:inline-flex;border:0;padding:0 6px;margin:0 0 10px -6px;font-size:14px}
  .meta{gap:8px}
  #summary{font-size:16px}
- #booking{padding:20px}
- .actions{gap:12px}
+ .tail{gap:12px}
  .comparison{grid-template-columns:124px 1fr auto}
 }
 @media(max-width:490px){
@@ -150,5 +119,5 @@ dialog input,dialog select{width:100%;padding:10px;background:white;border:1px s
 }
 @media(max-width:380px){
  nav a:first-child{display:none}
- .actions button,.actions a{padding-inline:10px}
+ .tail button,.tail a{padding-inline:10px}
 }

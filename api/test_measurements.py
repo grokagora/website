@@ -18,12 +18,16 @@ class PublicData(unittest.TestCase):
         return int(response['status'][:3]), json.loads(body) if body else None
 
     def test_published_results(self):
-        self.assertEqual(self.request('/api/health')[1]['mode'], 'public')
+        health = self.request('/api/health')[1]
+        self.assertEqual(health['mode'], 'public')
+        self.assertIs(health['scout'], False)
         self.assertEqual(self.request('/api/benchmarks')[1]['holdout']['learned']['count'], 48)
         self.assertEqual(len(self.request('/api/research')[1]), 4)
         self.assertEqual(self.request('/api/research', 'HEAD'), (200, None))
 
     def test_private_paths_and_writes(self):
         for path in ('/api/scout', '/api/simulate', '/api/console', '/lab/'):
-            self.assertEqual(self.request(path)[0], 404)
+            for method in ('GET', 'POST'):
+                with self.subTest(path=path, method=method):
+                    self.assertEqual(self.request(path, method)[0], 404)
         self.assertEqual(self.request('/api/research', 'POST')[0], 405)

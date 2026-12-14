@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quickstart · Grokagora Docs</title>
-  <meta name="description" content="Learn how Grokbot supports Grokagora’s automated research lab. Configure discovery on X, run MuJoCo trials and review the evidence for each result.">
+  <meta name="description" content="Learn how Grokagora’s automated lab finds research ideas, tests them in MuJoCo and reviews the evidence. Explore the published trials and results.">
   <link rel="canonical" href="https://grokagora.com/docs/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Quickstart · Grokagora Docs">
-  <meta property="og:description" content="Learn how Grokbot supports Grokagora’s automated research lab. Configure discovery on X, run MuJoCo trials and review the evidence for each result.">
+  <meta property="og:description" content="Learn how Grokagora’s automated lab finds research ideas, tests them in MuJoCo and reviews the evidence. Explore the published trials and results.">
   <meta property="og:url" content="https://grokagora.com/docs/">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png">
   <meta property="og:image:alt" content="The Grokagora wordmark over a valley of marble robots and floating temples.">
@@ -221,9 +221,9 @@
       </article>
       <article id="grok">
         <h1>Research Lab</h1>
-        <p>Grokbot is the five-agent system that runs Grokagora’s automated research lab. Grok powers searches on X and optional source checks. The simulator, numerical checks and drafting tools run locally.</p>
-        <p>Operators choose when to search and what to publish. Grokbot automatically tests leads that match an existing experiment. The public lab shows four recorded comparisons based on sources we selected by hand.</p>
-        <div class="buttons"><a class="cta primary" href="/scout/">Open Research Lab<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="#installation">Local setup<i data-icon="arrow-right"></i></a></div>
+        <p>Grokbot runs our automated research lab. Its five agents find ideas, design experiments, run simulations, check the evidence and draft reports. Our team reviews the results before publication.</p>
+        <p>We chose the sources for the first four experiments by hand. Each report includes the source, the test plan and eight recorded trials.</p>
+        <div class="buttons"><a class="cta primary" href="/scout/">View experiment reports<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/tour/">Watch a replay<i data-icon="arrow-right"></i></a></div>
         <h2 id="thesis">Research thesis</h2>
         <p>Does looking beyond one field help AI find better solutions? We plan to give two teams the same problem and budget. One will search within its own field, the other across disciplines. We’ll compare the proposed solutions on fresh examples. Our current robotics trials test motions, so this question remains open.</p>
         <p>Read the <a href="/#thesis">working thesis</a> or <a href="https://github.com/grokagora/.github/issues/new?template=research.yml">propose an experiment</a>. Describe what you expect and what evidence would change your mind.</p>
@@ -235,21 +235,18 @@
         </ol>
         <h2 id="scout-routing">Grokbot’s five roles</h2>
         <dl>
-          <dt>Scout</dt><dd>Searches X with Grok for robotics research and methods from other fields that might apply to manipulation. You can request a scan or enable a schedule.</dd>
-          <dt>Researcher</dt><dd>Automatically prepares a local test brief. You can request a separate web search to check the sources for one lead.</dd>
+          <dt>Scout</dt><dd>Looks for robotics research and methods from other fields that might help a robot manipulate objects.</dd>
+          <dt>Researcher</dt><dd>Checks the sources and defines the question, baseline and success criteria for each test.</dd>
           <dt>Tester</dt><dd>Compares a candidate with a baseline in eight MuJoCo trials. A second batch on fresh placements costs one simulated RPRS.</dd>
           <dt>Reviewer</dt><dd>Checks the trial numbers locally and explains what changed, including regressions.</dd>
           <dt>Marketer</dt><dd>Drafts an X post and a short brief from the recorded evidence. The operator reviews each draft and publishes manually.</dd>
         </dl>
+        <h2 id="x-search">How we find research ideas</h2>
+        <p>Only our internal automated lab runs searches on X and checks sources with Grok. When a lead fits an existing experiment, Grokbot tests it in simulation. Our team reviews leads that need a new test.</p>
+        <p>The public <a href="/scout/?role=scout#twinwm">Scout view</a> shows the original source for each published experiment. Select Researcher to see how we turned that source into a testable question.</p>
         <h2 id="scout-local">Run a comparison locally</h2>
-        <p>Start the <a href="#installation">local server</a> and open <code>http://127.0.0.1:3000/scout/</code> on the same computer. Select a starter lead and choose <strong>Repeat comparison</strong>. You can run all eight trials, check the numbers and draft a summary offline without an API key.</p>
-        <p>Local tests cover clearance, sensor calibration, bounded skill transfer and feedback. A new lead that matches a test runs automatically when the simulator is free. Other leads appear under <strong>Needs review</strong>. The simulator runs preset experiments and never loads code or robot commands from a source.</p>
-        <h2 id="x-search">Find leads and check sources</h2>
-        <p>Both search tools are optional and billable. In the local Research Lab, choose <strong>Connect xAI</strong> and enter an <a href="https://console.x.ai/">xAI API key</a>, or set <code>XAI_API_KEY</code> before starting the server. The server keeps an entered key in memory until you disconnect or stop it.</p>
-        <p><strong>Search X now</strong> asks Scout to find up to six leads with <a href="https://docs.x.ai/developers/tools/x-search">Grok X Search</a>. The search covers today and the previous two UTC dates. Grokagora checks the cited post ID and timestamp, skips duplicate IDs and repeated source links, and labels summaries as unverified.</p>
-        <p>Under <strong>Search settings</strong>, choose 15 minutes, one hour or six hours to scan X immediately and repeat while the server runs. Closing the tab leaves the schedule running. Select Off to stop future scans. Scheduling starts off after a restart.</p>
-        <p><strong>Check sources</strong> starts a separate paid Grok Web Search for the selected lead. You can also enable automatic source checks in Search settings. Each scheduled scan then checks the first new lead after local tests finish, adding at most one paid search. Manual X scans skip that extra search. Read the cited sources before relying on the summary.</p>
-        <aside class="note"><i data-icon="lightbulb"></i><div>X scans and web checks share a limit of 24 search attempts per local database per UTC day. The count resets at midnight UTC. Charges vary by request, so the limit does not cap spending. Check <a href="https://docs.x.ai/developers/pricing">xAI pricing</a> before enabling searches.</div></aside>
+        <p>With a local copy of the simulator, start the <a href="#installation">local server</a> and open <code>http://127.0.0.1:3000/scout/</code> on the same computer. Select a starter lead and choose <strong>Repeat comparison</strong> to run all eight trials offline.</p>
+        <p>Local tests cover clearance, sensor calibration, bounded skill transfer and feedback. The simulator runs preset experiments and never loads code or robot commands from a source.</p>
         <h2 id="scout-validation">Validate on fresh placements</h2>
         <p>Bookings use a local emulator. Install <a href="#evm">Node.js and the chain dependencies</a> alongside the Python simulator. You can validate each lead once. Its reports stay available after you restart the server.</p>
         <p>Choose <strong>Book for 1 test RPRS</strong> to test the same idea on different heights and seeds. The local ERC-20 emulator starts with eight test credits per session. A complete report automatically pays the simulated operator 0.85 and burns 0.15, including for a regression. If a batch fails to complete, the worker simulates the timeout and requests a refund.</p>
