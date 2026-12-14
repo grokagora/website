@@ -1,6 +1,6 @@
 const patterns = ['tear', 'cipher'];
 const storageKey = 'reprise.engraving.v2';
-export const defaultEffect = { mode: 'mix', intensity: 47, motion: true };
+export const defaultEffect = { mode: 'mix', intensity: 80, pointerIntensity: 47, motion: true };
 const paper = '#fff6db';
 const ink = '#163f3d';
 const jade = '#b2e0d1';
@@ -11,7 +11,14 @@ export function artPreferences() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if ([...patterns, 'mix', 'clean'].includes(saved?.mode) && Number.isFinite(saved.intensity)) {
-      return { mode: saved.mode, intensity: Math.max(0, Math.min(100, saved.intensity)), motion: !!saved.motion };
+      const intensity = Math.max(0, Math.min(100, saved.intensity));
+      if (!Number.isFinite(saved.pointerIntensity)) {
+        // Older preferences used one slider for both layers.
+        const level = intensity === 47 ? defaultEffect.intensity : intensity;
+        return { mode: saved.mode, intensity: level, pointerIntensity: intensity, motion: !!saved.motion };
+      }
+      const pointerIntensity = Math.max(0, Math.min(100, saved.pointerIntensity));
+      return { mode: saved.mode, intensity, pointerIntensity, motion: !!saved.motion };
     }
     if (saved?.mode) return defaultEffect;
     const previous = JSON.parse(localStorage.getItem('reprise.engraving'));
@@ -73,7 +80,7 @@ function artwork(image) {
   return image.dataset.art || (image.currentSrc || image.src).split('/').pop().split('.')[0];
 }
 
-function drawLayer(ctx, image, { mode, intensity, zone, alignX = .5 }, { x: cx, y: cy, radius }, seed) {
+function drawLayer(ctx, image, { mode, zone, alignX = .5 }, { x: cx, y: cy, radius }, seed, intensity) {
   const { width: w, height: h } = ctx.canvas;
   const amount = intensity / 100;
   const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
@@ -205,7 +212,7 @@ export function distortion(canvas, image, options = {}) {
     const radius = Math.min(102, Math.max(50, box.width * .078), box.height * .27) * scale;
     points.forEach(([u,v], i) => {
       const spot = { x: u * base.width, y: v * base.height, radius };
-      drawLayer(background, image, settings, spot, baseSeed + i * 7919);
+      drawLayer(background, image, settings, spot, baseSeed + i * 7919, settings.intensity);
     });
   }
 
@@ -218,7 +225,7 @@ export function distortion(canvas, image, options = {}) {
 
   function hover(event) {
     if (event.pointerType === 'touch' || event.buttons || document.hidden) return clear();
-    if (!ctx || settings.mode === 'clean' || !settings.intensity || !image.complete || !image.naturalWidth) return clear();
+    if (!ctx || settings.mode === 'clean' || !settings.pointerIntensity || !image.complete || !image.naturalWidth) return clear();
     const box = canvas.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX >= box.right ||
         event.clientY < box.top || event.clientY >= box.bottom) return clear();
@@ -245,7 +252,7 @@ export function distortion(canvas, image, options = {}) {
     }
     clear();
     focus = { x, y, radius };
-    drawLayer(ctx, image, settings, focus, seed);
+    drawLayer(ctx, image, settings, focus, seed, settings.pointerIntensity);
   }
 
   // Enter events can fire when scrolling moves a scene under a stationary cursor.
