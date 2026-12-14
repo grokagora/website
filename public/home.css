@@ -90,7 +90,7 @@ h1 em{letter-spacing:-.03em}
 #art{position:relative;overflow:hidden;width:100%;aspect-ratio:2}
 #art picture,#art img,#trail,#trail canvas,.crossing picture,.crossing img{display:block;width:100%;height:100%;object-fit:cover}
 #trail{position:absolute;inset:0;pointer-events:none}
-.practice-copy{--focus:80%;position:absolute;inset:0 0 auto auto;width:42%;padding:3.5vw 5vw 6vw 0;text-align:right;pointer-events:none;background:radial-gradient(ellipse at var(--focus) 35%,#fff8eb 14%,#fff8ebe8 46%,#fff8eb00 73%)}
+.practice-copy{--focus:80%;position:absolute;inset:0 0 auto auto;width:42%;padding:3.5vw 5vw 6vw 0;text-align:right;pointer-events:none;background:radial-gradient(ellipse at var(--focus) 41%,#fff8eb 18%,#fff8ebed 50%,#fff8eb00 76%)}
 .practice-copy .eyebrow{justify-content:flex-end}
 .practice-copy h2{font-size:clamp(44px,4.95vw,92px);line-height:1.02;margin: .39em 0 .25em -.034em}
 .practice-copy h2 em{display:block}

@@ -54,18 +54,18 @@ const replay=$('#replay'), trail=$('#trail');
 const cases=[
   {
     name:'Straight lift', layout:'straight', query:'run=seed',
-    caption:'Watch the gold cube clear a taller divider.',
+    caption:'An extra 5 cm of lift cut placement error from 22.7 cm to 0.9 cm.',
     wide:'/assets/lift-wide.webp', square:'/assets/lift.webp', alt:art.alt,
   },
   {
     name:'Diagonal transfer', layout:'diagonal', query:'layout=diagonal',
-    caption:'The target shifts sideways. The agent carries the cube across at an angle.',
+    caption:'Reducing lift height by 3 cm saved 5.9 cm of gripper travel.',
     wide:'/assets/transfer-wide.webp', square:'/assets/transfer.webp',
     alt:'At the harbor, the muse reaches across the seawall to place the cube inside an engraved ring.',
   },
   {
     name:'Around the divider', layout:'bypass', query:'layout=bypass',
-    caption:'The divider is too tall for the original lift. The agent takes a side route.',
+    caption:'Both detours cleared the divider. The left route was 1.3 cm shorter.',
     wide:'/assets/detour-wide.webp', square:'/assets/detour.webp',
     alt:'At a spring, the muse guides the cube around a carved partition along the edge of a lily pool.',
   },
@@ -226,7 +226,7 @@ function showRecord(key){
   record.innerHTML=`<table aria-label="Four lifts, placement errors at two starts and mean gripper travel, in centimeters">
     <thead><tr><th>Lift</th><th>Error A</th><th>Error B</th><th>Travel</th></tr></thead>
     <tbody>${rows}</tbody></table>
-    <p>A and B are the two starting positions. All eight placements were clean. The selected lift (✓) had the shortest average travel. Distances are in centimeters.</p>`;
+    <p>All four lifts cleared the divider from both starting positions (A and B). The selected lift (✓) had the shortest average gripper path. All distances are in centimeters.</p>`;
 }
 async function loadRecord(){
   try{
@@ -268,7 +268,7 @@ const sets={
     note:'All four cleared every placement. The fitted rule traveled 0.38 cm less per placement than the learned lift.'},
   bypass:{title:'Detours',file:'bypass_trials.csv',
     labels:{near_end:'Nearest edge',search:'Agent detour',over:'Lift over the top',replay_x:'Replay route',high:'Fixed 28 cm'},
-    note:'Going around the divider cut travel by 26.9% compared with lifting over it. Choosing the nearest edge worked just as well.'},
+    note:'The detour cut travel by 26.9% compared with lifting over the divider. A simple rule that chose the nearest edge matched the agent.'},
   holdout:{title:'Lift model',file:'holdout.csv',
     labels:{learned:'Learned lift',geometry:'Fixed 4.5 cm',fixed_high:'Fixed 28 cm',tight_geometry:'Fixed 3 cm',uncorrected:'First model',replay:'Direct replay'},
     note:'The calibrated model and two fixed rules cleared every placement. Replaying the original motion cleared half.'}

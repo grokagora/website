@@ -39,7 +39,7 @@ function status() {
   $('#state').classList.toggle('on', !!(activity || configured));
   const history = last ? 'Last scan ' + time(last.started) + ' · ' +
     (last.error ? 'failed' : last.found == null ? 'unfinished' : last.found + ' new') + ' · ' : '';
-  $('#usage').textContent = !local ? 'Explore four simulation experiments and compare the results for each method.'
+  $('#usage').textContent = !local ? 'Four experiments, each with a baseline and a candidate method tested on the same four placements.'
     : history + used + '/' + limit + ' searches today (UTC)' + (configured ? ' · xAI charges apply' : ' · Local tests available');
   $('#message').hidden = !error;
   $('#message').textContent = error || '';
@@ -49,7 +49,7 @@ function status() {
   $('#scan').hidden = !configured;
   $('#scan').disabled = !!activity || used >= limit;
   $('#context').textContent = local ? 'X summaries are unverified. Filters use the latest result for each lead.'
-    : 'The four starter leads come from the linked papers and project. The results describe Grokagora’s own simulations.';
+    : 'We selected these four sources by hand. The results measure our own simulations of related ideas.';
 }
 
 function showExperiment(showTrials = false) {
@@ -115,10 +115,10 @@ function workbench(lead) {
   $('#pending').hidden = !!lead.report || plan.track === 'review';
   $('#pending').textContent = activity ? 'Waiting for trial results.' : 'The plan is ready for its first comparison.';
   if (role === 'scout') {
-    $('#discovery').textContent = lead.url ? 'Found on X with Grok' : 'From the starter collection';
+    $('#discovery').textContent = lead.url ? 'Found on X with Grok' : 'Selected by the lab';
     $('#provenance').textContent = lead.url
       ? 'Grok identified a recent post about robotics. Check the original work before relying on its claims.'
-      : 'Grokagora selected this source by hand and tested a related idea in a small simulation.';
+      : 'We used this source to define a narrower question that we could test in simulation.';
     const url = lead.url || lead.source;
     $('#origin-link').hidden = !url?.startsWith('https://');
     $('#origin-link').href = $('#origin-link').hidden ? '' : url;
@@ -138,7 +138,7 @@ function workbench(lead) {
     $('#draft-setup').hidden = local;
     $('#draft-status').textContent = !local ? 'Drafts stay in the local lab.' : approved ? 'Approved for sharing'
       : drafts ? 'Ready for your review' : 'Drafts on hold';
-    $('#policy').textContent = !local ? 'The Marketer writes an X post and a brief from the reviewed results. Open the local lab to read and approve them.'
+    $('#policy').textContent = !local ? 'Grokbot drafts an X post and a brief from the reviewed results. The operator decides what to publish.'
       : !drafts ? 'The Marketer needs a completed comparison that passes the evidence checks.'
       : 'Approval is local. Nothing is posted automatically. New evidence or edits to the copy reset approval.';
     $('#copied').textContent = '';
