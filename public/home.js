@@ -1,5 +1,5 @@
 import { measurements } from '/measurements.js';
-import { viewer } from '/viewer.js';
+import { viewer } from '/viewer.js?v=cad9489c';
 import { distortion } from '/brand/distortion.js';
 
 const $ = q=>document.querySelector(q);
