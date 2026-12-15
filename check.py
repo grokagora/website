@@ -72,7 +72,7 @@ for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.ht
     if not (ROOT / path).is_file():
         raise FileNotFoundError(path)
 
-for name in ('c024.png', 'paths.png', 'motion.png'):
+for name in ('c024.png', 'paths.png', 'motion.png', 'scores.png', 'fields.png'):
     if not (ROOT / 'research' / name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):
         raise ValueError(f'Invalid research figure {name}')
 
