@@ -153,12 +153,13 @@ function comparison(report) {
 $('#filter').onchange = render;
 $('#back').onclick = () => {
   $('#workspace').scrollIntoView();
-  $('#filter').focus({preventScroll:true});
+  ($('#filter-choice') || $('#filter')).focus({preventScroll:true});
 };
 window.addEventListener('hashchange', () => {
   const lead = experiments.find(item => item.id === location.hash.slice(1));
   if (!lead) return;
   $('#filter').value = 'all';
+  $('#filter').dispatchEvent(new Event('input'));
   selectLead(lead);
 });
 

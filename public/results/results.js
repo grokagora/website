@@ -1,22 +1,5 @@
-import { $, copy, icon, load } from './shared.js';
+import { $, copy, icon, load } from './shared.js?v=6d5efd1b';
 
-const player = $('video');
-const play = $('#play-video');
-player.controls = false;
-play.hidden = false;
-play.onclick = async () => {
-  play.hidden = true;
-  player.controls = true;
-  try {
-    await player.play();
-  } catch {
-    $('#notice').textContent = 'The replay could not start. Download the MP4 to watch it offline.';
-  }
-};
-player.onended = () => {
-  player.controls = false;
-  play.hidden = false;
-};
 const limits = {
   holdout: 'We used different placements for practice and evaluation. These results measure transfer within this simulation only.',
   stress: 'We estimated the 3.25 cm clearance margin from earlier trials and tested it at new divider heights.',

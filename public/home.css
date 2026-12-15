@@ -3,7 +3,7 @@ body,h1,h2,h3,p,figure{margin:0}
 body{background:var(--paper);color:var(--ink);font:300 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{font-weight:400}
 a,button{color:inherit;text-decoration:none}
-button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+button{font:inherit;font-weight:400;background:none;border:0;padding:0;cursor:pointer}
 a,button{touch-action:manipulation;transition:color .2s,background-color .2s,border-color .2s}
 button,a{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid #aa4719;outline-offset:5px}
@@ -176,9 +176,9 @@ th:last-child{width:40%;text-align:right}
 .Burn{background:var(--accent)}
 .Refund{background:var(--sea)}
 #reuse-example{margin-top:24px}
-#reuse-example label{display:flex;justify-content:space-between;font-size:16px}
+#reuse-example label{display:flex;justify-content:space-between;font-size:16px;font-weight:400}
 #reuse-count{font:500 16px var(--mono)}
-#reuses{display:block;width:100%;margin:12px 0 0;cursor:pointer;accent-color:var(--ink)}
+#reuses{font:inherit;font-weight:400;display:block;width:100%;margin:12px 0 0;cursor:pointer;accent-color:var(--ink)}
 #payment{min-height:275px}
 .allocation small{display:block;margin-top:20px;color:var(--sea)}
 #roadmap{align-items:start}

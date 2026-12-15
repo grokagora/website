@@ -33,6 +33,7 @@ body.menu-open {
 button,
 input {
   font: inherit;
+  font-weight: 400;
   color: inherit;
   letter-spacing: inherit;
   background: transparent;
