@@ -187,16 +187,17 @@ def terrace():
     bay = Image.open(ASSETS / "transfer-wide.webp").convert("RGB")
     clean = ATLAS.crop((576, 768, 1152, 1280))
     bay.paste(clean, (540, 140), clean)
-    return ImageOps.mirror(bay).crop((351, 34, 1281, 680))
+    return ImageOps.mirror(bay)
 
 
-def partition(garden):
+def partition(garden, depth=18):
     # A fluted marble partition. Its top edge is level with the measured wall.
     flutes = "".join(
         f'<path d="M{i} 13v75" stroke="#925628" stroke-width="4" opacity=".24"/>'
         f'<path d="M{i + 2} 13v75" stroke="#fff2c2" stroke-width="1.6" opacity=".65"/>'
         for i in range(6, 82, 9)
     )
+    angle = round(math.degrees(math.atan(depth / 86)))
     relief = raster(
         "<defs>"
         + gradient("shaded", ["e1b976", "eac18a", "e9c997", "bd8c57"])
@@ -206,7 +207,7 @@ def partition(garden):
         + f"""
         <g transform="translate(7 58)" stroke="#bc8853" stroke-width=".7" stroke-linejoin="round">
         <path d="M0 0H22V105H0Z" fill="url(#face)"/>
-        <g transform="translate(22 0) skewY(-12)">
+        <g transform="translate(22 0) skewY(-{angle})">
           <path d="M0 0H86V105H0Z" fill="url(#shaded)"/>
           {flutes}
           <path d="M0 6H86V10H0ZM0 93H86V96H0Z" fill="url(#lip)"/>
@@ -215,8 +216,8 @@ def partition(garden):
         <path d="M4 13H18V89H4Z" fill="none" stroke="#d7a364"/>
         <path d="M11 21V83 M11 34Q4 30 7 26Q12 26 11 34M11 42Q17 40 15 35Q11 37 11 42 M11 51Q6 48 7 44Q11 44 11 51 M11 61Q17 58 15 53Q11 54 11 61M11 69Q6 65 7 61Q11 63 11 69" fill="#d2a368"/>
         <path d="M0 6H22V10H0Z M0 93H22V96H0Z" fill="url(#lip)"/>
-        <path d="M-1 0L85 -18H109L22 0Z" fill="#fff3d4" stroke="#f8ce90"/>
-        <path d="M0 0H22L108 -18 M0 90H22L108 72 M0 97H22L108 79" stroke="#fff5c3" stroke-width="1.8" fill="none"/>
+        <path d="M-1 0L85 -{depth}H109L22 0Z" fill="#fff3d4" stroke="#f8ce90"/>
+        <path d="M0 0H22L108 -{depth} M0 90H22L108 {90 - depth} M0 97H22L108 {97 - depth}" stroke="#fff5c3" stroke-width="1.8" fill="none"/>
         </g>""",
         124,
         170,
@@ -232,7 +233,8 @@ def partition(garden):
     return surface
 
 
-GARDEN = terrace()
+BAY = terrace()
+GARDEN = BAY.crop((351, 34, 1281, 680))
 WALL = partition(GARDEN).resize((67, 144), Image.Resampling.LANCZOS)
 WALL_POS = (696, 391)
 shade = raster(
@@ -240,12 +242,10 @@ shade = raster(
     104,
     57,
 )
-GARDEN.paste(shade, (696, 506), shade.filter(ImageFilter.GaussianBlur(2.4)))
 
 
-def project(point):
+def project(point, source=REHEARSAL["adapted"]["frames"][0]):
     x, y, z = point
-    source = REHEARSAL["adapted"]["frames"][0]
     start, target = source["block"], source["target"]
     u = (y - start[1]) / (target[1] - start[1])
     depth = x - start[0] - u * (target[0] - start[0])
@@ -349,6 +349,10 @@ seams(
 )
 
 
+BAY.paste(GARDEN, (351, 34))
+GARDEN.paste(shade, (696, 506), shade.filter(ImageFilter.GaussianBlur(2.4)))
+
+
 def limb(image, part, start, end):
     dx, dy = end[0] - start[0], end[1] - start[1]
     angle = math.atan2(-dx, dy)
@@ -362,22 +366,20 @@ def clamp(x):
     return min(1, max(0, x))
 
 
-def solve_elbow(shoulder, wrist, depth):
+def solve_elbow(shoulder, wrist, depth, a=184, b=187, pole=(-0.26, 1, -0.29)):
     # The elbow moves on the circle where two fixed-length bones can meet.
     dx, dy = wrist[0] - shoulder[0], wrist[1] - shoulder[1]
     d = math.hypot(dx, dy, depth)
-    a, b = 184, 187
     along = (a * a - b * b + d * d) / (2 * d)
     radius = math.sqrt(a * a - along * along)
     ux, uy, uz = dx / d, dy / d, depth / d
-    pole = (-0.26, 1, -0.29)
     dot = sum(v * p for v, p in zip((ux, uy, uz), pole))
     px, py, pz = (p - dot * u for p, u in zip(pole, (ux, uy, uz)))
     scale = radius / math.hypot(px, py, pz)
     return shoulder[0] + along * ux + scale * px, shoulder[1] + along * uy + scale * py
 
 
-def arm(image, pose):
+def arm(image, pose, project, scale, divider):
     gx, gy = project(pose["grip"])
     bx, by = project(pose["block"])
     spread = clamp((pose["opening"] - 0.05) / 0.052)
@@ -389,7 +391,6 @@ def arm(image, pose):
     release = reach * spread * clamp((by - gy - 2) / 42)
     y -= 15 * release
     angle -= 0.09 * release
-    scale = 0.655
     c, s = math.cos(angle) * scale, math.sin(angle) * scale
     wrist = x - 84 * c + 81 * s, y - 84 * s - 81 * c
     shoulder = (453 + 4 * reach, 267 + 2 * reach)
@@ -404,7 +405,7 @@ def arm(image, pose):
     pivot(image, HINGE, elbow, (22, 26), tilt - 0.29, 0.83, 0.83)
     # The hand passes behind the divider as the cube descends on the far side.
     across = x > WALL_POS[0] + WALL.width + 10
-    if not across:
+    if divider and not across:
         image.paste(WALL, WALL_POS, WALL)
 
     def digit(part, u, v, rotation):
@@ -416,15 +417,15 @@ def arm(image, pose):
 
     digit(FINGERS, 140, 177, -0.15 * spread - 0.17 * release)
     pivot(image, HAND, grip, (132, 239), angle, scale, scale)
-    cube(image, pose)
+    cube(image, pose, project)
     digit(THUMB, 83, 180, 0.06 + 0.21 * spread - 0.26 * release)
     cuff = wrist[0] - 6 * math.cos(tilt), wrist[1] - 6 * math.sin(tilt)
     pivot(image, WRIST, cuff, (18, 23), tilt - 0.38, 0.69, 0.81)
-    if across:
+    if divider and across:
         image.paste(WALL, WALL_POS, WALL)
 
 
-def cube(image, pose):
+def cube(image, pose, project):
     # Rotate all eight vertices using the measured cube quaternion.
     w, i, j, k = pose["quat"]
     x, y, z = pose["block"]
@@ -473,9 +474,7 @@ def cube(image, pose):
     image.paste(patch, (left, top), patch)
 
 
-def stage(side, tick, zoom):
-    pose = sample(REHEARSAL[side]["frames"], tick)
-    image = GARDEN.copy()
+def perform(image, pose, project, scale, divider=False):
     x, floor = project((*pose["block"][:2], 0.40))
     rise = max(0, pose["block"][2] - 0.425)
     shadow = Image.new("RGBA", (90, 32))
@@ -488,7 +487,13 @@ def stage(side, tick, zoom):
             fill=(80, 42, 12, round(7 * n / (1 + 19 * rise))),
         )
     image.paste(shadow, (round(x) - 45, round(floor) - 16), shadow)
-    arm(image, pose)
+    arm(image, pose, project, scale, divider)
+
+
+def stage(side, tick, zoom):
+    pose = sample(REHEARSAL[side]["frames"], tick)
+    image = GARDEN.copy()
+    perform(image, pose, project, 0.655, divider=True)
     width = 927 - zoom * 116
     height = width * PANEL[1] / PANEL[0]
     x = 465 + 47 * zoom
@@ -560,12 +565,12 @@ KEYS = [
 ]
 
 
-def tick_at(t):
-    i = bisect_right(KEYS, (t, 101))
-    if i == len(KEYS):
+def tick_at(t, keys=KEYS):
+    i = bisect_right(keys, (t, 101))
+    if i == len(keys):
         return 100
-    t0, a = KEYS[i - 1]
-    t1, b = KEYS[i]
+    t0, a = keys[i - 1]
+    t1, b = keys[i]
     u = (t - t0) / (t1 - t0)
     return a + (b - a) * u * u * (3 - 2 * u)
 
@@ -625,8 +630,7 @@ Distance from target, left {REHEARSAL["baseline"]["final_error_cm"]:.3f} cm and 
 """
 
 
-def render():
-    base = backdrop()
+def encode(dest, frames, *, preset="fast", crf=16):
     cmd = [
         "ffmpeg",
         "-v",
@@ -646,14 +650,14 @@ def render():
         "-c:v",
         "libx264",
         "-preset",
-        "fast",
+        preset,
         "-crf",
-        "16",
+        str(crf),
         "-pix_fmt",
         "yuv420p",
         "-movflags",
         "+faststart",
-        str(OUT / "rehearsal.mp4"),
+        str(dest.with_suffix(".mp4")),
         "-an",
         "-vf",
         "scale=1280:720:flags=lanczos",
@@ -669,14 +673,19 @@ def render():
         "0",
         "-pix_fmt",
         "yuv420p",
-        str(OUT / "rehearsal.webm"),
+        str(dest.with_suffix(".webm")),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
-        for i in range(DURATION * FPS):
-            encoder.stdin.write(frame(base, i / FPS).tobytes())
+        for image in frames:
+            encoder.stdin.write(image.tobytes())
         encoder.stdin.close()
         if encoder.wait():
             raise subprocess.CalledProcessError(encoder.returncode, cmd)
+
+
+def render():
+    base = backdrop()
+    encode(OUT / "rehearsal", (frame(base, i / FPS) for i in range(DURATION * FPS)))
     frame(base, 5.85, True).save(OUT / "rehearsal-poster.webp", quality=84, method=6)
     (OUT / "rehearsal.vtt").write_text(VTT)
 
