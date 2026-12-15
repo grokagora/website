@@ -54,3 +54,35 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
 .identity input{width:100%;margin:16px 0;accent-color:var(--ink)}
 #identity{font:400 clamp(24px,2.1vw,33px)/1.45 var(--serif);font-variant-numeric:lining-nums;text-wrap:balance}
 #numerators{font-size:15px;margin-bottom:0}
+
+#bioacoustics{border-bottom:1px solid var(--hairline)}
+#coverage{min-width:0}
+#coverage .label{margin-bottom:14px}
+#coverage .plot{position:relative;margin:0 10px 0 58px;height:clamp(170px,18vw,266px)}
+.plot svg{display:block;width:100%;height:100%;overflow:visible}
+.plot polyline,.plot path{fill:none;stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.plot .area{fill:url(#wash);stroke:none}
+.plot .guide,.plot .cursor path{stroke-width:1;stroke:var(--hairline)}
+.plot .zero{stroke-width:1;stroke:var(--sage-edge);stroke-dasharray:4 4}
+.plot .cursor path{stroke:var(--brass)}
+.plot circle{fill:var(--brass);stroke:var(--paper);stroke-width:2}
+.plot span{position:absolute;right:calc(100% + 10px);top:0;transform:translateY(-50%);font:500 12px var(--mono)}
+.plot span:nth-child(2){top:60%}
+.plot span:nth-child(3){top:100%}
+#coverage input{display:block;width:calc(100% - 48px);margin:5px 0 8px 48px;height:32px;cursor:pointer;accent-color:var(--ink)}
+#coverage .threshold{display:flex;justify-content:space-between;font-size:15px;font-weight:400;gap:6px;flex-wrap:wrap}
+#coverage output{font:500 14px/1.7 var(--mono);color:var(--brass)}
+#coverage dl{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;padding-top:16px;border-top:1px solid var(--hairline);gap:10px}
+#coverage dt{font-size:14px;color:var(--sea)}
+#coverage dd{font:300 clamp(28px,3vw,44px)/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums;margin:4px 0 0}
+#coverage #change{color:var(--brass)}
+#coverage .label + .plot{margin-top:30px}
+#coverage table{width:100%;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+#coverage th{font-weight:400}
+#coverage th:first-child{text-align:left}
+@media(max-width:450px){
+  #coverage dt{font-size:12px}
+  #coverage dl{gap:4px}
+  #coverage label{font-size:14px}
+  #coverage output{font-size:13px}
+}

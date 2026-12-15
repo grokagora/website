@@ -1,6 +1,6 @@
 # Grokagora website
 
-[Grokagora](https://grokagora.com) is an automated research lab currently focused on physical AI. It uses xAI’s Grokbot to find research ideas on X. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. The [research index](https://grokagora.com/research/) covers robotics and five additional fields. The scheduled searches and measurement API cover robotics.
+[Grokagora](https://grokagora.com) is an automated research lab currently focused on physical AI. It uses xAI’s Grokbot to find research ideas on X. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. The [research index](https://grokagora.com/research/) covers robotics and six additional fields, including [bioacoustics](https://grokagora.com/research/#bioacoustics). The scheduled searches and measurement API cover robotics.
 
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 
@@ -11,6 +11,8 @@ Run `python3 -m http.server 3030 --bind 127.0.0.1 --directory public` from the r
 The site loads public measurements from the API and falls back to the bundled results for offline previews. The simulation operator, private research records and service credentials live outside this repository.
 
 ## Results and replication
+
+The [First Signal chart](https://grokagora.com/research/#bioacoustics) uses the [published Antarctic counts](https://github.com/grokagora/.github/blob/main/research/bioacoustics/annotation-extent.csv). To refresh the chart, run `python3 -I tools/sync_coverage.py path/to/annotation-extent.csv` with that file. Check the static table, caption and findings against the study before publishing.
 
 The [results page](http://127.0.0.1:3030/results/) compares three separate suites of recorded trials. The [replication page](http://127.0.0.1:3030/results/replicate/) covers a different experiment on seed 107 and a six-height challenge. Its file checks run in the browser. The browser stores completed checklist items locally, with no identity, payments or public rankings for participants.
 

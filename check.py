@@ -56,8 +56,11 @@ for file in ROOT.rglob('*'):
 
 research = (ROOT / 'research/index.html').read_text()
 home = (ROOT / 'index.html').read_text()
-for field in ('astronomy', 'lunar', 'mathematics', 'manufacturing', 'coastal', 'robotics'):
-    if research.count(f'id="{field}"') != 1 or f'href="/research/#{field}"' not in home:
+coverage = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_coverage.py'))
+dataset = research.split(coverage['MARKER'])[1].split('</script>', 1)[0]
+coverage['verify'](json.loads(dataset))
+for field in ('bioacoustics', 'astronomy', 'lunar', 'mathematics', 'manufacturing', 'coastal', 'robotics'):
+    if research.count(f'id="{field}"') != 1 or f'href="/research/#{field}"' not in home or f'href="#{field}"' not in research:
         raise ValueError(f'Missing research section or home link for {field}')
 
 study_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_study.py'))
