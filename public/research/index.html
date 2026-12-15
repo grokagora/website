@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Grokagora</title>
-  <meta name="description" content="Explore Grokagora’s research across six disciplines, with evidence, methods and data for independent review.">
+  <meta name="description" content="Explore Grokagora’s research across seven disciplines, with evidence, methods and data for independent review.">
   <link rel="canonical" href="https://grokagora.com/research/">
   <meta name="theme-color" content="#fff8eb">
-  <meta property="og:title" content="Research across six disciplines · Grokagora">
+  <meta property="og:title" content="Research across seven disciplines · Grokagora">
   <meta property="og:image" content="https://grokagora.com/research/prediction.png">
   <meta property="og:image:alt" content="The two held-out Palomar stacks show a concentration of light at C024’s predicted positions.">
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/research/research.css?v=606e2fe3">
+  <link rel="stylesheet" href="/research/research.css?v=d65194c5">
+  <script defer src="/research/coverage.js?v=fd713084"></script>
   <script defer src="/research/fractions.js?v=ccd17245"></script>
 </head>
 <body>
@@ -25,13 +26,84 @@
 <main id="content">
   <div class="intro">
     <p class="label">Research reports · <time datetime="2026-12-15">15 December 2026</time></p>
-    <h1>Research across <em>six disciplines.</em></h1>
-    <p>Our studies range from tracking candidate objects beyond Neptune to testing robot skills in simulation. Each report explains how we tested the idea, what we found and where the evidence falls short.</p>
+    <h1>Research across <em>seven disciplines.</em></h1>
+    <p>How much of a whale call makes it into a review queue? Can a predicted orbit lead us to an object in archived images? Each report explains how we tested the idea, what we found and where the evidence falls short.</p>
   </div>
   <nav class="index" aria-label="Fields">
-    <a href="#astronomy">Astronomy</a><a href="#lunar">Lunar seismology</a><a href="#mathematics">Mathematics</a>
+    <a href="#bioacoustics">Bioacoustics</a><a href="#astronomy">Astronomy</a><a href="#lunar">Lunar seismology</a><a href="#mathematics">Mathematics</a>
     <a href="#manufacturing">Manufacturing</a><a href="#coastal">Coastal oceanography</a><a href="#robotics">Robotics</a>
   </nav>
+
+  <article id="bioacoustics">
+    <div class="feature">
+      <div>
+        <p class="label">Bioacoustics · First Signal</p>
+        <h2>How more clips can cover fewer whale calls</h2>
+        <p>We ranked 1.27 million five-second clips from seven Antarctic sites. Each model could send 10% of the clips for review. Giving a model five seconds of audio on either side helped it select <strong>4,877 more clips</strong> containing marked whale sounds.</p>
+        <p>Several clips can cover the same sound. The model with context reached <strong>3,650 fewer annotations</strong> overall, yet covered <strong>5,359 more</strong> in full. Both patterns held at every site.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md">Read the study and check the counts ↗</a>
+      </div>
+      <figure id="coverage">
+        <p class="label">Antarctica · 67,018 annotations</p>
+        <div class="snapshot">
+          <table>
+            <thead><tr><th>Coverage</th><th>Clip alone</th><th>With context</th></tr></thead>
+            <tbody>
+              <tr><th>Any overlap</th><td>32,531</td><td>28,881</td></tr>
+              <tr><th>At least 50%</th><td>27,502</td><td>25,418</td></tr>
+              <tr><th>100%</th><td>11,188</td><td>16,547</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="explorer" hidden>
+          <div class="label">Change in annotations reached with context</div>
+          <div class="plot" aria-hidden="true">
+            <span>+6,000</span><span>0</span><span>−4,000</span>
+            <svg viewBox="0 0 500 250" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="wash" x1="0" x2="0" y1="0" y2="250" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6aaf99" stop-opacity=".5"/>
+                  <stop offset=".6" stop-color="#6aaf99" stop-opacity=".08"/>
+                  <stop offset="1" stop-color="#d39241" stop-opacity=".35"/>
+                </linearGradient>
+              </defs>
+              <path class="guide" d="M0 0H500M0 250H500"/>
+              <path class="zero" d="M0 150H500"/>
+              <polyline class="area"/>
+              <polyline class="curve"/>
+              <g class="cursor"><path d="M0 0V250"/><circle r="6"/></g>
+            </svg>
+          </div>
+          <input type="range" min="0" max="100" value="50" id="duration" aria-describedby="rules">
+          <div class="threshold"><label for="duration">Required coverage</label><output for="duration">50%</output></div>
+          <dl aria-live="polite" aria-atomic="true">
+            <div><dt>Clip alone</dt><dd id="alone">27,502</dd></div>
+            <div><dt>With context</dt><dd id="adjacent">25,418</dd></div>
+            <div><dt>Change</dt><dd id="change">−2,084</dd></div>
+          </dl>
+        </div>
+        <figcaption id="rules">We count each annotation once if the selected clips cover enough of its eligible duration. Context first pulls ahead at 61%. Shifting the clip boundaries by 2.5 seconds moves that point to 62%.</figcaption>
+        <script type="application/json" id="coverage-data">{"current":[32531,32492,32469,32428,32384,32349,32307,32265,32233,32187,32141,32093,32048,32007,31966,31908,31851,31802,31755,31703,31668,31622,31562,31503,31436,31362,31297,31224,31130,31046,30965,30858,30754,30649,30514,30383,30234,30079,29919,29763,29624,29460,29274,29128,28935,28730,28532,28307,28047,27782,27502,27189,26831,26530,26202,25853,25474,25101,24693,24364,23936,23539,23123,22720,22267,21854,21458,21026,20661,20245,19892,19533,19174,18807,18528,18180,17872,17516,17231,16870,16532,16236,15948,15667,15350,15080,14807,14549,14285,14038,13771,13497,13209,12958,12670,12393,12126,11883,11645,11408,11188],"symmetric":[28881,28843,28815,28763,28725,28692,28649,28612,28585,28548,28504,28470,28444,28414,28374,28328,28291,28242,28200,28158,28119,28079,28019,27977,27911,27843,27787,27724,27651,27566,27494,27427,27352,27277,27191,27107,27024,26917,26824,26747,26665,26552,26435,26336,26220,26096,25979,25873,25717,25564,25418,25275,25125,24975,24843,24674,24506,24327,24162,24013,23835,23657,23462,23263,23076,22885,22727,22555,22370,22179,22018,21836,21650,21473,21299,21107,20938,20741,20559,20382,20191,20027,19877,19711,19513,19335,19148,18970,18794,18629,18434,18255,18067,17870,17684,17485,17292,17101,16905,16712,16547]}</script>
+      </figure>
+    </div>
+    <div class="objects">
+      <section>
+        <h3>A local reference</h3>
+        <p>We held out one site at a time. Comparing each clip’s sound features with their median over the previous minute reached 763 more annotations than scoring the clip alone. Six of seven sites improved.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/DATA.md">Inspect the methods</a>
+      </section>
+      <section>
+        <h3>Across oceans</h3>
+        <p>Trained only on Antarctic audio, the local comparison reached 1,429 of 2,947 marked fin whale notes off California, up from 1,084. The five recordings come from one selectively labeled location. The true detection rate remains unknown.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/pacific-seed-controls.csv">Compare training runs</a>
+      </section>
+      <section>
+        <h3>After a gap</h3>
+        <p>In a separate Cape Cod Bay test, adding alert history kept 139 more confirmed alerts at the same workload. But it missed 487 of 2,199 first confirmed timestamps after a gap of over a minute, up from 194.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/cape/daily.csv">Review each day</a>
+      </section>
+    </div>
+  </article>
 
   <article id="astronomy">
     <div class="feature">
@@ -237,7 +309,7 @@
     <aside>
       <p class="label">Methods and data</p>
       <h2>Reproducing the results</h2>
-      <p>Our research archive includes code, sources and verification steps for each study. We use xAI’s Grokbot to search X for robotics research. We conducted the other five studies independently of those searches.</p>
+      <p>Our research archive includes code, sources and verification steps for each study. We use xAI’s Grokbot to search X for robotics research. Our studies in other fields run separately from those searches.</p>
       <a href="https://github.com/grokagora/.github/tree/main/research">Open the research archive ↗</a>
     </aside>
   </div>
