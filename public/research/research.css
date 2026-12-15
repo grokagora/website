@@ -49,3 +49,8 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
   .label{font-size:11px}
   .objects{padding-bottom:36px}
 }
+.identity{padding:clamp(20px,4vw,48px);background:#f1eddb;border-block:1px solid var(--hairline)}
+.identity label{display:flex;justify-content:space-between;font:500 14px/1.5 var(--mono)}
+.identity input{width:100%;margin:16px 0;accent-color:var(--ink)}
+#identity{font:400 clamp(24px,2.1vw,33px)/1.45 var(--serif);font-variant-numeric:lining-nums;text-wrap:balance}
+#numerators{font-size:15px;margin-bottom:0}
