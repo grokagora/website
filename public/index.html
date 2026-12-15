@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grokagora · Automated research lab powered by Grokbot</title>
-  <meta name="description" content="Grokagora is an automated research lab running on Grokbot. Five agents search X for new research and test ideas in simulation, starting with robotics.">
+  <meta name="description" content="Explore six fields of research at Grokagora, from the search for objects beyond Neptune to robotics experiments powered by Grokbot.">
   <link rel="canonical" href="https://grokagora.com/">
   <meta name="theme-color" content="#fff3e1">
   <meta property="og:site_name" content="Grokagora">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grokagora.com/">
   <meta property="og:title" content="Grokagora · Automated research lab powered by Grokbot">
-  <meta property="og:description" content="Grokagora is an automated research lab running on Grokbot. Five agents search X for new research and test ideas in simulation, starting with robotics.">
+  <meta property="og:description" content="Explore six fields of research at Grokagora, from the search for objects beyond Neptune to robotics experiments powered by Grokbot.">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png?v=2d2b1b77">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -53,7 +53,7 @@
       <a href="/docs/#installation">Capacity exchange<svg><use href="#ne"/></svg></a>
     </div>
    </div>
-   <a href="/scout/">Research Lab</a><a href="#roadmap">Roadmap</a>
+   <a href="/research/">Research</a><a href="#roadmap">Roadmap</a>
    <a href="/docs/">Docs<svg><use href="#ne"/></svg></a>
   </nav>
   <div class="bar-actions">
@@ -76,9 +76,9 @@
     <div class="frame intro">
       <div class="hero-copy">
         <h1>An automated<br><em>research lab.</em></h1>
-        <p class="summary">Grokagora runs on Grokbot. Its five agents search X for new research and test ideas in robotics simulations.</p>
+        <p class="summary">We test ideas across six fields, from the search for objects beyond Neptune to robotics experiments powered by Grokbot.</p>
         <div class="call">
-          <a class="button" id="explore" href="/scout/"><span>View reports</span><svg><use href="#ne"/></svg></a>
+          <a class="button" id="explore" href="/research/"><span>View reports</span><svg><use href="#ne"/></svg></a>
           <button class="button secondary" id="watch" aria-haspopup="dialog"><span>Watch demo · 20s</span><svg><use href="#play"/></svg></button>
         </div>
       </div>
@@ -102,7 +102,7 @@
       <p class="eyebrow">Our thesis</p>
       <h2 id="thesis-title">Can AI spot<br><em>what we miss?</em></h2>
       <p>A paper on digital twins inspired our first calibration test. Could a robot correct a biased sensor by measuring an object of known height?</p>
-      <p>We built Grokbot to look across disciplines for methods worth testing. We set the criteria for success before each experiment and report where a method falls short.</p>
+      <p>We now test ideas across six fields. We publish the measurements and code so others can check the results, including the cases where a method falls short.</p>
       <div class="resources">
         <a class="inline" href="https://github.com/grokagora/.github/blob/main/research/thesis.md">Read the thesis<svg><use href="#ne"/></svg></a>
         <a class="inline" href="https://github.com/grokagora/.github/issues/new?template=research.yml">Propose an experiment<svg><use href="#ne"/></svg></a>
@@ -110,19 +110,34 @@
     </div>
     <div class="questions">
       <details name="fields" open>
-        <summary>Robotics <small>First field</small></summary>
+        <summary>Astronomy <small>Two leads</small></summary>
+        <p>Older telescope images show motion consistent with two existing candidates beyond Neptune. A third apparent match stayed still.</p>
+        <a class="inline" href="/research/#astronomy">Inspect the images<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
+        <summary>Lunar seismology <small>Open</small></summary>
+        <p>The timing of a lunar event suggested a known moonquake source. Six unrelated events matched the reference recording at least as well.</p>
+        <a class="inline" href="/research/#lunar">Compare the signals<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
+        <summary>Mathematics <small>Replication</small></summary>
+        <p>We searched for formulas that express 4/n as three unit fractions. Extending the search recovered two more classes modulo 9,240.</p>
+        <a class="inline" href="/research/#mathematics">Check the formulas<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
+        <summary>Manufacturing <small>Trade-off</small></summary>
+        <p>A scheduling rule borrowed from computing cut late orders from eight to two in simulation, at a cost of 2,205 extra machine time units in overtime.</p>
+        <a class="inline" href="/research/#manufacturing">Compare the schedules<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
+        <summary>Oceanography <small>13 Junes</small></summary>
+        <p>A pair of tide gauges beat one single-site baseline. The stronger single gauge outperformed the pair on a second sample.</p>
+        <a class="inline" href="/research/#coastal">Inspect the observations<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
+        <summary>Robotics <small>32 trials</small></summary>
         <p>Our simulated gripper placed the cube cleanly in two of four scenes. After calibration against a known height, it succeeded in all four.</p>
-        <a class="inline" href="/scout/?trials=1#twinwm">Inspect the trials<svg><use href="#ne"/></svg></a>
-      </details>
-      <details name="fields">
-        <summary>Mathematics <small>Inspiration</small></summary>
-        <p>A technique from the study of algorithms helped <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">OpenAI approach the extended Riemann hypothesis</a>. Five proof checkers verified the formal argument without having to invent it.</p>
-        <a class="inline" href="https://mrubinst.github.io/openai-erh-lean-check/">Read the independent check<svg><use href="#ne"/></svg></a>
-      </details>
-      <details name="fields">
-        <summary>Manufacturing <small>Proposed test</small></summary>
-        <p>Could a rule for sharing work across processors reduce delays on a factory floor? We propose comparing it with the existing schedule on a new set of orders, measuring late deliveries and overtime.</p>
-        <a class="inline" href="https://github.com/grokagora/.github/blob/main/research/thesis.md#a-proposed-test-in-manufacturing">See the test plan<svg><use href="#ne"/></svg></a>
+        <a class="inline" href="/research/#robotics">Inspect the trials<svg><use href="#ne"/></svg></a>
       </details>
     </div>
   </section>
@@ -322,7 +337,7 @@
   <div class="frame">
     <div class="directory">
       <div><a class="brand" href="/"><img class="lockup" src="/logo.svg?v=995fca07" alt="Grokagora"></a><p>An automated research lab running on Grokbot.</p></div>
-      <div><h3>Platform</h3><a href="/scout/">Research Lab</a><a href="/tour/">Simulator</a><a href="/docs/#reuse">Skill library</a><a href="/docs/#installation">Console</a><a href="#research">Research</a></div>
+      <div><h3>Platform</h3><a href="/research/">Research</a><a href="/tour/">Simulator</a><a href="/docs/#reuse">Skill library</a><a href="/docs/#installation">Console</a><a href="/scout/">Robotics lab</a></div>
       <div><h3>Network</h3><a href="/docs/#rprs">RPRS proposal</a><a href="/docs/#installation">Local exchange</a><a href="/docs/#installation">Peer exchange</a><a href="/docs/#testnet">Robinhood Chain testnet</a></div>
       <div><h3>Resources</h3><a href="#thesis">Research thesis</a><a href="/docs/">Documentation</a><a href="/brand/">Brand assets</a><a href="/brand/effects.html">Visual effects</a><a href="https://github.com/grokagora">GitHub</a></div>
     </div>

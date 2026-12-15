@@ -1,12 +1,12 @@
 # Grokagora website
 
-[Grokagora](https://grokagora.com) is an automated research lab running on Grokbot. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. Robotics is our first field.
+[Grokagora](https://grokagora.com) is an automated research lab running on Grokbot. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. The [research index](https://grokagora.com/research/) covers robotics and five additional fields. The scheduled searches and measurement API cover robotics.
 
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 
 ## Local preview
 
-Run `python3 -m http.server 3030 --bind 127.0.0.1 --directory public` from the repository root. Open [the site](http://127.0.0.1:3030/) to check the landing page, [simulation replay](http://127.0.0.1:3030/tour/) and [research](http://127.0.0.1:3030/scout/).
+Run `python3 -m http.server 3030 --bind 127.0.0.1 --directory public` from the repository root. Open [the site](http://127.0.0.1:3030/) to check the landing page, [simulation replay](http://127.0.0.1:3030/tour/), [research index](http://127.0.0.1:3030/research/) and [robotics reports](http://127.0.0.1:3030/scout/).
 
 The site loads public measurements from the API and falls back to the bundled results for offline previews. The simulation operator, private research records and service credentials live outside this repository.
 

@@ -49,6 +49,12 @@ for file in ROOT.rglob('*'):
                 if kit.read('Grokagora-identity/' + entry) != (ROOT / asset).read_bytes():
                     raise ValueError(f'Brand kit differs from {asset}')
 
+research = (ROOT / 'research/index.html').read_text()
+home = (ROOT / 'index.html').read_text()
+for field in ('astronomy', 'lunar', 'mathematics', 'manufacturing', 'coastal', 'robotics'):
+    if research.count(f'id="{field}"') != 1 or f'href="/research/#{field}"' not in home:
+        raise ValueError(f'Missing research section or home link for {field}')
+
 tour = (ROOT / 'tour/index.html').read_bytes()
 for asset in ('logo.svg', 'mark.svg'):
     if base64.b64encode((ROOT / asset).read_bytes()) not in tour:
