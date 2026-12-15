@@ -13,7 +13,8 @@
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/research/research.css?v=c8477552">
+  <link rel="stylesheet" href="/research/research.css?v=606e2fe3">
+  <script defer src="/research/fractions.js?v=ccd17245"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to studies</a>
@@ -72,6 +73,8 @@
         <p>We examined 27 exposures from 17 nights. Six of seven nights in 2018 met our criteria, all within the original observation period. We required matches on at least two nights after 2020. <strong>Only one of ten later nights qualified.</strong></p>
         <p>A single image from 30 September 2025 showed a source near the predicted position. A single exposure cannot establish motion. We excluded a stronger October match because earlier images showed a nearby source in all three wavelength bands.</p>
         <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/nights/README.md">Review observations and controls ↗</a>
+        <p>We then subtracted older images of the same fields. The October peak weakened to a score of 2.39. In a separate July 2024 test, four of 74 comparison fields improved more than C024 when allowed to move.</p>
+        <a href="/research/deblend.png">See the image subtraction</a> · <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/nights/deblend/README.md">Check the fitted motion</a>
       </div>
       <figure>
         <a href="/research/fields.png"><img src="/research/fields.png" width="1600" height="1664" loading="lazy" alt="September’s peak has no obvious counterpart in the older image. October’s field shows a bright source near the forecast in both images."></a>
@@ -108,19 +111,43 @@
       </div>
     </div>
   </article>
+  <article id="lunar" class="feature paths">
+    <div>
+      <p class="label">Lunar seismology · Candidate event</p>
+      <h2>A possible moonquake in the Apollo archive</h2>
+      <p>Four Apollo stations recorded a signal on 9 August 1975 that matches A7, a known group of deep moonquakes. The expanded catalog of 13,057 events has no entry within 30 minutes of the match at 14:49:15.5 UTC.</p>
+      <p>We searched 25 days at Apollo 15 and 16 and recorded 75 times to check at the other stations. <strong>Only this signal passed both tests.</strong> We also checked a later eight-minute stretch without adjusting the timing.</p>
+      <p>A separate noise warning overlapped Apollo 14. We left it out of a source comparison. All seven usable A7 recordings ranked above 147 recordings from 60 other groups. The event’s exact origin remains unknown.</p>
+      <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/README.md">Review the tests and caveats ↗</a>
+    </div>
+    <figure>
+      <a href="/research/a7.png"><img src="/research/a7.png" width="1650" height="1005" loading="lazy" alt="Early and late waveform matches at four Apollo stations peak near the same alignment time."></a>
+      <figcaption>The vertical marker shows the reference time used to line up the recordings. <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/specificity/README.md">Compare the other sources</a></figcaption>
+    </figure>
+  </article>
+  <article id="mathematics" class="feature paths">
+    <div>
+      <p class="label">Mathematics · Awaiting peer review</p>
+      <h2>Which fraction formulas does a sieve miss?</h2>
+      <p>The Erdős–Straus conjecture asks whether every fraction 4/n, for integers n ≥ 2, is a sum of three unit fractions. One approach uses a single formula for a whole sequence of values of n.</p>
+      <p>We found an infinite family of valid formulas excluded by a condition printed in a <a href="https://arxiv.org/pdf/1406.6307#page=6">2014 paper</a>. For a prime step 4k − 1, the condition misses at least one solvable sequence exactly when k has a prime square factor. <strong>The full conjecture remains open.</strong></p>
+      <p><a href="/research/divisors.pdf">Read the six-page proof (PDF)</a> · <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/divisors/README.md">Check the calculation ↗</a></p>
+      <p>We also proved which seven primes work best in this sieve. Adding 29 to that set leaves a smaller fraction of cases unresolved than adding 31. <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/advance/README.md">Compare the counts</a></p>
+    </div>
+    <figure>
+      <div class="identity">
+        <p class="label">An excluded identity</p>
+        <h3>Try n = 15t + 7</h3>
+        <p>Change t to see the three unit fractions and check their sum.</p>
+        <label for="parameter">Integer t <output id="term" for="parameter">2</output></label>
+        <input id="parameter" type="range" min="0" max="100" step="1" value="2">
+        <div id="identity" aria-live="polite">4/37 = 1/148 + 1/740 + 1/10</div>
+        <p id="numerators">With 740 as the common denominator, the numerators add up to 5 + 1 + 74 = 80.</p>
+      </div>
+      <figcaption>For A = 2t + 1, the three denominators are 4n, 4nA and 2A. Multiplying both sides by 4nA gives 16A = A + 1 + 2n.</figcaption>
+    </figure>
+  </article>
   <div class="studies">
-    <article id="lunar">
-      <p class="label">Lunar seismology · Unclassified</p>
-      <h2>Tracing the source of an Apollo 12 signal</h2>
-      <p>The timing of event 1977-147-1843 suggested a link to the A1 group of moonquakes. Six of 16 unrelated events matched the reference waveform at least as closely. Two additional comparisons left the source unresolved.</p>
-      <a href="https://github.com/grokagora/.github/blob/main/research/lunar/waveforms/README.md">Compare the waveform scores</a>
-    </article>
-    <article id="mathematics">
-      <p class="label">Mathematics · Number theory</p>
-      <h2>Testing the Erdős–Straus conjecture</h2>
-      <p>The conjecture asks whether 4/n can be written as the sum of three unit fractions for every integer n ≥ 2. Thirteen identities cover 1,884 of 1,920 coprime residue classes modulo 9,240. A broader search covered two more. Modulo 120,120, our extended search left 192 classes unresolved. The conjecture remains open.</p>
-      <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/README.md">Verify the identities</a>
-    </article>
     <article id="manufacturing">
       <p class="label">Manufacturing · Overtime limit exceeded</p>
       <h2>The cost of reducing factory delays</h2>
