@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grokagora · Digital interference</title>
-  <meta property="og:title" content="Grokagora · Digital interference">
-  <meta property="og:description" content="Explore the interactive effects on Grokagora’s engraved scenes of Arcadia.">
+  <title>Visual effects · Grokagora</title>
+  <meta property="og:title" content="Visual effects · Grokagora">
+  <meta name="description" content="Compare three interactive effects on Grokagora’s illustrations and customize how they respond to your pointer.">
+  <meta property="og:description" content="Compare three interactive effects on Grokagora’s illustrations and customize how they respond to your pointer.">
   <meta property="og:url" content="https://grokagora.com/brand/effects.html">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png?v=2d2b1b77">
   <meta property="og:image:alt" content="The angled teal coin and Grokagora wordmark above a valley framed by marble figures.">
@@ -18,13 +19,13 @@
 <body>
   <header>
     <a class="brand" href="/"><img src="/logo.svg?v=995fca07" class="lockup" alt="Grokagora"></a>
-    <span class="edition">Visual studies</span>
+    <span class="edition">Brand assets</span>
     <a href="/brand/#illustrations">Artwork</a>
-    <a class="lab" href="/tour/">Open replay ↗</a>
+    <a class="lab" href="/tour/">View replay ↗</a>
   </header>
   <main>
     <div class="top">
-      <h1>Digital <em>interference</em></h1>
+      <h1>Visual <em>effects</em></h1>
       <div class="switches">
         <label for="subject">Scene</label>
         <select id="subject">
@@ -50,23 +51,23 @@
         </div>
         <div class="caption" aria-live="polite">
           <h2 id="name">Live mix</h2>
-          <p id="description">Scanlines and code interrupt the print. Move your pointer to shift more of the image.</p>
+          <p id="description">Scan lines and fragments of code appear across the illustration. Move your pointer to shift the image beneath it.</p>
         </div>
         <div class="controls">
-          <label for="amount">Static intensity <output for="amount" id="level">80%</output></label>
+          <label for="amount">Base intensity <output for="amount" id="level">80%</output></label>
           <input type="range" min="0" max="100" value="80" id="amount">
-          <label for="pointer">Pointer intensity <output for="pointer" id="pointerLevel">47%</output></label>
+          <label for="pointer">Pointer response <output for="pointer" id="pointerLevel">47%</output></label>
           <input type="range" min="0" max="100" value="47" id="pointer">
           <div class="switches">
             <label><input id="pulse" type="checkbox" checked>Vary patterns</label>
             <button id="shuffle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2c6 0 8 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 3-2 5-5m3-5c2-3 3-4 6-4h2m-4-4 4 4-4 4"/></svg>Shuffle</button>
           </div>
         </div>
-        <button id="apply">Use on this browser</button>
+        <button id="apply">Save in this browser</button>
         <span role="status" id="notice"></span>
       </aside>
     </section>
-    <section id="proofs" aria-label="Choose a treatment">
+    <section id="proofs" aria-label="Choose an effect">
       <button data-treatment="mix" aria-pressed="true">
         <span class="print"><img alt="" src="/assets/lift-wide.webp"><canvas class="digital-effect" aria-hidden="true"></canvas></span>
         <span class="label"><small>01</small>Live mix</span>
@@ -80,8 +81,8 @@
         <span class="label"><small>03</small>Ciphertext</span>
       </button>
     </section>
-    <footer><span>Move the pointer to explore each effect</span><button id="reset">Reset to site default</button></footer>
+    <footer><span>Move your pointer over the artwork to preview each effect.</span><button id="reset">Restore defaults</button></footer>
   </main>
-  <script type="module" src="/brand/effects.js"></script>
+  <script type="module" src="/brand/effects.js?v=c43160cf"></script>
 </body>
 </html>

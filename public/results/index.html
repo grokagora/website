@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Robot skill leaderboard and replays · Grokagora</title>
-  <meta name="description" content="Watch a failed lift and its correction, compare robot strategies on the same placements, and rerun the MuJoCo experiment.">
+  <meta name="description" content="See how lift height affects placement accuracy in MuJoCo. Compare robot motion strategies across 912 simulated trials and reproduce the lift experiment.">
   <link rel="canonical" href="https://grokagora.com/results/">
   <meta name="theme-color" content="#fff8eb">
-  <meta property="og:title" content="Can practice fix a missed lift? · Grokagora">
-  <meta property="og:description" content="Compare the original and rehearsed motions, then explore 912 other simulated trials.">
+  <meta property="og:title" content="Lift height and placement accuracy · Grokagora">
+  <meta property="og:description" content="See how a 5 cm increase in lift height affected one placement, then compare strategies across 912 separate simulation trials.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grokagora.com/results/">
   <meta property="og:image" content="https://grokagora.com/results/rehearsal-poster.webp">
@@ -19,20 +19,20 @@
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/results/results.css">
-  <script type="module" src="/results/results.js"></script>
+  <script type="module" src="/results/results.js?v=a995d6a7"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to results</a>
 <header class="wrap">
   <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
-  <nav aria-label="Research"><a href="/research/">Research</a><a href="#leaderboard">Leaderboard</a><a href="/results/replicate/">Rerun the test <i data-icon="arrow-up-right"></i></a></nav>
+  <nav aria-label="Research"><a href="/research/">Research</a><a href="#leaderboard">Leaderboard</a><a href="/results/replicate/">Replication <i data-icon="arrow-up-right"></i></a></nav>
 </header>
 <main id="content">
   <section class="wrap feature" aria-labelledby="title">
     <div>
       <p class="label">Robotics <span>·</span> MuJoCo <span>·</span> Seed 107</p>
-      <h1 id="title">Can practice<br><em>fix a miss?</em></h1>
-      <p class="lede">We raised the divider by 9 cm. The original lift hit it. After eight practice trials, the robot lifted the cube 5 cm higher and cleared it on a new placement.</p>
+      <h1 id="title">Lift height<br><em>and accuracy</em></h1>
+      <p class="lede">After raising a simulated divider by 9 cm, we tested four lift heights in eight practice trials. On a new placement, the original lift struck the divider. The selected lift carried the cube 5 cm higher and cleared it.</p>
       <div class="readings">
         <div><small>Original error</small><strong>22.665 <small>cm</small></strong></div>
         <i data-icon="arrow-right"></i>
@@ -60,10 +60,10 @@
     <div class="wrap section">
       <div class="section-head">
         <div>
-          <p class="label">Separate benchmarks <span>·</span> 912 trials</p>
+          <p class="label">Three separate benchmarks <span>·</span> 912 trials</p>
           <h2>Skill <em>leaderboard</em></h2>
         </div>
-        <p>Each strategy faces the same placements within a test. We rank clean placements first, then shorter mean gripper travel on clean runs.</p>
+        <p>Each strategy faces the same placements within a benchmark. We rank strategies by the number of clean placements and break ties using the shortest average gripper path on clean runs.</p>
       </div>
       <div class="switches">
         <div class="tabs" role="group" aria-label="Benchmark">
@@ -71,7 +71,7 @@
           <button data-suite="stress" aria-pressed="false">New heights</button>
           <button data-suite="bypass" aria-pressed="false">Detours</button>
         </div>
-        <label class="picker">Cases <select id="split"><option>All placements</option></select></label>
+        <label class="picker">Layout <select id="split"><option>All placements</option></select></label>
       </div>
       <p class="case-note" id="cases" aria-live="polite">Loading the benchmark…</p>
       <div id="board" hidden>
@@ -80,16 +80,16 @@
           <thead><tr><th scope="col">Rank</th><th scope="col">Strategy</th><th scope="col">Clean runs</th><th scope="col">Mean path</th><th scope="col"><span class="sr">Details</span></th></tr></thead>
           <tbody id="rankings"></tbody>
         </table>
-        <p class="hint">A clean placement ends within 5 cm of the target with no sampled divider contact. Select a row to inspect failures and uncertainty.</p>
+        <p class="hint">A placement counts as clean when the cube finishes less than 5 cm from the target and the simulator detects no contact with the divider. Brief collisions may go undetected. Select a row to see misses, contacts and the 95% confidence interval.</p>
         <div class="analysis">
           <div>
-            <p class="label">Full study <span>·</span> What changed?</p>
+            <p class="label">Key finding <span>·</span> All placements</p>
             <h3 id="finding"></h3>
             <p id="interpretation"></p>
             <p class="hint" id="limits"></p>
           </div>
           <div>
-            <label class="label" for="comparison">Paired tests · Full set</label>
+            <label class="label" for="comparison">Paired comparison · All placements</label>
             <select id="comparison"></select>
             <p id="paired"></p>
             <p id="significance"></p>
@@ -98,7 +98,7 @@
         </div>
       </div>
       <div class="actions links">
-        <a id="raw" href="/results/holdout.csv" download><i data-icon="download"></i>Trial CSV</a>
+        <a id="raw" href="/results/holdout.csv" download><i data-icon="download"></i>Trial data (CSV)</a>
         <a href="/results/leaderboard.json" download><i data-icon="download"></i>All rankings</a>
         <button id="copy-link"><i data-icon="copy"></i>Copy link</button>
         <a href="/results/replicate/#check">Verify results <i data-icon="arrow-right"></i></a>
@@ -125,9 +125,9 @@
       <canvas class="digital-effect"></canvas>
     </div>
     <div class="wrap section invitation">
-      <div><p class="label">Independent replication</p><h2>Try to <em>break it.</em></h2></div>
-      <div><p>Would a simpler lift do just as well? Download the two skill versions, rerun the recorded placement, then change the starting seed and challenge the result.</p>
-      <a class="cta" href="/results/replicate/">Get the test kit <i data-icon="arrow-right"></i></a></div>
+      <div><p class="label">Independent replication</p><h2>Reproduce <em>the result.</em></h2></div>
+      <div><p>Run both lift strategies on the original placement in MuJoCo. Then change the starting positions to see whether the higher lift still clears the divider.</p>
+      <a class="cta" href="/results/replicate/">Get the replication kit <i data-icon="arrow-right"></i></a></div>
     </div>
   </section>
 </main>

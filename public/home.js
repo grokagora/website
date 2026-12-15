@@ -54,12 +54,12 @@ const replay=$('#replay'), trail=$('#trail');
 const cases=[
   {
     name:'Straight lift', layout:'straight', query:'run=seed',
-    caption:'An extra 5 cm of lift cut placement error from 22.7 cm to 0.9 cm.',
+    caption:'Lifting the cube 5 cm higher reduced placement error from 22.7 cm to 0.9 cm.',
     wide:'/assets/lift-wide.webp', square:'/assets/lift.webp', alt:art.alt,
   },
   {
     name:'Diagonal transfer', layout:'diagonal', query:'layout=diagonal',
-    caption:'Reducing lift height by 3 cm saved 5.9 cm of gripper travel.',
+    caption:'Lowering the lift by 3 cm shortened the gripper’s path by 5.9 cm.',
     wide:'/assets/transfer-wide.webp', square:'/assets/transfer.webp',
     alt:'At the harbor, the muse reaches across the seawall to place the cube inside an engraved ring.',
   },
@@ -179,7 +179,7 @@ async function loadExperiments(){
     select(0);
     $('.findings .tabs').hidden=panel.hidden=false;
   }catch{
-    link.querySelector('span').textContent='Open the reports in the Research Lab';
+    link.querySelector('span').textContent='View experiment reports';
   }
 }
 loadExperiments();
@@ -191,16 +191,16 @@ function showRecord(key){
   if(!job)return;
   const {request,result,receipt}=job;
   if(key==='request'){
-    record.innerHTML='<h3>Simulation request</h3><pre></pre><p>The local pilot used millimeters for the divider height. Seed 107 sets the starting position and target for the final test.</p>';
+    record.innerHTML='<h3>Simulation request</h3><pre></pre><p>The request specifies the divider height in millimeters. The simulator uses seed 107 to set the starting position and target for the final test.</p>';
     record.querySelector('pre').textContent=JSON.stringify(request,null,2);
     return;
   }
   if(key==='receipt'){
-    record.innerHTML=`<h3>Local ERC-20 pilot</h3>
+    record.innerHTML=`<h3>Simulated transaction</h3>
       <dl><div><dt>Booking</dt><dd>1 RUN · ${receipt.trials} trials</dd></div>
-      <div><dt>Burn on acceptance</dt><dd>1 RUN</dd></div>
+      <div><dt>Credits burned</dt><dd>1 RUN</dd></div>
       <div><dt>Simulated supply</dt><dd>${Number(receipt.supplyBefore)} → ${Number(receipt.supplyAfter)} RUN</dd></div></dl>
-      <p>Recorded on an isolated emulator (chain 31337). The pilot used a local RUN credit. No real funds changed hands.</p>`;
+      <p>The pilot used one RUN test credit in a local ERC-20 simulation (chain 31337). No real funds changed hands.</p>`;
     return;
   }
   const lifts=new Map();
@@ -228,16 +228,16 @@ async function loadRecord(){
     showRecord($('[data-record][aria-pressed=true]').dataset.record);
   }catch{
     all('[data-record]').forEach(b=>b.disabled=true);
-    record.textContent='The rehearsal could not be displayed. Download the original record below.';
+    record.textContent='Trial results are unavailable. Download the data below to review the recorded trials.';
   }
 }
 all('[data-record]').forEach(b=>b.onclick=()=>showRecord(b.dataset.record));
 loadRecord();
 
 const outcomes={
-  search:{shares:{Operator:85,Burn:15},note:'The emulator pays the operator and burns the remainder when it accepts a complete report, even if the new method performs worse.'},
-  reuse:{shares:{Operator:75,Contributor:10,Burn:15},note:'Each eligible booking would cost one simulation credit. An operator runs eight trials, the contributor receives a share and a portion is burned. Self-reuse earns no fee.'},
-  timeout:{shares:{Refund:100},note:'If the local batch fails to complete, the emulator advances to the deadline and requests a full refund.'},
+  search:{shares:{Operator:85,Burn:15},note:'The simulation allocates 85% of the test credit to the operator and burns the remaining 15%. Payment depends on a complete report, regardless of which method performs better.'},
+  reuse:{shares:{Operator:75,Contributor:10,Burn:15},note:'Each eligible booking would cover eight trials. The operator would receive 75% of the credit and the contributor 10%. The network would burn the remaining 15%. Contributors would earn no fee for using their own skills.'},
+  timeout:{shares:{Refund:100},note:'If the trials remain incomplete at the deadline, the simulation requests a full refund of the test credit.'},
 };
 function payment(key){
   all('[data-outcome]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.outcome===key));
@@ -249,8 +249,8 @@ function payment(key){
   $('.shares').innerHTML=amounts.map(([name,value])=>`<i class="${name}" style="width:${count?value:0}%"></i>`).join('');
   $('#payment dl').innerHTML=amounts.map(([name,value])=>
     `<div><dt><i class="${name}"></i>${name}</dt><dd>${(value*count/100).toFixed(2)} ${value*count===100?'credit':'credits'}</dd></div>`).join('');
-  $('#payment p').textContent=count?note:'With no paid reuses there would be no operator fees, contributor fees or burns.';
-  $('#payment-note').textContent=key==='reuse'?'Proposed split · No live payouts':'Test credits · No real funds';
+  $('#payment p').textContent=count?note:'No credits would change hands or leave circulation.';
+  $('#payment-note').textContent=key==='reuse'?'Proposed allocation · No real funds':'Test credits · No real funds';
 }
 all('[data-outcome]').forEach(b=>b.onclick=()=>payment(b.dataset.outcome));
 $('#reuses').oninput=()=>payment('reuse');
@@ -261,13 +261,13 @@ payment('search');
 const sets={
   stress:{title:'New heights',file:'stress.csv',
     labels:{empirical:'Fitted 3.25 cm',learned:'Learned lift',extra_quarter:'Fixed 3.5 cm',fixed_margin:'Fixed 4.5 cm'},
-    note:'All four cleared every placement. The fitted rule traveled 0.38 cm less per placement than the learned lift.'},
+    note:'All four strategies completed every placement cleanly. The fitted rule shortened the gripper’s path by an average of 0.38 cm per placement compared with the learned lift.'},
   bypass:{title:'Detours',file:'bypass_trials.csv',
     labels:{near_end:'Nearest edge',search:'Agent detour',over:'Lift over the top',replay_x:'Replay route',high:'Fixed 28 cm'},
-    note:'The detour cut travel by 26.9% compared with lifting over the divider. A simple rule that chose the nearest edge matched the agent.'},
+    note:'Going around the divider reduced travel by 26.9% compared with lifting over it. Choosing the nearest edge produced nearly the same average path length as the agent’s route search.'},
   holdout:{title:'Lift model',file:'holdout.csv',
     labels:{learned:'Learned lift',geometry:'Fixed 4.5 cm',fixed_high:'Fixed 28 cm',tight_geometry:'Fixed 3 cm',uncorrected:'First model',replay:'Direct replay'},
-    note:'The calibrated model and two fixed rules cleared every placement. Replaying the original motion cleared half.'}
+    note:'The calibrated model and two fixed rules completed all 48 placements cleanly. Replaying the original motion succeeded in 24.'}
 };
 const plot=$('#plot');
 let current='stress', results;
@@ -282,7 +282,7 @@ function show(key){
   const body=rows.map(({name,clean,count,avg_clean_path_cm:d})=>
     `<tr><th scope="row">${name}</th><td>${clean} / ${count}</td>
     <td><div class="length">${d==null?'—':`<i style="--pct:${100*d/max}%"></i><span>${d.toFixed(2)}</span>`}</div></td></tr>`).join('');
-  plot.innerHTML=`<table aria-label="${test.title}"><thead><tr><th>Strategy</th><th>Clean runs</th><th>Mean path (cm)</th></tr></thead><tbody>${body}</tbody></table><p>${test.note} Path means include clean runs only.</p>`;
+  plot.innerHTML=`<table aria-label="${test.title}"><thead><tr><th>Strategy</th><th>Clean runs</th><th>Mean path (cm)</th></tr></thead><tbody>${body}</tbody></table><p>${test.note} We calculate average path length using only clean runs.</p>`;
   $('#countLabel').textContent=rows[0].count+' placements';
 }
 async function loadResults(){
@@ -290,7 +290,7 @@ async function loadResults(){
     results=await measurements('/api/benchmarks', '/api/benchmarks.json');
     show(current);
   }catch{
-    plot.innerHTML='<p>Results are unavailable. Download the raw CSV below or try again.</p><button class="inline">Reload results</button>';
+    plot.innerHTML='<p>Results are unavailable. Try again or download the trial data below.</p><button class="inline">Reload results</button>';
     plot.querySelector('button').onclick=loadResults;
   }
 }

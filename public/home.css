@@ -236,6 +236,7 @@ th:last-child{width:40%;text-align:right}
 .directory{display:grid;grid-template-columns:1.8fr 1fr 1fr .85fr;gap:44px;padding:clamp(68px,6vw,120px) 0}
 .directory>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .directory p,.directory a:not(.brand){font-size:15px;color:#37584e;display:flex;align-items:center;gap:6px}
+.directory p{max-width:20em;text-wrap:pretty}
 .directory h3{margin:0 0 6px;font-size:16px;font-weight:400}
 .directory svg{width:14px}
 footer a:hover{text-decoration:underline;text-underline-offset:5px}

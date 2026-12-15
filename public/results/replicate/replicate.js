@@ -62,9 +62,9 @@ function renderHeight() {
     item.append(heading, marks, element('small', data.contacts + ' with contact · ' + data.misses + ' missed'));
     output.append(item);
   }
-  const finding = results.frozen.misses ? 'At this height the 22.75 cm lift missed the target on every start.' :
-    results.frozen.contacts ? 'Every cube landed close enough. The fixed 22.75 cm lift still struck the divider on all 12 starts.' :
-    'All three methods cleared this height on all 12 starts.';
+  const finding = results.frozen.misses ? 'The 22.75 cm lift struck the divider and missed the target in all 12 trials.' :
+    results.frozen.contacts ? 'The 22.75 cm lift reached the target in all 12 trials but struck the divider each time.' :
+    'All three strategies made clean placements in all 12 trials.';
   $('#outcome').textContent = 'The adjusted lift is ' + rows[0].adaptive.carry_cm.toFixed(2) + ' cm. ' + finding;
 }
 
@@ -75,7 +75,7 @@ function renderRegistry(skills) {
     const run = skill.evaluation;
     box.append(element('p', title, 'label'), element('h3', skill.carry_cm + ' cm lift'),
       element('p', skill.selection), element('p', run.error_cm + ' cm error · ' + run.travel_cm +
-        ' cm travel · ' + (run.contact ? 'Divider contact' : 'No sampled contact'), 'hint'));
+        ' cm travel · ' + (run.contact ? 'Divider contact' : 'No contact detected'), 'hint'));
     $('#registry').append(box);
   }
 }
@@ -91,7 +91,7 @@ function renderScore() {
 }
 
 function storageUnavailable() {
-  $('#storage').textContent = 'Local storage is unavailable. Progress lasts until you leave the page. Points have no monetary value or token eligibility.';
+  $('#storage').textContent = 'Your browser cannot save progress after you leave this page. Points have no monetary value and do not qualify you for tokens.';
 }
 
 function save() {
@@ -158,20 +158,20 @@ function comparison(rows) {
         (candidate ? !validRun(pair.candidate, seed, height) : 'candidate' in pair)) return null;
     seeds.add(seed);
   }
-  if (!candidate) return { text: rows.length + ' extra placements. No candidate supplied.' };
+  if (!candidate) return { text: rows.length + ' additional placements. The report includes no alternative lift.' };
   const paired = rows.filter(r => clean(r.candidate) && clean(r.adapted));
   const count = key => rows.filter(r => clean(r[key])).length + '/' + rows.length;
   const delta = paired.reduce((sum, r) => sum + r.candidate.path_cm - r.adapted.path_cm, 0) / paired.length;
-  const paths = paired.length ? ' Mean travel difference on ' + paired.length + ' shared clean runs (candidate minus rehearsed) was ' +
-    delta.toFixed(2) + ' cm.' : ' No shared clean runs.';
+  const paths = paired.length ? ' The average difference in gripper travel across ' + paired.length + ' placements both lifts completed cleanly was ' +
+    delta.toFixed(2) + ' cm (proposed lift minus rehearsed lift).' : ' No placement was clean for both lifts.';
   const novel = rows.filter(r => (r.seed < 108 || r.seed > 115) && !challenge.seeds.includes(r.seed)).length;
   const losses = rows.filter(r => clean(r.adapted) && !clean(r.candidate));
-  const review = losses.length ? 'Recheck seed ' + losses[0].seed + '. The rehearsed lift cleared it and the candidate did not.' :
-    paired.length && delta < 0 ? 'Try the same command with a taller divider to test whether the saving survives.' :
-    'Try a lower command on fresh starts and check that both lifts still clear the divider.';
+  const review = losses.length ? 'Recheck seed ' + losses[0].seed + '. Only the rehearsed lift placed the cube cleanly.' :
+    paired.length && delta < 0 ? 'Test the same lift with a taller divider to see whether it still reduces travel.' :
+    'Test a lower lift on new placements and check whether both lifts clear the divider.';
   return {
-    text: 'At a 19.5 cm divider, the ' + height + ' cm candidate cleared ' + count('candidate') +
-      ' simulated starts. The rehearsed lift cleared ' + count('adapted') + '.' + paths,
+    text: 'With a 19.5 cm divider, the proposed ' + height + ' cm lift made ' + count('candidate') +
+      ' clean placements in simulation. The rehearsed lift made ' + count('adapted') + '.' + paths,
     review,
     credit: novel >= 8 && height !== reference.adapted.carry_cm && height !== reference.baseline.carry_cm,
     command: 'python replay.py --seeds ' + [...seeds].join(' ') + ' --carry-cm ' + height + ' --output comparison.json',
@@ -182,12 +182,12 @@ function saveSkill(row, hash, summary) {
   const skill = {
     ...parentSkill, version: parentSkill.version + 1, parent: parentSkill.version,
     status: 'local-candidate', contributor: 'Local contributor', carry_cm: row.carry_cm,
-    selection: 'User-specified fixed lift. The evaluation shows the first extra placement.',
+    selection: 'The contributor chose a fixed lift height. The evaluation covers the first additional placement.',
     evaluation: {
       seed: row.seed, error_cm: row.final_error_cm, travel_cm: row.path_cm,
       placed: Boolean(row.success), contact: Boolean(row.contact_sample),
     },
-    limits: [summary, 'Self-reported sample. No independent review, hardware validation or cross-height test.'],
+    limits: [summary, 'The contributor supplied these results. They have not undergone independent review, hardware validation or testing at other divider heights.'],
     evidence: { file: 'comparison.json', sha256: hash, pointer: '/comparisons/0/candidate' },
     reuse: 'Local experiment. The contributor has not specified a reuse license.',
   };
@@ -200,7 +200,7 @@ function saveSkill(row, hash, summary) {
 }
 
 async function check(file) {
-  if (file.size > 2000000) return message('Choose a file smaller than 2 MB.', true);
+  if (file.size > 2000000) return message('Choose a file of 2 MB or less.', true);
   const raw = await file.arrayBuffer();
   const hash = await sha256(raw);
   for (const [name, suite] of Object.entries(board.suites)) {
@@ -208,12 +208,12 @@ async function check(file) {
     completed.add(name);
     return message(suite.file + ' matches the published SHA-256 digest.');
   }
-  if (file.name.toLowerCase().endsWith('.csv')) return message('CSV differs from all three published files. Check the original line endings.', true);
+  if (file.name.toLowerCase().endsWith('.csv')) return message('This CSV differs from all three published files. Check whether the line endings have changed.', true);
   let report;
   try {
     report = JSON.parse(new TextDecoder().decode(raw));
   } catch {
-    return message('Expected a published CSV or a valid JSON report.', true);
+    return message('Choose a published CSV or a valid JSON report.', true);
   }
   if (report?.schema === challenge.schema) {
     if (!equal(report, challenge)) return message('This height report differs from the reference. Review the trials before sharing.', true);
@@ -224,10 +224,10 @@ async function check(file) {
       report.record_sha256 !== recordHash || report.seed !== reference.request.seed ||
       report.wall_mm !== reference.request.wallMm || !Array.isArray(report.comparisons) ||
       !['baseline', 'adapted', 'winner', 'trials'].every(key => equal(report[key], reference[key]))) {
-    return message('Replay mismatch. Check the input hash, the winner and all ten measurements against rehearsal.json.', true);
+    return message('The replay differs from the reference. Compare the input hash, selected lift and ten measurements with rehearsal.json.', true);
   }
   const extra = comparison(report.comparisons);
-  if (!extra) return message('Invalid extra runs. Check seeds, lift commands and measured outcomes.', true);
+  if (!extra) return message('The additional trials failed validation. Check the seeds, lift heights and measurements.', true);
   completed.add('reference');
   message('The ten recorded trials, selected lift and input hash match.');
   if (!report.comparisons.length) return;
@@ -236,9 +236,9 @@ async function check(file) {
     $('#export').hidden = false;
     $('#export').onclick = () => saveSkill(report.comparisons[0].candidate, hash, extra.text);
   }
-  message(extra.text + ' Extra runs are self-reported.' + (extra.credit ? '' : ' Try a different command on eight starts outside seeds 107–115 and 8601–8612.'));
+  message(extra.text + ' Additional results are self-reported. The browser checks only their format and consistency.' + (extra.credit ? '' : ' To export a draft, test a new lift height on eight distinct seeds outside 107–115 and 8601–8612.'));
   if (extra.review) message(extra.review);
-  if (extra.credit) message('The draft cites your first extra placement and the full comparison. Save the original report as comparison.json beside the draft.');
+  if (extra.credit) message('The draft links to your first additional placement and the full comparison. Save the original report as comparison.json in the same folder as the draft.');
   if (extra.command) {
     $('#summary').hidden = false;
     $('#summary').onclick = () => copy('Self-reported MuJoCo comparison\n' + extra.text + '\n' +

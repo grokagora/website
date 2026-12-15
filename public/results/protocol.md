@@ -1,8 +1,8 @@
 # Grokagora robotics benchmark · protocol 1
 
-Which method places the cube cleanly most often? When methods tie, which takes the shorter route? The leaderboard answers these questions for three recorded MuJoCo suites. Methods within a suite face identical placements.
+The leaderboard ranks robot motion strategies by the number of clean placements, then by average gripper travel on successful, contact-free trials. We report three sets of recorded MuJoCo experiments separately. Within each set, every strategy faces the same placements.
 
-## Verify the release offline
+## Verify the results offline
 
 Save [verify.py.txt](https://grokagora.com/results/verify.py.txt), [leaderboard.json](https://grokagora.com/results/leaderboard.json), [holdout.csv](https://grokagora.com/results/holdout.csv), [stress.csv](https://grokagora.com/results/stress.csv) and [bypass_trials.csv](https://grokagora.com/results/bypass_trials.csv) in one directory. Keep the filenames. Read the script before running it. It uses Python 3.9 or later and the standard library.
 
@@ -11,7 +11,7 @@ python3 -I verify.py.txt
 python3 -I verify.py.txt --json > recomputed.json
 ```
 
-The first command checks the three CSV files and the verifier against the SHA-256 digests in the published JSON. It recomputes every table, interval and test and exits with an error on disagreement. The second command produces the results directly from the CSVs. Hashes detect changes relative to the downloaded manifest. For authenticity, compare with a trusted copy of the website release. Keep the original line endings.
+The first command checks the three CSV files and the verifier against the SHA-256 digests in the published JSON. It recalculates each table, interval and statistical test and reports an error if any result differs. The second command produces the results directly from the CSVs. Hashes detect changes relative to the downloaded manifest. For authenticity, compare with a trusted copy of the website release. Keep the original line endings.
 
 This checks the analysis of archived trials. To run new physics trials for the separate seed 107 demonstration, use the [simulation replay instructions](https://grokagora.com/results/replicate/README.md).
 
@@ -23,7 +23,7 @@ This checks the analysis of archived trials. To run new physics trials for the s
 | Stress | 4 | 96 | 96 | 384 |
 | Detours | 5 | 48 | 8 | 240 |
 
-Lifts pair on seed, divider height and layout. Holdout covers four heights and stress covers twelve. Each has straight and diagonal layouts. Detours pair on seed, height, width and signed offset. The same eight seeds recur across six geometries. Split labels give height × width and then offset in centimeters. Each split has its own ranks. Compare ranks only within the same suite and split.
+For lift trials, we match the seed, divider height and layout across strategies. The holdout suite covers four heights and the stress suite covers twelve. Both include straight and diagonal layouts. For detours, we match the seed, height, width and signed offset, using the same eight seeds for six divider geometries. Each subgroup label gives height × width followed by offset, all in centimeters. Rankings apply only within the same suite and subgroup.
 
 - **Placed** means the final cube center was less than 5 cm from the target in 3D. The simulator evaluates this threshold before rounding the exported error. The verifier uses the recorded success flag at exactly 5.000 cm.
 - **Clean** requires placement and no sampled divider contact. A miss and a contact can occur on the same trial. Failures count their union once. Brief contacts can escape sampling.

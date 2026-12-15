@@ -64,9 +64,9 @@ def holdout(suite):
     return card(
         'holdout',
         'Lift transfer',
-        'The learned lift made twice as many clean placements as replay.',
-        f'In simulation, direct replay placed the cube cleanly {replay} times in {n} attempts. '
-        f'The learned lift did it all {n} times. Two fixed rules matched that result '
+        'The learned lift doubled the number of clean placements.',
+        f'In simulation, replaying the original lift placed the cube cleanly {replay} times in {n} attempts. '
+        f'The learned lift succeeded in all {n}. Two fixed rules matched that result '
         'but took longer paths on average.',
         '“When replay falls short.” A marble figure with mechanical joints lifts a gold cube over a target ring on a harbor wall.',
     )
@@ -86,9 +86,9 @@ def stress(suite):
     return card(
         'stress',
         'New heights',
-        'The gripper traveled less with a fitted clearance rule.',
-        f'We tested four ways to lift a cube over a divider in simulation. All four cleared {n} of {n} '
-        f'placements. A fitted {margin} margin saved {delta:.2f} cm of gripper travel per placement '
+        'A fitted clearance margin shortened the gripper’s path.',
+        f'All four lift methods completed {n} of {n} placements cleanly in simulation. '
+        f'A fitted {margin} margin saved {delta:.2f} cm of gripper travel per placement '
         'on average compared with the learned lift.',
         '“Can a simple rule beat a model?” A marble figure pulls a rope through a mooring ring '
         'as a sailboat passes in the distance.',
@@ -104,10 +104,10 @@ def bypass(suite):
     return card(
         'bypass',
         'Detours',
-        'Does searching for a detour shorten the route?',
-        f'In simulation, both route search and a simple rule placed the cube cleanly on all {n} '
-        f'attempts. The gripper traveled {edge["avg_clean_path_cm"]:.2f} cm on average going around '
-        f'the nearest edge and {search["avg_clean_path_cm"]:.2f} cm with search.',
+        'Taking the nearest edge matched the success rate of route search.',
+        f'In simulation, both methods placed the cube cleanly in all {n} '
+        f'trials. The gripper traveled an average of {edge["avg_clean_path_cm"]:.2f} cm around '
+        f'the nearest edge and {search["avg_clean_path_cm"]:.2f} cm when the agent searched for a route.',
         '“The shorter way around.” A marble figure with mechanical joints reaches around a barrier for a gold cube '
         'beside a lily pond.',
     )
@@ -134,8 +134,8 @@ def replay(record):
     return draft(
         'Rehearsal',
         f'The original lift hit a {height:g} cm divider in simulation. After {len(result["trials"])} '
-        f'practice trials, the robot lifted the cube {lift:g} cm higher.\n\nOn one new placement, '
-        f'the final distance from the target fell {errors}.\n\nWatch both runs and rerun the test.',
+        f'practice trials, the robot lifted the cube {lift:g} cm higher.\n\nFrom a new starting position, '
+        f'placement error fell {errors}.\n\nCompare the two lifts and repeat the experiment.',
         f'Grokagora. “What does {lift:g} cm change?” Side-by-side animation of recorded MuJoCo '
         f'positions for seed {seed}. On the left, the original lift hits the divider. On the right, the '
         f'higher lift clears it and places the gold cube on the target. Final distance drops {errors}.',

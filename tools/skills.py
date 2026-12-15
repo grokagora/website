@@ -34,13 +34,13 @@ def registry():
             'scene': {'robot': 'Fetch', 'layout': 'diagonal' if scene['diagonal'] else 'straight',
                       'divider_cm': scene['wallMm'] / 10, 'object': 'cube'},
             'steps': ['grasp', 'lift', 'cross', 'place'], 'carry_cm': run['carry_cm'],
-            'selection': 'Replay the demonstrated peak.' if method == 'baseline' else
-                         'Choose the shortest mean path among lifts that cleared both practice starts.',
+            'selection': 'Use the maximum lift height from the original demonstration.' if method == 'baseline' else
+                         'Choose the lift with the shortest average path among those that cleared the divider from both starting positions.',
             'evaluation': {'seed': run['seed'], 'error_cm': run['final_error_cm'], 'travel_cm': run['path_cm'],
                            'placed': bool(run['success']), 'contact': bool(run['contact_sample'])},
             'limits': ['The original lift struck the raised divider.' if method == 'baseline' else
-                       'Only one evaluation seed at this divider height. Transfer to other scenes is untested.',
-                       'Scripted grasp in simulation. No hardware validation.'],
+                       'We tested one starting position at this divider height. Performance in other scenes remains unknown.',
+                       'The simulation uses a scripted grasp. We have not tested it on a physical robot.'],
             'evidence': {'file': 'rehearsal.json', 'sha256': sha256(raw).hexdigest(),
                          'pointer': '/result/' + method},
             'reuse': 'For reproduction and comparison in the Fetch simulation. No transfer or commercial license is specified.',

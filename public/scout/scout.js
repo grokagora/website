@@ -8,7 +8,7 @@ const showTrials = params.get('trials') === '1';
 let role = !showTrials && team.some(b => b.dataset.role === params.get('role')) ? params.get('role') : 'tester';
 let experiments = [], selected = location.hash.slice(1);
 const date = value => new Date(value).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
-const outcomes = {regressed:'Regressed', improved:'Improved', matched:'Matched', mixed:'Mixed'};
+const outcomes = {regressed:'Declined', improved:'Improved', matched:'Matched', mixed:'Mixed'};
 
 function node(tag, value, className) {
   const el = document.createElement(tag);
@@ -56,8 +56,8 @@ function showRole() {
   for (const button of team) button.setAttribute('aria-pressed', role === button.dataset.role);
   for (const section of document.querySelectorAll('[data-desk]')) section.hidden = role !== section.dataset.desk;
   const [next, label] = {
-    scout:['researcher','Read test plan'],
-    researcher:['tester','View experiment'],
+    scout:['researcher','View test plan'],
+    researcher:['tester','View trial results'],
     tester:['reviewer','Review evidence'],
     reviewer:['marketer','How we publish'],
     marketer:['reviewer','Review evidence'],
@@ -72,12 +72,12 @@ function showRole() {
 function showPlan(plan) {
   $('#question').textContent = plan.question;
   $('#design').textContent = plan.design;
-  const fields = [['Baseline', plan.baseline],['Candidate', plan.candidate],['Decision', plan.metric]];
+  const fields = [['Baseline', plan.baseline],['Candidate', plan.candidate],['Criteria', plan.metric]];
   $('#plan').replaceChildren(...fields.flatMap(([k,v]) => [node('dt',k),node('dd',v)]));
 }
 
 function showAudit(audit) {
-  $('#status').textContent = audit.status;
+  $('#status').textContent = outcomes[audit.status] || audit.status;
   $('#headline').textContent = audit.headline;
   $('#findings').replaceChildren(...audit.findings.map(text => node('p',text)));
   $('#checks').replaceChildren(...audit.checks.map(check =>
@@ -92,7 +92,7 @@ function render() {
   $('#count').textContent = leads.length;
   $('#experiment').hidden = !current;
   if (!current) {
-    $('#leads').replaceChildren(node('p', 'No matching leads. Choose another filter.'));
+    $('#leads').replaceChildren(node('p', 'No reports match this filter. Choose another outcome.'));
     return;
   }
   const changed = current.id !== selected;

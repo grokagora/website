@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rerun the lift · Grokagora</title>
-  <meta name="description" content="Run a Fetch robot in MuJoCo, verify ten recorded trials, test different divider heights and try a correction of your own.">
+  <title>Replicate the robot lift experiment · Grokagora</title>
+  <meta name="description" content="Reproduce ten simulated trials with a Fetch robot in MuJoCo. Test six divider heights, verify the published results and compare your own lift strategy.">
   <link rel="canonical" href="https://grokagora.com/results/replicate/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="How high should a robot lift? · Grokagora">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/results/results.css">
   <link rel="stylesheet" href="/results/replicate/replicate.css">
-  <script type="module" src="/results/replicate/replicate.js"></script>
+  <script type="module" src="/results/replicate/replicate.js?v=2b8feb3d"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to experiment</a>
@@ -26,36 +26,36 @@
   <section class="wrap feature">
     <div>
       <p class="label">Replication kit <span>·</span> Fetch in MuJoCo</p>
-      <h1>Rerun <em>the lift.</em></h1>
-      <p class="lede">Can you place the cube with less travel and still clear the divider? Reproduce our ten measured trials, then change the lift or the scene.</p>
+      <h1>Reproduce <em>the lift.</em></h1>
+      <p class="lede">Run the ten recorded trials on your computer. Then vary the lift height and measure how far the gripper travels to clear the divider and place the cube.</p>
       <div class="actions">
         <a class="cta" href="/results/replicate/grokagora-kit.zip" download><i data-icon="download"></i>Download kit</a>
         <a href="/results/">Watch the replay <i data-icon="arrow-right"></i></a>
       </div>
     </div>
     <div class="setup">
-      <p class="label">Start here <span>·</span> Python 3.12</p>
-      <p>Unzip the kit, review the scripts and open a terminal in that folder. After installation, the simulator runs offline on your CPU.</p>
+      <p class="label">Local setup <span>·</span> Python 3.12</p>
+      <p>Unzip the kit, review the scripts and run these commands from the kit folder. Once installed, the simulator runs offline on your CPU.</p>
       <pre id="commands">python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python replay.py --output my-check.json</pre>
       <div class="actions">
         <button data-copy="commands"><i data-icon="copy"></i>Copy commands</button>
-        <a href="/results/replicate/README.md">Windows &amp; setup <i data-icon="arrow-up-right"></i></a>
+        <a href="/results/replicate/README.md">Windows and setup guide <i data-icon="arrow-up-right"></i></a>
       </div>
-      <p class="hint">A match covers the eight practice trials and both runs on seed 107. A mismatch stops the check and names the differing fields.</p>
+      <p class="hint">The script checks eight practice trials and both lifts on seed 107 against the published results. If a measurement differs, the script stops and identifies the affected fields.</p>
     </div>
   </section>
   <section class="band" id="heights">
     <div class="wrap section">
       <div class="section-head">
         <div>
-          <p class="label">Height challenge <span>·</span> 216 new trials</p>
-          <h2>One more <em>centimeter.</em></h2>
+          <p class="label">Height challenge <span>·</span> 216 trials</p>
+          <h2>Divider height <em>and contact</em></h2>
         </div>
         <div>
-          <p>On a 19.5 cm divider, a 22.75 cm lift matched the rehearsed lift on eight extra starts and saved 2.45 cm of travel on average.</p>
-          <p>We tried six heights on 12 new starts. At 20.5 cm the same fixed lift reached the target every time. It also hit the divider every time.</p>
+          <p>With a 19.5 cm divider, both the fixed 22.75 cm lift and the rehearsed lift made eight clean placements in eight trials. The fixed lift reduced average gripper travel by 2.45 cm.</p>
+          <p>We then tested six divider heights using the same 12 new starting positions at each height. At 20.5 cm, the fixed lift reached the target in all 12 trials but struck the divider every time.</p>
         </div>
       </div>
       <div class="experiment">
@@ -119,7 +119,7 @@
                 </g>
               </svg>
             </div>
-            <figcaption class="hint">Commanded lift heights in cm · Side view</figcaption>
+            <figcaption class="hint">Side view of the programmed lift heights in centimeters</figcaption>
           </figure>
           <div class="height-picker">
             <label for="height">Divider height</label>
@@ -134,13 +134,13 @@
           <p id="outcome" aria-live="polite"></p>
         </div>
       </div>
-      <p class="hint">Each mark represents one placement. A check means clean, an exclamation mark means contact and a cross means a miss. A miss can also involve contact. We sample contacts at 25 Hz, so brief collisions may go undetected.</p>
-      <p class="summary">The fixed 22.75 cm lift cleared 36 of 72 cases. Adding 3.25 cm to the known height and always lifting to 27 cm both cleared all 72. Adjusting for height cut average travel from 126.03 to 118.87 cm. The same 12 starts repeat across heights.</p>
+      <p class="hint">Each mark represents one trial. A check indicates a clean placement, an exclamation mark indicates contact and a cross indicates a miss. A miss can also involve contact. The simulator checks for contact 25 times per second (25 Hz), so brief collisions may go undetected.</p>
+      <p class="summary">The fixed 22.75 cm lift made 36 clean placements in 72 trials. Both the fixed 27 cm lift and the adjusted lift made all 72 placements cleanly. Setting the lift 3.25 cm above the known divider height reduced average gripper travel from 126.03 cm to 118.87 cm compared with the 27 cm lift.</p>
       <div class="actions">
         <button data-copy="challenge"><i data-icon="copy"></i>Copy challenge command</button>
         <a href="/results/replicate/challenge.json" download>216 trials <i data-icon="download"></i></a>
-        <a href="/results/replicate/report.json" download>Eight extra starts <i data-icon="download"></i></a>
-        <a href="/results/replicate/challenge.md">Read the design <i data-icon="arrow-up-right"></i></a>
+        <a href="/results/replicate/report.json" download>Eight-trial comparison <i data-icon="download"></i></a>
+        <a href="/results/replicate/challenge.md">Experimental design <i data-icon="arrow-up-right"></i></a>
       </div>
       <pre id="challenge" hidden>.venv/bin/python challenge.py --output my-challenge.json</pre>
     </div>
@@ -148,37 +148,37 @@
   <section id="skills" class="wrap section">
     <div class="section-head">
       <div>
-        <p class="label">Skill library <span>·</span> fetch-lift</p>
-        <h2>Two versions <br><em>of one motion.</em></h2>
+        <p class="label">Skill library <span>·</span> Fetch robot</p>
+        <h2>Two versions <br><em>of one lift.</em></h2>
       </div>
       <div>
-        <p>Grasp, lift, cross, place. Only the lift command changed. Both versions use a scripted gripper and the same 19.5 cm divider on seed 107.</p>
-        <p>Each descriptor links to the original measurements by SHA-256. These examples apply to simulation only. They grant no commercial license.</p>
+        <p>Both versions use the same scripted grasp and placement commands on seed 107 with a 19.5 cm divider. Only the programmed lift height changes.</p>
+        <p>Each skill record includes a SHA-256 hash of the original measurements. These examples cover simulation only and grant no commercial license.</p>
       </div>
     </div>
     <div id="registry" class="analysis"></div>
     <div class="actions links">
-      <a href="/results/skills.json" download><i data-icon="download"></i>Both descriptors</a>
+      <a href="/results/skills.json" download><i data-icon="download"></i>Skill records (JSON)</a>
       <a href="/results/skill.schema.json" download><i data-icon="download"></i>JSON Schema</a>
       <a href="/results/rehearsal.json" download>Original record <i data-icon="download"></i></a>
-      <a href="/docs/#portable-skills">Reuse proposal <i data-icon="arrow-up-right"></i></a>
+      <a href="/docs/#portable-skills">Skill reuse proposal <i data-icon="arrow-up-right"></i></a>
     </div>
   </section>
   <section class="band" id="check">
     <div class="wrap section">
       <div class="section-head">
         <div>
-          <p class="label">Contributor preview</p>
-          <h2>Check <em>your run.</em></h2>
+          <p class="label">Local verification</p>
+          <h2>Verify <em>your results.</em></h2>
         </div>
-        <p>Choose the CSV files from the kit, a replay report or the height challenge output. Your browser checks the files locally. It cannot certify who ran the simulation.</p>
+        <p>Select the CSV files from the kit, a replay report or a height challenge report. Your browser checks the files locally without uploading them. The check cannot establish who ran the simulation.</p>
       </div>
       <div class="analysis checker">
         <div>
           <label for="files" class="label">CSV or JSON · Up to 2 MB per file</label>
           <input id="files" type="file" accept=".csv,.json" multiple disabled>
           <div id="status" role="status"></div>
-          <p id="storage" class="hint">Only completed checks are saved in this browser. You can earn each once. Points have no monetary value or token eligibility.</p>
+          <p id="storage" class="hint">Your browser saves only completed checks. Each check counts once. Points have no monetary value and do not qualify you for tokens.</p>
           <div class="actions">
             <button id="reset">Reset progress</button>
             <button id="export" hidden><i data-icon="download"></i>Save skill draft</button>
@@ -186,36 +186,36 @@
           </div>
         </div>
         <div>
-          <p class="label">Local progress</p>
+          <p class="label">Verification progress</p>
           <h3 id="score" aria-live="polite">0 of 8 points</h3>
           <ul id="tasks">
             <li data-task="holdout">Lift transfer CSV <span>+1</span></li>
             <li data-task="stress">New heights CSV <span>+1</span></li>
             <li data-task="bypass">Detours CSV <span>+1</span></li>
-            <li data-task="reference">Match the ten replay measurements <span>+2</span></li>
-            <li data-task="heights">Match the full height challenge <span>+1</span></li>
-            <li data-task="candidate">Try a lift on eight new starts <span>+2</span></li>
+            <li data-task="reference">Match all ten replay measurements <span>+2</span></li>
+            <li data-task="heights">Match all 216 height trials <span>+1</span></li>
+            <li data-task="candidate">Test a different lift on eight new placements <span>+2</span></li>
           </ul>
         </div>
       </div>
       <details>
         <summary>How do the checks work?</summary>
-        <p>The three CSVs must match the published SHA-256 digests byte for byte. To recalculate all rankings, confidence intervals and paired tests from the CSVs, run <code>python3.12 -I verify.py.txt</code> in the kit.</p>
-        <p>The replay check compares the original record’s hash, the selected option and all ten measurements. The height check compares all 216 outcomes and summaries. A supplied example can match the reference data. Comparisons with new seeds get a format and consistency check only.</p>
+        <p>The browser compares each CSV’s SHA-256 hash with the published hash. To recalculate the rankings, confidence intervals and paired tests from the CSVs, run <code>python3.12 -I verify.py.txt</code> in the kit.</p>
+        <p>The replay check compares the input file’s hash, the selected lift and all ten measurements. The height check compares all 216 outcomes and their summaries. The example files can pass these checks without a new simulation. For additional seeds, the browser checks only the format and internal consistency of the results.</p>
         <a href="/results/protocol.md" class="arrow">Review the statistical protocol <i data-icon="arrow-up-right"></i></a>
       </details>
     </div>
   </section>
   <section class="wrap section invitation" id="challenge-us">
     <div>
-      <p class="label">Propose a correction</p>
-      <h2>Can you <em>beat it?</em></h2>
-      <p>Choose your lift before looking at the new starts. Choose at least eight different seeds from 100 to 9999, excluding 107–115 and 8601–8612. Count misses and contacts first, then compare travel on placements both methods cleared.</p>
+      <p class="label">Independent comparison</p>
+      <h2>Test a different <em>lift height.</em></h2>
+      <p>Choose a different lift height between 8 and 34 cm before inspecting the starting positions. Select at least eight distinct seeds from 100 to 9999, excluding 107–115 and 8601–8612. Count misses and contacts first. Compare gripper travel only on placements where both lifts succeeded without detected contact.</p>
     </div>
     <div>
       <pre id="candidate">.venv/bin/python replay.py --seeds 201 202 203 204 205 206 207 208 --carry-cm 23 --output my-comparison.json</pre>
-      <div class="actions"><button data-copy="candidate"><i data-icon="copy"></i>Copy example</button></div>
-      <p class="hint">Check your output above to export a local skill draft. Keep a copy of the exact report beside it as <code>comparison.json</code>. Include the command, versions, seeds and all outcomes with any challenge.</p>
+      <div class="actions"><button data-copy="candidate"><i data-icon="copy"></i>Copy command</button></div>
+      <p class="hint">Verify your report above to export a draft skill. Save the original report as <code>comparison.json</code> in the same folder. If you submit a comparison, include the command, software versions, seeds and every outcome.</p>
       <div class="actions">
         <a class="cta" href="https://github.com/grokagora/.github/issues/new?template=research.yml">Propose a test <i data-icon="arrow-up-right"></i></a>
         <a href="https://github.com/grokagora/.github/issues/new?template=bug.yml">Report a mismatch <i data-icon="arrow-up-right"></i></a>

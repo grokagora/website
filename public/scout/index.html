@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Lab · Grokagora</title>
-  <meta name="description" content="Explore four robotics experiments from Grokagora’s automated lab. Compare each proposed method with its baseline across 32 recorded trials.">
+  <meta name="description" content="Explore four robotics experiments and compare each method with its baseline across 32 simulated trials. Review the sources, methods and results.">
   <link rel="canonical" href="https://grokagora.com/scout/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Research Lab · Grokagora">
-  <meta property="og:description" content="Explore four robotics experiments from Grokagora’s automated lab. Compare each proposed method with its baseline across 32 recorded trials.">
+  <meta property="og:description" content="Explore four robotics experiments and compare each method with its baseline across 32 simulated trials. Review the sources, methods and results.">
   <meta property="og:url" content="https://grokagora.com/scout/">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png?v=2d2b1b77">
   <meta property="og:image:alt" content="The angled teal coin and Grokagora wordmark above a valley framed by marble figures.">
@@ -26,54 +26,54 @@
 <main>
   <section class="banner">
     <div class="wrap">
-      <small>Grokagora · Field 01 · Robotics</small>
+      <small>Physical AI · Robotics</small>
       <h1>Research <em>Lab</em></h1>
-      <p>Compare four robotics experiments across 32 recorded trials. The <a href="/docs/#grok">field guide</a> explains how Grokbot searches for research, runs simulations and checks results.</p>
+      <p>How reliably can a robot clear a divider and place a cube on target? Compare 32 simulated trials and explore <a href="/docs/#grok">our research methods</a>.</p>
     </div>
   </section>
   <div class="wrap">
-    <section class="reports" aria-label="Recorded comparisons">
+    <section class="reports" aria-label="Experimental design">
       <div>
-        <b>Recorded comparisons</b>
-        <p>Each experiment compares a baseline and a candidate method on the same four simulated placements.</p>
+        <b>Experimental design</b>
+        <p>Each of the four experiments compares a proposed method with a baseline on the same four cube placements.</p>
       </div>
-      <a class="button" id="download" href="/scout/briefs.json" download>Download four reports ↓</a>
+      <a class="button" id="download" href="/scout/briefs.json" download>Download all reports (JSON) ↓</a>
     </section>
     <div class="grid" id="workspace">
-      <section class="queue" aria-label="Research leads">
-        <div class="row"><h2>Leads <span id="count"></span></h2>
-          <select aria-label="Filter leads" id="filter" disabled>
-            <option value="all">All leads</option>
+      <section class="queue" aria-label="Experiment reports">
+        <div class="row"><h2>Reports <span id="count"></span></h2>
+          <select aria-label="Filter reports by outcome" id="filter" disabled>
+            <option value="all">All outcomes</option>
             <option value="improved">Improved</option>
-            <option value="regressed">Regressed</option>
+            <option value="regressed">Declined</option>
           </select>
         </div>
         <div id="leads"><p role="status">Loading experiment reports…</p></div>
-        <p id="context">Our team selected these four sources by hand. The results come from our own simulations of related ideas.</p>
+        <p id="context">Our team selected the sources for these four experiments. All results come from our own simulations.</p>
       </section>
       <article id="experiment" hidden>
-        <button id="back" type="button">↑ Back to leads</button>
+        <button id="back" type="button">↑ Back to reports</button>
         <div class="row meta">
-          <small>Hand-picked source · <time id="origin"></time></small>
-          <a id="source" rel="noopener noreferrer" target="_blank">Source ↗</a>
+          <small>Source date · <time id="origin"></time></small>
+          <a id="source" rel="noopener noreferrer" target="_blank">View source ↗</a>
         </div>
         <h2 id="title" tabindex="-1"></h2>
         <p id="summary"></p>
-        <div id="team" role="group" aria-label="View a team member’s work">
-          <button data-role="scout" data-icon="search">Scout<span>Curated</span></button>
+        <div id="team" role="group" aria-label="Explore the five research roles">
+          <button data-role="scout" data-icon="search">Scout<span>Source</span></button>
           <button data-role="researcher" data-icon="lightbulb">Researcher<span>Test plan</span></button>
           <button data-role="tester" data-icon="flask-conical">Tester<span id="trials"></span></button>
           <button data-role="reviewer" data-icon="circle-check">Reviewer<span id="status"></span></button>
-          <button data-role="marketer" data-icon="send">Marketer<span>Draft review</span></button>
+          <button data-role="marketer" data-icon="send">Writer<span>Publication</span></button>
         </div>
         <section class="desk" data-desk="scout" hidden>
-          <small>Scout · Discovery</small>
-          <h3>Selected by the lab team</h3>
-          <p>We used this source to define a narrower question we could test in simulation.</p>
+          <small>Scout · Source selection</small>
+          <h3>From source to experiment</h3>
+          <p>We drew one testable question from this work. Select Researcher to see the question, the methods we compared and how we measured success.</p>
           <a id="origin-link" rel="noopener noreferrer" target="_blank">Read the original work ↗</a>
           <div class="note">
-            <b>How we discover new research</b>
-            <p>Our lab uses Grokbot to find research on X. When a lead fits an existing experiment, Grokbot tests it automatically. Our team reviews leads that need a new test.</p>
+            <b>How we identify new studies</b>
+            <p>Our research team uses xAI’s Grokbot to find studies on X. Grokbot can test an idea automatically when an existing experiment fits the question. Our team reviews ideas that require a new experiment.</p>
           </div>
         </section>
         <section class="desk" data-desk="researcher" hidden>
@@ -89,32 +89,32 @@
           <div class="row result"><b id="verdict"></b><span>Clean placements</span></div>
           <div id="chart"></div>
           <details id="details">
-            <summary>Inspect all eight trials</summary>
-            <table><thead><tr><th>Seed</th><th>Wall</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody></tbody></table>
-            <p>Each pair uses the same scene. Values show final placement error in cm. A cross marks a failed placement or divider contact.</p>
+            <summary>View all eight trials</summary>
+            <table><thead><tr><th>Seed</th><th>Divider</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody></tbody></table>
+            <p>Each row compares both methods on one placement. Values show the cube’s final distance from the target in centimeters. A cross (×) marks a missed target or recorded contact with the divider.</p>
           </details>
           <p id="limit"></p>
         </section>
         <section class="desk" data-desk="reviewer" hidden>
-          <small>Reviewer · Evidence checks</small>
+          <small>Reviewer · Results</small>
           <h3 id="headline"></h3>
           <div id="findings"></div>
           <ul id="checks"></ul>
           <p id="limits"></p>
         </section>
         <section class="desk" data-desk="marketer" hidden>
-          <small>Marketer · Publication</small>
-          <h3>Our team reviews every draft</h3>
-          <p>Grokbot prepares an X post and a research brief from the checked results. Drafts stay private until the lab team decides what to publish.</p>
+          <small>Writer · Publication</small>
+          <h3>Publication review</h3>
+          <p>After the reviewer checks the trial results, Grokbot drafts a research brief and a post for X. Both remain private until our team decides what to publish.</p>
         </section>
         <div class="tail">
           <button id="next"></button>
-          <a href="/docs/#grok">How it works ↗</a>
+          <a href="/docs/#grok">Research methods ↗</a>
         </div>
       </article>
     </div>
   </div>
 </main>
-<script type="module" src="/scout/scout.js"></script>
+<script type="module" src="/scout/scout.js?v=68b2fd3d"></script>
 </body>
 </html>
