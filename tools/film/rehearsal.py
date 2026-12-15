@@ -6,7 +6,6 @@
 
 import json
 import math
-import random
 import subprocess
 from bisect import bisect_right
 from functools import cache
@@ -26,7 +25,7 @@ TEAL = "#3f685e"
 PAPER = "#fff8eb"
 BRASS = "#895429"
 SIDES = ("baseline", "adapted")
-CENTERS = (505, 1415)
+CENTERS = (475, 1445)
 
 
 def load_run():
@@ -41,13 +40,14 @@ def load_run():
             raise ValueError(f"Incomplete {side} track")
         last = samples[-1]
         error = round(math.dist(last["block"], last["target"]) * 100, 3)
-        if error != trace["final_error_cm"] or any(trace[k] != v for k, v in result[side].items()):
+        if error != trace["final_error_cm"] or any(
+            trace[k] != v for k, v in result[side].items()
+        ):
             raise ValueError(f"The {side} track disagrees with rehearsal.json")
     return run
 
 
 REHEARSAL = load_run()
-COIN = (PUBLIC / "mark.svg").read_text().partition(">")[2].rpartition("</svg>")[0]
 
 
 @cache
@@ -60,7 +60,7 @@ def font_data(name):
 
 
 @cache
-def font(name, size, weight=450):
+def font(name, size, weight=400):
     face = ImageFont.truetype(BytesIO(font_data(name)), size)
     if name.startswith("newsreader"):
         face.set_variation_by_axes([weight, 56])
@@ -75,7 +75,9 @@ def label(draw, x, y, words, face, color=INK, anchor="mm"):
 
 def raster(body, w=900, h=564):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}">{body}</svg>'
-    return Image.open(BytesIO(svg_to_bytes(svg_string=svg, skip_system_fonts=True))).convert("RGBA")
+    return Image.open(
+        BytesIO(svg_to_bytes(svg_string=svg, skip_system_fonts=True))
+    ).convert("RGBA")
 
 
 def gradient(name, colors, direction='x2="0" y2="1"'):
@@ -84,159 +86,6 @@ def gradient(name, colors, direction='x2="0" y2="1"'):
         for i, c in enumerate(colors)
     )
     return f'<linearGradient id="{name}" {direction}>{stops}</linearGradient>'
-
-
-DEFS = (
-    "<defs>"
-    + "".join(
-        [
-            gradient("brass", ["fff1a7", "f8c575", "d6872f", "b96325"]),
-            gradient("rim", ["ac722f", "ffdc93", "f9ebb9", "e5b668", "98602b"], 'x2="1" y2="0"'),
-            gradient("stone", ["fff8e4", "e7d5b9", "d5b58c", "f2dbb8"]),
-            gradient("claw", ["fff9ee", "f7ebd8", "baa27e"]),
-            gradient("body", ["84ac97", "3e7167", "174741"]),
-            gradient("rod", ["a28763", "fff0cf", "fffcf2", "e7cfaf", "b3905d"], 'x2="1" y2="0"'),
-            gradient("wall", ["d6e0bf", "b0c7af", "739c8b"]),
-            '<radialGradient id="shadow"><stop stop-color="#34514c" stop-opacity=".4"/><stop offset="1" stop-color="#34514c" stop-opacity="0"/></radialGradient>',
-            (
-                '<pattern id="key" width="38" height="22" patternUnits="userSpaceOnUse">'
-                '<path d="M0 4H26V14H16V10H20M0 18H33V4H38" stroke="#926b3c" stroke-width="2" fill="none"/></pattern>'
-            ),
-        ]
-    )
-    + "</defs>"
-)
-
-
-def project(point):
-    """Side view of the Fetch table, with a shallow depth offset along world X."""
-    x, y, z = point
-    return 450 + 1490 * (y - 0.806) + 225 * (x - 1.3), 492 - 1420 * (z - 0.4) + 290 * (x - 1.3)
-
-
-def scene():
-    wall_x, wall_y = project((1.3, 0.856, 0.4 + REHEARSAL["wall_cm"] / 100))
-    gx, _ = project(REHEARSAL["baseline"]["frames"][0]["target"])
-    ticks = "".join(f'<path d="M0 {i * 14.2} h{14 if i % 5 == 0 else 6}"/>' for i in range(1, 20))
-    seams = "".join(f'<path d="M{x} 463l50 59"/>' for x in range(70, 820, 145))
-    return raster(
-        DEFS
-        + f"""
-        <g stroke="#987746" stroke-width="1.7" stroke-linejoin="round">
-            <path d="M8 463H836L889 522H61Z" fill="url(#stone)"/>
-            <g opacity=".37">{seams}<path d="M32 492H862"/></g>
-            <path d="M8 463L61 522V557L8 498Z" fill="#b99569"/>
-            <path d="M61 522H889V557H61Z" fill="url(#stone)"/>
-            <rect x="61" y="529" width="828" height="22" stroke="none" fill="url(#key)" opacity=".8"/>
-            <path d="M8 463L61 522H889V528H61L8 469Z" fill="#fff3d4"/>
-            <path d="M9 492L61 551H889V557H61L9 498Z" fill="#ccab7b"/>
-        </g>
-        <ellipse cx="{gx}" cy="492" rx="76" ry="17" fill="#267260" stroke="#fef8d5" stroke-width="3"/>
-        <ellipse cx="{gx}" cy="492" rx="62" ry="11" stroke="#e1edd1" stroke-width="4" fill="none"/>
-        <ellipse cx="{gx}" cy="492" rx="20" ry="5" fill="#fff5c9"/>
-        <g transform="translate({wall_x:.2f} {wall_y:.2f})">
-            <ellipse cx="9" cy="282" rx="85" ry="26" fill="url(#shadow)"/>
-            <g stroke="#46685b" stroke-width="2" stroke-linejoin="round">
-                <path d="M-28 -18L0 18V295L-28 259Z" fill="url(#body)"/>
-                <rect x="0" y="18" width="27" height="277" fill="url(#wall)"/>
-                <path d="M-28 -18H-1L27 18H0Z" fill="#fff7d9"/>
-                <path d="M-28 -18L0 18H27V26H0L-28 -10Z" fill="url(#rim)"/>
-                <path d="M-28 251L0 287H27V295H0L-28 259Z" fill="url(#rim)"/>
-                <path d="M-20 8V249L-8 264V23Z" fill="none" stroke="#a9bf99" opacity=".8"/>
-                <g transform="translate(2 18)">{ticks}</g>
-            </g>
-        </g>"""
-    )
-
-
-def engraving():
-    paper = Image.new("RGB", (1920, 1080), PAPER)
-    tile = Image.open(PUBLIC / "assets/paper.webp")
-    for x in range(0, paper.width, tile.width):
-        for y in range(0, paper.height, tile.height):
-            paper.paste(tile, (x, y))
-    paper = Image.blend(paper, Image.new("RGB", paper.size, PAPER), 0.54)
-    grove = ImageOps.fit(Image.open(PUBLIC / "assets/grove.webp").convert("RGB"), (1920, 888))
-    # Keep the tree and marble figure visible around the heading and measured paths.
-    wash = Image.new("L", (192, 89))
-    wash.putdata(
-        [
-            round(
-                255
-                * (
-                    0.23
-                    + 0.54 * math.exp(-(((y - 61) / 20) ** 2))
-                    + 0.35 * math.exp(-(((y - 16) / 7) ** 2))
-                )
-                * (0.49 + 0.51 * (abs(x - 96) / 96) ** 3)
-                * min(1, (88 - y) / 9)
-            )
-            for y in range(89)
-            for x in range(192)
-        ]
-    )
-    paper.paste(grove, (0, 0), wash.resize(grove.size, Image.Resampling.BICUBIC))
-    return paper
-
-
-def cipher(image, x, y, seed):
-    rng = random.Random(seed)
-    draw = ImageDraw.Draw(image, "RGBA")
-    for row in range(6):
-        left = x + rng.randint(-24, 24)
-        w, h = rng.randint(55, 116), rng.randint(2, 6)
-        top = y + row * 5
-        fragment = image.crop((left - 22, top, left + w - 22, top + h))
-        image.paste(fragment, (left, top))
-        draw.rectangle((left, top, left + w, top + h), fill=(20, 72, 64, 56))
-        draw.rectangle((left + w, top, left + w + 12, top + h), fill=(189, 113, 48, 150))
-    for row in range(2):
-        text = "".join(rng.choices("0123456789ABCDEF/+=<>", k=7 - row))
-        left = x + 12 * row
-        top = y + 34 + row * 17
-        draw.rectangle(
-            (left - 4, top - 9, left + len(text) * 10 + 4, top + 8), fill=(18, 68, 61, 152)
-        )
-        label(draw, left, top, text, font("mono", 16), PAPER, "lm")
-
-
-def backdrop():
-    image = engraving()
-    for x, y, seed in [(68, 176, 18), (1239, 692, 29), (793, 596, 34)]:
-        cipher(image, x, y, seed)
-    draw = ImageDraw.Draw(image)
-    logo = Image.open(
-        BytesIO(svg_to_bytes(svg_path=str(PUBLIC / "logo.svg"), width=320, skip_system_fonts=True))
-    ).convert("RGBA")
-    image.paste(logo, (64, 31), logo)
-    label(draw, 1854, 63, "grokagora.com", font("dm-sans", 35, 560), anchor="rm")
-    label(
-        draw,
-        960,
-        64,
-        f"MUJOCO SIMULATION   /   SEED {REHEARSAL['seed']}",
-        font("mono", 26),
-        "#664722",
-    )
-    lhs, rhs = "What does ", "5 cm change?"
-    roman, italic = font("newsreader", 108, 410), font("newsreader-italic", 108, 410)
-    x = (1920 - roman.getlength(lhs) - italic.getlength(rhs)) / 2
-    label(draw, x, 203, lhs, roman, anchor="ls")
-    label(draw, x + roman.getlength(lhs), 203, rhs, italic, TEAL, anchor="ls")
-    draw.line((960, 266, 960, 1045), fill="#a2a889", width=2)
-    stage = scene()
-    for cx, side, title in zip(CENTERS, SIDES, ["Direct replay", "After rehearsal"]):
-        face = font("newsreader", 61, 490)
-        lift = f"{REHEARSAL[side]['carry_cm']:.0f} cm lift"
-        small = font("newsreader-italic", 53, 480)
-        w1, w2 = face.getlength(title), small.getlength(lift)
-        x = cx - (w1 + w2 + 64) / 2
-        label(draw, x, 306, title, face, anchor="ls")
-        mid = round(x + w1 + 32)
-        draw.polygon(((mid - 6, 289), (mid, 282), (mid + 6, 289), (mid, 296)), fill=BRASS)
-        label(draw, x + w1 + 64, 306, lift, small, TEAL, anchor="ls")
-        image.paste(stage, (cx - 450, 344), stage)
-    return image
 
 
 def sample(samples, tick):
@@ -256,71 +105,292 @@ def roll(q):
     return math.degrees(math.atan2(2 * (y * z + w * x), 1 - 2 * (x * x + z * z)))
 
 
-def claw(x, y, opening, angle):
-    fingers = ""
-    for sign in (-1, 1):
-        fingers += f"""<g transform="translate({opening * 745 * sign:.2f} 0) scale({sign} 1)">
-            <path d="M0 -72H26C26 -51 34 -49 25 -35S21 -7 20 17Q18 22 0 22Z" fill="url(#claw)"/>
-            <path d="M0 -17H7V21H0Z" fill="#25544d"/>
-            <path d="M15 -43C19 -30 11 -22 14 -9" fill="none" stroke="#99652f" stroke-width="2"/>
-            <circle cx="13" cy="-54" r="7" fill="url(#rim)"/>
-            <circle cx="13" cy="-54" r="2" fill="#6c532b" stroke="none"/>
-            <path d="M8 3H20V11H8Z" fill="url(#rim)" stroke="#936635" stroke-width="1"/>
-        </g>"""
-    return f"""
-    <g transform="translate({x:.2f} {y:.2f}) rotate({angle:.2f})" stroke="#37594f" stroke-width="2.1" stroke-linejoin="round">
-        <rect x="-20" y="-660" height="535" width="40" fill="url(#rod)"/>
-        <path d="M-12 -660V-133M-5 -660V-133M4 -660V-133M11 -660V-133" stroke="#a9814b" stroke-opacity=".6"/>
-        <path d="M-29 -148H29L38 -127L57 -113H-57L-38 -127Z" fill="url(#rod)"/>
-        <rect x="-29" y="-156" width="58" height="10" rx="4" fill="url(#rim)" stroke="#896537"/>
-        <rect x="-39" y="-137" width="78" height="9" rx="4" fill="url(#rim)" stroke="#896537"/>
-        {fingers}
-        <path d="M-104 -66V-93Q-105 -111 -88 -111Q-60 -110 -34 -124H34Q60 -110 88 -111Q105 -111 104 -93V-66L91 -60H-91Z" fill="url(#body)"/>
-        <path d="M-101 -70H101V-64H-101Z" fill="url(#rim)" stroke="#87552a" stroke-width="1.5"/>
-        <g fill="#e1c38a" stroke="#e1c38a" stroke-width="1.6">
-            <path fill="none" id="vine" d="M-92 -81Q-66 -104 -33 -91M-66 -93Q-68 -103 -83 -99Q-74 -89 -66 -93M-54 -93Q-49 -103 -38 -105Q-41 -96 -54 -93M-60 -93Q-46 -92 -42 -80Q-57 -82 -60 -93"/>
-            <use xlink:href="#vine" transform="scale(-1 1)"/>
+ASSETS = PUBLIC / "assets"
+PANEL = (950, 660)
+ATLAS = Image.open(ASSETS / "replay.webp").convert("RGBA")
+UPPER = ATLAS.crop((0, 1280, 156, 1450))
+FOREARM = ATLAS.crop((156, 1280, 312, 1510))
+HAND = ImageOps.mirror(ATLAS.crop((888, 1280, 1152, 1540)))
+THUMB = HAND.copy()
+ImageDraw.Draw(THUMB).polygon(
+    [(0, 0), (0, 173), (94, 173), (131, 215), (131, 260), (264, 260), (264, 0)], fill=0
+)
+ImageDraw.Draw(HAND).polygon(
+    [(0, 193), (101, 193), (130, 224), (130, 260), (0, 260)], fill=0
+)
+SLEEVE = ATLAS.crop((20, 430, 270, 688))
+
+
+def terrace():
+    # The same courtyard and articulated sculpture as the interactive replay.
+    garden = Image.open(ASSETS / "lift.webp").convert("RGB")
+    clean = ATLAS.crop((0, 0, 576, 240))
+    garden.paste(clean, (400, 390), clean)
+    shadow = raster(
+        '<path d="M2 62L111 8L134 13L29 69Z" fill="#6f3a13" fill-opacity=".29"/>',
+        140,
+        74,
+    )
+    garden.paste(shadow, (663, 584), shadow)
+    return garden
+
+
+def partition(garden):
+    # A fluted marble partition. Its top edge is level with the measured wall.
+    flutes = "".join(
+        f'<path d="M{i} 13v75" stroke="#925628" stroke-width="4" opacity=".24"/>'
+        f'<path d="M{i + 2} 13v75" stroke="#fff2c2" stroke-width="1.6" opacity=".65"/>'
+        for i in range(6, 82, 9)
+    )
+    relief = raster(
+        "<defs>"
+        + gradient("shaded", ["e1b976", "eac18a", "e9c997", "bd8c57"])
+        + gradient("face", ["f6d790", "fff2ce", "f7ce91", "deb479"])
+        + gradient("lip", ["ffeab1", "bb7c36", "f6d383"])
+        + "</defs>"
+        + f"""
+        <g transform="translate(7 58)" stroke="#bc8853" stroke-width=".7" stroke-linejoin="round">
+        <path d="M0 0H22V105H0Z" fill="url(#face)"/>
+        <g transform="translate(22 0) skewY(-29)">
+          <path d="M0 0H86V105H0Z" fill="url(#shaded)"/>
+          {flutes}
+          <path d="M0 6H86V10H0ZM0 93H86V96H0Z" fill="url(#lip)"/>
+          <path d="M0 2H86M0 89H86M0 97H86" stroke="#ffe0a6" stroke-width="2"/>
         </g>
-        <circle cy="-91" r="37" fill="url(#rim)" stroke="#7d5429"/>
-        <circle cy="-91" r="31" fill="#fff5db" stroke="#85683e" stroke-width="1.5"/>
-        <g transform="translate(-28 -119) scale(.56)" stroke="none">{COIN}</g>
-    </g>"""
+        <path d="M4 13H18V89H4Z" fill="none" stroke="#d7a364"/>
+        <path d="M11 21V83 M11 34Q4 30 7 26Q12 26 11 34M11 42Q17 40 15 35Q11 37 11 42 M11 51Q6 48 7 44Q11 44 11 51 M11 61Q17 58 15 53Q11 54 11 61M11 69Q6 65 7 61Q11 63 11 69" fill="#d2a368"/>
+        <path d="M0 6H22V10H0Z M0 93H22V96H0Z" fill="url(#lip)"/>
+        <path d="M-1 0L85 -48H109L22 0Z" fill="#fff3d4" stroke="#f8ce90"/>
+        <path d="M0 0H22L108 -48 M0 90H22L108 42 M0 97H22L108 49" stroke="#fff5c3" stroke-width="1.8" fill="none"/>
+        </g>""",
+        124,
+        170,
+    )
+
+    marble = (
+        garden.crop((887, 604, 1057, 728))
+        .transpose(Image.Transpose.ROTATE_90)
+        .convert("RGBA")
+    )
+    surface = Image.blend(relief, marble, 0.18)
+    surface.putalpha(relief.getchannel("A"))
+    return surface
 
 
-def cube(x, y, angle):
-    return f"""
-    <g transform="translate({x:.2f} {y:.2f}) rotate({angle:.2f})" stroke-linejoin="round" stroke="#975223" stroke-width="2.2">
-        <path d="M-43 -43 H31 L43 -28 H-31Z" fill="#ffd47a"/>
-        <path d="M-43 -43 L-31 -28 V43 L-43 28Z" fill="#be6825"/>
-        <rect x="-31" y="-28" width="74" height="71" rx="2" fill="url(#brass)"/>
-        <path d="M-27 38 V-24 H39" stroke="#ffedab" fill="none" stroke-width="2"/>
-        <path d="M-20 33 H32 V-18" stroke="#cd7528" fill="none" stroke-width="1.5"/>
-        <path d="M-10 23Q-6 -5 22 -11Q21 14 -10 23ZM-10 23L13 -3" fill="#ffe5a0" stroke="#ca8028" stroke-width="1.4"/>
-    </g>"""
+GARDEN = terrace()
+WALL = partition(GARDEN)
+GARDEN.paste(WALL, (658, 483), WALL)
 
 
-def motion(side, tick):
-    samples = REHEARSAL[side]["frames"]
-    pose = sample(samples, tick)
-    x, y = project(pose["block"])
+def project(point):
+    x, y, z = point
+    source = REHEARSAL["adapted"]["frames"][0]
+    start, target = source["block"], source["target"]
+    u = (y - start[1]) / (target[1] - start[1])
+    depth = x - start[0] - u * (target[0] - start[0])
+    return 598 + u * 239 - depth * 292, 618 - u * 3 + depth * 190 - (z - 0.4) * 552
+
+
+def pivot(image, part, center, origin, angle, scale=1, length=1):
+    """Project a rigid joint around its pin, allowing for foreshortening."""
+    c, s = math.cos(angle), math.sin(angle)
+    x, y = center
+    a, b = origin
+    corners = [
+        (
+            x + (u - a) * c * scale - (v - b) * s * length,
+            y + (u - a) * s * scale + (v - b) * c * length,
+        )
+        for u in (0, part.width)
+        for v in (0, part.height)
+    ]
+    xs, ys = zip(*corners)
+    left, top = math.floor(min(xs)), math.floor(min(ys))
+    width, height = math.ceil(max(xs)) - left, math.ceil(max(ys)) - top
+    transform = (
+        c / scale,
+        s / scale,
+        a + ((left - x) * c + (top - y) * s) / scale,
+        -s / length,
+        c / length,
+        b + ((top - y) * c - (left - x) * s) / length,
+    )
+    patch = part.transform(
+        (width, height), Image.Transform.AFFINE, transform, Image.Resampling.BICUBIC
+    )
+    image.paste(patch, (left, top), patch)
+
+
+def limb(image, part, start, end, size):
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    angle = math.atan2(-dx, dy)
+    y = 75 if part is UPPER else 62
+    pivot(image, part, start, (78, y), angle, 1, math.hypot(dx, dy) / size)
+
+
+def arm(image, pose):
     gx, gy = project(pose["grip"])
-    _, floor = project((*pose["block"][:2], 0.4))
-    trail = " ".join("{:.2f},{:.2f}".format(*project(s["block"])) for s in samples[: int(tick)])
-    color = "#b95532" if samples[int(tick) - 1]["contact"] else TEAL
-    shadow = f'<ellipse opacity="{1 - min(0.66, (pose["block"][2] - 0.425) * 3):.3f}" cx="{x}" cy="{floor}" rx="72" ry="14" fill="url(#shadow)" />'
-    path = (
-        f'<polyline points="{trail} {x},{y}" stroke="{PAPER}" stroke-opacity=".85" '
-        'stroke-width="9" stroke-dasharray="11 10" fill="none" stroke-linecap="round"/>'
-        f'<polyline points="{trail} {x},{y}" stroke="{color}" stroke-width="5" '
-        'stroke-dasharray="11 10" fill="none" stroke-linecap="round"/>'
+    bx, _ = project(pose["block"])
+    spread = max(0, min(1, (pose["opening"] - 0.05) / 0.052))
+    # The fingers straddle the block as the gripper slips on contact.
+    x = gx - 0.78 * (gx - bx) * (1 - spread) + spread * 8
+    y = gy - 4
+    reach = min(1, max(0, (x - 598) / 239))
+    placing = reach**4 * max(0, (gy - 460) / 142)
+    angle = (
+        -0.24 + 0.38 * reach + 0.30 * placing + math.radians(roll(pose["grip_quat"]))
     )
-    return raster(
-        DEFS
-        + shadow
-        + path
-        + claw(gx, gy, pose["opening"], roll(pose["grip_quat"]))
-        + cube(x, y, roll(pose["quat"]))
+    wrist = (
+        x - 84 * math.cos(angle) + 77 * math.sin(angle),
+        y - 84 * math.sin(angle) - 77 * math.cos(angle),
     )
+    # A bent elbow rests behind the sleeve until the arm stretches across the ledge.
+    extension = max(0, (wrist[0] - 510) / 250)
+    shoulder = (467, 535)
+    elbow = (
+        459 + 146 * extension,
+        568 + (wrist[1] - 525) * 0.22 - 42 * extension - 50 * placing,
+    )
+    limb(image, UPPER, shoulder, elbow, 68)
+    image.paste(SLEEVE, (360, 412), SLEEVE)
+    limb(image, FOREARM, elbow, wrist, 150)
+    pivot(image, HAND, (x, y), (132, 232), angle)
+    joint = (
+        x - 49 * math.cos(angle) + 52 * math.sin(angle),
+        y - 49 * math.sin(angle) - 52 * math.cos(angle),
+    )
+    pivot(image, THUMB, joint, (83, 180), angle + 0.39 * spread)
+    dx, dy = wrist[0] - elbow[0], wrist[1] - elbow[1]
+    tilt = math.atan2(dy, dx)
+    cuff = (wrist[0] - 16 * math.cos(tilt), wrist[1] - 16 * math.sin(tilt))
+    pivot(image, CUFF, cuff, (14, 30), tilt)
+
+
+CUFF = raster(
+    "<defs>"
+    + gradient("b", ["aa743a", "f8daa0", "fff0bb", "c69556", "936032"])
+    + "</defs>"
+    '<path d="M4 10Q11 3 19 5Q29 26 21 54Q12 56 5 51Q11 33 4 10" fill="url(#b)" stroke="#936032" stroke-width=".8"/>'
+    '<path d="M11 7Q18 30 12 54" fill="none" stroke="#688572" stroke-width="4"/>'
+    '<path d="M14 6Q21 27 15 54" fill="none" stroke="#fff1bc" stroke-width="1"/>',
+    34,
+    60,
+)
+
+
+def cube(image, pose):
+    # Rotate all eight vertices using the measured cube quaternion.
+    w, i, j, k = pose["quat"]
+    x, y, z = pose["block"]
+
+    def vertex(a, b, c):
+        u, v, t = j * c - k * b, k * a - i * c, i * b - j * a
+        return project(
+            (
+                x + 0.025 * (a + 2 * (w * u + j * t - k * v)),
+                y + 0.025 * (b + 2 * (w * v + k * u - i * t)),
+                z + 0.025 * (c + 2 * (w * t + i * v - j * u)),
+            )
+        )
+
+    points = [
+        vertex(*p)
+        for p in [
+            (1, -1, 1),
+            (1, 1, 1),
+            (-1, 1, 1),
+            (-1, -1, 1),
+            (1, -1, -1),
+            (1, 1, -1),
+            (-1, 1, -1),
+        ]
+    ]
+    x0, y0 = project(pose["block"])
+    left, top = round(x0) - 36, round(y0) - 36
+    points = [(x - left, y - top) for x, y in points]
+    faces = [
+        ([0, 1, 2, 3], "#ffe094"),
+        ([1, 2, 6, 5], "#946129"),
+        ([0, 1, 5, 4], "url(#gold)"),
+    ]
+    svg = "<defs>" + gradient("gold", ["ffe8a5", "edac50", "b9762d"]) + "</defs>"
+    for indices, color in faces:
+        corners = " ".join(f"{points[n][0]:.2f},{points[n][1]:.2f}" for n in indices)
+        svg += f'<polygon points="{corners}" fill="{color}" stroke="#825024" stroke-width="1" stroke-linejoin="round"/>'
+    a, b = points[0]
+    svg += f"""<g transform="translate({a} {b}) rotate({-roll(pose["quat"])})">
+        <path d="M1 1H27V26H1Z" stroke="#ffe59a" stroke-width=".8" fill="none"/>
+        <path d="M3 3H25V24H3Z" stroke="#975124" stroke-width=".55" fill="none"/>
+        <path d="M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8" fill="#ffe18b" stroke="#9e6124" stroke-width=".9"/>
+    </g>"""
+    patch = raster(svg, 72, 72)
+    image.paste(patch, (left, top), patch)
+
+
+def stage(side, tick, zoom):
+    pose = sample(REHEARSAL[side]["frames"], tick)
+    image = GARDEN.copy()
+    x, floor = project((*pose["block"][:2], 0.40))
+    rise = max(0, pose["block"][2] - 0.425)
+    shadow = Image.new("RGBA", (90, 32))
+    pen = ImageDraw.Draw(shadow)
+    for n in range(18):
+        w = 34 - n
+        h = 12 - n / 2
+        pen.ellipse(
+            (45 - w, 16 - h, 45 + w, 16 + h),
+            fill=(80, 42, 12, round(7 * n / (1 + 19 * rise))),
+        )
+    image.paste(shadow, (round(x) - 45, round(floor) - 16), shadow)
+    cube(image, pose)
+    arm(image, pose)
+    width = 905 - zoom * 226
+    height = width * PANEL[1] / PANEL[0]
+    x = 533 + 82 * zoom
+    y = 410 + 13 * zoom
+    return image.resize(
+        PANEL,
+        Image.Resampling.LANCZOS,
+        box=(x - width / 2, y - height / 2, x + width / 2, y + height / 2),
+    )
+
+
+def backdrop():
+    image = Image.new("RGB", (1920, 1080), PAPER)
+    tile = Image.open(ASSETS / "paper.webp")
+    for x in range(0, image.width, tile.width):
+        for y in range(0, image.height, tile.height):
+            image.paste(tile, (x, y))
+    draw = ImageDraw.Draw(image)
+    logo = Image.open(
+        BytesIO(
+            svg_to_bytes(
+                svg_path=str(PUBLIC / "logo.svg"), width=279, skip_system_fonts=True
+            )
+        )
+    ).convert("RGBA")
+    image.paste(logo, (38, 37), logo)
+    label(draw, 1882, 67, "grokagora.com", font("dm-sans", 33, 400), anchor="rm")
+    regular, italic = font("newsreader", 82, 300), font("newsreader-italic", 82, 400)
+    first, last = "What does ", "5 cm change?"
+    x = (1920 - regular.getlength(first) - italic.getlength(last)) / 2
+    label(draw, x, 96, first, regular, anchor="ls")
+    label(draw, x + regular.getlength(first), 96, last, italic, TEAL, anchor="ls")
+    draw.line((960, 137, 960, 1045), fill="#a88a5b", width=1)
+    for cx, side, title in zip(CENTERS, SIDES, ("Direct replay", "After practice")):
+        lift = f"{REHEARSAL[side]['carry_cm']:.0f} cm lift"
+        heading, number = (
+            font("newsreader", 60, 300),
+            font("newsreader-italic", 60, 400),
+        )
+        start = cx - (heading.getlength(title) + number.getlength(lift) + 72) / 2
+        label(draw, start, 877, title, heading, anchor="ls")
+        mid = start + heading.getlength(title) + 36
+        draw.polygon(
+            ((mid - 5, 856), (mid, 849), (mid + 5, 856), (mid, 863)), fill=BRASS
+        )
+        label(draw, mid + 36, 877, lift, number, TEAL, anchor="ls")
+    return image
 
 
 # Slow the crossing and interpolate only between adjacent recorded poses.
@@ -348,32 +418,48 @@ def frame(base, t, results=False):
         tick = a + (b - a) * (t - t0) / (t1 - t0)
     image = base.copy()
     draw = ImageDraw.Draw(image)
+    progress = min(1, max(0, (t - 0.7) / 3.9))
+    zoom = 0.28 if results else progress**2 * (3 - 2 * progress)
     for cx, side, accent in zip(CENTERS, SIDES, [BRASS, TEAL]):
-        stage = motion(side, tick)
-        image.paste(stage, (cx - 450, 344), stage)
-        draw.line((cx - 429, 344, cx + 429, 344), fill="#a28d63", width=2)
-        replay = side == "baseline"
+        image.paste(stage(side, tick, zoom), (cx - PANEL[0] // 2, 135))
         if t >= 9 or results:
             value = f"{REHEARSAL[side]['final_error_cm']:.3f} cm"
-            label(draw, cx, 971, value, font("newsreader", 88, 520), accent)
-            label(draw, cx, 1038, "Final distance from target", font("dm-sans", 37, 530), INK)
+            label(draw, cx, 961, value, font("newsreader", 82, 400), accent)
+            label(
+                draw, cx, 1031, "Final distance from target", font("dm-sans", 35, 300)
+            )
         else:
-            if tick < 56:
-                text = "From a lower divider." if replay else "Chosen after eight trials."
+            if tick < 53:
+                text = (
+                    "Original lift height"
+                    if side == "baseline"
+                    else "Selected after eight trials"
+                )
             else:
-                text = "Blocked by the divider." if replay else "Clear of the divider."
-            label(draw, cx, 963, f"{REHEARSAL['wall_cm']} CM DIVIDER", font("mono", 30), accent)
-            label(draw, cx, 1027, text, font("newsreader", 56), INK)
+                text = (
+                    "Contact with the divider"
+                    if side == "baseline"
+                    else "Clear of the divider"
+                )
+            label(draw, cx, 952, text, font("dm-sans", 42, 400), accent)
+            label(
+                draw,
+                cx,
+                1026,
+                f"{REHEARSAL['wall_cm']} CM DIVIDER",
+                font("mono", 28, 500),
+                TEAL,
+            )
     return image
 
 
 VTT = f"""WEBVTT
 
 00:00:00.000 --> 00:00:02.000 line:0
-Grokagora · MuJoCo simulation, seed 107.
+Grokagora · Illustrated MuJoCo replay, seed 107.
 
 00:00:02.000 --> 00:00:05.650 line:0
-Left, a 19 cm lift. Right, the 24 cm lift chosen in rehearsal.
+Left, a 19 cm lift. Right, the 24 cm lift selected after practice.
 
 00:00:05.650 --> 00:00:09.000 line:0
 The original lift hits the 19.5 cm divider. The higher lift clears it.
@@ -419,7 +505,7 @@ def render():
         encoder.stdin.close()
         if encoder.wait():
             raise subprocess.CalledProcessError(encoder.returncode, cmd)
-    frame(base, 5.75, True).save(OUT / "rehearsal-poster.webp", quality=84, method=6)
+    frame(base, 5.85, True).save(OUT / "rehearsal-poster.webp", quality=84, method=6)
     (OUT / "rehearsal.vtt").write_text(VTT)
 
 

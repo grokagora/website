@@ -61,6 +61,11 @@ for field in ('astronomy', 'lunar', 'mathematics', 'manufacturing', 'coastal', '
     if research.count(f'id="{field}"') != 1 or f'href="/research/#{field}"' not in home:
         raise ValueError(f'Missing research section or home link for {field}')
 
+study_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_study.py'))
+study = (ROOT / 'downloads/study.html').read_text()
+if study != study_tools['refresh'](study):
+    raise ValueError('Run tools/sync_study.py to refresh the offline study')
+
 tour = (ROOT / 'tour/index.html').read_bytes()
 for asset in ('logo.svg', 'mark.svg'):
     if base64.b64encode((ROOT / asset).read_bytes()) not in tour:

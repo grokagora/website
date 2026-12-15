@@ -33,6 +33,8 @@ The three full-size cards are in `public/results/cards`. After changing one, reg
 
 The standalone replay embeds the viewer, effects and scene artwork so it can play offline. After editing those files, run `python3 -I sync_tour.py` to refresh the embedded copies.
 
+Run `python3 -I tools/sync_study.py` after changing the shared type, artwork or controls used by the offline study.
+
 Run `python3 -I check.py` before submitting a change. Render serves only the `public` directory. Check the motion controls, media playback, links and narrow layouts when updating a page.
 
 Read the [contribution guide](https://github.com/grokagora/.github/blob/main/CONTRIBUTING.md) and [security policy](https://github.com/grokagora/.github/blob/main/SECURITY.md). See the [research notes](https://github.com/grokagora/.github/tree/main/research) for the method behind the paired trials.

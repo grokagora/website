@@ -11,18 +11,18 @@ code{font:500 14px var(--mono);overflow-wrap:anywhere}
 .drawing svg{width:100%;height:auto;display:block}
 .drawing text{font:500 14px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
 .drawing .level{text-anchor:middle}
-.drawing .level text:last-child{font:500 19px var(--serif)}
+.drawing .level text:last-child{font:300 19px var(--serif)}
 .drawing .level text:nth-last-child(2){font-size:17px}
 .elevation figcaption{font-size:12px;margin:6px 0 24px}
 .height-picker,.range-ends,.command,#tasks li{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.height-picker,.command{font-weight:600}
-#wall{font:500 32px var(--serif)}
+.height-picker,.command{font-weight:400}
+#wall{font:300 32px var(--serif)}
 input[type=range]{width:100%;margin:16px 0 0;accent-color:var(--ink);cursor:pointer}
 .range-ends,.command span,.run small,#tasks span{font:500 13px/1.6 var(--mono);color:var(--sea);letter-spacing:0;text-transform:none}
 #outcome{margin-top:20px}
 .run+.run{margin-top:22px}
 .marks{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:6px 0}
-.marks span{text-align:center;background:#dfeadf;color:#124c41;border:1px solid #799a83;font-weight:600;font-size:16px;line-height:1.75}
+.marks span{text-align:center;background:#dfeadf;color:#124c41;border:1px solid #799a83;font-weight:500;font-size:16px;line-height:1.75}
 .marks .contact{background:#f9e3bb;border-color:#bc8b52;color:#7a4916}
 .marks .miss{background:#f8d7c6;border-color:#ad694c;color:#832f16}
 .summary{max-width:79ch;margin-block:35px 20px}
@@ -30,7 +30,8 @@ input[type=range]{width:100%;margin:16px 0 0;accent-color:var(--ink);cursor:poin
 #registry .label{margin-bottom:20px}
 #registry h3{margin:16px 0}
 .checker{margin-top:42px}
-input[type=file]{font:inherit;width:100%;font-size:15px;margin-top:16px;border:1px dashed var(--sage-edge);padding:18px 14px}
+input{font:inherit;font-weight:400}
+input[type=file]{width:100%;font-size:15px;margin-top:16px;border:1px dashed var(--sage-edge);padding:18px 14px}
 input::file-selector-button{border:0;font:inherit;background:var(--ink);color:var(--paper);padding:10px 14px;margin-right:12px;cursor:pointer}
 #status{font-size:15px;overflow-wrap:anywhere;margin-top:15px}
 #status .invalid{color:#8c402d}
@@ -38,10 +39,10 @@ input::file-selector-button{border:0;font:inherit;background:var(--ink);color:va
 #tasks{list-style:none;padding:0}
 #tasks li{border-bottom:1px solid var(--hairline);padding:10px 0;font-size:16px}
 #tasks span{white-space:nowrap}
-#tasks .done{font-weight:600}
+#tasks .done{font-weight:500}
 #tasks .done span::before{content:'✓ '}
 details{max-width:76ch}
-details summary{font-weight:600;cursor:pointer}
+details summary{font-weight:400;cursor:pointer}
 details p,.invitation h2+p{margin-top:18px}
 details a{margin-top:10px}
 @media(max-width:800px){

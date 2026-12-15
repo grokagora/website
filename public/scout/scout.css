@@ -26,7 +26,8 @@ em{font-weight:400;color:var(--sea)}
 small,#protocol,#count{font:500 11px/1.5 var(--mono);letter-spacing:.07em;color:var(--brass);text-transform:uppercase}
 .reports{padding:21px 0;border-block:1px solid var(--hairline)}
 .reports div{flex:1 1 420px;max-width:640px}
-.reports b{font-weight:500;letter-spacing:-.01em}
+b{font-weight:500}
+.reports b{letter-spacing:-.01em}
 .reports b:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass);margin-right:9px}
 .reports p,#context,#limit,details p,.tail{font-size:14px;color:var(--sea);text-wrap:pretty}
 .error{color:#943b23}
