@@ -1,4 +1,5 @@
 import { measurements } from '/measurements.js';
+import { river } from '/river.js?v=f43e7908';
 import { viewer } from '/viewer.js?v=cad9489c';
 import { distortion } from '/brand/distortion.js';
 
@@ -45,7 +46,8 @@ film.onclick=e=>{
   if (e.target===film && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))film.close();
 };
 
-distortion($('.plate canvas'), $('.panorama'), {zone:'sky'});
+river($('.panorama'));
+distortion($('.plate .digital-effect'), $('.panorama'), {zone:'sky'});
 distortion($('.crossing canvas'), $('.crossing img'), {zone:'sky'});
 distortion($('#research canvas'), $('#research img'), {alignX:0});
 
