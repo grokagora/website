@@ -22,6 +22,7 @@ article,aside{scroll-margin:20px}
 article p:not(.label),aside p:not(.label){color:#2c504a;margin:15px 0;text-wrap:pretty}
 .feature,.objects,.studies{display:grid;gap:clamp(25px,4vw,70px)}
 .feature{grid-template-columns:4fr 5fr;align-items:center;padding:clamp(36px,5vw,74px) 0 36px}
+.paths{border-top:1px solid var(--hairline);padding-bottom:54px}
 .feature h2{font-size:clamp(39px,3.8vw,60px)}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--hairline)}
 figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
