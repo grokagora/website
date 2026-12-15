@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://grokagora.com/research/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Research across six disciplines · Grokagora">
-  <meta property="og:image" content="https://grokagora.com/research/c024.png">
-  <meta property="og:image:alt" content="Images taken a day apart show a point of light at each of C024’s predicted positions.">
+  <meta property="og:image" content="https://grokagora.com/research/prediction.png">
+  <meta property="og:image:alt" content="The two held-out Palomar stacks show a concentration of light at C024’s predicted positions.">
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
@@ -47,6 +47,20 @@
         <figcaption>Each column shows a fixed patch of sky. <a href="/research/c024.png">Open full image</a></figcaption>
       </figure>
     </div>
+    <div class="feature paths" id="prediction">
+      <div>
+        <p class="label">C024 · Predicting unseen observations</p>
+        <h2>One half of the images predicted the other</h2>
+        <p>We split 286 previously unused Palomar images from 147 dates into two groups. We adjusted the predicted path using one group, looked for light along that path in the other, then reversed the test.</p>
+        <p><strong>C024 beat all 120 comparison paths in both directions.</strong> The root mean square separation of the two predictions was 0.23″. We set the <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/late/ztf/motion/protocol.md">pass criteria</a> before seeing the images.</p>
+        <p>The same prediction beat all controls on 275 later images. The original orbit scored even higher. A separate fit using only those later images missed two thresholds. The source remains unidentified.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/late/ztf/motion/README.md">See the scores and compare later dates ↗</a>
+      </div>
+      <figure>
+        <a href="/research/prediction.png"><img src="/research/prediction.png" width="1800" height="1440" loading="lazy" alt="Light concentrates near the crosshairs in both filtered stacks. Both scores exceed all 120 comparison paths."></a>
+        <figcaption>Palomar · 2021–2023 · <a href="/research/prediction.png">Enlarge the two predictions</a></figcaption>
+      </figure>
+    </div>
     <div class="objects">
       <section>
         <h3>C024</h3>
@@ -59,6 +73,8 @@
         <p>A source followed the predicted path across 31 images in September 2023. A possible detection in September 2025 remains tentative, and two shallow exposures in October 2025 failed to confirm the prediction.</p>
         <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/c023/README.md">Review the motion test</a>
         <a href="/research/motion.png">Compare the 2017 images</a>
+        <p>In five simulations spanning ten million years, the fitted C023 orbit stayed in a 3:2 resonance with Neptune. This depends on the assumed orbit.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/orbit/README.md">See the simulations and catalog checks ↗</a>
       </section>
       <section>
         <h3>C224</h3>
@@ -69,7 +85,7 @@
     <div class="feature paths">
       <div>
         <p class="label">C024 · 17 additional nights</p>
-        <h2>Later observations remain inconclusive</h2>
+        <h2>What showed up on individual nights?</h2>
         <p>We examined 27 exposures from 17 nights. Six of seven nights in 2018 met our criteria, all within the original observation period. We required matches on at least two nights after 2020. <strong>Only one of ten later nights qualified.</strong></p>
         <p>A single image from 30 September 2025 showed a source near the predicted position. A single exposure cannot establish motion. We excluded a stronger October match because earlier images showed a nearby source in all three wavelength bands.</p>
         <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/nights/README.md">Review observations and controls ↗</a>
@@ -139,30 +155,63 @@
       <figcaption>The vertical marker shows the reference time used to line up the recordings. <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/specificity/README.md">Compare the other sources</a></figcaption>
     </figure>
   </article>
-  <article id="mathematics" class="feature paths">
+  <div class="feature paths" id="a22">
     <div>
-      <p class="label">Mathematics · Awaiting peer review</p>
-      <h2>Which fraction formulas does a sieve miss?</h2>
-      <p>The Erdős–Straus conjecture asks whether every fraction 4/n, for integers n ≥ 2, is a sum of three unit fractions. One approach uses a single formula for a whole sequence of values of n.</p>
-      <p>We found an infinite family of valid formulas excluded by a condition printed in a <a href="https://arxiv.org/pdf/1406.6307#page=6">2014 paper</a>. For a prime step 4k − 1, the condition misses at least one solvable sequence exactly when k has a prime square factor. <strong>The full conjecture remains open.</strong></p>
-      <p><a href="/research/divisors.pdf">Read the six-page proof (PDF)</a> · <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/divisors/README.md">Check the calculation ↗</a></p>
-      <h3>Which eight primes leave the fewest cases per integer?</h3>
-      <p>Among all sets of eight distinct primes above 3, the unique optimum for this polynomial sieve is <strong>5, 7, 11, 13, 17, 19, 23 and 29</strong>. It leaves about one unresolved class per 12,314 integers.</p>
-      <p>A <a href="https://arxiv.org/pdf/2509.00128#page=2">2025 paper</a> already used this set. Our computer-assisted proof rules out every alternative, including arbitrarily large primes.</p>
-      <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/extension/README.md">Check the eight-prime proof and code ↗</a>
+      <p class="label">Lunar seismology · 27 May 1977</p>
+      <h2>Four stations agreed. A fifth missed.</h2>
+      <p>At 18:12:47 UTC, a signal matched the A22 moonquake group at Apollo 15 and 16. We fixed the timing before checking Apollo 12 and 14. Both supported the match.</p>
+      <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/families/README.md">Inspect the tests and instrument records ↗</a>
     </div>
-    <figure>
-      <div class="identity">
-        <p class="label">An excluded identity</p>
-        <h3>Try n = 15t + 7</h3>
-        <p>Change t to see the three unit fractions and check their sum.</p>
-        <label for="parameter">Integer t <output id="term" for="parameter">2</output></label>
-        <input id="parameter" type="range" min="0" max="100" step="1" value="2">
-        <div id="identity" aria-live="polite">4/37 = 1/148 + 1/740 + 1/10</div>
-        <p id="numerators">With 740 as the common denominator, the numerators add up to 5 + 1 + 74 = 80.</p>
+    <div>
+      <h3>Why it remains a candidate</h3>
+      <p>The Apollo 17 gravimeter detected all five usable calibration events. It missed this signal. A later check on vertical components at the other stations passed.</p>
+      <p>We also found an unclassified catalog entry 30 minutes and 13 seconds later. Timing uncertainty and instrument glitches complicate the interpretation.</p>
+    </div>
+  </div>
+  <article id="mathematics">
+    <div class="feature paths">
+      <div>
+        <p class="label">Mathematics · Research note</p>
+        <h2>A faster search for three unit fractions</h2>
+        <p>For each prime n up to N, can we find positive integers x, y and z such that 4/n = 1/x + 1/y + 1/z? Our algorithm finds a solution or rules one out for each prime in the range.</p>
+        <p>A <a href="https://arxiv.org/pdf/2608.24035v2#page=19">2026 paper</a> gave a nearly quadratic upper bound for a complete search without prime factorization. Grouping divisor pairs by the determinant of a matrix gives us <a href="/research/interval.pdf">a simpler proof with exponent 5/4</a>.</p>
+        <p>Using two vectors improves the bound to <strong>O(N<sup>6/5</sup> log<sup>3/5</sup>(2N))</strong> arithmetic operations. A direct search agreed on all 46,942 divisor pairs through 2,048. The conjecture and the question of nearly linear time remain open.</p>
+        <a href="/research/two-vectors.pdf">Read the five-page proof (PDF)</a> · <a href="https://github.com/grokagora/.github/tree/main/research/mathematics/dual">Check the code ↗</a>
       </div>
-      <figcaption>For A = 2t + 1, the three denominators are 4n, 4nA and 2A. Multiplying both sides by 4nA gives 16A = A + 1 + 2n.</figcaption>
-    </figure>
+      <div class="identity">
+        <p class="label">A separate result · Polynomial sieve</p>
+        <h3>How many cases are left to check?</h3>
+        <p>The sieve uses one formula to cover a whole sequence of integers. A <a href="https://arxiv.org/pdf/2509.00128#page=2">2025 paper</a> used a period of 25,878,772,920. About one integer in 12,314 remained to check.</p>
+        <p>Multiplying that period by 31 leaves about <strong>one in 25,371</strong>. Two programs agreed on every one of the 31,620,848 remaining classes. No smaller period does as well in this sieve.</p>
+        <p>This measures the density of remaining cases. The larger period takes more space to store.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/period/README.md">Compare the periods and proof ↗</a>
+      </div>
+    </div>
+    <div class="feature paths">
+      <div>
+        <p class="label">Mathematics · Unit fractions</p>
+        <h2>Which fraction formulas does a sieve miss?</h2>
+        <p>The Erdős–Straus conjecture asks whether every fraction 4/n, for integers n ≥ 2, is a sum of three unit fractions. One approach uses a single formula for a whole sequence of values of n.</p>
+        <p>We found an infinite family of valid formulas excluded by a condition printed in a <a href="https://arxiv.org/pdf/1406.6307#page=6">2014 paper</a>. For a prime step 4k − 1, the condition misses at least one solvable sequence exactly when k has a prime square factor. <strong>The full conjecture remains open.</strong></p>
+        <p><a href="/research/divisors.pdf">Read the six-page proof (PDF)</a> · <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/divisors/README.md">Check the calculation ↗</a></p>
+        <h3>Which eight primes leave the fewest cases per integer?</h3>
+        <p>Among all sets of eight distinct primes above 3, the unique optimum for this polynomial sieve is <strong>5, 7, 11, 13, 17, 19, 23 and 29</strong>. It leaves about one unresolved class per 12,314 integers.</p>
+        <p>A <a href="https://arxiv.org/pdf/2509.00128#page=2">2025 paper</a> already used this set. Our computer-assisted proof rules out every alternative, including arbitrarily large primes.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/extension/README.md">Check the eight-prime proof and code ↗</a>
+      </div>
+      <figure>
+        <div class="identity">
+          <p class="label">An excluded identity</p>
+          <h3>Try n = 15t + 7</h3>
+          <p>Change t to see the three unit fractions and check their sum.</p>
+          <label for="parameter">Integer t <output id="term" for="parameter">2</output></label>
+          <input id="parameter" type="range" min="0" max="100" step="1" value="2">
+          <div id="identity" aria-live="polite">4/37 = 1/148 + 1/740 + 1/10</div>
+          <p id="numerators">With 740 as the common denominator, the numerators add up to 5 + 1 + 74 = 80.</p>
+        </div>
+        <figcaption>For A = 2t + 1, the three denominators are 4n, 4nA and 2A. Multiplying both sides by 4nA gives 16A = A + 1 + 2n.</figcaption>
+      </figure>
+    </div>
   </article>
   <div class="studies">
     <article id="manufacturing">
