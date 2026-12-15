@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Grokagora</title>
-  <meta name="description" content="Inspect two possible earlier sightings of objects beyond Neptune, a lunar waveform test and four more studies. Read the methods and repeat the calculations.">
+  <meta name="description" content="See how two proposed orbits held up on previously unused nights. Explore five other fields. Read the methods and repeat the calculations.">
   <link rel="canonical" href="https://grokagora.com/research/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Six fields of research · Grokagora">
-  <meta property="og:image" content="https://grokagora.com/research/motion.png">
-  <meta property="og:image:alt" content="The possible C023 detection moves between two DECam exposures.">
+  <meta property="og:image" content="https://grokagora.com/research/c024.png">
+  <meta property="og:image:alt" content="The source near C024 appears first at one predicted position and then at the other.">
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
@@ -35,33 +35,48 @@
   <article id="astronomy">
     <div class="feature">
       <div>
-        <p class="label">Astronomy · Awaiting confirmation</p>
-        <h2>Did the camera catch the same object years earlier?</h2>
-        <p>We searched older images for objects that the OpenRSI Astronomy team had flagged beyond Neptune. Two candidates have plausible earlier sightings. A third apparent match stayed still.</p>
-        <p>We chose the images with the predicted paths in hand. A new observation on a separate night would give us a stronger test of each orbit.</p>
+        <p class="label">Astronomy · Archival follow-up</p>
+        <h2>Could we predict where the object would appear?</h2>
+        <p>We calculated two positions a day apart for C024, a candidate beyond Neptune reported by OpenRSI Astronomy. We saved the predictions before opening the November 2020 images.</p>
+        <p>A source appeared within 0.42″ of each prediction. Over 24 hours it moved 79.9″, within 0.056″ of the expected displacement. None of 288 nearby comparison paths passed the same test.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/README.md">Read the full follow-up ↗</a>
       </div>
       <figure>
-        <a href="/research/motion.png"><img src="/research/motion.png" width="1576" height="927" alt="Two DECam images on a common sky grid. The candidate shifts 1.05 arcseconds in 15 minutes while a neighboring peak moves 0.19 arcseconds."></a>
-        <figcaption>25 October 2017 · C023 field · <a href="/research/motion.png">Open full image</a></figcaption>
+        <a href="/research/c024.png"><img src="/research/c024.png" width="1540" height="1540" alt="Each column shows the same patch of sky twice. A bright point appears at the first forecast position only on 13 November, and at the second only on 14 November."></a>
+        <figcaption>Each column shows a fixed patch of sky. <a href="/research/c024.png">Open full image</a></figcaption>
       </figure>
     </div>
     <div class="objects">
       <section>
-        <h3>C023</h3>
-        <p>Adding two October positions to the published orbit brought its predictions within 0.14″ of three measurements on two other nights. Six more frames missed the predicted path entirely.</p>
-        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/lead.md">Inspect the orbit</a>
-        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/validation/README.md">Check the controls</a>
+        <h3>C024</h3>
+        <p>Images from a second telescope in 2014 and 2016 also passed our tests. Leaving the three disputed earlier positions out of a new fit, we recovered all three within 0.32″. The proposed link still needs independent verification.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/c024/README.md">Check the two nights</a>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/crosscheck/README.md">Inspect the refit</a>
       </section>
       <section>
-        <h3>C024</h3>
-        <p>Two peaks in November 2015 moved within 0.083″ of the predicted displacement. If these and a July 2016 peak belong to C024, its observed span grows from 385 to 1,081 days.</p>
-        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/followup/README.md#c024">Examine the three positions</a>
+        <h3>C023</h3>
+        <p>A source moved as predicted across 31 images in September 2023. A separate October 2025 test failed in two shallow exposures. A single September 2025 peak remains tentative.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/c023/README.md">Review the motion test</a>
+        <a href="/research/motion.png">See the 2017 pair</a>
       </section>
       <section>
         <h3>C224</h3>
         <p>The brightest apparent match appeared at the same sky position a year later. That points to a fixed source. We ruled out this particular match and left the original candidate open.</p>
         <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/followup/README.md#c224">See the repeat observations</a>
       </section>
+    </div>
+    <div class="feature paths">
+      <figure>
+        <a href="/research/paths.png"><img src="/research/paths.png" width="1680" height="1481" loading="lazy" alt="After aligning the images along the two paths, both centers show a bright peak above every comparison path."></a>
+        <figcaption>Pan-STARRS 1 · <a href="/research/paths.png">Open the combined measurements</a></figcaption>
+      </figure>
+      <div>
+        <p class="label">Pan-STARRS 1 · 2009–2014</p>
+        <h2>What if one exposure is too faint?</h2>
+        <p>We lined up images along each predicted path and averaged the signal by night. C023 had usable measurements on 22 nights and C024 on 14. Both paths scored above all 40 nearby alternatives, including when separate nights chose the shifts.</p>
+        <p>These are combined measurements. We cannot identify the object in every frame or infer a discovery from the comparison ranks.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/ps1/README.md">Repeat the analysis ↗</a>
+      </div>
     </div>
   </article>
   <div class="studies">
