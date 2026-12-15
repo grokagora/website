@@ -177,7 +177,7 @@ function results() {
     const score = terms.reduce((n,t)=>n+(title.startsWith(t)?12:title.includes(t)?6:1), entry.primary?1:0);
     return {...entry, score:terms.every(t=>search.includes(t))?score:-1};
   }).filter(item=>terms.length?item.score>0:item.primary).sort((a,b)=>b.score-a.score);
-  $('#count').textContent=terms.length ? items.length ? items.length+' result'+(items.length===1?'':'s') : 'No matches. Try “divider”, “seed” or “RPRS”.' : 'Guides';
+  $('#count').textContent=terms.length ? items.length ? items.length+' result'+(items.length===1?'':'s') : 'No matches. Try “divider”, “seed” or “booking”.' : 'Guides';
   hits.replaceChildren(...items.map(item => {
     const a=link(item.id,'');
     const words=document.createElement('span'), small=document.createElement('small');

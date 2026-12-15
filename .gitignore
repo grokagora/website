@@ -4,3 +4,6 @@
 .renderctl.json
 .venv/
 __pycache__/
+
+/output/
+.playwright-cli/

@@ -17,4 +17,7 @@ jobs:
           persist-credentials: false
       - run: python3 -I check.py
       - run: python3 -I -m unittest discover -s api
-      - run: for file in public/*.js public/scout/*.js; do node --experimental-default-type=module --check "$file"; done
+      - run: python3 -I tools/benchmark.py
+      - run: python3 -I tools/posts.py --check
+      - run: python3 -I -m unittest discover -s tools
+      - run: for file in public/*.js public/scout/*.js public/results/*.js public/results/replicate/*.js; do node --input-type=module --check < "$file"; done

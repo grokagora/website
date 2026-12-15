@@ -1,0 +1,350 @@
+{
+  "seed": 107,
+  "baseline": {
+    "seed": 107,
+    "carry_cm": 18.978,
+    "path_cm": 76.15,
+    "contact_sample": 1,
+    "lift_peak_cm": 18.956,
+    "final_error_cm": 22.665,
+    "success": 0
+  },
+  "adapted": {
+    "seed": 107,
+    "carry_cm": 23.978,
+    "path_cm": 120.5,
+    "contact_sample": 0,
+    "lift_peak_cm": 23.958,
+    "final_error_cm": 0.856,
+    "success": 1
+  },
+  "wall_mm": 195,
+  "trials": [
+    {
+      "seed": 40,
+      "carry_cm": 23.978,
+      "path_cm": 111.99,
+      "contact_sample": 0,
+      "lift_peak_cm": 23.958,
+      "final_error_cm": 0.744,
+      "success": 1,
+      "option": 0
+    },
+    {
+      "seed": 41,
+      "carry_cm": 23.978,
+      "path_cm": 120.07,
+      "contact_sample": 0,
+      "lift_peak_cm": 23.959,
+      "final_error_cm": 0.988,
+      "success": 1,
+      "option": 0
+    },
+    {
+      "seed": 40,
+      "carry_cm": 25.978,
+      "path_cm": 115.99,
+      "contact_sample": 0,
+      "lift_peak_cm": 25.959,
+      "final_error_cm": 0.781,
+      "success": 1,
+      "option": 1
+    },
+    {
+      "seed": 41,
+      "carry_cm": 25.978,
+      "path_cm": 124.05,
+      "contact_sample": 0,
+      "lift_peak_cm": 25.96,
+      "final_error_cm": 1.027,
+      "success": 1,
+      "option": 1
+    },
+    {
+      "seed": 40,
+      "carry_cm": 27.978,
+      "path_cm": 119.99,
+      "contact_sample": 0,
+      "lift_peak_cm": 27.96,
+      "final_error_cm": 0.826,
+      "success": 1,
+      "option": 2
+    },
+    {
+      "seed": 41,
+      "carry_cm": 27.978,
+      "path_cm": 128.01,
+      "contact_sample": 0,
+      "lift_peak_cm": 27.96,
+      "final_error_cm": 1.071,
+      "success": 1,
+      "option": 2
+    },
+    {
+      "seed": 40,
+      "carry_cm": 28.0,
+      "path_cm": 120.03,
+      "contact_sample": 0,
+      "lift_peak_cm": 27.982,
+      "final_error_cm": 0.827,
+      "success": 1,
+      "option": 3
+    },
+    {
+      "seed": 41,
+      "carry_cm": 28.0,
+      "path_cm": 128.05,
+      "contact_sample": 0,
+      "lift_peak_cm": 27.982,
+      "final_error_cm": 1.071,
+      "success": 1,
+      "option": 3
+    }
+  ],
+  "winner": 0,
+  "comparisons": [
+    {
+      "seed": 108,
+      "baseline": {
+        "seed": 108,
+        "carry_cm": 18.978,
+        "path_cm": 77.18,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.956,
+        "final_error_cm": 21.062,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 108,
+        "carry_cm": 23.978,
+        "path_cm": 119.87,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.959,
+        "final_error_cm": 0.98,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 108,
+        "carry_cm": 22.75,
+        "path_cm": 117.43,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.947,
+        "success": 1
+      }
+    },
+    {
+      "seed": 109,
+      "baseline": {
+        "seed": 109,
+        "carry_cm": 18.978,
+        "path_cm": 67.67,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.956,
+        "final_error_cm": 20.973,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 109,
+        "carry_cm": 23.978,
+        "path_cm": 110.28,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.958,
+        "final_error_cm": 0.775,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 109,
+        "carry_cm": 22.75,
+        "path_cm": 107.82,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.743,
+        "success": 1
+      }
+    },
+    {
+      "seed": 110,
+      "baseline": {
+        "seed": 110,
+        "carry_cm": 18.978,
+        "path_cm": 76.67,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.956,
+        "final_error_cm": 21.673,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 110,
+        "carry_cm": 23.978,
+        "path_cm": 119.93,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.96,
+        "final_error_cm": 0.827,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 110,
+        "carry_cm": 22.75,
+        "path_cm": 117.47,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.797,
+        "success": 1
+      }
+    },
+    {
+      "seed": 111,
+      "baseline": {
+        "seed": 111,
+        "carry_cm": 18.978,
+        "path_cm": 89.83,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.957,
+        "final_error_cm": 22.296,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 111,
+        "carry_cm": 23.978,
+        "path_cm": 133.87,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.958,
+        "final_error_cm": 0.913,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 111,
+        "carry_cm": 22.75,
+        "path_cm": 131.41,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.88,
+        "success": 1
+      }
+    },
+    {
+      "seed": 112,
+      "baseline": {
+        "seed": 112,
+        "carry_cm": 18.978,
+        "path_cm": 75.99,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.958,
+        "final_error_cm": 19.673,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 112,
+        "carry_cm": 23.978,
+        "path_cm": 117.0,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.93,
+        "final_error_cm": 0.878,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 112,
+        "carry_cm": 22.75,
+        "path_cm": 114.57,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.732,
+        "final_error_cm": 0.846,
+        "success": 1
+      }
+    },
+    {
+      "seed": 113,
+      "baseline": {
+        "seed": 113,
+        "carry_cm": 18.978,
+        "path_cm": 88.66,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.958,
+        "final_error_cm": 22.083,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 113,
+        "carry_cm": 23.978,
+        "path_cm": 132.61,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.959,
+        "final_error_cm": 0.991,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 113,
+        "carry_cm": 22.75,
+        "path_cm": 130.15,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.952,
+        "success": 1
+      }
+    },
+    {
+      "seed": 114,
+      "baseline": {
+        "seed": 114,
+        "carry_cm": 18.978,
+        "path_cm": 85.75,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.956,
+        "final_error_cm": 22.535,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 114,
+        "carry_cm": 23.978,
+        "path_cm": 130.18,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.959,
+        "final_error_cm": 0.938,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 114,
+        "carry_cm": 22.75,
+        "path_cm": 127.72,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.907,
+        "success": 1
+      }
+    },
+    {
+      "seed": 115,
+      "baseline": {
+        "seed": 115,
+        "carry_cm": 18.978,
+        "path_cm": 72.61,
+        "contact_sample": 1,
+        "lift_peak_cm": 18.956,
+        "final_error_cm": 23.046,
+        "success": 0
+      },
+      "adapted": {
+        "seed": 115,
+        "carry_cm": 23.978,
+        "path_cm": 117.58,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.958,
+        "final_error_cm": 0.841,
+        "success": 1
+      },
+      "candidate": {
+        "seed": 115,
+        "carry_cm": 22.75,
+        "path_cm": 115.12,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.81,
+        "success": 1
+      }
+    }
+  ],
+  "schema": "grokagora-replay-v1",
+  "record_sha256": "1b13617f5c4a3aac01cd3f02455b51defc0ff2f8046cb9af82ec96d243341833",
+  "verified": true
+}

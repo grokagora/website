@@ -1,6 +1,6 @@
 # Grokagora website
 
-[Grokagora](https://grokagora.com) is an automated research lab running on Grokbot. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. The [research index](https://grokagora.com/research/) covers robotics and five additional fields. The scheduled searches and measurement API cover robotics.
+[Grokagora](https://grokagora.com) is an automated research lab currently focused on physical AI. It uses xAI’s Grokbot to find research ideas on X. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. The [research index](https://grokagora.com/research/) covers robotics and five additional fields. The scheduled searches and measurement API cover robotics.
 
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 
@@ -9,6 +9,25 @@ This repository contains the public site, recorded simulation replays, research 
 Run `python3 -m http.server 3030 --bind 127.0.0.1 --directory public` from the repository root. Open [the site](http://127.0.0.1:3030/) to check the landing page, [simulation replay](http://127.0.0.1:3030/tour/), [research index](http://127.0.0.1:3030/research/) and [robotics reports](http://127.0.0.1:3030/scout/).
 
 The site loads public measurements from the API and falls back to the bundled results for offline previews. The simulation operator, private research records and service credentials live outside this repository.
+
+## Results and replication
+
+The [results page](http://127.0.0.1:3030/results/) compares three separate suites of recorded trials. The [replication page](http://127.0.0.1:3030/results/replicate/) covers a different experiment on seed 107 and a six-height challenge. Its file checks run in the browser. The browser stores completed checklist items locally, with no identity, payments or public rankings for participants.
+
+Run the following checks after changing measurements, drafts or example skills.
+
+```sh
+python3 -I tools/benchmark.py
+python3 -I tools/posts.py --check
+python3 -I -m unittest discover -s tools
+python3 -I check.py
+```
+
+To rebuild, run `python3 -I tools/benchmark.py --write`, `python3 -I tools/skills.py`, `python3 -I tools/posts.py` and `python3 -I tools/kit.py` in order. Review any changes to ranking, assumptions, drafts and illustrative text before release. The kit contains a fixed list of public inputs, scripts and instructions. Unzip it and follow its README with Python 3.12 for a CPU rerun.
+
+Use `python3 -I tools/posts.py --export output/posts` to prepare four local drafts with their media, alt text and canonical links. Pick a fresh output directory for each export. This command never publishes. Keep drafts local until the links are live and the results have been reviewed.
+
+The three full-size cards are in `public/results/cards`. After changing one, regenerate its preview with `magick name.jpg -strip -resize 768x432 -quality 78 name-preview.webp` and update its alt text. To redraw the film from the recorded poses, install FFmpeg and run `uv run tools/film/rehearsal.py`.
 
 ## Publishing
 

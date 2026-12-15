@@ -2,6 +2,7 @@
 
 import base64
 import json
+import runpy
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -34,14 +35,19 @@ class Links(HTMLParser):
                 raise ValueError(f'Invalid public link {path}')
 
 
+kit_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'kit.py'))
+kit_tools['verify']()
+copy_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'public_copy.py'))
+copy_tools['check_release'](ROOT)
+
 for file in ROOT.rglob('*'):
     if file.is_symlink() or file.name.startswith('.') or file.suffix in {'.py', '.db', '.pem', '.key', '.sqlite'}:
         raise ValueError(f'Unexpected publication path {file.name}')
     if file.suffix == '.html':
         Links().feed(file.read_text())
-    if file.suffix == '.zip':
+    if file.suffix == '.zip' and file != kit_tools['ARCHIVE']:
         if file.relative_to(ROOT).as_posix() != 'brand/files/Grokagora-identity.zip':
-            raise ValueError('Only the brand kit can be distributed as an archive')
+            raise ValueError('Unrecognized public archive')
         with ZipFile(file) as kit:
             if kit.testzip() is not None:
                 raise ValueError('Damaged identity archive')
@@ -61,6 +67,7 @@ for asset in ('logo.svg', 'mark.svg'):
         raise ValueError(f'Run sync_tour.py to refresh {asset}')
 
 for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.html', 'scout/index.html',
+             'results/index.html', 'results/replicate/index.html', 'results/rehearsal.vtt',
              'assets/replay.webp', 'assets/grokagora-demo.mp4', 'assets/grokagora-demo.webm', 'measurements.js'):
     if not (ROOT / path).is_file():
         raise FileNotFoundError(path)
@@ -78,4 +85,4 @@ if set(json.loads((ROOT / 'api/benchmarks.json').read_text())) != {'holdout', 's
 for experiment in json.loads((ROOT / 'scout/briefs.json').read_text()):
     if len(experiment['report']['trials']) != 4:
         raise ValueError('Incomplete trial pairs')
-print('Public pages, research snapshots and brand kit verified')
+print('Public copy, pages, research snapshots and archives verified')

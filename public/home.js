@@ -200,7 +200,7 @@ function showRecord(key){
       <dl><div><dt>Booking</dt><dd>1 RUN · ${receipt.trials} trials</dd></div>
       <div><dt>Burn on acceptance</dt><dd>1 RUN</dd></div>
       <div><dt>Simulated supply</dt><dd>${Number(receipt.supplyBefore)} → ${Number(receipt.supplyAfter)} RUN</dd></div></dl>
-      <p>Recorded on an isolated emulator (chain 31337). The original pilot used RUN. No RPRS changed hands.</p>`;
+      <p>Recorded on an isolated emulator (chain 31337). The pilot used a local RUN credit. No real funds changed hands.</p>`;
     return;
   }
   const lifts=new Map();
@@ -236,20 +236,24 @@ loadRecord();
 
 const outcomes={
   search:{shares:{Operator:85,Burn:15},note:'The emulator pays the operator and burns the remainder when it accepts a complete report, even if the new method performs worse.'},
-  reuse:{shares:{Operator:75,Contributor:10,Burn:15},note:'Under the proposed network rules, an accepted job that reuses an eligible skill would also pay its contributor.'},
+  reuse:{shares:{Operator:75,Contributor:10,Burn:15},note:'Each eligible booking would cost one simulation credit. An operator runs eight trials, the contributor receives a share and a portion is burned. Self-reuse earns no fee.'},
   timeout:{shares:{Refund:100},note:'If the local batch fails to complete, the emulator advances to the deadline and requests a full refund.'},
 };
 function payment(key){
   all('[data-outcome]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.outcome===key));
   const {shares,note}=outcomes[key];
+  $('#reuse-example').hidden=key!=='reuse';
+  const count=key==='reuse'?Number($('#reuses').value):1;
+  $('#reuse-count').textContent=count;
   const amounts=Object.entries(shares);
-  $('.shares').innerHTML=amounts.map(([name,value])=>`<i class="${name}" style="width:${value}%"></i>`).join('');
+  $('.shares').innerHTML=amounts.map(([name,value])=>`<i class="${name}" style="width:${count?value:0}%"></i>`).join('');
   $('#payment dl').innerHTML=amounts.map(([name,value])=>
-    `<div><dt><i class="${name}"></i>${name}</dt><dd>${(value/100).toFixed(2)} RPRS</dd></div>`).join('');
-  $('#payment p').textContent=note;
+    `<div><dt><i class="${name}"></i>${name}</dt><dd>${(value*count/100).toFixed(2)} ${value*count===100?'credit':'credits'}</dd></div>`).join('');
+  $('#payment p').textContent=count?note:'With no paid reuses there would be no operator fees, contributor fees or burns.';
   $('#payment-note').textContent=key==='reuse'?'Proposed split · No live payouts':'Test credits · No real funds';
 }
 all('[data-outcome]').forEach(b=>b.onclick=()=>payment(b.dataset.outcome));
+$('#reuses').oninput=()=>payment('reuse');
 payment('search');
 
 // Counts and clean-path means are computed by the same code in both the

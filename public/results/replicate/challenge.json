@@ -1,0 +1,2491 @@
+{
+  "schema": "grokagora-height-challenge-v1",
+  "seeds": [
+    8601,
+    8602,
+    8603,
+    8604,
+    8605,
+    8606,
+    8607,
+    8608,
+    8609,
+    8610,
+    8611,
+    8612
+  ],
+  "walls_mm": [
+    165,
+    185,
+    195,
+    205,
+    225,
+    235
+  ],
+  "totals": {
+    "frozen": {
+      "cases": 72,
+      "clean": 36,
+      "misses": 24,
+      "contacts": 36,
+      "miss_rate": 0.3333333333333333,
+      "contact_rate": 0.5
+    },
+    "adaptive": {
+      "cases": 72,
+      "clean": 72,
+      "misses": 0,
+      "contacts": 0,
+      "miss_rate": 0.0,
+      "contact_rate": 0.0
+    },
+    "control": {
+      "cases": 72,
+      "clean": 72,
+      "misses": 0,
+      "contacts": 0,
+      "miss_rate": 0.0,
+      "contact_rate": 0.0
+    }
+  },
+  "by_height": {
+    "165": {
+      "frozen": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "adaptive": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "control": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      }
+    },
+    "185": {
+      "frozen": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "adaptive": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "control": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      }
+    },
+    "195": {
+      "frozen": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "adaptive": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "control": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      }
+    },
+    "205": {
+      "frozen": {
+        "cases": 12,
+        "clean": 0,
+        "misses": 0,
+        "contacts": 12,
+        "miss_rate": 0.0,
+        "contact_rate": 1.0
+      },
+      "adaptive": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "control": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      }
+    },
+    "225": {
+      "frozen": {
+        "cases": 12,
+        "clean": 0,
+        "misses": 12,
+        "contacts": 12,
+        "miss_rate": 1.0,
+        "contact_rate": 1.0
+      },
+      "adaptive": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "control": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      }
+    },
+    "235": {
+      "frozen": {
+        "cases": 12,
+        "clean": 0,
+        "misses": 12,
+        "contacts": 12,
+        "miss_rate": 1.0,
+        "contact_rate": 1.0
+      },
+      "adaptive": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      },
+      "control": {
+        "cases": 12,
+        "clean": 12,
+        "misses": 0,
+        "contacts": 0,
+        "miss_rate": 0.0,
+        "contact_rate": 0.0
+      }
+    }
+  },
+  "paired_paths": [
+    {
+      "methods": [
+        "frozen",
+        "adaptive"
+      ],
+      "clean_pairs": 36,
+      "mean_path_cm": {
+        "frozen": 117.54,
+        "adaptive": 114.88
+      }
+    },
+    {
+      "methods": [
+        "frozen",
+        "control"
+      ],
+      "clean_pairs": 36,
+      "mean_path_cm": {
+        "frozen": 117.54,
+        "control": 126.03
+      }
+    },
+    {
+      "methods": [
+        "adaptive",
+        "control"
+      ],
+      "clean_pairs": 72,
+      "mean_path_cm": {
+        "adaptive": 118.87,
+        "control": 126.03
+      }
+    },
+    {
+      "methods": [
+        "frozen",
+        "adaptive",
+        "control"
+      ],
+      "clean_pairs": 36,
+      "mean_path_cm": {
+        "frozen": 117.54,
+        "adaptive": 114.88,
+        "control": 126.03
+      }
+    }
+  ],
+  "trials": [
+    {
+      "wall_mm": 165,
+      "seed": 8601,
+      "frozen": {
+        "seed": 8601,
+        "carry_cm": 22.75,
+        "path_cm": 117.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.917,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8601,
+        "carry_cm": 19.75,
+        "path_cm": 111.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.729,
+        "final_error_cm": 0.859,
+        "success": 1
+      },
+      "control": {
+        "seed": 8601,
+        "carry_cm": 27.0,
+        "path_cm": 126.06,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 1.02,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8602,
+      "frozen": {
+        "seed": 8602,
+        "carry_cm": 22.75,
+        "path_cm": 128.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.925,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8602,
+        "carry_cm": 19.75,
+        "path_cm": 122.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.73,
+        "final_error_cm": 0.855,
+        "success": 1
+      },
+      "control": {
+        "seed": 8602,
+        "carry_cm": 27.0,
+        "path_cm": 136.62,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.978,
+        "final_error_cm": 1.037,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8603,
+      "frozen": {
+        "seed": 8603,
+        "carry_cm": 22.75,
+        "path_cm": 115.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.854,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8603,
+        "carry_cm": 19.75,
+        "path_cm": 109.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.73,
+        "final_error_cm": 0.782,
+        "success": 1
+      },
+      "control": {
+        "seed": 8603,
+        "carry_cm": 27.0,
+        "path_cm": 123.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.966,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8604,
+      "frozen": {
+        "seed": 8604,
+        "carry_cm": 22.75,
+        "path_cm": 111.26,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.837,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8604,
+        "carry_cm": 19.75,
+        "path_cm": 105.25,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.731,
+        "final_error_cm": 0.771,
+        "success": 1
+      },
+      "control": {
+        "seed": 8604,
+        "carry_cm": 27.0,
+        "path_cm": 119.73,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.967,
+        "final_error_cm": 0.941,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8605,
+      "frozen": {
+        "seed": 8605,
+        "carry_cm": 22.75,
+        "path_cm": 108.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.747,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8605,
+        "carry_cm": 19.75,
+        "path_cm": 102.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.729,
+        "final_error_cm": 0.686,
+        "success": 1
+      },
+      "control": {
+        "seed": 8605,
+        "carry_cm": 27.0,
+        "path_cm": 116.93,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.845,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8606,
+      "frozen": {
+        "seed": 8606,
+        "carry_cm": 22.75,
+        "path_cm": 128.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.901,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8606,
+        "carry_cm": 19.75,
+        "path_cm": 122.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.729,
+        "final_error_cm": 0.841,
+        "success": 1
+      },
+      "control": {
+        "seed": 8606,
+        "carry_cm": 27.0,
+        "path_cm": 136.92,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.997,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8607,
+      "frozen": {
+        "seed": 8607,
+        "carry_cm": 22.75,
+        "path_cm": 114.25,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.681,
+        "final_error_cm": 0.875,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8607,
+        "carry_cm": 19.75,
+        "path_cm": 108.31,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.731,
+        "final_error_cm": 0.811,
+        "success": 1
+      },
+      "control": {
+        "seed": 8607,
+        "carry_cm": 27.0,
+        "path_cm": 122.71,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.88,
+        "final_error_cm": 0.984,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8608,
+      "frozen": {
+        "seed": 8608,
+        "carry_cm": 22.75,
+        "path_cm": 106.66,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.853,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8608,
+        "carry_cm": 19.75,
+        "path_cm": 100.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.73,
+        "final_error_cm": 0.782,
+        "success": 1
+      },
+      "control": {
+        "seed": 8608,
+        "carry_cm": 27.0,
+        "path_cm": 115.09,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.968,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8609,
+      "frozen": {
+        "seed": 8609,
+        "carry_cm": 22.75,
+        "path_cm": 106.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.769,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8609,
+        "carry_cm": 19.75,
+        "path_cm": 100.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.73,
+        "final_error_cm": 0.704,
+        "success": 1
+      },
+      "control": {
+        "seed": 8609,
+        "carry_cm": 27.0,
+        "path_cm": 114.53,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.874,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8610,
+      "frozen": {
+        "seed": 8610,
+        "carry_cm": 22.75,
+        "path_cm": 127.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.821,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8610,
+        "carry_cm": 19.75,
+        "path_cm": 121.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.729,
+        "final_error_cm": 0.764,
+        "success": 1
+      },
+      "control": {
+        "seed": 8610,
+        "carry_cm": 27.0,
+        "path_cm": 136.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.914,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8611,
+      "frozen": {
+        "seed": 8611,
+        "carry_cm": 22.75,
+        "path_cm": 128.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.802,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8611,
+        "carry_cm": 19.75,
+        "path_cm": 122.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.729,
+        "final_error_cm": 0.743,
+        "success": 1
+      },
+      "control": {
+        "seed": 8611,
+        "carry_cm": 27.0,
+        "path_cm": 137.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.896,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 165,
+      "seed": 8612,
+      "frozen": {
+        "seed": 8612,
+        "carry_cm": 22.75,
+        "path_cm": 118.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.808,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8612,
+        "carry_cm": 19.75,
+        "path_cm": 112.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 19.729,
+        "final_error_cm": 0.747,
+        "success": 1
+      },
+      "control": {
+        "seed": 8612,
+        "carry_cm": 27.0,
+        "path_cm": 126.84,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.906,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8601,
+      "frozen": {
+        "seed": 8601,
+        "carry_cm": 22.75,
+        "path_cm": 117.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.917,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8601,
+        "carry_cm": 21.75,
+        "path_cm": 115.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.731,
+        "final_error_cm": 0.897,
+        "success": 1
+      },
+      "control": {
+        "seed": 8601,
+        "carry_cm": 27.0,
+        "path_cm": 126.06,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 1.02,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8602,
+      "frozen": {
+        "seed": 8602,
+        "carry_cm": 22.75,
+        "path_cm": 128.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.925,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8602,
+        "carry_cm": 21.75,
+        "path_cm": 126.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.731,
+        "final_error_cm": 0.9,
+        "success": 1
+      },
+      "control": {
+        "seed": 8602,
+        "carry_cm": 27.0,
+        "path_cm": 136.62,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.978,
+        "final_error_cm": 1.037,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8603,
+      "frozen": {
+        "seed": 8603,
+        "carry_cm": 22.75,
+        "path_cm": 115.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.854,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8603,
+        "carry_cm": 21.75,
+        "path_cm": 113.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.73,
+        "final_error_cm": 0.829,
+        "success": 1
+      },
+      "control": {
+        "seed": 8603,
+        "carry_cm": 27.0,
+        "path_cm": 123.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.966,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8604,
+      "frozen": {
+        "seed": 8604,
+        "carry_cm": 22.75,
+        "path_cm": 111.26,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.837,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8604,
+        "carry_cm": 21.75,
+        "path_cm": 109.25,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.731,
+        "final_error_cm": 0.814,
+        "success": 1
+      },
+      "control": {
+        "seed": 8604,
+        "carry_cm": 27.0,
+        "path_cm": 119.73,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.967,
+        "final_error_cm": 0.941,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8605,
+      "frozen": {
+        "seed": 8605,
+        "carry_cm": 22.75,
+        "path_cm": 108.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.747,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8605,
+        "carry_cm": 21.75,
+        "path_cm": 106.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.73,
+        "final_error_cm": 0.726,
+        "success": 1
+      },
+      "control": {
+        "seed": 8605,
+        "carry_cm": 27.0,
+        "path_cm": 116.93,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.845,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8606,
+      "frozen": {
+        "seed": 8606,
+        "carry_cm": 22.75,
+        "path_cm": 128.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.901,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8606,
+        "carry_cm": 21.75,
+        "path_cm": 126.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.73,
+        "final_error_cm": 0.88,
+        "success": 1
+      },
+      "control": {
+        "seed": 8606,
+        "carry_cm": 27.0,
+        "path_cm": 136.92,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.997,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8607,
+      "frozen": {
+        "seed": 8607,
+        "carry_cm": 22.75,
+        "path_cm": 114.25,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.681,
+        "final_error_cm": 0.875,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8607,
+        "carry_cm": 21.75,
+        "path_cm": 112.28,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.708,
+        "final_error_cm": 0.852,
+        "success": 1
+      },
+      "control": {
+        "seed": 8607,
+        "carry_cm": 27.0,
+        "path_cm": 122.71,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.88,
+        "final_error_cm": 0.984,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8608,
+      "frozen": {
+        "seed": 8608,
+        "carry_cm": 22.75,
+        "path_cm": 106.66,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.853,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8608,
+        "carry_cm": 21.75,
+        "path_cm": 104.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.73,
+        "final_error_cm": 0.828,
+        "success": 1
+      },
+      "control": {
+        "seed": 8608,
+        "carry_cm": 27.0,
+        "path_cm": 115.09,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.968,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8609,
+      "frozen": {
+        "seed": 8609,
+        "carry_cm": 22.75,
+        "path_cm": 106.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.769,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8609,
+        "carry_cm": 21.75,
+        "path_cm": 104.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.73,
+        "final_error_cm": 0.747,
+        "success": 1
+      },
+      "control": {
+        "seed": 8609,
+        "carry_cm": 27.0,
+        "path_cm": 114.53,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.874,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8610,
+      "frozen": {
+        "seed": 8610,
+        "carry_cm": 22.75,
+        "path_cm": 127.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.821,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8610,
+        "carry_cm": 21.75,
+        "path_cm": 125.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.731,
+        "final_error_cm": 0.801,
+        "success": 1
+      },
+      "control": {
+        "seed": 8610,
+        "carry_cm": 27.0,
+        "path_cm": 136.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.914,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8611,
+      "frozen": {
+        "seed": 8611,
+        "carry_cm": 22.75,
+        "path_cm": 128.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.802,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8611,
+        "carry_cm": 21.75,
+        "path_cm": 126.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.73,
+        "final_error_cm": 0.781,
+        "success": 1
+      },
+      "control": {
+        "seed": 8611,
+        "carry_cm": 27.0,
+        "path_cm": 137.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.896,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 185,
+      "seed": 8612,
+      "frozen": {
+        "seed": 8612,
+        "carry_cm": 22.75,
+        "path_cm": 118.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.808,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8612,
+        "carry_cm": 21.75,
+        "path_cm": 116.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 21.73,
+        "final_error_cm": 0.787,
+        "success": 1
+      },
+      "control": {
+        "seed": 8612,
+        "carry_cm": 27.0,
+        "path_cm": 126.84,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.906,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8601,
+      "frozen": {
+        "seed": 8601,
+        "carry_cm": 22.75,
+        "path_cm": 117.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.917,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8601,
+        "carry_cm": 22.75,
+        "path_cm": 117.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.917,
+        "success": 1
+      },
+      "control": {
+        "seed": 8601,
+        "carry_cm": 27.0,
+        "path_cm": 126.06,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 1.02,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8602,
+      "frozen": {
+        "seed": 8602,
+        "carry_cm": 22.75,
+        "path_cm": 128.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.925,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8602,
+        "carry_cm": 22.75,
+        "path_cm": 128.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.925,
+        "success": 1
+      },
+      "control": {
+        "seed": 8602,
+        "carry_cm": 27.0,
+        "path_cm": 136.62,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.978,
+        "final_error_cm": 1.037,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8603,
+      "frozen": {
+        "seed": 8603,
+        "carry_cm": 22.75,
+        "path_cm": 115.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.854,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8603,
+        "carry_cm": 22.75,
+        "path_cm": 115.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.854,
+        "success": 1
+      },
+      "control": {
+        "seed": 8603,
+        "carry_cm": 27.0,
+        "path_cm": 123.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.966,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8604,
+      "frozen": {
+        "seed": 8604,
+        "carry_cm": 22.75,
+        "path_cm": 111.26,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.837,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8604,
+        "carry_cm": 22.75,
+        "path_cm": 111.26,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.837,
+        "success": 1
+      },
+      "control": {
+        "seed": 8604,
+        "carry_cm": 27.0,
+        "path_cm": 119.73,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.967,
+        "final_error_cm": 0.941,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8605,
+      "frozen": {
+        "seed": 8605,
+        "carry_cm": 22.75,
+        "path_cm": 108.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.747,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8605,
+        "carry_cm": 22.75,
+        "path_cm": 108.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.747,
+        "success": 1
+      },
+      "control": {
+        "seed": 8605,
+        "carry_cm": 27.0,
+        "path_cm": 116.93,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.845,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8606,
+      "frozen": {
+        "seed": 8606,
+        "carry_cm": 22.75,
+        "path_cm": 128.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.901,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8606,
+        "carry_cm": 22.75,
+        "path_cm": 128.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.901,
+        "success": 1
+      },
+      "control": {
+        "seed": 8606,
+        "carry_cm": 27.0,
+        "path_cm": 136.92,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.997,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8607,
+      "frozen": {
+        "seed": 8607,
+        "carry_cm": 22.75,
+        "path_cm": 114.25,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.681,
+        "final_error_cm": 0.875,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8607,
+        "carry_cm": 22.75,
+        "path_cm": 114.25,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.681,
+        "final_error_cm": 0.875,
+        "success": 1
+      },
+      "control": {
+        "seed": 8607,
+        "carry_cm": 27.0,
+        "path_cm": 122.71,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.88,
+        "final_error_cm": 0.984,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8608,
+      "frozen": {
+        "seed": 8608,
+        "carry_cm": 22.75,
+        "path_cm": 106.66,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.853,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8608,
+        "carry_cm": 22.75,
+        "path_cm": 106.66,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.853,
+        "success": 1
+      },
+      "control": {
+        "seed": 8608,
+        "carry_cm": 27.0,
+        "path_cm": 115.09,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.968,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8609,
+      "frozen": {
+        "seed": 8609,
+        "carry_cm": 22.75,
+        "path_cm": 106.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.769,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8609,
+        "carry_cm": 22.75,
+        "path_cm": 106.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.769,
+        "success": 1
+      },
+      "control": {
+        "seed": 8609,
+        "carry_cm": 27.0,
+        "path_cm": 114.53,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.874,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8610,
+      "frozen": {
+        "seed": 8610,
+        "carry_cm": 22.75,
+        "path_cm": 127.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.821,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8610,
+        "carry_cm": 22.75,
+        "path_cm": 127.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.821,
+        "success": 1
+      },
+      "control": {
+        "seed": 8610,
+        "carry_cm": 27.0,
+        "path_cm": 136.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.914,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8611,
+      "frozen": {
+        "seed": 8611,
+        "carry_cm": 22.75,
+        "path_cm": 128.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.802,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8611,
+        "carry_cm": 22.75,
+        "path_cm": 128.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.802,
+        "success": 1
+      },
+      "control": {
+        "seed": 8611,
+        "carry_cm": 27.0,
+        "path_cm": 137.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.896,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 195,
+      "seed": 8612,
+      "frozen": {
+        "seed": 8612,
+        "carry_cm": 22.75,
+        "path_cm": 118.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.808,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8612,
+        "carry_cm": 22.75,
+        "path_cm": 118.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.808,
+        "success": 1
+      },
+      "control": {
+        "seed": 8612,
+        "carry_cm": 27.0,
+        "path_cm": 126.84,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.906,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8601,
+      "frozen": {
+        "seed": 8601,
+        "carry_cm": 22.75,
+        "path_cm": 117.56,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 1.059,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8601,
+        "carry_cm": 23.75,
+        "path_cm": 119.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.732,
+        "final_error_cm": 0.946,
+        "success": 1
+      },
+      "control": {
+        "seed": 8601,
+        "carry_cm": 27.0,
+        "path_cm": 126.06,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 1.02,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8602,
+      "frozen": {
+        "seed": 8602,
+        "carry_cm": 22.75,
+        "path_cm": 128.13,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.796,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8602,
+        "carry_cm": 23.75,
+        "path_cm": 130.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.731,
+        "final_error_cm": 0.955,
+        "success": 1
+      },
+      "control": {
+        "seed": 8602,
+        "carry_cm": 27.0,
+        "path_cm": 136.62,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.978,
+        "final_error_cm": 1.037,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8603,
+      "frozen": {
+        "seed": 8603,
+        "carry_cm": 22.75,
+        "path_cm": 115.17,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.917,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8603,
+        "carry_cm": 23.75,
+        "path_cm": 117.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.731,
+        "final_error_cm": 0.885,
+        "success": 1
+      },
+      "control": {
+        "seed": 8603,
+        "carry_cm": 27.0,
+        "path_cm": 123.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.966,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8604,
+      "frozen": {
+        "seed": 8604,
+        "carry_cm": 22.75,
+        "path_cm": 111.26,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.716,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8604,
+        "carry_cm": 23.75,
+        "path_cm": 113.26,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.731,
+        "final_error_cm": 0.864,
+        "success": 1
+      },
+      "control": {
+        "seed": 8604,
+        "carry_cm": 27.0,
+        "path_cm": 119.73,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.967,
+        "final_error_cm": 0.941,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8605,
+      "frozen": {
+        "seed": 8605,
+        "carry_cm": 22.75,
+        "path_cm": 108.43,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.783,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8605,
+        "carry_cm": 23.75,
+        "path_cm": 110.43,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.73,
+        "final_error_cm": 0.774,
+        "success": 1
+      },
+      "control": {
+        "seed": 8605,
+        "carry_cm": 27.0,
+        "path_cm": 116.93,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.845,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8606,
+      "frozen": {
+        "seed": 8606,
+        "carry_cm": 22.75,
+        "path_cm": 128.42,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 1.042,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8606,
+        "carry_cm": 23.75,
+        "path_cm": 130.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.731,
+        "final_error_cm": 0.927,
+        "success": 1
+      },
+      "control": {
+        "seed": 8606,
+        "carry_cm": 27.0,
+        "path_cm": 136.92,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.997,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8607,
+      "frozen": {
+        "seed": 8607,
+        "carry_cm": 22.75,
+        "path_cm": 114.25,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.681,
+        "final_error_cm": 0.477,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8607,
+        "carry_cm": 23.75,
+        "path_cm": 116.23,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.661,
+        "final_error_cm": 0.908,
+        "success": 1
+      },
+      "control": {
+        "seed": 8607,
+        "carry_cm": 27.0,
+        "path_cm": 122.71,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.88,
+        "final_error_cm": 0.984,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8608,
+      "frozen": {
+        "seed": 8608,
+        "carry_cm": 22.75,
+        "path_cm": 106.66,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 1.182,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8608,
+        "carry_cm": 23.75,
+        "path_cm": 108.65,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.731,
+        "final_error_cm": 0.884,
+        "success": 1
+      },
+      "control": {
+        "seed": 8608,
+        "carry_cm": 27.0,
+        "path_cm": 115.09,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.968,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8609,
+      "frozen": {
+        "seed": 8609,
+        "carry_cm": 22.75,
+        "path_cm": 106.03,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.712,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8609,
+        "carry_cm": 23.75,
+        "path_cm": 108.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.731,
+        "final_error_cm": 0.798,
+        "success": 1
+      },
+      "control": {
+        "seed": 8609,
+        "carry_cm": 27.0,
+        "path_cm": 114.53,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.874,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8610,
+      "frozen": {
+        "seed": 8610,
+        "carry_cm": 22.75,
+        "path_cm": 127.64,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 0.821,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8610,
+        "carry_cm": 23.75,
+        "path_cm": 129.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.732,
+        "final_error_cm": 0.846,
+        "success": 1
+      },
+      "control": {
+        "seed": 8610,
+        "carry_cm": 27.0,
+        "path_cm": 136.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.914,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8611,
+      "frozen": {
+        "seed": 8611,
+        "carry_cm": 22.75,
+        "path_cm": 128.64,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.914,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8611,
+        "carry_cm": 23.75,
+        "path_cm": 130.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.73,
+        "final_error_cm": 0.827,
+        "success": 1
+      },
+      "control": {
+        "seed": 8611,
+        "carry_cm": 27.0,
+        "path_cm": 137.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.896,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 205,
+      "seed": 8612,
+      "frozen": {
+        "seed": 8612,
+        "carry_cm": 22.75,
+        "path_cm": 118.34,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 0.808,
+        "success": 1
+      },
+      "adaptive": {
+        "seed": 8612,
+        "carry_cm": 23.75,
+        "path_cm": 120.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 23.73,
+        "final_error_cm": 0.835,
+        "success": 1
+      },
+      "control": {
+        "seed": 8612,
+        "carry_cm": 27.0,
+        "path_cm": 126.84,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.906,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8601,
+      "frozen": {
+        "seed": 8601,
+        "carry_cm": 22.75,
+        "path_cm": 83.14,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 20.935,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8601,
+        "carry_cm": 25.75,
+        "path_cm": 123.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.732,
+        "final_error_cm": 0.982,
+        "success": 1
+      },
+      "control": {
+        "seed": 8601,
+        "carry_cm": 27.0,
+        "path_cm": 126.06,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 1.02,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8602,
+      "frozen": {
+        "seed": 8602,
+        "carry_cm": 22.75,
+        "path_cm": 89.47,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 24.41,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8602,
+        "carry_cm": 25.75,
+        "path_cm": 134.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.732,
+        "final_error_cm": 0.997,
+        "success": 1
+      },
+      "control": {
+        "seed": 8602,
+        "carry_cm": 27.0,
+        "path_cm": 136.62,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.978,
+        "final_error_cm": 1.037,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8603,
+      "frozen": {
+        "seed": 8603,
+        "carry_cm": 22.75,
+        "path_cm": 80.52,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 21.098,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8603,
+        "carry_cm": 25.75,
+        "path_cm": 121.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.732,
+        "final_error_cm": 0.927,
+        "success": 1
+      },
+      "control": {
+        "seed": 8603,
+        "carry_cm": 27.0,
+        "path_cm": 123.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.966,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8604,
+      "frozen": {
+        "seed": 8604,
+        "carry_cm": 22.75,
+        "path_cm": 75.16,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 22.379,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8604,
+        "carry_cm": 25.75,
+        "path_cm": 117.25,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.734,
+        "final_error_cm": 0.904,
+        "success": 1
+      },
+      "control": {
+        "seed": 8604,
+        "carry_cm": 27.0,
+        "path_cm": 119.73,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.967,
+        "final_error_cm": 0.941,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8605,
+      "frozen": {
+        "seed": 8605,
+        "carry_cm": 22.75,
+        "path_cm": 71.2,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 23.219,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8605,
+        "carry_cm": 25.75,
+        "path_cm": 114.43,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.731,
+        "final_error_cm": 0.811,
+        "success": 1
+      },
+      "control": {
+        "seed": 8605,
+        "carry_cm": 27.0,
+        "path_cm": 116.93,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.845,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8606,
+      "frozen": {
+        "seed": 8606,
+        "carry_cm": 22.75,
+        "path_cm": 91.97,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 22.508,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8606,
+        "carry_cm": 25.75,
+        "path_cm": 134.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.731,
+        "final_error_cm": 0.963,
+        "success": 1
+      },
+      "control": {
+        "seed": 8606,
+        "carry_cm": 27.0,
+        "path_cm": 136.92,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.997,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8607,
+      "frozen": {
+        "seed": 8607,
+        "carry_cm": 22.75,
+        "path_cm": 79.56,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.681,
+        "final_error_cm": 21.477,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8607,
+        "carry_cm": 25.75,
+        "path_cm": 120.21,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.636,
+        "final_error_cm": 0.945,
+        "success": 1
+      },
+      "control": {
+        "seed": 8607,
+        "carry_cm": 27.0,
+        "path_cm": 122.71,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.88,
+        "final_error_cm": 0.984,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8608,
+      "frozen": {
+        "seed": 8608,
+        "carry_cm": 22.75,
+        "path_cm": 71.57,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 21.515,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8608,
+        "carry_cm": 25.75,
+        "path_cm": 112.61,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.732,
+        "final_error_cm": 0.927,
+        "success": 1
+      },
+      "control": {
+        "seed": 8608,
+        "carry_cm": 27.0,
+        "path_cm": 115.09,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.968,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8609,
+      "frozen": {
+        "seed": 8609,
+        "carry_cm": 22.75,
+        "path_cm": 71.23,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 21.233,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8609,
+        "carry_cm": 25.75,
+        "path_cm": 112.02,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.732,
+        "final_error_cm": 0.837,
+        "success": 1
+      },
+      "control": {
+        "seed": 8609,
+        "carry_cm": 27.0,
+        "path_cm": 114.53,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.874,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8610,
+      "frozen": {
+        "seed": 8610,
+        "carry_cm": 22.75,
+        "path_cm": 90.71,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 22.929,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8610,
+        "carry_cm": 25.75,
+        "path_cm": 133.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.732,
+        "final_error_cm": 0.881,
+        "success": 1
+      },
+      "control": {
+        "seed": 8610,
+        "carry_cm": 27.0,
+        "path_cm": 136.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.914,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8611,
+      "frozen": {
+        "seed": 8611,
+        "carry_cm": 22.75,
+        "path_cm": 92.18,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 22.553,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8611,
+        "carry_cm": 25.75,
+        "path_cm": 134.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.731,
+        "final_error_cm": 0.863,
+        "success": 1
+      },
+      "control": {
+        "seed": 8611,
+        "carry_cm": 27.0,
+        "path_cm": 137.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.896,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 225,
+      "seed": 8612,
+      "frozen": {
+        "seed": 8612,
+        "carry_cm": 22.75,
+        "path_cm": 81.88,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 22.545,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8612,
+        "carry_cm": 25.75,
+        "path_cm": 124.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 25.731,
+        "final_error_cm": 0.872,
+        "success": 1
+      },
+      "control": {
+        "seed": 8612,
+        "carry_cm": 27.0,
+        "path_cm": 126.84,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.906,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8601,
+      "frozen": {
+        "seed": 8601,
+        "carry_cm": 22.75,
+        "path_cm": 81.33,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 21.442,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8601,
+        "carry_cm": 26.75,
+        "path_cm": 125.56,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.733,
+        "final_error_cm": 1.012,
+        "success": 1
+      },
+      "control": {
+        "seed": 8601,
+        "carry_cm": 27.0,
+        "path_cm": 126.06,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 1.02,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8602,
+      "frozen": {
+        "seed": 8602,
+        "carry_cm": 22.75,
+        "path_cm": 87.7,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 24.842,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8602,
+        "carry_cm": 26.75,
+        "path_cm": 136.13,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.732,
+        "final_error_cm": 1.028,
+        "success": 1
+      },
+      "control": {
+        "seed": 8602,
+        "carry_cm": 27.0,
+        "path_cm": 136.62,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.978,
+        "final_error_cm": 1.037,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8603,
+      "frozen": {
+        "seed": 8603,
+        "carry_cm": 22.75,
+        "path_cm": 78.64,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 21.502,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8603,
+        "carry_cm": 26.75,
+        "path_cm": 123.17,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.732,
+        "final_error_cm": 0.959,
+        "success": 1
+      },
+      "control": {
+        "seed": 8603,
+        "carry_cm": 27.0,
+        "path_cm": 123.67,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.966,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8604,
+      "frozen": {
+        "seed": 8604,
+        "carry_cm": 22.75,
+        "path_cm": 73.36,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 22.795,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8604,
+        "carry_cm": 26.75,
+        "path_cm": 119.24,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.72,
+        "final_error_cm": 0.934,
+        "success": 1
+      },
+      "control": {
+        "seed": 8604,
+        "carry_cm": 27.0,
+        "path_cm": 119.73,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.967,
+        "final_error_cm": 0.941,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8605,
+      "frozen": {
+        "seed": 8605,
+        "carry_cm": 22.75,
+        "path_cm": 69.34,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 23.631,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8605,
+        "carry_cm": 26.75,
+        "path_cm": 116.43,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.731,
+        "final_error_cm": 0.838,
+        "success": 1
+      },
+      "control": {
+        "seed": 8605,
+        "carry_cm": 27.0,
+        "path_cm": 116.93,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.845,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8606,
+      "frozen": {
+        "seed": 8606,
+        "carry_cm": 22.75,
+        "path_cm": 90.19,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 22.938,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8606,
+        "carry_cm": 26.75,
+        "path_cm": 136.42,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.732,
+        "final_error_cm": 0.99,
+        "success": 1
+      },
+      "control": {
+        "seed": 8606,
+        "carry_cm": 27.0,
+        "path_cm": 136.92,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.997,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8607,
+      "frozen": {
+        "seed": 8607,
+        "carry_cm": 22.75,
+        "path_cm": 77.78,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.681,
+        "final_error_cm": 21.927,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8607,
+        "carry_cm": 26.75,
+        "path_cm": 122.21,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.63,
+        "final_error_cm": 0.979,
+        "success": 1
+      },
+      "control": {
+        "seed": 8607,
+        "carry_cm": 27.0,
+        "path_cm": 122.71,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.88,
+        "final_error_cm": 0.984,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8608,
+      "frozen": {
+        "seed": 8608,
+        "carry_cm": 22.75,
+        "path_cm": 69.76,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 21.96,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8608,
+        "carry_cm": 26.75,
+        "path_cm": 114.59,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.732,
+        "final_error_cm": 0.959,
+        "success": 1
+      },
+      "control": {
+        "seed": 8608,
+        "carry_cm": 27.0,
+        "path_cm": 115.09,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.968,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8609,
+      "frozen": {
+        "seed": 8609,
+        "carry_cm": 22.75,
+        "path_cm": 69.42,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 21.733,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8609,
+        "carry_cm": 26.75,
+        "path_cm": 114.03,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.732,
+        "final_error_cm": 0.867,
+        "success": 1
+      },
+      "control": {
+        "seed": 8609,
+        "carry_cm": 27.0,
+        "path_cm": 114.53,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.874,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8610,
+      "frozen": {
+        "seed": 8610,
+        "carry_cm": 22.75,
+        "path_cm": 88.9,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.731,
+        "final_error_cm": 23.354,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8610,
+        "carry_cm": 26.75,
+        "path_cm": 135.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.733,
+        "final_error_cm": 0.907,
+        "success": 1
+      },
+      "control": {
+        "seed": 8610,
+        "carry_cm": 27.0,
+        "path_cm": 136.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.983,
+        "final_error_cm": 0.914,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8611,
+      "frozen": {
+        "seed": 8611,
+        "carry_cm": 22.75,
+        "path_cm": 90.36,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 22.961,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8611,
+        "carry_cm": 26.75,
+        "path_cm": 136.64,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.731,
+        "final_error_cm": 0.89,
+        "success": 1
+      },
+      "control": {
+        "seed": 8611,
+        "carry_cm": 27.0,
+        "path_cm": 137.14,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.896,
+        "success": 1
+      }
+    },
+    {
+      "wall_mm": 235,
+      "seed": 8612,
+      "frozen": {
+        "seed": 8612,
+        "carry_cm": 22.75,
+        "path_cm": 80.09,
+        "contact_sample": 1,
+        "lift_peak_cm": 22.73,
+        "final_error_cm": 23.0,
+        "success": 0
+      },
+      "adaptive": {
+        "seed": 8612,
+        "carry_cm": 26.75,
+        "path_cm": 126.34,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.731,
+        "final_error_cm": 0.899,
+        "success": 1
+      },
+      "control": {
+        "seed": 8612,
+        "carry_cm": 27.0,
+        "path_cm": 126.84,
+        "contact_sample": 0,
+        "lift_peak_cm": 26.981,
+        "final_error_cm": 0.906,
+        "success": 1
+      }
+    }
+  ]
+}

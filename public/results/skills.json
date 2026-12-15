@@ -1,0 +1,78 @@
+[
+  {
+    "id": "fetch-lift",
+    "version": 1,
+    "parent": null,
+    "contributor": "Grokagora",
+    "status": "simulation-example",
+    "scene": {
+      "robot": "Fetch",
+      "layout": "straight",
+      "divider_cm": 19.5,
+      "object": "cube"
+    },
+    "steps": [
+      "grasp",
+      "lift",
+      "cross",
+      "place"
+    ],
+    "carry_cm": 18.978,
+    "selection": "Replay the demonstrated peak.",
+    "evaluation": {
+      "seed": 107,
+      "error_cm": 22.665,
+      "travel_cm": 76.15,
+      "placed": false,
+      "contact": true
+    },
+    "limits": [
+      "The original lift struck the raised divider.",
+      "Scripted grasp in simulation. No hardware validation."
+    ],
+    "evidence": {
+      "file": "rehearsal.json",
+      "sha256": "1b13617f5c4a3aac01cd3f02455b51defc0ff2f8046cb9af82ec96d243341833",
+      "pointer": "/result/baseline"
+    },
+    "reuse": "For reproduction and comparison in the Fetch simulation. No transfer or commercial license is specified."
+  },
+  {
+    "id": "fetch-lift",
+    "version": 2,
+    "parent": 1,
+    "contributor": "Grokagora",
+    "status": "simulation-example",
+    "scene": {
+      "robot": "Fetch",
+      "layout": "straight",
+      "divider_cm": 19.5,
+      "object": "cube"
+    },
+    "steps": [
+      "grasp",
+      "lift",
+      "cross",
+      "place"
+    ],
+    "carry_cm": 23.978,
+    "selection": "Choose the shortest mean path among lifts that cleared both practice starts.",
+    "evaluation": {
+      "seed": 107,
+      "error_cm": 0.856,
+      "travel_cm": 120.5,
+      "placed": true,
+      "contact": false
+    },
+    "limits": [
+      "Only one evaluation seed at this divider height. Transfer to other scenes is untested.",
+      "Scripted grasp in simulation. No hardware validation."
+    ],
+    "evidence": {
+      "file": "rehearsal.json",
+      "sha256": "1b13617f5c4a3aac01cd3f02455b51defc0ff2f8046cb9af82ec96d243341833",
+      "pointer": "/result/adapted"
+    },
+    "reuse": "For reproduction and comparison in the Fetch simulation. No transfer or commercial license is specified."
+  }
+]

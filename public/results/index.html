@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot skill leaderboard and replays · Grokagora</title>
+  <meta name="description" content="Watch a failed lift and its correction, compare robot strategies on the same placements, and rerun the MuJoCo experiment.">
+  <link rel="canonical" href="https://grokagora.com/results/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:title" content="Can practice fix a missed lift? · Grokagora">
+  <meta property="og:description" content="Compare the original and rehearsed motions, then explore 912 other simulated trials.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grokagora.com/results/">
+  <meta property="og:image" content="https://grokagora.com/results/rehearsal-poster.webp">
+  <meta property="og:image:alt" content="The original lift and the rehearsed lift on the same simulated placement.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/results/results.css">
+  <script type="module" src="/results/results.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to results</a>
+<header class="wrap">
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Research"><a href="/research/">Research</a><a href="#leaderboard">Leaderboard</a><a href="/results/replicate/">Rerun the test <i data-icon="arrow-up-right"></i></a></nav>
+</header>
+<main id="content">
+  <section class="wrap feature" aria-labelledby="title">
+    <div>
+      <p class="label">Robotics <span>·</span> MuJoCo <span>·</span> Seed 107</p>
+      <h1 id="title">Can practice<br><em>fix a miss?</em></h1>
+      <p class="lede">We raised the divider by 9 cm. The original lift hit it. After eight practice trials, the robot lifted the cube 5 cm higher and cleared it on a new placement.</p>
+      <div class="readings">
+        <div><small>Original error</small><strong>22.665 <small>cm</small></strong></div>
+        <i data-icon="arrow-right"></i>
+        <div><small>After practice</small><strong>0.856 <small>cm</small></strong></div>
+      </div>
+    </div>
+    <figure>
+      <div class="player">
+      <video controls playsinline preload="metadata" poster="/results/rehearsal-poster.webp" aria-label="Side-by-side replay of recorded gripper and cube positions">
+        <source src="/results/rehearsal.mp4" type="video/mp4">
+        <track kind="captions" src="/results/rehearsal.vtt" srclang="en" label="English">
+      </video>
+      <button id="play-video" aria-label="Play the 12-second replay" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg>
+      </button>
+      </div>
+      <figcaption class="actions">
+        <a href="/results/rehearsal.mp4" download="grokagora-rehearsal.mp4"><i data-icon="download"></i>Download MP4</a>
+        <button id="copy-replay"><i data-icon="copy"></i>Copy post</button>
+        <a href="/tour/?run=seed">Explore replay <i data-icon="arrow-up-right"></i></a>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="leaderboard" class="band">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="label">Separate benchmarks <span>·</span> 912 trials</p>
+          <h2>Skill <em>leaderboard</em></h2>
+        </div>
+        <p>Each strategy faces the same placements within a test. We rank clean placements first, then shorter mean gripper travel on clean runs.</p>
+      </div>
+      <div class="switches">
+        <div class="tabs" role="group" aria-label="Benchmark">
+          <button data-suite="holdout" aria-pressed="true">Lift transfer</button>
+          <button data-suite="stress" aria-pressed="false">New heights</button>
+          <button data-suite="bypass" aria-pressed="false">Detours</button>
+        </div>
+        <label class="picker">Cases <select id="split"><option>All placements</option></select></label>
+      </div>
+      <p class="case-note" id="cases" aria-live="polite">Loading the benchmark…</p>
+      <div id="board" hidden>
+        <table>
+          <caption class="sr">Performance of each approach on the selected cases</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Strategy</th><th scope="col">Clean runs</th><th scope="col">Mean path</th><th scope="col"><span class="sr">Details</span></th></tr></thead>
+          <tbody id="rankings"></tbody>
+        </table>
+        <p class="hint">A clean placement ends within 5 cm of the target with no sampled divider contact. Select a row to inspect failures and uncertainty.</p>
+        <div class="analysis">
+          <div>
+            <p class="label">Full study <span>·</span> What changed?</p>
+            <h3 id="finding"></h3>
+            <p id="interpretation"></p>
+            <p class="hint" id="limits"></p>
+          </div>
+          <div>
+            <label class="label" for="comparison">Paired tests · Full set</label>
+            <select id="comparison"></select>
+            <p id="paired"></p>
+            <p id="significance"></p>
+            <a href="/results/protocol.md" class="arrow">Read the protocol <i data-icon="arrow-up-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="actions links">
+        <a id="raw" href="/results/holdout.csv" download><i data-icon="download"></i>Trial CSV</a>
+        <a href="/results/leaderboard.json" download><i data-icon="download"></i>All rankings</a>
+        <button id="copy-link"><i data-icon="copy"></i>Copy link</button>
+        <a href="/results/replicate/#check">Verify results <i data-icon="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section publish" id="share">
+    <a id="card-link" href="/results/cards/holdout.jpg" aria-label="Open full-size result card">
+      <img id="card" width="2560" height="1440" loading="lazy" src="/results/cards/holdout-preview.webp" alt="When replay falls short. A marble figure lifts a gold cube on a harbor wall.">
+    </a>
+    <div>
+      <p class="label" id="post-title">Share the finding</p>
+      <blockquote id="post"></blockquote>
+      <div class="actions">
+        <button id="copy-post" class="cta"><i data-icon="copy"></i>Copy post</button>
+        <a id="save-card" href="/results/cards/holdout.jpg" download="grokagora-holdout.jpg"><i data-icon="download"></i>Save card</a>
+        <button id="copy-alt">Copy alt text</button>
+      </div>
+    </div>
+  </section>
+  <section class="band prospect">
+    <div class="print" aria-hidden="true">
+      <img src="/assets/correspondence.webp" alt="" loading="lazy">
+      <canvas class="digital-effect"></canvas>
+    </div>
+    <div class="wrap section invitation">
+      <div><p class="label">Independent replication</p><h2>Try to <em>break it.</em></h2></div>
+      <div><p>Would a simpler lift do just as well? Download the two skill versions, rerun the recorded placement, then change the starting seed and challenge the result.</p>
+      <a class="cta" href="/results/replicate/">Get the test kit <i data-icon="arrow-right"></i></a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="/">Grokagora</a><a href="/research/">All studies</a><a href="/docs/#evidence">Methods and limits</a><a href="#content">Back to top ↑</a></div></footer>
+<div id="notice" role="status"></div>
+</body>
+</html>

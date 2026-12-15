@@ -1,0 +1,166 @@
+"""Recompute the published straight-divider experiment in a local Fetch environment."""
+
+import argparse
+from contextlib import closing
+import hashlib
+import json
+from pathlib import Path
+from statistics import mean
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree
+
+import gymnasium_robotics
+from gymnasium_robotics.envs.fetch import MujocoFetchEnv
+import mujoco
+import numpy as np
+
+
+SEED = 107
+WALL_MM = 195
+PRACTICE = (40, 41)
+# The four commanded heights in the public rehearsal, not measured outcomes.
+HEIGHTS_CM = (23.978, 25.978, 27.978, 28.0)
+
+
+def fetch(wall_mm):
+    assets = Path(gymnasium_robotics.__file__).parent / "envs/assets/fetch"
+    scene = ElementTree.parse(assets / "pick_and_place.xml")
+    compiler = scene.find("compiler")
+    for key in ("meshdir", "texturedir"):
+        compiler.set(key, str((assets / compiler.get(key)).resolve()))
+    for include in scene.iter("include"):
+        include.set("file", str(assets / include.get("file")))
+
+    half = wall_mm / 2000
+    ElementTree.SubElement(scene.find("worldbody"), "geom", name="wall", type="box",
+                           pos=f"1.3 0.856 {0.4 + half}", size=f"0.49 0.009 {half}")
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / "scene.xml"
+        scene.write(path, encoding="utf-8")
+        return MujocoFetchEnv(
+            model_path=str(path), n_substeps=20, has_object=True, block_gripper=False,
+            target_in_the_air=False, gripper_extra_height=0.2, target_offset=0.0,
+            obj_range=0.15, target_range=0.15, distance_threshold=0.05, reward_type="sparse",
+            initial_qpos={"robot0:slide0": 0.405, "robot0:slide1": 0.48, "robot0:slide2": 0.0,
+                          "object0:joint": [1.25, 0.53, 0.425, 1, 0, 0, 0]},
+        )
+
+
+def run(env, seed, carry_cm):
+    env.reset(seed=seed)
+    x0, y0, x1, y1 = np.random.default_rng(seed).uniform(
+        [1.2, 0.535, 1.2, 0.980], [1.395, 0.665, 1.395, 1.028])
+    cube = env.data.joint("object0:joint")
+    cube.qpos[:3] = [x0, y0, 0.425]
+    cube.qvel[:] = 0
+    env.goal = np.array([x1, y1, 0.425])
+    mujoco.mj_forward(env.model, env.data)
+
+    # Each row ends at a control tick and specifies xyz in metres and the jaw command.
+    raised = 0.4 + carry_cm / 100
+    phases = [
+        (14, x0, y0, 0.540, 1),
+        (24, x0, y0, 0.429, 1),
+        (30, x0, y0, 0.429, -1),
+        (46, x0, y0, raised, -1),
+        (69, x1, y1, raised, -1),
+        (83, x1, y1, 0.430, -1),
+        (90, x1, y1, 0.430, 1),
+        (100, x1, y1, 0.525, 1),
+    ]
+    grip = env.data.site("robot0:grip")
+    trace = [grip.xpos.copy()]
+    wall_id = env.model.geom("wall").id
+    contact = False
+    for end, x, y, z, jaw in phases:
+        target = np.array([x, y, z])
+        while len(trace) <= end:
+            env.step(np.append(20 * (target - grip.xpos), jaw))
+            trace.append(grip.xpos.copy())
+            contact |= wall_id in env.data.contact.geom
+
+    error = float(np.linalg.norm(env.goal - env.data.site("object0").xpos)) * 100
+    distance = float(np.linalg.norm(np.diff(trace, axis=0), axis=1).sum()) * 100
+    peak = 100 * (float(np.max(np.asarray(trace)[31:47, 2])) - 0.4)
+    return dict(seed=seed, carry_cm=carry_cm, path_cm=round(distance, 2), contact_sample=int(contact),
+                lift_peak_cm=round(peak, 3), final_error_cm=round(error, 3), success=int(error < 5))
+
+
+def clean(row):
+    return row["success"] and not row["contact_sample"]
+
+
+def measure(seeds, candidate):
+    with closing(fetch(105)) as source:
+        demo = run(source, 7, 19.0)
+    if not clean(demo):
+        raise SystemExit("Source demonstration failed. No comparison is available.")
+
+    trials, eligible = [], {}
+    with closing(fetch(WALL_MM)) as env:
+        for index, height in enumerate(HEIGHTS_CM):
+            pair = [dict(run(env, seed, height), option=index) for seed in PRACTICE]
+            trials.extend(pair)
+            if all(map(clean, pair)):
+                eligible[index] = mean(row["path_cm"] for row in pair)
+        if not eligible:
+            raise SystemExit("No lift qualified on both practice starts.")
+        winner = min(eligible, key=eligible.get)
+
+        def compare(seed):
+            return dict(seed=seed, baseline=run(env, seed, demo["lift_peak_cm"]),
+                        adapted=run(env, seed, HEIGHTS_CM[winner]))
+
+        result = compare(SEED)
+        comparisons = [compare(seed) for seed in seeds]
+        if candidate is not None:
+            for pair in comparisons:
+                pair["candidate"] = run(env, pair["seed"], candidate)
+    return dict(result, wall_mm=WALL_MM, trials=trials, winner=winner, comparisons=comparisons)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--record", type=Path, default=Path("rehearsal.json"))
+    parser.add_argument("--output", type=Path, help="write the measurements to a new JSON file")
+    parser.add_argument("--seeds", nargs="+", type=int, default=[], help="extra paired placements")
+    parser.add_argument("--carry-cm", type=float, help="another lift to test on the extra placements")
+    args = parser.parse_args()
+    if len(set(args.seeds)) != len(args.seeds) or any(s == SEED or not 100 <= s <= 9999 for s in args.seeds):
+        parser.error("Choose distinct seeds from 100 to 9999, excluding 107.")
+    if args.carry_cm is not None and (not args.seeds or not 8 <= args.carry_cm <= 34):
+        parser.error("A candidate needs --seeds and a height between 8 and 34 cm.")
+    if args.output and args.output.exists():
+        parser.error("Choose a new output file.")
+
+    raw = args.record.read_bytes()
+    record = json.loads(raw)
+    measured = measure(args.seeds, args.carry_cm)
+    expected = record["result"]
+    request = dict(seed=SEED, wallMm=WALL_MM, diagonal=False)
+    checks = ["baseline", "adapted", "trials", "winner"]
+    mismatches = [key for key in checks if measured[key] != expected.get(key)]
+    if request != record.get("request") or request != expected.get("request"):
+        mismatches.append("request")
+    report = dict(measured, schema="grokagora-replay-v1",
+                  record_sha256=hashlib.sha256(raw).hexdigest(), verified=not mismatches)
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as file:
+            json.dump(report, file, indent=2, allow_nan=False)
+            file.write("\n")
+    for label in ("baseline", "adapted"):
+        row = measured[label]
+        print(f"{label}  {row['final_error_cm']:.3f} cm error  "
+              f"{row['path_cm']:.2f} cm travel  contact={row['contact_sample']}")
+    if mismatches:
+        raise SystemExit("Differences from the reference in " + ", ".join(mismatches))
+    print("All practice trials and the held-out comparison match the reference.")
+    for label in ("baseline", "adapted", "candidate"):
+        rows = [pair[label] for pair in measured["comparisons"] if label in pair]
+        if rows:
+            print(f"{label}  {sum(map(clean, rows))}/{len(rows)} extra placements clean  "
+                  f"{mean(row['path_cm'] for row in rows):.2f} cm mean travel")
+
+
+if __name__ == "__main__":
+    main()
