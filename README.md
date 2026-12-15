@@ -27,7 +27,7 @@ To rebuild, run `python3 -I tools/benchmark.py --write`, `python3 -I tools/skill
 
 Use `python3 -I tools/posts.py --export output/posts` to prepare four local drafts with their media, alt text and canonical links. Pick a fresh output directory for each export. This command never publishes. Keep drafts local until the links are live and the results have been reviewed.
 
-The three full-size cards are in `public/results/cards`. After changing one, regenerate its preview with `magick name.jpg -strip -resize 768x432 -quality 78 name-preview.webp` and update its alt text. To redraw the film from the recorded poses, install FFmpeg and run `uv run tools/film/rehearsal.py`.
+The three full-size cards are in `public/results/cards`. After changing one, regenerate its preview with `magick name.jpg -strip -resize 768x432 -quality 78 name-preview.webp` and update its alt text. To render the landing demo and leaderboard replay from recorded poses, install FFmpeg and run `uv run tools/film/demo.py` and `uv run tools/film/rehearsal.py`, respectively. The films share the paired trials embedded in the simulator. The opening lift and final detour use the additional tracks in `tools/film/poses.json`. After rendering the demo, update the MP4, WebM and caption URLs in `public/index.html` with the first eight characters of each file’s SHA-256 digest.
 
 ## Publishing
 
