@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/choices.js?v=9a02f6cd"></script>
-  <script defer src="/media-controls.js?v=d8ebd941"></script>
+  <script defer src="/media-controls.js?v=7d65ef8a"></script>
   <script type="module" src="/results/results.js?v=8324677d"></script>
 </head>
 <body>
@@ -46,8 +46,9 @@
     </div>
     <figure>
       <div class="player">
-      <video controls playsinline preload="metadata" poster="/results/rehearsal-poster.webp?v=920820e0" aria-label="Illustrated replay comparing two recorded lifts over a 19.5 cm divider">
-        <source src="/results/rehearsal.mp4?v=ae49bba9" type="video/mp4">
+      <video controls muted playsinline preload="none" poster="/results/rehearsal-poster.webp?v=920820e0" aria-label="Illustrated replay comparing two recorded lifts over a 19.5 cm divider">
+        <source src="/results/rehearsal.mp4?v=ae49bba9" type='video/mp4; codecs="avc1.640028"'>
+        <source src="/results/rehearsal.webm?v=6de11078" type='video/webm; codecs="vp9"'>
         <track kind="captions" src="/results/rehearsal.vtt?v=6984c4d9" srclang="en" label="English">
       </video>
       <button id="play-video" aria-label="Play the 12-second replay" hidden>

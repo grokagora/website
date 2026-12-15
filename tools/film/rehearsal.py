@@ -498,6 +498,22 @@ def render():
         "-movflags",
         "+faststart",
         str(OUT / "rehearsal.mp4"),
+        "-an",
+        "-vf",
+        "scale=1280:720:flags=lanczos",
+        "-c:v",
+        "libvpx-vp9",
+        "-row-mt",
+        "1",
+        "-cpu-used",
+        "3",
+        "-crf",
+        "24",
+        "-b:v",
+        "0",
+        "-pix_fmt",
+        "yuv420p",
+        str(OUT / "rehearsal.webm"),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         for i in range(DURATION * FPS):
