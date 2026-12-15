@@ -73,6 +73,7 @@ for asset in ('logo.svg', 'mark.svg'):
 
 for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.html', 'scout/index.html',
              'results/index.html', 'results/replicate/index.html', 'results/rehearsal.vtt',
+             'results/rehearsal.mp4', 'results/rehearsal.webm',
              'assets/replay.webp', 'assets/grokagora-demo.mp4', 'assets/grokagora-demo.webm', 'measurements.js'):
     if not (ROOT / path).is_file():
         raise FileNotFoundError(path)

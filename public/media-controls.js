@@ -49,8 +49,44 @@
       return control;
     }
 
+    const sources = [...video.querySelectorAll('source')].filter(source => video.canPlayType(source.type));
+    async function startReplay() {
+      const current = sources.find(source => source.src === video.src);
+      const order = current ? [current, ...sources.filter(source => source !== current)] : sources;
+      status.textContent = '';
+      for (const source of order) {
+        // With only <source> children, play() can stay pending after every request fails.
+        if (video.src !== source.src || video.error) video.src = source.src;
+        const loading = setTimeout(() => { status.textContent = 'Loading replay…'; }, 600);
+        let timer;
+        try {
+          await Promise.race([
+            video.play(),
+            new Promise((_, reject) => {
+              timer = setTimeout(() => reject(new Error('Replay timed out')), 8000);
+            }),
+          ]);
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError' && !video.error) return;
+          video.pause();
+          if (error.name === 'NotAllowedError') break;
+        } finally {
+          clearTimeout(timer);
+          clearTimeout(loading);
+          status.textContent = '';
+        }
+      }
+      video.removeAttribute('src');
+      video.load();
+      playback();
+      poster.hidden = false;
+      status.textContent = 'The replay couldn’t load. Try Play again or download the MP4 below.';
+    }
+
     function toggle() {
       if (!video.paused) return video.pause();
+      if (poster) return startReplay();
       video.play().catch(error => {
         if (error.name !== 'AbortError') status.textContent = 'Playback failed. Try playing the video again.';
       });
