@@ -53,6 +53,9 @@ const arms = {
   right: { source: 1728, upper: 216, lower: 257, wrist: [85,-114], turn: [0,.48], bend: -1, pin: true },
 };
 
+// The last row holds the hero's fittings in 128px cells, scaled to a 48px diameter.
+const pins = { shoulder: 0, elbow: 128, socket: 256, hinge: 384, wrist: 512 };
+
 function drawArm(pen, atlas, art, { handX, handY }) {
   const { arm, shoulder: [sx, sy], scale, start, target, sleeve } = art;
   const { source, wrist: [wx, wy], turn, upper, lower } = arm;
@@ -94,6 +97,33 @@ function drawArm(pen, atlas, art, { handX, handY }) {
 
   segment(0, upper, sx, sy, elbowX, elbowY, arm.pin);
   segment(156, lower, elbowX, elbowY, wristX, wristY);
+
+  const upperAngle = Math.atan2(elbowY - sy, elbowX - sx);
+  const lowerAngle = Math.atan2(wristY - elbowY, wristX - elbowX);
+  function fitting(offset, x, y, angle, diameter, mirror = false) {
+    const size = diameter * scale * 128 / 48;
+    pen.save();
+    pen.translate(x, y);
+    pen.rotate(angle);
+    if (mirror) pen.scale(-1, 1);
+    pen.drawImage(atlas, offset, 1728, 128, 128, -size / 2, -size / 2, size, size);
+    pen.restore();
+  }
+
+  if (arm.pin) {
+    const right = arm.bend < 0;
+    const turn = upperAngle - Math.PI / 2;
+    fitting(pins.shoulder, sx, sy, turn, right ? 56 : 66);
+    fitting(pins.elbow, elbowX, elbowY, turn - arm.bend * .73, right ? 54 : 62, right);
+  } else {
+    if (!sleeve) {
+      const offset = 43 * scale;
+      const x = sx + offset * Math.cos(upperAngle), y = sy + offset * Math.sin(upperAngle);
+      fitting(pins.socket, x, y, upperAngle - Math.PI, 60, true);
+    }
+    const tilt = sleeve ? lowerAngle : lowerAngle - Math.PI;
+    fitting(pins.hinge, elbowX, elbowY, tilt, sleeve ? 51 : 58, !sleeve);
+  }
   if (sleeve) {
     const [offset, x, y] = sleeve;
     pen.drawImage(atlas, offset, 430, 250, 258, x, y, 250, 258);
@@ -104,6 +134,8 @@ function drawArm(pen, atlas, art, { handX, handY }) {
   pen.scale(scale, scale);
   pen.drawImage(atlas, source + 312, 1280, 264, 448, -132, -240, 264, 448);
   pen.restore();
+  const reverse = arm.bend < 0;
+  fitting(pins.wrist, wristX, wristY, reverse ? lowerAngle - Math.PI : lowerAngle, arm.pin ? 48 : 36, reverse);
 }
 
 function project(run, { layout, adapted }, landscape) {
@@ -203,7 +235,7 @@ function cube(pen, { x, y }, size) {
   pen.restore();
 }
 
-export function viewer(el, sprites = '/assets/replay.webp') {
+export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82') {
   const atlas = new Image();
   const painting = el.closest('.stage')?.querySelector('#tableau');
   const canvas = document.createElement('canvas');

@@ -1,6 +1,5 @@
 """Check the published tree without starting the research service."""
 
-import base64
 import json
 import runpy
 from html.parser import HTMLParser
@@ -66,10 +65,10 @@ study = (ROOT / 'downloads/study.html').read_text()
 if study != study_tools['refresh'](study):
     raise ValueError('Run tools/sync_study.py to refresh the offline study')
 
-tour = (ROOT / 'tour/index.html').read_bytes()
-for asset in ('logo.svg', 'mark.svg'):
-    if base64.b64encode((ROOT / asset).read_bytes()) not in tour:
-        raise ValueError(f'Run sync_tour.py to refresh {asset}')
+tour_tools = runpy.run_path(str(ROOT.parent / 'sync_tour.py'))
+tour = (ROOT / 'tour/index.html').read_text()
+if tour != tour_tools['refresh'](tour):
+    raise ValueError('Run sync_tour.py to refresh the offline tour')
 
 for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.html', 'scout/index.html',
              'results/index.html', 'results/replicate/index.html', 'results/rehearsal.vtt',

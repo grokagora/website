@@ -297,21 +297,6 @@ def fitting(box, contour):
     return ImageOps.mirror(part)
 
 
-EAR = fitting(
-    (1022, 200, 1068, 244), "M1024 221A21 20 0 1 1 1066 223A21 20 0 1 1 1024 221"
-)
-NECK = fitting(
-    (1028, 292, 1116, 356),
-    "M1031 326Q1048 301 1097 295L1098 299Q1104 299 1101 303L1103 307Q1107 306 1106 311L1108 314Q1113 314 1111 318L1114 323Q1073 350 1050 354L1048 349Q1041 350 1044 345L1041 341Q1037 341 1039 337L1036 333Q1032 333 1034 328Z",
-)
-SHOULDER = fitting(
-    (1154, 350, 1206, 400),
-    "M1156 370C1158 345 1194 348 1203 373C1212 404 1157 405 1156 370Z",
-)
-ELBOW = fitting(
-    (1178, 505, 1242, 566),
-    "M1180 518Q1184 507 1212 511L1219 519C1233 524 1240 534 1239 543C1237 561 1211 566 1205 548Q1201 535 1192 531L1181 526Z",
-)
 INNER_SHOULDER = fitting(
     (944, 382, 1000, 442),
     "M948 392Q951 383 972 388Q996 395 997 425L995 436L978 440Q994 406 964 394Z",
@@ -356,51 +341,12 @@ seams(
 )
 
 
-def neck_rings():
-    # Project the ribs around the cylinder of the tilted neck.
-    rings = NECK.rotate(22, Image.Resampling.BICUBIC, expand=True)
-    radius, drop = 40, 42
-    w, h = rings.width, rings.height + drop
-
-    def offset(x):
-        u = (x - w / 2) / radius
-        return -drop * math.sqrt(max(0, 1 - u * u))
-
-    strips = []
-    for x in range(w):
-        a, b = offset(x), offset(x + 1)
-        quad = (x, a, x, a + h, x + 1, b + h, x + 1, b)
-        strips.append(((x, 0, x + 1, h), quad))
-    return rings.transform(
-        (w, h), Image.Transform.MESH, strips, Image.Resampling.BICUBIC
-    )
-
-
-def resting_joints():
-    seams(
-        GARDEN,
-        "M276 352Q296 329 328 333 M268 274Q281 294 290 338 M286 341L293 338L295 342 "
-        "M260 275Q247 276 244 289 M295 344L311 378 "
-        "M368 455Q372 430 394 425 M335 407Q348 411 380 436",
-        0.87,
-    )
-    seams(
-        GARDEN,
-        "M477 507Q470 494 486 499 M488 499Q484 488 497 492 M498 491Q497 483 507 486 "
-        "M492 509Q492 501 498 500 M495 510Q495 503 501 502 "
-        "M507 505Q507 498 511 496 M510 506Q510 500 514 497 "
-        "M519 497Q518 491 523 489 M522 499Q521 494 526 491 "
-        "M500 484Q499 480 503 480 M534 495L537 492",
-        1.05,
-    )
-    pivot(GARDEN, EAR, (412.5, 140.5), (23, 22), 0, 0.87, 0.87)
-    pivot(GARDEN, neck_rings(), (375, 211), (53, 71), math.radians(40), 0.89, 0.70)
-    pivot(GARDEN, SHOULDER, (263, 255), (26, 25), -0.16, 0.95, 0.95)
-    pivot(GARDEN, ELBOW, (318, 398), (22, 25), -0.65, 0.96, 0.96)
-    pivot(GARDEN, WRIST, (442, 489), (18, 23), 0.22, 0.92, 0.92)
-
-
-resting_joints()
+seams(
+    GARDEN,
+    "M276 352Q296 329 328 333 M268 274Q281 294 290 338 M286 341L293 338L295 342 "
+    "M260 275Q247 276 244 289 M295 344L311 378",
+    0.87,
+)
 
 
 def limb(image, part, start, end):
