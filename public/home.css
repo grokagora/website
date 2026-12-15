@@ -58,6 +58,7 @@ main{background:var(--paper)}
 .plate{position:absolute;width:104%;bottom:0;left:-2%;z-index:-1;pointer-events:none}
 .plate picture,.panorama{width:100%;display:block}
 .panorama{height:auto;mask-image:linear-gradient(transparent,#000 5.5%)}
+.river{position:absolute}
 .temple,.outpost{position:absolute;background:center/100% 100% no-repeat}
 .temple{width:14.6%;left:15%;top:5%;aspect-ratio:317/230;background-image:url('/assets/temple.webp')}
 .outpost{width:5.34%;left:70%;top:12%;aspect-ratio:116/76;background-image:url('/assets/outpost.webp')}
