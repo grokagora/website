@@ -3,44 +3,44 @@
   "studies": {
     "holdout": {
       "title": "Lift transfer",
-      "text": "In simulation, direct replay placed the cube cleanly 24 times in 48 attempts. The learned lift did it all 48 times. Two fixed rules matched that result but took longer paths on average.\n\nhttps://grokagora.com/results/?suite=holdout#leaderboard",
+      "text": "In simulation, replaying the original lift placed the cube cleanly 24 times in 48 attempts. The learned lift succeeded in all 48. Two fixed rules matched that result but took longer paths on average.\n\nhttps://grokagora.com/results/?suite=holdout#leaderboard",
       "alt": "Grokagora. “When replay falls short.” A marble figure with mechanical joints lifts a gold cube over a target ring on a harbor wall. Teal strips of code overlay the scene. grokagora.com",
       "url": "https://grokagora.com/results/?suite=holdout#leaderboard",
-      "weighted_length": 210,
+      "weighted_length": 224,
       "media": "/results/cards/holdout.jpg",
       "preview": "/results/cards/holdout-preview.webp",
-      "heading": "The learned lift made twice as many clean placements as replay.",
-      "finding": "In simulation, direct replay placed the cube cleanly 24 times in 48 attempts. The learned lift did it all 48 times. Two fixed rules matched that result but took longer paths on average."
+      "heading": "The learned lift doubled the number of clean placements.",
+      "finding": "In simulation, replaying the original lift placed the cube cleanly 24 times in 48 attempts. The learned lift succeeded in all 48. Two fixed rules matched that result but took longer paths on average."
     },
     "stress": {
       "title": "New heights",
-      "text": "We tested four ways to lift a cube over a divider in simulation. All four cleared 96 of 96 placements. A fitted 3.25 cm margin saved 0.38 cm of gripper travel per placement on average compared with the learned lift.\n\nhttps://grokagora.com/results/?suite=stress#leaderboard",
+      "text": "All four lift methods completed 96 of 96 placements cleanly in simulation. A fitted 3.25 cm margin saved 0.38 cm of gripper travel per placement on average compared with the learned lift.\n\nhttps://grokagora.com/results/?suite=stress#leaderboard",
       "alt": "Grokagora. “Can a simple rule beat a model?” A marble figure pulls a rope through a mooring ring as a sailboat passes in the distance. Teal strips of code overlay the scene. grokagora.com",
       "url": "https://grokagora.com/results/?suite=stress#leaderboard",
-      "weighted_length": 240,
+      "weighted_length": 212,
       "media": "/results/cards/stress.jpg",
       "preview": "/results/cards/stress-preview.webp",
-      "heading": "The gripper traveled less with a fitted clearance rule.",
-      "finding": "We tested four ways to lift a cube over a divider in simulation. All four cleared 96 of 96 placements. A fitted 3.25 cm margin saved 0.38 cm of gripper travel per placement on average compared with the learned lift."
+      "heading": "A fitted clearance margin shortened the gripper’s path.",
+      "finding": "All four lift methods completed 96 of 96 placements cleanly in simulation. A fitted 3.25 cm margin saved 0.38 cm of gripper travel per placement on average compared with the learned lift."
     },
     "bypass": {
       "title": "Detours",
-      "text": "In simulation, both route search and a simple rule placed the cube cleanly on all 48 attempts. The gripper traveled 109.08 cm on average going around the nearest edge and 109.12 cm with search.\n\nhttps://grokagora.com/results/?suite=bypass#leaderboard",
+      "text": "In simulation, both methods placed the cube cleanly in all 48 trials. The gripper traveled an average of 109.08 cm around the nearest edge and 109.12 cm when the agent searched for a route.\n\nhttps://grokagora.com/results/?suite=bypass#leaderboard",
       "alt": "Grokagora. “The shorter way around.” A marble figure with mechanical joints reaches around a barrier for a gold cube beside a lily pond. Teal strips of code overlay the scene. grokagora.com",
       "url": "https://grokagora.com/results/?suite=bypass#leaderboard",
-      "weighted_length": 218,
+      "weighted_length": 214,
       "media": "/results/cards/bypass.jpg",
       "preview": "/results/cards/bypass-preview.webp",
-      "heading": "Does searching for a detour shorten the route?",
-      "finding": "In simulation, both route search and a simple rule placed the cube cleanly on all 48 attempts. The gripper traveled 109.08 cm on average going around the nearest edge and 109.12 cm with search."
+      "heading": "Taking the nearest edge matched the success rate of route search.",
+      "finding": "In simulation, both methods placed the cube cleanly in all 48 trials. The gripper traveled an average of 109.08 cm around the nearest edge and 109.12 cm when the agent searched for a route."
     }
   },
   "replay": {
     "title": "Rehearsal",
-    "text": "The original lift hit a 19.5 cm divider in simulation. After 8 practice trials, the robot lifted the cube 5 cm higher.\n\nOn one new placement, the final distance from the target fell from 22.665 cm to 0.856 cm.\n\nWatch both runs and rerun the test.\n\nhttps://grokagora.com/results/",
+    "text": "The original lift hit a 19.5 cm divider in simulation. After 8 practice trials, the robot lifted the cube 5 cm higher.\n\nFrom a new starting position, placement error fell from 22.665 cm to 0.856 cm.\n\nCompare the two lifts and repeat the experiment.\n\nhttps://grokagora.com/results/",
     "alt": "Grokagora. “What does 5 cm change?” Side-by-side animation of recorded MuJoCo positions for seed 107. On the left, the original lift hits the divider. On the right, the higher lift clears it and places the gold cube on the target. Final distance drops from 22.665 cm to 0.856 cm.",
     "url": "https://grokagora.com/results/",
-    "weighted_length": 271,
+    "weighted_length": 273,
     "media": "/results/rehearsal.mp4",
     "preview": "/results/rehearsal-poster.webp"
   }

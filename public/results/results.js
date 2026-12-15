@@ -10,7 +10,7 @@ play.onclick = async () => {
   try {
     await player.play();
   } catch {
-    $('#notice').textContent = 'Playback failed. Download the MP4 to watch it offline.';
+    $('#notice').textContent = 'The replay could not start. Download the MP4 to watch it offline.';
   }
 };
 player.onended = () => {
@@ -18,9 +18,9 @@ player.onended = () => {
   play.hidden = false;
 };
 const limits = {
-  holdout: 'Practice used different placements. The comparison measures transfer in this simulation only.',
-  stress: 'The 3.25 cm margin was fitted on earlier runs. This test checks it at other heights.',
-  bypass: 'Only eight seeds repeat across six barriers. After adjustment, the small path difference is inconclusive.',
+  holdout: 'We used different placements for practice and evaluation. These results measure transfer within this simulation only.',
+  stress: 'We estimated the 3.25 cm clearance margin from earlier trials and tested it at new divider heights.',
+  bypass: 'We tested six barrier configurations with the same eight seeds. After correcting for multiple comparisons, the difference in path length remains inconclusive.',
 };
 const suiteButtons = [...document.querySelectorAll('[data-suite]')];
 const split = $('#split');
@@ -32,7 +32,7 @@ const pValue = p => p === null ? 'no directional differences' : p < .001 ? 'p < 
 
 function renderRankings() {
   const view = suites[name].splits[Number(split.value)] || suites[name];
-  const geometry = name === 'bypass' ? ' Heights × widths and offsets are in cm.' : '';
+  const geometry = name === 'bypass' ? ' Layouts show height × width and lateral offset in centimeters.' : '';
   $('#cases').textContent = view.count + ' placements per strategy · ' + view.seeds + ' distinct seeds.' + geometry;
   table.replaceChildren();
   for (const method of view.methods) {
@@ -44,8 +44,8 @@ function renderRankings() {
     const cell = detail.insertCell();
     cell.colSpan = 5;
     const bounds = method.clean_ci95.map(percent).join(' to ');
-    cell.textContent = method.placed + ' placed within tolerance · ' + method.misses + ' missed · ' +
-      method.contacts + ' had contact. A miss can also involve contact. The 95% interval for the clean rate across seeds is ' + bounds + '.';
+    cell.textContent = method.placed + ' within target range · ' + method.misses + ' outside target range · ' +
+      method.contacts + ' with divider contact. A miss can also involve contact. The 95% confidence interval for the clean placement rate across seeds is ' + bounds + '.';
     row.insertCell().textContent = String(method.rank).padStart(2, '0');
     const title = document.createElement('th');
     title.scope = 'row';
@@ -74,15 +74,15 @@ function renderRankings() {
 function renderTest() {
   const test = suites[name].comparisons[pair.selectedIndex];
   const change = test.delta_pp > 0 ? '+' : '';
-  const travel = test.path_delta_cm === null ? 'No paired clean paths to compare.'
-    : 'Across ' + test.both_clean + ' placements where both ran cleanly, the first method traveled ' +
-      Math.abs(test.path_delta_cm).toFixed(3) + ' cm ' + (test.path_delta_cm < 0 ? 'less' : 'more') + ' on average.';
-  const difference = !test.gains && !test.losses ? 'Both methods cleared the same placements.' :
-    'The first method alone cleared ' + test.gains + ' placements. The second alone cleared ' +
-    test.losses + '. The difference was ' + change + test.delta_pp.toFixed(1) + ' percentage points.';
+  const travel = test.path_delta_cm === null ? 'No placement was clean for both strategies, so we cannot compare gripper travel.'
+    : 'On the ' + test.both_clean + ' placements both strategies completed cleanly, the gripper traveled ' +
+      Math.abs(test.path_delta_cm).toFixed(3) + ' cm ' + (test.path_delta_cm < 0 ? 'less' : 'more') + ' on average with the first strategy.';
+  const difference = !test.gains && !test.losses ? 'Both strategies completed the same placements cleanly.' :
+    'The first strategy gained ' + test.gains + ' clean placements and lost ' + test.losses +
+    ' relative to the second. The difference in clean placement rates was ' + change + test.delta_pp.toFixed(1) + ' percentage points.';
   $('#paired').textContent = difference + ' ' + travel;
-  $('#significance').textContent = 'Two-sided sign tests by seed, Holm adjusted. Clean rate ' + pValue(test.clean_p_holm) +
-    '. Travel ' + (test.path_delta_cm === null ? 'unavailable' : pValue(test.path_p_holm)) + '.';
+  $('#significance').textContent = 'We used two-sided sign tests by seed with a Holm correction. Clean placement rate · ' + pValue(test.clean_p_holm) +
+    '. Gripper travel · ' + (test.path_delta_cm === null ? 'unavailable' : pValue(test.path_p_holm)) + '.';
 }
 
 function renderStudy(updateURL) {
@@ -96,7 +96,7 @@ function renderStudy(updateURL) {
   $('#raw').href = '/results/' + data.file;
   $('#finding').textContent = story.heading;
   $('#interpretation').textContent = story.finding;
-  $('#post-title').textContent = 'Share the full test · ' + story.title;
+  $('#post-title').textContent = 'Share results · ' + story.title;
   const post = story.text;
   $('#limits').textContent = limits[name];
   $('#post').textContent = post;
@@ -145,6 +145,6 @@ try {
   split.onchange = renderRankings;
   pair.onchange = renderTest;
 } catch {
-  $('#cases').textContent = 'The comparison could not load. Download all rankings below to check the data.';
+  $('#cases').textContent = 'The leaderboard could not load. Download the full rankings below to review the results.';
   $('#copy-replay').hidden = $('.switches').hidden = $('#share').hidden = $('#copy-link').hidden = true;
 }

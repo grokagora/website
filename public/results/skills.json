@@ -18,7 +18,7 @@
       "place"
     ],
     "carry_cm": 18.978,
-    "selection": "Replay the demonstrated peak.",
+    "selection": "Use the maximum lift height from the original demonstration.",
     "evaluation": {
       "seed": 107,
       "error_cm": 22.665,
@@ -28,7 +28,7 @@
     },
     "limits": [
       "The original lift struck the raised divider.",
-      "Scripted grasp in simulation. No hardware validation."
+      "The simulation uses a scripted grasp. We have not tested it on a physical robot."
     ],
     "evidence": {
       "file": "rehearsal.json",
@@ -56,7 +56,7 @@
       "place"
     ],
     "carry_cm": 23.978,
-    "selection": "Choose the shortest mean path among lifts that cleared both practice starts.",
+    "selection": "Choose the lift with the shortest average path among those that cleared the divider from both starting positions.",
     "evaluation": {
       "seed": 107,
       "error_cm": 0.856,
@@ -65,8 +65,8 @@
       "contact": false
     },
     "limits": [
-      "Only one evaluation seed at this divider height. Transfer to other scenes is untested.",
-      "Scripted grasp in simulation. No hardware validation."
+      "We tested one starting position at this divider height. Performance in other scenes remains unknown.",
+      "The simulation uses a scripted grasp. We have not tested it on a physical robot."
     ],
     "evidence": {
       "file": "rehearsal.json",

@@ -5,15 +5,15 @@
     "date": "2026-12-08",
     "track": "factorized",
     "source": "https://arxiv.org/abs/2612.13857",
-    "summary": "Separate the robot’s predictable motion from the harder problem of learning how objects respond.",
+    "summary": "EgoExoWM models the robot’s own motion separately from the way objects respond to it.",
     "report": {
       "protocol": "reprise-scout-v1",
       "track": "factorized",
-      "title": "Geometry + learned clearance",
+      "title": "Choosing a clearance margin",
       "replication": false,
-      "hypothesis": "Can separating wall geometry from contact risk shorten the lift?",
-      "method": "Add clearance to the true wall height. Compare a pooled 3.25 cm margin with 0.25 cm above the largest failed clearance at the two nearest training heights for that layout. Both rules use the same 400 archived trials.",
-      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "hypothesis": "Can a gripper use a shorter lift without increasing its risk of contact?",
+      "method": "Both methods use 400 archived trials. The baseline adds 3.25 cm to the divider height. The alternative uses the two closest training heights for the same layout and adds 0.25 cm to the largest clearance that failed.",
+      "limitation": "We tested four placements in MuJoCo using our own methods. We did not run the source models, replicate the original studies or test physical robots.",
       "count": 4,
       "trials": [
         {
@@ -132,36 +132,36 @@
     "team": {
       "plan": {
         "track": "factorized",
-        "question": "Can separating wall geometry from contact risk shorten the lift?",
-        "design": "Add clearance to the true wall height. Compare a pooled 3.25 cm margin with 0.25 cm above the largest failed clearance at the two nearest training heights for that layout. Both rules use the same 400 archived trials.",
+        "question": "Can a gripper use a shorter lift without increasing its risk of contact?",
+        "design": "Both methods use 400 archived trials. The baseline adds 3.25 cm to the divider height. The alternative uses the two closest training heights for the same layout and adds 0.25 cm to the largest clearance that failed.",
         "baseline": "Fixed clearance",
         "candidate": "Local clearance",
-        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+        "metric": "We compare the number of clean placements first. If both methods succeed on exactly the same placements, we compare average gripper travel on those trials."
       },
       "audit": {
         "status": "regressed",
-        "headline": "The candidate performed worse in the initial comparison.",
+        "headline": "The fixed margin cleared the divider more consistently.",
         "findings": [
-          "Initial test recorded 3/4 clean placements for the candidate and 4/4 for the baseline."
+          "The proposed method completed 3 of 4 placements cleanly, compared with 4 of 4 for the baseline."
         ],
         "checks": [
           {
-            "label": "Initial test used four pairs on the selected protocol",
+            "label": "Both methods ran on the same four placements.",
             "passed": true
           },
           {
-            "label": "Initial test paired seeds, contacts and placements agree",
+            "label": "The recorded starting conditions, contacts and placements match the trial data.",
             "passed": true
           },
           {
-            "label": "Initial test clean counts, mean travel and verdict agree",
+            "label": "The clean placement counts, average travel and reported outcome agree with the trial data.",
             "passed": true
           }
         ],
         "limitations": [
-          "Each round compares two methods on four simulated cube placements.",
-          "These tests do not reproduce external research or demonstrate physical robot performance.",
-          "This preliminary result has not been replicated."
+          "This initial comparison covers four simulated placements per method.",
+          "It does not establish how the original models or physical robots would perform.",
+          "The results await independent replication."
         ],
         "can_draft": true
       }
@@ -173,15 +173,15 @@
     "date": "2026-12-04",
     "track": "twin",
     "source": "https://arxiv.org/abs/2612.08422",
-    "summary": "Use a calibrated digital twin during training to ground a video model in physical contact.",
+    "summary": "TwinWM uses a calibrated digital twin to teach a video model how objects interact when they touch.",
     "report": {
       "protocol": "reprise-scout-v1",
       "track": "twin",
-      "title": "Reference calibration",
+      "title": "Calibrating a height sensor",
       "replication": false,
-      "hypothesis": "Does a known reference restore clean placements under sensor bias?",
-      "method": "Run the same Lift 2 planner with raw and corrected heights. A simulated 19.5 cm reference shares the target sensor’s offset of −1.5 or +1.5 cm.",
-      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "hypothesis": "Can a known reference height correct a biased sensor reading?",
+      "method": "We ran the same Lift 2 planner with raw and corrected readings. The simulated sensor measured both the divider and a 19.5 cm reference object with the same error of −1.5 cm or +1.5 cm.",
+      "limitation": "We tested four placements in MuJoCo using our own methods. We did not run the source models, replicate the original studies or test physical robots.",
       "count": 4,
       "trials": [
         {
@@ -308,36 +308,36 @@
     "team": {
       "plan": {
         "track": "twin",
-        "question": "Does a known reference restore clean placements under sensor bias?",
-        "design": "Run the same Lift 2 planner with raw and corrected heights. A simulated 19.5 cm reference shares the target sensor’s offset of −1.5 or +1.5 cm.",
+        "question": "Can a known reference height correct a biased sensor reading?",
+        "design": "We ran the same Lift 2 planner with raw and corrected readings. The simulated sensor measured both the divider and a 19.5 cm reference object with the same error of −1.5 cm or +1.5 cm.",
         "baseline": "Raw reading",
         "candidate": "Calibrated reading",
-        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+        "metric": "We compare the number of clean placements first. If both methods succeed on exactly the same placements, we compare average gripper travel on those trials."
       },
       "audit": {
         "status": "promising",
-        "headline": "The initial comparison favors the candidate.",
+        "headline": "Calibration prevented two collisions in the initial comparison.",
         "findings": [
-          "Initial test recorded 4/4 clean placements for the candidate and 2/4 for the baseline."
+          "The proposed method completed 4 of 4 placements cleanly, compared with 2 of 4 for the baseline."
         ],
         "checks": [
           {
-            "label": "Initial test used four pairs on the selected protocol",
+            "label": "Both methods ran on the same four placements.",
             "passed": true
           },
           {
-            "label": "Initial test paired seeds, contacts and placements agree",
+            "label": "The recorded starting conditions, contacts and placements match the trial data.",
             "passed": true
           },
           {
-            "label": "Initial test clean counts, mean travel and verdict agree",
+            "label": "The clean placement counts, average travel and reported outcome agree with the trial data.",
             "passed": true
           }
         ],
         "limitations": [
-          "Each round compares two methods on four simulated cube placements.",
-          "These tests do not reproduce external research or demonstrate physical robot performance.",
-          "This preliminary result has not been replicated."
+          "This initial comparison covers four simulated placements per method.",
+          "It does not establish how the original models or physical robots would perform.",
+          "The results await independent replication."
         ],
         "can_draft": true
       }
@@ -349,15 +349,15 @@
     "date": "2026-12-11",
     "track": "skills",
     "source": "https://github.com/unitreerobotics/unitree_robotskills",
-    "summary": "Give an agent a set of bounded robot tools and instructions for composing them into tasks.",
+    "summary": "Unitree RobotSkills gives an agent a set of robot actions with defined limits and instructions for combining them into tasks.",
     "report": {
       "protocol": "reprise-scout-v1",
       "track": "skills",
-      "title": "Bounded skill transfer",
+      "title": "Adapting a lift to a new height",
       "replication": false,
-      "hypothesis": "Can a bounded lift command reuse a correction at a different height?",
-      "method": "From the eight archived practice trials at 19.5 cm, take the lowest lift that passed both starts. Compare replaying that height with preserving its clearance at the new wall. Limit the relative lift to 8–30 cm.",
-      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "hypothesis": "Can the robot reuse a successful lift when the divider height changes?",
+      "method": "From eight practice trials with a 19.5 cm divider, we selected the lowest lift that succeeded from both starting positions. We compared repeating that height with adjusting it to preserve the same clearance over a new divider. We limited the adjusted lift to 8–30 cm.",
+      "limitation": "We tested four placements in MuJoCo using our own methods. We did not run the source models, replicate the original studies or test physical robots.",
       "count": 4,
       "trials": [
         {
@@ -476,36 +476,36 @@
     "team": {
       "plan": {
         "track": "skills",
-        "question": "Can a bounded lift command reuse a correction at a different height?",
-        "design": "From the eight archived practice trials at 19.5 cm, take the lowest lift that passed both starts. Compare replaying that height with preserving its clearance at the new wall. Limit the relative lift to 8–30 cm.",
+        "question": "Can the robot reuse a successful lift when the divider height changes?",
+        "design": "From eight practice trials with a 19.5 cm divider, we selected the lowest lift that succeeded from both starting positions. We compared repeating that height with adjusting it to preserve the same clearance over a new divider. We limited the adjusted lift to 8–30 cm.",
         "baseline": "Fixed replay",
         "candidate": "Relative lift",
-        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+        "metric": "We compare the number of clean placements first. If both methods succeed on exactly the same placements, we compare average gripper travel on those trials."
       },
       "audit": {
         "status": "promising",
-        "headline": "The initial comparison favors the candidate.",
+        "headline": "Adjusting the lift to the divider height improved the placement rate.",
         "findings": [
-          "Initial test recorded 4/4 clean placements for the candidate and 3/4 for the baseline."
+          "The proposed method completed 4 of 4 placements cleanly, compared with 3 of 4 for the baseline."
         ],
         "checks": [
           {
-            "label": "Initial test used four pairs on the selected protocol",
+            "label": "Both methods ran on the same four placements.",
             "passed": true
           },
           {
-            "label": "Initial test paired seeds, contacts and placements agree",
+            "label": "The recorded starting conditions, contacts and placements match the trial data.",
             "passed": true
           },
           {
-            "label": "Initial test clean counts, mean travel and verdict agree",
+            "label": "The clean placement counts, average travel and reported outcome agree with the trial data.",
             "passed": true
           }
         ],
         "limitations": [
-          "Each round compares two methods on four simulated cube placements.",
-          "These tests do not reproduce external research or demonstrate physical robot performance.",
-          "This preliminary result has not been replicated."
+          "This initial comparison covers four simulated placements per method.",
+          "It does not establish how the original models or physical robots would perform.",
+          "The results await independent replication."
         ],
         "can_draft": true
       }
@@ -517,15 +517,15 @@
     "date": "2026-12-10",
     "track": "feedback",
     "source": "https://arxiv.org/abs/2612.16126",
-    "summary": "Update a control policy while an operator demonstrates a task and corrects mistakes.",
+    "summary": "Live Imitation updates a robot’s control policy as an operator demonstrates a task and corrects mistakes.",
     "report": {
       "protocol": "reprise-scout-v1",
       "track": "feedback",
-      "title": "Feedback-guided rehearsal",
+      "title": "Adjusting clearance after each trial",
       "replication": false,
-      "hypothesis": "Can feedback from previous placements reduce travel without adding contacts?",
-      "method": "Start both policies at 3.25 cm clearance. Before the next placement, lower the adaptive margin by 0.25 cm after a clean trial or raise it by 0.5 cm otherwise. Keep it between 2.5 and 4.5 cm. Reset for each batch.",
-      "limitation": "Preset MuJoCo test on four simulated cube placements. No external model, paper reproduction or physical robot test.",
+      "hypothesis": "Can feedback shorten the gripper’s path without increasing collisions?",
+      "method": "Both methods start with 3.25 cm of clearance. The adaptive method lowers the margin by 0.25 cm after a clean placement and raises it by 0.5 cm otherwise. The margin stays between 2.5 and 4.5 cm and resets at the start of each batch.",
+      "limitation": "We tested four placements in MuJoCo using our own methods. We did not run the source models, replicate the original studies or test physical robots.",
       "count": 4,
       "trials": [
         {
@@ -644,36 +644,36 @@
     "team": {
       "plan": {
         "track": "feedback",
-        "question": "Can feedback from previous placements reduce travel without adding contacts?",
-        "design": "Start both policies at 3.25 cm clearance. Before the next placement, lower the adaptive margin by 0.25 cm after a clean trial or raise it by 0.5 cm otherwise. Keep it between 2.5 and 4.5 cm. Reset for each batch.",
+        "question": "Can feedback shorten the gripper’s path without increasing collisions?",
+        "design": "Both methods start with 3.25 cm of clearance. The adaptive method lowers the margin by 0.25 cm after a clean placement and raises it by 0.5 cm otherwise. The margin stays between 2.5 and 4.5 cm and resets at the start of each batch.",
         "baseline": "Fixed clearance",
         "candidate": "Adaptive clearance",
-        "metric": "Compare clean placements first. For identical clean outcomes, compare mean travel on the same successful placements."
+        "metric": "We compare the number of clean placements first. If both methods succeed on exactly the same placements, we compare average gripper travel on those trials."
       },
       "audit": {
         "status": "regressed",
-        "headline": "The candidate performed worse in the initial comparison.",
+        "headline": "The fixed margin produced more clean placements than the adaptive method.",
         "findings": [
-          "Initial test recorded 3/4 clean placements for the candidate and 4/4 for the baseline."
+          "The proposed method completed 3 of 4 placements cleanly, compared with 4 of 4 for the baseline."
         ],
         "checks": [
           {
-            "label": "Initial test used four pairs on the selected protocol",
+            "label": "Both methods ran on the same four placements.",
             "passed": true
           },
           {
-            "label": "Initial test paired seeds, contacts and placements agree",
+            "label": "The recorded starting conditions, contacts and placements match the trial data.",
             "passed": true
           },
           {
-            "label": "Initial test clean counts, mean travel and verdict agree",
+            "label": "The clean placement counts, average travel and reported outcome agree with the trial data.",
             "passed": true
           }
         ],
         "limitations": [
-          "Each round compares two methods on four simulated cube placements.",
-          "These tests do not reproduce external research or demonstrate physical robot performance.",
-          "This preliminary result has not been replicated."
+          "This initial comparison covers four simulated placements per method.",
+          "It does not establish how the original models or physical robots would perform.",
+          "The results await independent replication."
         ],
         "can_draft": true
       }

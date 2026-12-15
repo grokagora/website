@@ -12,7 +12,7 @@ const scenes = {
 const captions = {
   mix: $('#description').textContent,
   tear: 'Narrow strips of the scene shift sideways, exposing pale green and copper edges.',
-  cipher: 'Short strings of hexadecimal type appear across the print and follow your pointer.',
+  cipher: 'Groups of hexadecimal characters appear across the illustration and follow your pointer.',
 };
 const buttons = [...document.querySelectorAll('[data-treatment]')];
 const previews = [...document.querySelectorAll('.print')];
@@ -38,7 +38,7 @@ function refresh() {
   $('#level').value = values.intensity + '%';
   $('#pointerLevel').value = values.pointerIntensity + '%';
   $('#notice').textContent = values.motion && matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 'Motion paused by your device settings.' : '';
+    ? 'Your device’s reduced motion setting pauses the animation.' : '';
   $('#original').setAttribute('aria-pressed',clean);
   $('#original').textContent = clean ? 'Enable effect' : 'Disable effect';
   layers[0].update({...values,seed});
@@ -84,9 +84,9 @@ $('#compare').onclick = () => compare(!document.body.classList.contains('compare
 function save() {
   try {
     saveArtPreferences(settings());
-    $('#notice').textContent = 'Saved for this browser.';
+    $('#notice').textContent = 'Preferences saved in this browser.';
   } catch {
-    $('#notice').textContent = 'Browser storage is unavailable. Preview only.';
+    $('#notice').textContent = 'Your browser can preview this effect, but it can’t save your preferences.';
   }
 }
 $('#apply').onclick = save;
