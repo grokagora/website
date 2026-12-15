@@ -98,6 +98,20 @@
       </div>
     </div>
     <div class="feature paths">
+      <div>
+        <p class="label">C024 · 22 Palomar image pairs</p>
+        <h2>Does the light move between dates?</h2>
+        <p>For each pair we measured the light at both predicted positions on both dates. A steady star should largely cancel when we subtract one date from the other.</p>
+        <p>The strongest signal followed the predicted distance along the path, with a sideways offset of 5% of that distance. It beat all 80 comparison paths. Matching the sharpness of the images gave the same best displacement.</p>
+        <p><strong>The orbit remains unconfirmed.</strong> We reused 44 images from the annual test and centered each pair on the forecast. On the 2025 images alone, 11 comparison paths scored at least as well.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/independent/late/ztf/exchange/README.md">Inspect the paired measurements ↗</a>
+      </div>
+      <figure>
+        <a href="/research/displacement.png"><img src="/research/displacement.png" width="1710" height="1520" loading="lazy" alt="The peak lies close to the forecast displacement. All 80 comparison paths have lower peaks."></a>
+        <figcaption>Each path had the same range of possible motions. <a href="/research/displacement.png">Enlarge the comparison</a></figcaption>
+      </figure>
+    </div>
+    <div class="feature paths">
       <figure>
         <a href="/research/paths.png"><img src="/research/paths.png" width="1680" height="1481" loading="lazy" alt="After aligning the images along the two paths, both centers show a bright peak above every comparison path."></a>
         <figcaption>Pan-STARRS 1 · <a href="/research/paths.png">Open the combined measurements</a></figcaption>
@@ -115,10 +129,10 @@
     <div>
       <p class="label">Lunar seismology · Candidate event</p>
       <h2>A possible moonquake in the Apollo archive</h2>
-      <p>Four Apollo stations recorded a signal on 9 August 1975 that matches A7, a known group of deep moonquakes. The expanded catalog of 13,057 events has no entry within 30 minutes of the match at 14:49:15.5 UTC.</p>
-      <p>We searched 25 days at Apollo 15 and 16 and recorded 75 times to check at the other stations. <strong>Only this signal passed both tests.</strong> We also checked a later eight-minute stretch without adjusting the timing.</p>
-      <p>A separate noise warning overlapped Apollo 14. We left it out of a source comparison. All seven usable A7 recordings ranked above 147 recordings from 60 other groups. The event’s exact origin remains unknown.</p>
-      <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/README.md">Review the tests and caveats ↗</a>
+      <p>On 9 August 1975 at 14:49:15.5 UTC, a signal matched A7, a known group of deep moonquakes. It was the only one of 75 unlisted times to pass the <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/README.md">original two-window test</a>.</p>
+      <p>Apollo 12, 15 and 16 support the match. The fourth station, Apollo 14, depends on a single component whose axis had an off-scale reading in the mission report. The later signal held up, but an extra check of the first minute failed.</p>
+      <p>We screened 212 more unlisted times across 72 dates. <strong>None passed the two-window test.</strong> Gaps in the recordings limited the search. The August event remains a candidate.</p>
+      <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/flanks/README.md">Inspect the channels ↗</a> · <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/transfer/README.md">Earlier dates ↗</a> · <a href="https://github.com/grokagora/.github/blob/main/research/lunar/replication/transfer/neighbors/README.md">Later dates ↗</a>
     </div>
     <figure>
       <a href="/research/a7.png"><img src="/research/a7.png" width="1650" height="1005" loading="lazy" alt="Early and late waveform matches at four Apollo stations peak near the same alignment time."></a>
@@ -132,7 +146,10 @@
       <p>The Erdős–Straus conjecture asks whether every fraction 4/n, for integers n ≥ 2, is a sum of three unit fractions. One approach uses a single formula for a whole sequence of values of n.</p>
       <p>We found an infinite family of valid formulas excluded by a condition printed in a <a href="https://arxiv.org/pdf/1406.6307#page=6">2014 paper</a>. For a prime step 4k − 1, the condition misses at least one solvable sequence exactly when k has a prime square factor. <strong>The full conjecture remains open.</strong></p>
       <p><a href="/research/divisors.pdf">Read the six-page proof (PDF)</a> · <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/divisors/README.md">Check the calculation ↗</a></p>
-      <p>We also proved which seven primes work best in this sieve. Adding 29 to that set leaves a smaller fraction of cases unresolved than adding 31. <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/advance/README.md">Compare the counts</a></p>
+      <h3>Which eight primes leave the fewest cases per integer?</h3>
+      <p>Among all sets of eight distinct primes above 3, the unique optimum for this polynomial sieve is <strong>5, 7, 11, 13, 17, 19, 23 and 29</strong>. It leaves about one unresolved class per 12,314 integers.</p>
+      <p>A <a href="https://arxiv.org/pdf/2509.00128#page=2">2025 paper</a> already used this set. Our computer-assisted proof rules out every alternative, including arbitrarily large primes.</p>
+      <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/extension/README.md">Check the eight-prime proof and code ↗</a>
     </div>
     <figure>
       <div class="identity">
