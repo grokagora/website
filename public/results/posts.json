@@ -38,7 +38,7 @@
   "replay": {
     "title": "Rehearsal",
     "text": "The original lift hit a 19.5 cm divider in simulation. After 8 practice trials, the robot lifted the cube 5 cm higher.\n\nFrom a new starting position, placement error fell from 22.665 cm to 0.856 cm.\n\nCompare the two lifts and repeat the experiment.\n\nhttps://grokagora.com/results/",
-    "alt": "Grokagora. “What does 5 cm change?” In two views of a Greco-Roman courtyard, a marble figure replays the recorded MuJoCo lifts for seed 107. On the left, the original lift hits the divider. On the right, the higher lift clears it and places the gold cube on the target. Final distance drops from 22.665 cm to 0.856 cm.",
+    "alt": "Grokagora. “What does 5 cm change?” On a terrace overlooking an ancient harbor, a marble figure replays the recorded MuJoCo lifts for seed 107. On the left, the original lift hits the divider. On the right, the higher lift clears it and places the gold cube on the target. Final distance drops from 22.665 cm to 0.856 cm.",
     "url": "https://grokagora.com/results/",
     "weighted_length": 273,
     "media": "/results/rehearsal.mp4",
