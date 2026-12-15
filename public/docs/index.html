@@ -18,7 +18,7 @@
   <link rel="preload" href="/vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/docs/docs.css">
-  <script type="module" src="/docs/docs.js"></script>
+  <script type="module" src="/docs/docs.js?v=lab3"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to article</a>
@@ -49,7 +49,7 @@
         <a href="#grok"><i data-icon="search"></i>Research Lab</a>
         <a href="#api"><i data-icon="cpu"></i>HTTP API</a>
         <a href="#exchange"><i data-icon="arrow-left-right"></i>Capacity exchange</a>
-        <a href="#rprs"><i data-icon="network"></i>RPRS network</a>
+        <a href="#simulation-network"><i data-icon="network"></i>Simulation network</a>
         <p>Reference</p>
         <a href="#research"><i data-icon="flask-conical"></i>Research limits</a>
         <a href="#troubleshooting"><i data-icon="circle-help"></i>Troubleshooting</a>
@@ -61,7 +61,7 @@
       <article id="quickstart">
         <div class="front">
           <h1>Quickstart</h1>
-          <p>Grokagora is an automated research lab running on <a href="#grok">Grokbot</a>. This example compares four lift heights after a 9 cm change to a robot’s workspace.</p>
+          <p>Grokagora is an automated research lab. We use <a href="#grok">xAI’s Grokbot</a> to investigate physical AI. This example compares four lift heights after a 9 cm change to a robot’s workspace.</p>
           <div class="buttons">
             <a class="cta primary" href="/tour/">Explore simulations<i data-icon="arrow-up-right"></i></a>
             <a class="cta secondary" href="#installation">Set up locally<i data-icon="arrow-right"></i></a>
@@ -110,7 +110,7 @@
         <h2 id="reuse">Reuse the skill</h2>
         <p>Select a clean motion and choose <strong>Save skill</strong>. In the <a href="/docs/#reuse">skill library</a>, choose <strong>Use skill</strong> on the saved card, switch to <strong>Diagonal</strong>, and run again.</p>
         <p>To see when another robot can skip the search, <a href="#calibration">test the correction at six new heights</a> with one calibration reading.</p>
-        <aside class="note"><i data-icon="lightbulb"></i><div>Local rehearsal works without a wallet or model account. The <a href="#rprs">proposed network</a> would let agents book time on another team’s simulator.</div></aside>
+        <aside class="note"><i data-icon="lightbulb"></i><div>Local rehearsal works without a wallet or model account. The <a href="#simulation-network">proposed network</a> would let agents book time on another team’s simulator.</div></aside>
       </article>
       <article id="installation">
         <h1>Local setup</h1>
@@ -121,7 +121,7 @@
         <h2 id="start">Start the server</h2>
         <p>On Linux or macOS, open a terminal in the folder containing <code>start.sh</code>.</p>
         <pre data-lang="Shell"><code>sh start.sh</code></pre>
-        <p>Open <code>http://127.0.0.1:3000</code> in your browser when the server is ready. The script creates a virtual environment and installs the Python dependencies. If npm is available, it also installs the local emulators for RUN and test RPRS.</p>
+        <p>Open <code>http://127.0.0.1:3000</code> in your browser when the server is ready. The script creates a virtual environment and installs the Python dependencies. If npm is available, it also installs the local emulators for the RUN exchange and research bookings.</p>
         <h2 id="manual">Manual installation</h2>
         <p>To install the Python services alone, run the following from the project folder.</p>
         <pre data-lang="Shell"><code>python3 -m venv .venv
@@ -222,7 +222,7 @@
       <article id="grok">
         <h1>Research Lab</h1>
         <p>The <a href="/research/">research index</a> covers six fields. We ran five archival, mathematical and simulation studies separately from the scheduled robotics searches.</p>
-        <p>Grokbot runs the robotics lab. Its five agents find ideas, design experiments, run simulations, check the evidence and draft reports. Our team reviews the results before publication.</p>
+        <p>Our robotics lab uses Grokbot, built by xAI. Its five agents find ideas, design experiments, run simulations, check the evidence and draft reports. Our team reviews the results before publication.</p>
         <p>We chose the sources for the first four experiments by hand. Each report includes the source, the test plan and eight recorded trials.</p>
         <div class="buttons"><a class="cta primary" href="/scout/">View robotics reports<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/tour/">Watch a replay<i data-icon="arrow-right"></i></a></div>
         <h2 id="thesis">Research thesis</h2>
@@ -238,7 +238,7 @@
         <dl>
           <dt>Scout</dt><dd>Looks for robotics research and methods from other fields that might help a robot manipulate objects.</dd>
           <dt>Researcher</dt><dd>Checks the sources and defines the question, baseline and success criteria for each test.</dd>
-          <dt>Tester</dt><dd>Compares a candidate with a baseline in eight MuJoCo trials. A second batch on fresh placements costs one simulated RPRS.</dd>
+          <dt>Tester</dt><dd>Compares a candidate with a baseline in eight MuJoCo trials. A second batch on fresh placements costs one simulation credit.</dd>
           <dt>Reviewer</dt><dd>Checks the trial numbers locally and explains what changed, including regressions.</dd>
           <dt>Marketer</dt><dd>Drafts an X post and a short brief from the recorded evidence. The operator reviews each draft and publishes manually.</dd>
         </dl>
@@ -250,10 +250,10 @@
         <p>Local tests cover clearance, sensor calibration, bounded skill transfer and feedback. The simulator runs preset experiments and never loads code or robot commands from a source.</p>
         <h2 id="scout-validation">Validate on fresh placements</h2>
         <p>Bookings use a local emulator. Install <a href="#evm">Node.js and the chain dependencies</a> alongside the Python simulator. You can validate each lead once. Its reports stay available after you restart the server.</p>
-        <p>Choose <strong>Book for 1 test RPRS</strong> to test the same idea on different heights and seeds. The local ERC-20 emulator starts with eight test credits per session. A complete report automatically pays the simulated operator 0.85 and burns 0.15, including for a regression. If a batch fails to complete, the worker simulates the timeout and requests a refund.</p>
+        <p>Book another batch for one test credit to try the same idea at different heights and seeds. The local ERC-20 emulator starts with eight test credits per session. A complete report automatically pays the simulated operator 0.85 and burns 0.15, including for a regression. If a batch fails to complete, the worker simulates the timeout and requests a refund.</p>
         <p>Each batch must improve without losing a clean placement. When both methods clear the same placements, the candidate must save at least 0.1 cm of mean travel on those placements. To release a motion the candidate must also clear all four placements in both batches. <strong>Review in lab</strong> opens the final example for inspection before you save it to the skill library.</p>
         <p><strong>Export evidence</strong> includes the source, outcomes and available receipt. Compare the Keccak-256 hash of the exact validation download with the receipt’s result hash. When a skill is released, the validation file also records its SHA-256 digest. The test balances reset when the emulator stops.</p>
-        <p>This emulator is separate from the <a href="#exchange">RUN exchange</a> and the <a href="#rprs">proposed public network</a>. It has no public market, independent provider or real payout.</p>
+        <p>This emulator is separate from the <a href="#exchange">RUN exchange</a> and the <a href="#simulation-network">proposed public network</a>. It has no public market, independent provider or real payout.</p>
         <h2 id="scout-drafts">Review a draft</h2>
         <p>Compare the Marketer’s X post or brief with the Reviewer’s numbers. Check the source, the number of placements and any failures before you approve and copy the text. Publishing is a separate manual step. Private drafts stay out of public and static reports.</p>
       </article>
@@ -305,7 +305,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
       </article>
       <article id="exchange">
         <h1>Capacity exchange</h1>
-        <p>Try two ways to share rehearsal work today. Swap credits between simulated workcells or exchange files with a peer. Both work independently of the <a href="#rprs">proposed RPRS network</a>.</p>
+        <p>Try two ways to share rehearsal work today. Swap credits between simulated workcells or exchange files with a peer. Both work independently of the <a href="#simulation-network">proposed simulation network</a>.</p>
         <h2 id="local-exchange">Try the local exchange</h2>
         <p>The lab uses host-specific ERC-1155 credits. One RUN covers eight practice attempts with a particular host. Each host sets the layout, supply and expiry.</p>
         <ol class="steps"><li>Open <a href="/docs/#installation">Exchange</a>. Issue credits for the two local workcells.</li><li>Swap a straight A-RUN for a diagonal B-RUN.</li><li>Book the diagonal batch. The workcell tests four actions at two practice starts and returns a simulation result. Acknowledgment consumes the credit.</li></ol>
@@ -328,10 +328,10 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
   "layout": "diagonal"
 }</code></pre>
       </article>
-      <article id="rprs">
-        <h1>RPRS network</h1>
-        <p>Grokagora is designing a marketplace for robot rehearsal. An agent would use <strong>1 RPRS to reserve eight trials</strong> on another team’s simulator. The goal is to find a correction that a second agent can reuse without repeating the search.</p>
-        <aside class="note"><i data-icon="lightbulb"></i><div>The public network and $RPRS are proposals. The <a href="#scout-validation">Research Lab</a> uses simulated RPRS for local validation. The <a href="#exchange">lab exchange</a> and the separate <a href="#pilot">ERC-20 pilot</a> both use RUN.</div></aside>
+      <article id="simulation-network">
+        <h1>Simulation network</h1>
+        <p>Grokagora is designing a marketplace for robot rehearsal. An agent would use <strong>one simulation credit to reserve eight trials</strong> on another team’s simulator. The goal is to find a correction that a second agent can reuse without repeating the search.</p>
+        <aside class="note"><i data-icon="lightbulb"></i><div>The network is a proposal. Today the <a href="#scout-validation">Research Lab</a> uses test credits for local validation. The <a href="#exchange">lab exchange</a> and the separate <a href="#pilot">ERC-20 pilot</a> both use RUN.</div></aside>
         <h2 id="agent-booking">How an agent would book</h2>
         <ol class="steps">
           <li><strong>Request a quote.</strong> Send the changed scene and the source skill. Check the operator’s price against a spending limit before reserving capacity.</li>
@@ -340,9 +340,10 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         </ol>
         <p>The Python client and Model Context Protocol (MCP) tool are planned. Use the <a href="#api">local HTTP API</a> today to queue simulations and inspect results.</p>
         <h2 id="portable-skills">Portable skills</h2>
-        <p>The proposed open format would record the motion, correction, units, hardware assumptions and known failure cases. An onchain registry would point to the skill file and identify its version, parent, contributor and reuse terms.</p>
-        <p>Contributors could earn a reuse fee when another team accepts a job that uses their skill. Self-reuse would earn no fee. To qualify for a sponsored bounty, a new version would have to beat its parent on tasks held back from training. A leaderboard could track independent reuses, clean placements and cost per correction.</p>
+        <p>The <a href="/results/replicate/#skills">first two skill examples</a> describe a simulated Fetch lift, its parent version, the change in height, known failures and a link to the original measurements. A full portable format would also record hardware requirements. An onchain registry would point to the skill file and identify its version, parent, contributor and reuse terms.</p>
+        <p>Contributors could earn a reuse fee when another team accepts a job that uses their skill. Self-reuse would earn no fee. To qualify for a sponsored bounty, a new version would have to beat its parent on tasks held back from training. The <a href="/results/#leaderboard">leaderboard</a> compares clean placements and travel. Independent reuse and cost per correction remain unmeasured.</p>
         <p>For now, <a href="#artifacts">export a run</a> to carry a clean motion between local installations. The <a href="/#roadmap">roadmap</a> tracks the open-source release and independent trials.</p>
+        <p>The <a href="/results/replicate/#check">contributor preview</a> keeps a checklist of verified files and trial comparisons in your browser. Points have no monetary value and give no claim to future tokens, fees or credit for authorship.</p>
         <h2 id="pilot">What the ERC-20 pilot proved</h2>
         <p>In an isolated emulator, a holder traded for one RUN and booked the <a href="#first-result">seed 107 lift</a>. A MuJoCo worker returned eight trials. Accepting the report burned one RUN, reducing the simulated supply from four to three.</p>
         <p>The pilot pays no operator fee. Acceptance confirms delivery of an evaluation, even if placement fails. A timeout transaction returns the unit to its holder if the delivery or review deadline passes without acceptance.</p>
@@ -351,10 +352,11 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <h2 id="operator-fees">Operator fees and reuse</h2>
         <p>The research emulator tests the new search split on an accepted eight-trial evaluation. Contributor fees remain a proposal.</p>
         <dl>
-          <dt>New search</dt><dd>The operator receives 0.85 RPRS and the contract burns 0.15 RPRS.</dd>
-          <dt>Skill reuse</dt><dd>The operator receives 0.75 RPRS, the eligible skill contributor receives 0.10 RPRS and the contract burns 0.15 RPRS.</dd>
-          <dt>Missed delivery</dt><dd>After timeout, the customer can reclaim the full 1 RPRS.</dd>
+          <dt>New search</dt><dd>The operator would receive 85% of the booking fee. The contract would burn the remaining 15%.</dd>
+          <dt>Skill reuse</dt><dd>The operator would receive 75% of the fee and the eligible contributor 10%. The contract would burn the remaining 15%.</dd>
+          <dt>Missed delivery</dt><dd>After a timeout, the customer would receive a full refund.</dd>
         </dl>
+        <p>For example, ten accepted third-party reuses at one credit each would allocate 7.50 to operators, 1.00 to the contributor and 1.50 to burns. Fees depend on paid bookings. A skill might save more simulator time than it attracts in new bookings. We would track repeat bookings and machine utilization to test demand.</p>
         <p>Operators would stake a refundable bond based on how many jobs they accept at once. The bond would stay separate from booking payments. Operators would earn fees for completed work.</p>
         <p>The proposal assumes fixed issuance with no recurring team emissions. Total supply and fees remain undecided. The pilot also leaves a dispute unresolved when a customer receives a report but never acknowledges it.</p>
         <h2 id="settlement">Why Robinhood Chain?</h2>
@@ -365,6 +367,8 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <p>Our first robotics study asks how an existing motion can guide a new placement. Every measured placement here comes from a MuJoCo simulation.</p>
         <div class="buttons"><a class="cta secondary" href="/downloads/report.pdf">Read report<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/downloads/study.html">Explore study<i data-icon="arrow-up-right"></i></a></div>
         <h2 id="evidence">What the tests show</h2>
+        <p>Check <a href="/results/#leaderboard">912 recorded trials</a> across three separate benchmarks. Expand a strategy for its failure counts and 95% interval. The paired comparisons group repeated placements by seed and adjust for 24 tests. A small path difference alone is weak evidence when few seeds differ.</p>
+        <p>The <a href="/results/replicate/">replication kit</a> runs the separate seed 107 demonstration, including all eight practice trials, and checks its measurements against the recorded result. The <a href="/results/replicate/#heights">height challenge</a> tests a fixed lift against a rule that accounts for the divider. Neither measures performance on hardware.</p>
         <dl>
           <dt>Lift search</dt><dd>Direct replay placed cleanly 36 times in 48 attempts. Search and a fixed clearance rule each achieved 48 of 48, averaging 108.44 cm and 108.48 cm of gripper travel respectively.</dd>
           <dt>Detour</dt><dd>Search and a nearest-edge rule both achieved 48 clean placements out of 48. Search averaged 109.12 cm of travel, compared with 109.08 cm for the rule and 149.37 cm for lifting over the divider.</dd>

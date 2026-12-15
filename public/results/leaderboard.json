@@ -1,0 +1,1610 @@
+{
+  "version": 1,
+  "verifier_sha256": "725d5869d0d38c49fe70190639bcc9964f772d567f1bfd8ef3531e8621ade9fe",
+  "holm_tests": 24,
+  "suites": {
+    "holdout": {
+      "file": "holdout.csv",
+      "sha256": "b6b430f64a9c814f0892910d6da6c52cc1580cdb68068bb8269a5658eb4dd54a",
+      "rows": 288,
+      "count": 48,
+      "seeds": 48,
+      "methods": [
+        {
+          "id": "learned",
+          "label": "Learned lift",
+          "count": 48,
+          "clean": 48,
+          "placed": 48,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 119.57,
+          "avg_clean_path_cm": 119.57,
+          "clean_ci95": [
+            0.926027,
+            1.0
+          ],
+          "clean_path_total_cm": 5739.55,
+          "rank": 1
+        },
+        {
+          "id": "geometry",
+          "label": "Fixed 4.5 cm",
+          "count": 48,
+          "clean": 48,
+          "placed": 48,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 121.7,
+          "avg_clean_path_cm": 121.7,
+          "clean_ci95": [
+            0.926027,
+            1.0
+          ],
+          "clean_path_total_cm": 5841.68,
+          "rank": 2
+        },
+        {
+          "id": "fixed_high",
+          "label": "Fixed 28 cm",
+          "count": 48,
+          "clean": 48,
+          "placed": 48,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 138.5,
+          "avg_clean_path_cm": 138.5,
+          "clean_ci95": [
+            0.926027,
+            1.0
+          ],
+          "clean_path_total_cm": 6647.78,
+          "rank": 3
+        },
+        {
+          "id": "tight_geometry",
+          "label": "Fixed 3 cm",
+          "count": 48,
+          "clean": 40,
+          "placed": 48,
+          "failures": 8,
+          "misses": 0,
+          "contacts": 8,
+          "avg_path_cm": 118.7,
+          "avg_clean_path_cm": 118.07,
+          "clean_ci95": [
+            0.65826,
+            0.943514
+          ],
+          "clean_path_total_cm": 4722.83,
+          "rank": 4
+        },
+        {
+          "id": "uncorrected",
+          "label": "First model",
+          "count": 48,
+          "clean": 37,
+          "placed": 48,
+          "failures": 11,
+          "misses": 0,
+          "contacts": 11,
+          "avg_path_cm": 118.82,
+          "avg_clean_path_cm": 118.56,
+          "clean_ci95": [
+            0.584614,
+            0.90419
+          ],
+          "clean_path_total_cm": 4386.66,
+          "rank": 5
+        },
+        {
+          "id": "replay",
+          "label": "Direct replay",
+          "count": 48,
+          "clean": 24,
+          "placed": 35,
+          "failures": 24,
+          "misses": 13,
+          "contacts": 24,
+          "avg_path_cm": 111.1,
+          "avg_clean_path_cm": 119.36,
+          "clean_ci95": [
+            0.311271,
+            0.688729
+          ],
+          "clean_path_total_cm": 2864.67,
+          "rank": 6
+        }
+      ],
+      "splits": [
+        {
+          "label": "Straight",
+          "count": 24,
+          "seeds": 24,
+          "methods": [
+            {
+              "id": "learned",
+              "label": "Learned lift",
+              "count": 24,
+              "clean": 24,
+              "placed": 24,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 112.03,
+              "avg_clean_path_cm": 112.03,
+              "clean_ci95": [
+                0.857526,
+                1.0
+              ],
+              "clean_path_total_cm": 2688.68,
+              "rank": 1
+            },
+            {
+              "id": "geometry",
+              "label": "Fixed 4.5 cm",
+              "count": 24,
+              "clean": 24,
+              "placed": 24,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 114.28,
+              "avg_clean_path_cm": 114.28,
+              "clean_ci95": [
+                0.857526,
+                1.0
+              ],
+              "clean_path_total_cm": 2742.63,
+              "rank": 2
+            },
+            {
+              "id": "fixed_high",
+              "label": "Fixed 28 cm",
+              "count": 24,
+              "clean": 24,
+              "placed": 24,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 131.01,
+              "avg_clean_path_cm": 131.01,
+              "clean_ci95": [
+                0.857526,
+                1.0
+              ],
+              "clean_path_total_cm": 3144.21,
+              "rank": 3
+            },
+            {
+              "id": "tight_geometry",
+              "label": "Fixed 3 cm",
+              "count": 24,
+              "clean": 20,
+              "placed": 24,
+              "failures": 4,
+              "misses": 0,
+              "contacts": 4,
+              "avg_path_cm": 111.28,
+              "avg_clean_path_cm": 109.65,
+              "clean_ci95": [
+                0.574528,
+                0.968792
+              ],
+              "clean_path_total_cm": 2192.96,
+              "rank": 4
+            },
+            {
+              "id": "uncorrected",
+              "label": "First model",
+              "count": 24,
+              "clean": 14,
+              "placed": 24,
+              "failures": 10,
+              "misses": 0,
+              "contacts": 10,
+              "avg_path_cm": 111.03,
+              "avg_clean_path_cm": 106.27,
+              "clean_ci95": [
+                0.313877,
+                0.821632
+              ],
+              "clean_path_total_cm": 1487.76,
+              "rank": 5
+            },
+            {
+              "id": "replay",
+              "label": "Direct replay",
+              "count": 24,
+              "clean": 12,
+              "placed": 18,
+              "failures": 12,
+              "misses": 6,
+              "contacts": 12,
+              "avg_path_cm": 103.39,
+              "avg_clean_path_cm": 111.88,
+              "clean_ci95": [
+                0.24278,
+                0.75722
+              ],
+              "clean_path_total_cm": 1342.53,
+              "rank": 6
+            }
+          ]
+        },
+        {
+          "label": "Diagonal",
+          "count": 24,
+          "seeds": 24,
+          "methods": [
+            {
+              "id": "learned",
+              "label": "Learned lift",
+              "count": 24,
+              "clean": 24,
+              "placed": 24,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 127.12,
+              "avg_clean_path_cm": 127.12,
+              "clean_ci95": [
+                0.857526,
+                1.0
+              ],
+              "clean_path_total_cm": 3050.87,
+              "rank": 1
+            },
+            {
+              "id": "geometry",
+              "label": "Fixed 4.5 cm",
+              "count": 24,
+              "clean": 24,
+              "placed": 24,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 129.13,
+              "avg_clean_path_cm": 129.13,
+              "clean_ci95": [
+                0.857526,
+                1.0
+              ],
+              "clean_path_total_cm": 3099.05,
+              "rank": 2
+            },
+            {
+              "id": "fixed_high",
+              "label": "Fixed 28 cm",
+              "count": 24,
+              "clean": 24,
+              "placed": 24,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 145.98,
+              "avg_clean_path_cm": 145.98,
+              "clean_ci95": [
+                0.857526,
+                1.0
+              ],
+              "clean_path_total_cm": 3503.57,
+              "rank": 3
+            },
+            {
+              "id": "uncorrected",
+              "label": "First model",
+              "count": 24,
+              "clean": 23,
+              "placed": 24,
+              "failures": 1,
+              "misses": 0,
+              "contacts": 1,
+              "avg_path_cm": 126.62,
+              "avg_clean_path_cm": 126.04,
+              "clean_ci95": [
+                0.755931,
+                0.999606
+              ],
+              "clean_path_total_cm": 2898.9,
+              "rank": 4
+            },
+            {
+              "id": "tight_geometry",
+              "label": "Fixed 3 cm",
+              "count": 24,
+              "clean": 20,
+              "placed": 24,
+              "failures": 4,
+              "misses": 0,
+              "contacts": 4,
+              "avg_path_cm": 126.12,
+              "avg_clean_path_cm": 126.49,
+              "clean_ci95": [
+                0.574528,
+                0.968792
+              ],
+              "clean_path_total_cm": 2529.87,
+              "rank": 5
+            },
+            {
+              "id": "replay",
+              "label": "Direct replay",
+              "count": 24,
+              "clean": 12,
+              "placed": 17,
+              "failures": 12,
+              "misses": 7,
+              "contacts": 12,
+              "avg_path_cm": 118.8,
+              "avg_clean_path_cm": 126.84,
+              "clean_ci95": [
+                0.24278,
+                0.75722
+              ],
+              "clean_path_total_cm": 1522.14,
+              "rank": 6
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "candidate": "learned",
+          "reference": "uncorrected",
+          "count": 48,
+          "seeds": 48,
+          "gains": 11,
+          "losses": 0,
+          "both_clean": 37,
+          "neither_clean": 0,
+          "delta_pp": 22.9167,
+          "clean_signs": {
+            "positive": 11,
+            "negative": 0,
+            "tied": 37
+          },
+          "clean_p": 0.0009765625,
+          "path_delta_cm": 0.688919,
+          "path_seeds": 37,
+          "path_signs": {
+            "positive": 37,
+            "negative": 0,
+            "tied": 0
+          },
+          "path_p": 1.4551915228366852e-11,
+          "path_p_holm": 2.9103830456733704e-10,
+          "clean_p_holm": 0.015625
+        },
+        {
+          "candidate": "learned",
+          "reference": "replay",
+          "count": 48,
+          "seeds": 48,
+          "gains": 24,
+          "losses": 0,
+          "both_clean": 24,
+          "neither_clean": 0,
+          "delta_pp": 50.0,
+          "clean_signs": {
+            "positive": 24,
+            "negative": 0,
+            "tied": 24
+          },
+          "clean_p": 1.1920928955078125e-07,
+          "path_delta_cm": -10.325417,
+          "path_seeds": 24,
+          "path_signs": {
+            "positive": 0,
+            "negative": 24,
+            "tied": 0
+          },
+          "path_p": 1.1920928955078125e-07,
+          "clean_p_holm": 2.1457672119140625e-06,
+          "path_p_holm": 2.1457672119140625e-06
+        },
+        {
+          "candidate": "learned",
+          "reference": "geometry",
+          "count": 48,
+          "seeds": 48,
+          "gains": 0,
+          "losses": 0,
+          "both_clean": 48,
+          "neither_clean": 0,
+          "delta_pp": 0.0,
+          "clean_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 48
+          },
+          "clean_p": null,
+          "path_delta_cm": -2.127708,
+          "path_seeds": 48,
+          "path_signs": {
+            "positive": 0,
+            "negative": 48,
+            "tied": 0
+          },
+          "path_p": 7.105427357601002e-15,
+          "path_p_holm": 1.6342482922482304e-13,
+          "clean_p_holm": null
+        },
+        {
+          "candidate": "learned",
+          "reference": "tight_geometry",
+          "count": 48,
+          "seeds": 48,
+          "gains": 8,
+          "losses": 0,
+          "both_clean": 40,
+          "neither_clean": 0,
+          "delta_pp": 16.6667,
+          "clean_signs": {
+            "positive": 8,
+            "negative": 0,
+            "tied": 40
+          },
+          "clean_p": 0.0078125,
+          "path_delta_cm": 0.8865,
+          "path_seeds": 40,
+          "path_signs": {
+            "positive": 40,
+            "negative": 0,
+            "tied": 0
+          },
+          "path_p": 1.8189894035458565e-12,
+          "path_p_holm": 3.8198777474462986e-11,
+          "clean_p_holm": 0.1171875
+        },
+        {
+          "candidate": "learned",
+          "reference": "fixed_high",
+          "count": 48,
+          "seeds": 48,
+          "gains": 0,
+          "losses": 0,
+          "both_clean": 48,
+          "neither_clean": 0,
+          "delta_pp": 0.0,
+          "clean_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 48
+          },
+          "clean_p": null,
+          "path_delta_cm": -18.921458,
+          "path_seeds": 48,
+          "path_signs": {
+            "positive": 0,
+            "negative": 48,
+            "tied": 0
+          },
+          "path_p": 7.105427357601002e-15,
+          "path_p_holm": 1.6342482922482304e-13,
+          "clean_p_holm": null
+        }
+      ]
+    },
+    "stress": {
+      "file": "stress.csv",
+      "sha256": "1582dced69c8e4e03394c972e4d8c5564bfd2680e0395c7733854c682e781019",
+      "rows": 384,
+      "count": 96,
+      "seeds": 96,
+      "methods": [
+        {
+          "id": "empirical",
+          "label": "Fitted 3.25 cm",
+          "count": 96,
+          "clean": 96,
+          "placed": 96,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 118.91,
+          "avg_clean_path_cm": 118.91,
+          "clean_ci95": [
+            0.962303,
+            1.0
+          ],
+          "clean_path_total_cm": 11415.77,
+          "rank": 1
+        },
+        {
+          "id": "learned",
+          "label": "Learned lift",
+          "count": 96,
+          "clean": 96,
+          "placed": 96,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 119.29,
+          "avg_clean_path_cm": 119.29,
+          "clean_ci95": [
+            0.962303,
+            1.0
+          ],
+          "clean_path_total_cm": 11452.13,
+          "rank": 2
+        },
+        {
+          "id": "extra_quarter",
+          "label": "Fixed 3.5 cm",
+          "count": 96,
+          "clean": 96,
+          "placed": 96,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 119.41,
+          "avg_clean_path_cm": 119.41,
+          "clean_ci95": [
+            0.962303,
+            1.0
+          ],
+          "clean_path_total_cm": 11463.81,
+          "rank": 3
+        },
+        {
+          "id": "fixed_margin",
+          "label": "Fixed 4.5 cm",
+          "count": 96,
+          "clean": 96,
+          "placed": 96,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 121.42,
+          "avg_clean_path_cm": 121.42,
+          "clean_ci95": [
+            0.962303,
+            1.0
+          ],
+          "clean_path_total_cm": 11656.15,
+          "rank": 4
+        }
+      ],
+      "splits": [
+        {
+          "label": "Straight",
+          "count": 48,
+          "seeds": 48,
+          "methods": [
+            {
+              "id": "empirical",
+              "label": "Fitted 3.25 cm",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 110.86,
+              "avg_clean_path_cm": 110.86,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 5321.24,
+              "rank": 1
+            },
+            {
+              "id": "learned",
+              "label": "Learned lift",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 111.03,
+              "avg_clean_path_cm": 111.03,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 5329.4,
+              "rank": 2
+            },
+            {
+              "id": "extra_quarter",
+              "label": "Fixed 3.5 cm",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 111.36,
+              "avg_clean_path_cm": 111.36,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 5345.25,
+              "rank": 3
+            },
+            {
+              "id": "fixed_margin",
+              "label": "Fixed 4.5 cm",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 113.36,
+              "avg_clean_path_cm": 113.36,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 5441.19,
+              "rank": 4
+            }
+          ]
+        },
+        {
+          "label": "Diagonal",
+          "count": 48,
+          "seeds": 48,
+          "methods": [
+            {
+              "id": "empirical",
+              "label": "Fitted 3.25 cm",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 126.97,
+              "avg_clean_path_cm": 126.97,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 6094.53,
+              "rank": 1
+            },
+            {
+              "id": "extra_quarter",
+              "label": "Fixed 3.5 cm",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 127.47,
+              "avg_clean_path_cm": 127.47,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 6118.56,
+              "rank": 2
+            },
+            {
+              "id": "learned",
+              "label": "Learned lift",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 127.56,
+              "avg_clean_path_cm": 127.56,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 6122.73,
+              "rank": 3
+            },
+            {
+              "id": "fixed_margin",
+              "label": "Fixed 4.5 cm",
+              "count": 48,
+              "clean": 48,
+              "placed": 48,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 129.48,
+              "avg_clean_path_cm": 129.48,
+              "clean_ci95": [
+                0.926027,
+                1.0
+              ],
+              "clean_path_total_cm": 6214.96,
+              "rank": 4
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "candidate": "learned",
+          "reference": "empirical",
+          "count": 96,
+          "seeds": 96,
+          "gains": 0,
+          "losses": 0,
+          "both_clean": 96,
+          "neither_clean": 0,
+          "delta_pp": 0.0,
+          "clean_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 96
+          },
+          "clean_p": null,
+          "path_delta_cm": 0.37875,
+          "path_seeds": 96,
+          "path_signs": {
+            "positive": 80,
+            "negative": 16,
+            "tied": 0
+          },
+          "path_p": 2.0744109143956072e-11,
+          "path_p_holm": 3.9413807373516537e-10,
+          "clean_p_holm": null
+        },
+        {
+          "candidate": "learned",
+          "reference": "extra_quarter",
+          "count": 96,
+          "seeds": 96,
+          "gains": 0,
+          "losses": 0,
+          "both_clean": 96,
+          "neither_clean": 0,
+          "delta_pp": 0.0,
+          "clean_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 96
+          },
+          "clean_p": null,
+          "path_delta_cm": -0.121667,
+          "path_seeds": 96,
+          "path_signs": {
+            "positive": 44,
+            "negative": 52,
+            "tied": 0
+          },
+          "path_p": 0.4751520499865724,
+          "path_p_holm": 1.0,
+          "clean_p_holm": null
+        },
+        {
+          "candidate": "learned",
+          "reference": "fixed_margin",
+          "count": 96,
+          "seeds": 96,
+          "gains": 0,
+          "losses": 0,
+          "both_clean": 96,
+          "neither_clean": 0,
+          "delta_pp": 0.0,
+          "clean_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 96
+          },
+          "clean_p": null,
+          "path_delta_cm": -2.125208,
+          "path_seeds": 96,
+          "path_signs": {
+            "positive": 0,
+            "negative": 96,
+            "tied": 0
+          },
+          "path_p": 2.524354896707238e-29,
+          "path_p_holm": 6.058451752097371e-28,
+          "clean_p_holm": null
+        }
+      ]
+    },
+    "bypass": {
+      "file": "bypass_trials.csv",
+      "sha256": "042191943aa18aca797a16f0479e4558040d0d6f704cfc2007be25c32c7f7c0f",
+      "rows": 240,
+      "count": 48,
+      "seeds": 8,
+      "methods": [
+        {
+          "id": "near_end",
+          "label": "Nearest edge",
+          "count": 48,
+          "clean": 48,
+          "placed": 48,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 109.08,
+          "avg_clean_path_cm": 109.08,
+          "clean_ci95": [
+            0.630583,
+            1.0
+          ],
+          "clean_path_total_cm": 5235.67,
+          "rank": 1
+        },
+        {
+          "id": "search",
+          "label": "Agent detour",
+          "count": 48,
+          "clean": 48,
+          "placed": 48,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 109.12,
+          "avg_clean_path_cm": 109.12,
+          "clean_ci95": [
+            0.630583,
+            1.0
+          ],
+          "clean_path_total_cm": 5237.98,
+          "rank": 2
+        },
+        {
+          "id": "over",
+          "label": "Lift over the top",
+          "count": 48,
+          "clean": 48,
+          "placed": 48,
+          "failures": 0,
+          "misses": 0,
+          "contacts": 0,
+          "avg_path_cm": 149.37,
+          "avg_clean_path_cm": 149.37,
+          "clean_ci95": [
+            0.630583,
+            1.0
+          ],
+          "clean_path_total_cm": 7169.74,
+          "rank": 3
+        },
+        {
+          "id": "replay_x",
+          "label": "Replay route",
+          "count": 48,
+          "clean": 39,
+          "placed": 40,
+          "failures": 9,
+          "misses": 8,
+          "contacts": 9,
+          "avg_path_cm": 110.07,
+          "avg_clean_path_cm": 113.13,
+          "clean_ci95": [
+            0.345154,
+            0.993288
+          ],
+          "clean_path_total_cm": 4411.97,
+          "rank": 4
+        },
+        {
+          "id": "high",
+          "label": "Fixed 28 cm",
+          "count": 48,
+          "clean": 0,
+          "placed": 1,
+          "failures": 48,
+          "misses": 47,
+          "contacts": 48,
+          "avg_path_cm": 89.94,
+          "avg_clean_path_cm": null,
+          "clean_ci95": [
+            0.0,
+            0.369417
+          ],
+          "clean_path_total_cm": 0.0,
+          "rank": 5
+        }
+      ],
+      "splits": [
+        {
+          "label": "30 × 8 cm · +0 cm",
+          "count": 8,
+          "seeds": 8,
+          "methods": [
+            {
+              "id": "near_end",
+              "label": "Nearest edge",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 107.96,
+              "avg_clean_path_cm": 107.96,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 863.66,
+              "rank": 1
+            },
+            {
+              "id": "search",
+              "label": "Agent detour",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 108.01,
+              "avg_clean_path_cm": 108.01,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 864.05,
+              "rank": 2
+            },
+            {
+              "id": "replay_x",
+              "label": "Replay route",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 113.03,
+              "avg_clean_path_cm": 113.03,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 904.24,
+              "rank": 3
+            },
+            {
+              "id": "over",
+              "label": "Lift over the top",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 141.04,
+              "avg_clean_path_cm": 141.04,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 1128.35,
+              "rank": 4
+            },
+            {
+              "id": "high",
+              "label": "Fixed 28 cm",
+              "count": 8,
+              "clean": 0,
+              "placed": 0,
+              "failures": 8,
+              "misses": 8,
+              "contacts": 8,
+              "avg_path_cm": 81.62,
+              "avg_clean_path_cm": null,
+              "clean_ci95": [
+                0.0,
+                0.369417
+              ],
+              "clean_path_total_cm": 0.0,
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "label": "31 × 10 cm · -3 cm",
+          "count": 8,
+          "seeds": 8,
+          "methods": [
+            {
+              "id": "near_end",
+              "label": "Nearest edge",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 103.97,
+              "avg_clean_path_cm": 103.97,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 831.74,
+              "rank": 1
+            },
+            {
+              "id": "search",
+              "label": "Agent detour",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 104.01,
+              "avg_clean_path_cm": 104.01,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 832.07,
+              "rank": 2
+            },
+            {
+              "id": "replay_x",
+              "label": "Replay route",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 113.03,
+              "avg_clean_path_cm": 113.03,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 904.24,
+              "rank": 3
+            },
+            {
+              "id": "over",
+              "label": "Lift over the top",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 143.04,
+              "avg_clean_path_cm": 143.04,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 1144.33,
+              "rank": 4
+            },
+            {
+              "id": "high",
+              "label": "Fixed 28 cm",
+              "count": 8,
+              "clean": 0,
+              "placed": 1,
+              "failures": 8,
+              "misses": 7,
+              "contacts": 8,
+              "avg_path_cm": 86.39,
+              "avg_clean_path_cm": null,
+              "clean_ci95": [
+                0.0,
+                0.369417
+              ],
+              "clean_path_total_cm": 0.0,
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "label": "33 × 14 cm · +3 cm",
+          "count": 8,
+          "seeds": 8,
+          "methods": [
+            {
+              "id": "near_end",
+              "label": "Nearest edge",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 107.96,
+              "avg_clean_path_cm": 107.96,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 863.66,
+              "rank": 1
+            },
+            {
+              "id": "search",
+              "label": "Agent detour",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 108.01,
+              "avg_clean_path_cm": 108.01,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 864.05,
+              "rank": 2
+            },
+            {
+              "id": "replay_x",
+              "label": "Replay route",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 113.03,
+              "avg_clean_path_cm": 113.03,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 904.24,
+              "rank": 3
+            },
+            {
+              "id": "over",
+              "label": "Lift over the top",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 147.04,
+              "avg_clean_path_cm": 147.04,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 1176.3,
+              "rank": 4
+            },
+            {
+              "id": "high",
+              "label": "Fixed 28 cm",
+              "count": 8,
+              "clean": 0,
+              "placed": 0,
+              "failures": 8,
+              "misses": 8,
+              "contacts": 8,
+              "avg_path_cm": 78.1,
+              "avg_clean_path_cm": null,
+              "clean_ci95": [
+                0.0,
+                0.369417
+              ],
+              "clean_path_total_cm": 0.0,
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "label": "35 × 18 cm · +0 cm",
+          "count": 8,
+          "seeds": 8,
+          "methods": [
+            {
+              "id": "near_end",
+              "label": "Nearest edge",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 116.58,
+              "avg_clean_path_cm": 116.58,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 932.67,
+              "rank": 1
+            },
+            {
+              "id": "search",
+              "label": "Agent detour",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 116.64,
+              "avg_clean_path_cm": 116.64,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 933.11,
+              "rank": 2
+            },
+            {
+              "id": "over",
+              "label": "Lift over the top",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 151.04,
+              "avg_clean_path_cm": 151.04,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 1208.3,
+              "rank": 3
+            },
+            {
+              "id": "replay_x",
+              "label": "Replay route",
+              "count": 8,
+              "clean": 7,
+              "placed": 8,
+              "failures": 1,
+              "misses": 0,
+              "contacts": 1,
+              "avg_path_cm": 112.97,
+              "avg_clean_path_cm": 113.57,
+              "clean_ci95": [
+                0.414304,
+                0.998763
+              ],
+              "clean_path_total_cm": 795.01,
+              "rank": 4
+            },
+            {
+              "id": "high",
+              "label": "Fixed 28 cm",
+              "count": 8,
+              "clean": 0,
+              "placed": 0,
+              "failures": 8,
+              "misses": 8,
+              "contacts": 8,
+              "avg_path_cm": 77.64,
+              "avg_clean_path_cm": null,
+              "clean_ci95": [
+                0.0,
+                0.369417
+              ],
+              "clean_path_total_cm": 0.0,
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "label": "38 × 20 cm · -5 cm",
+          "count": 8,
+          "seeds": 8,
+          "methods": [
+            {
+              "id": "near_end",
+              "label": "Nearest edge",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 108.39,
+              "avg_clean_path_cm": 108.39,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 867.14,
+              "rank": 1
+            },
+            {
+              "id": "search",
+              "label": "Agent detour",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 108.44,
+              "avg_clean_path_cm": 108.44,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 867.5,
+              "rank": 2
+            },
+            {
+              "id": "over",
+              "label": "Lift over the top",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 157.03,
+              "avg_clean_path_cm": 157.03,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 1256.23,
+              "rank": 3
+            },
+            {
+              "id": "high",
+              "label": "Fixed 28 cm",
+              "count": 8,
+              "clean": 0,
+              "placed": 0,
+              "failures": 8,
+              "misses": 8,
+              "contacts": 8,
+              "avg_path_cm": 107.94,
+              "avg_clean_path_cm": null,
+              "clean_ci95": [
+                0.0,
+                0.369417
+              ],
+              "clean_path_total_cm": 0.0,
+              "rank": 4
+            },
+            {
+              "id": "replay_x",
+              "label": "Replay route",
+              "count": 8,
+              "clean": 0,
+              "placed": 0,
+              "failures": 8,
+              "misses": 8,
+              "contacts": 8,
+              "avg_path_cm": 95.34,
+              "avg_clean_path_cm": null,
+              "clean_ci95": [
+                0.0,
+                0.369417
+              ],
+              "clean_path_total_cm": 0.0,
+              "rank": 4
+            }
+          ]
+        },
+        {
+          "label": "38 × 20 cm · +5 cm",
+          "count": 8,
+          "seeds": 8,
+          "methods": [
+            {
+              "id": "near_end",
+              "label": "Nearest edge",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 109.6,
+              "avg_clean_path_cm": 109.6,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 876.8,
+              "rank": 1
+            },
+            {
+              "id": "search",
+              "label": "Agent detour",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 109.65,
+              "avg_clean_path_cm": 109.65,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 877.2,
+              "rank": 2
+            },
+            {
+              "id": "replay_x",
+              "label": "Replay route",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 113.03,
+              "avg_clean_path_cm": 113.03,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 904.24,
+              "rank": 3
+            },
+            {
+              "id": "over",
+              "label": "Lift over the top",
+              "count": 8,
+              "clean": 8,
+              "placed": 8,
+              "failures": 0,
+              "misses": 0,
+              "contacts": 0,
+              "avg_path_cm": 157.03,
+              "avg_clean_path_cm": 157.03,
+              "clean_ci95": [
+                0.630583,
+                1.0
+              ],
+              "clean_path_total_cm": 1256.23,
+              "rank": 4
+            },
+            {
+              "id": "high",
+              "label": "Fixed 28 cm",
+              "count": 8,
+              "clean": 0,
+              "placed": 0,
+              "failures": 8,
+              "misses": 8,
+              "contacts": 8,
+              "avg_path_cm": 107.95,
+              "avg_clean_path_cm": null,
+              "clean_ci95": [
+                0.0,
+                0.369417
+              ],
+              "clean_path_total_cm": 0.0,
+              "rank": 5
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "candidate": "search",
+          "reference": "near_end",
+          "count": 48,
+          "seeds": 8,
+          "gains": 0,
+          "losses": 0,
+          "both_clean": 48,
+          "neither_clean": 0,
+          "delta_pp": 0.0,
+          "clean_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 8
+          },
+          "clean_p": null,
+          "path_delta_cm": 0.048125,
+          "path_seeds": 8,
+          "path_signs": {
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          },
+          "path_p": 0.0078125,
+          "path_p_holm": 0.1171875,
+          "clean_p_holm": null
+        },
+        {
+          "candidate": "search",
+          "reference": "replay_x",
+          "count": 48,
+          "seeds": 8,
+          "gains": 9,
+          "losses": 0,
+          "both_clean": 39,
+          "neither_clean": 0,
+          "delta_pp": 18.75,
+          "clean_signs": {
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          },
+          "clean_p": 0.0078125,
+          "path_delta_cm": -3.95641,
+          "path_seeds": 8,
+          "path_signs": {
+            "positive": 0,
+            "negative": 8,
+            "tied": 0
+          },
+          "path_p": 0.0078125,
+          "clean_p_holm": 0.1171875,
+          "path_p_holm": 0.1171875
+        },
+        {
+          "candidate": "search",
+          "reference": "over",
+          "count": 48,
+          "seeds": 8,
+          "gains": 0,
+          "losses": 0,
+          "both_clean": 48,
+          "neither_clean": 0,
+          "delta_pp": 0.0,
+          "clean_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 8
+          },
+          "clean_p": null,
+          "path_delta_cm": -40.245,
+          "path_seeds": 8,
+          "path_signs": {
+            "positive": 0,
+            "negative": 8,
+            "tied": 0
+          },
+          "path_p": 0.0078125,
+          "path_p_holm": 0.1171875,
+          "clean_p_holm": null
+        },
+        {
+          "candidate": "search",
+          "reference": "high",
+          "count": 48,
+          "seeds": 8,
+          "gains": 48,
+          "losses": 0,
+          "both_clean": 0,
+          "neither_clean": 0,
+          "delta_pp": 100.0,
+          "clean_signs": {
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          },
+          "clean_p": 0.0078125,
+          "path_delta_cm": null,
+          "path_seeds": 0,
+          "path_signs": {
+            "positive": 0,
+            "negative": 0,
+            "tied": 0
+          },
+          "path_p": null,
+          "clean_p_holm": 0.1171875,
+          "path_p_holm": null
+        }
+      ]
+    }
+  }
+}

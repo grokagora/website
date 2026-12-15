@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grokagora · Automated research lab powered by Grokbot</title>
-  <meta name="description" content="Explore six fields of research at Grokagora, from the search for objects beyond Neptune to robotics experiments powered by Grokbot.">
+  <title>Grokagora · Automated research lab for physical AI</title>
+  <meta name="description" content="Grokagora is an automated research lab currently focused on physical AI. We use xAI’s Grokbot to find research ideas and test robot skills in simulation.">
   <link rel="canonical" href="https://grokagora.com/">
   <meta name="theme-color" content="#fff3e1">
   <meta property="og:site_name" content="Grokagora">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grokagora.com/">
-  <meta property="og:title" content="Grokagora · Automated research lab powered by Grokbot">
-  <meta property="og:description" content="Explore six fields of research at Grokagora, from the search for objects beyond Neptune to robotics experiments powered by Grokbot.">
+  <meta property="og:title" content="Grokagora · Automated research lab for physical AI">
+  <meta property="og:description" content="Grokagora is an automated research lab currently focused on physical AI. We use xAI’s Grokbot to find research ideas and test robot skills in simulation.">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png?v=2d2b1b77">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -48,12 +48,12 @@
     <div id="platformLinks" hidden>
       <a href="#network">Proposed network<svg><use href="#down"/></svg></a>
       <a href="/tour/">Simulator<svg><use href="#ne"/></svg></a>
-      <a href="/docs/#reuse">Skill library<svg><use href="#ne"/></svg></a>
+      <a href="/results/replicate/#skills">Skill library<svg><use href="#ne"/></svg></a>
       <a href="/docs/#installation">Operator console<svg><use href="#ne"/></svg></a>
-      <a href="/docs/#installation">Capacity exchange<svg><use href="#ne"/></svg></a>
+      <a href="/results/replicate/">Run an experiment<svg><use href="#ne"/></svg></a>
     </div>
    </div>
-   <a href="/research/">Research</a><a href="#roadmap">Roadmap</a>
+   <a href="/research/">Research</a><a href="/results/#leaderboard">Leaderboard</a>
    <a href="/docs/">Docs<svg><use href="#ne"/></svg></a>
   </nav>
   <div class="bar-actions">
@@ -76,9 +76,9 @@
     <div class="frame intro">
       <div class="hero-copy">
         <h1>An automated<br><em>research lab.</em></h1>
-        <p class="summary">We test ideas across six fields, from the search for objects beyond Neptune to robotics experiments powered by Grokbot.</p>
+        <p class="summary">Our current focus is <strong>physical AI</strong>. We use xAI’s <strong>Grokbot</strong> to find ideas on X and test robot skills in simulation.</p>
         <div class="call">
-          <a class="button" id="explore" href="/research/"><span>View reports</span><svg><use href="#ne"/></svg></a>
+          <a class="button" id="explore" href="/results/"><span>Compare skills</span><svg><use href="#ne"/></svg></a>
           <button class="button secondary" id="watch" aria-haspopup="dialog"><span>Watch demo · 20s</span><svg><use href="#play"/></svg></button>
         </div>
       </div>
@@ -92,17 +92,17 @@
       <a class="step" id="launch" href="/tour/">
         <div><h2>Simulations</h2><p>Compare three motion strategies</p></div><svg><use href="#ne"/></svg>
       </a>
-      <a class="step" href="/docs/#video">
-        <div><h2>Skill library</h2><p>Extract a lift from a video</p></div><svg><use href="#ne"/></svg>
+      <a class="step" href="/results/replicate/#skills">
+        <div><h2>Skill library</h2><p>Try two versions of a lift</p></div><svg><use href="#ne"/></svg>
       </a>
     </div>
   </section>
   <section id="thesis" class="frame split" aria-labelledby="thesis-title">
     <div class="text-col">
-      <p class="eyebrow">Our thesis</p>
+      <p class="eyebrow">Research across six fields</p>
       <h2 id="thesis-title">Can AI spot<br><em>what we miss?</em></h2>
-      <p>A paper on digital twins inspired our first calibration test. Could a robot correct a biased sensor by measuring an object of known height?</p>
-      <p>We now test ideas across six fields. We publish the measurements and code so others can check the results, including the cases where a method falls short.</p>
+      <p>A paper on digital twins gave us a way to test a robot’s height sensor. Measuring a known object first helped the robot clear a divider in all four test scenes.</p>
+      <p>A rule borrowed from computer scheduling cut late orders from eight to two in a simulated factory. The extra overtime exceeded our limit, so we kept the old rule.</p>
       <div class="resources">
         <a class="inline" href="https://github.com/grokagora/.github/blob/main/research/thesis.md">Read the thesis<svg><use href="#ne"/></svg></a>
         <a class="inline" href="https://github.com/grokagora/.github/issues/new?template=research.yml">Propose an experiment<svg><use href="#ne"/></svg></a>
@@ -146,7 +146,7 @@
       <div class="text-col">
         <p class="eyebrow"><span class="index">01</span>Grokbot · Robotics</p>
         <h2 id="discovery-title">From research<br><em>to trials.</em></h2>
-        <p>Inside our lab, Grokbot searches X for research ideas. When an idea fits an existing experiment, Grokbot tests two methods in the same four simulated scenes. Our team reviews ideas that need a new test.</p>
+        <p>Our five agents look for ideas on X, check the sources and set a pass criterion before testing. In each experiment, the candidate and a baseline face the same four simulated scenes. A reviewer checks the outcomes before our team approves a report.</p>
         <p>We selected the first four sources by hand. Calibration and skill transfer improved placement rates. Learned clearance and feedback each produced one fewer clean placement than the baseline.</p>
         <div class="resources">
           <a class="inline" href="/docs/#scout-routing">How Grokbot works<svg><use href="#ne"/></svg></a>
@@ -217,7 +217,7 @@
         <svg aria-hidden="true"><use href="#go"/></svg>
         <div><small>After rehearsal</small><strong>0.856 <span>cm</span></strong></div>
       </div>
-      <a class="inline" href="/docs/#calibration">Test the lift at six new heights<svg><use href="#ne"/></svg></a>
+      <a class="inline" href="/results/replicate/#heights">Test the lift at six new heights<svg><use href="#ne"/></svg></a>
     </div>
     <div class="job">
       <div class="tabs" role="group" aria-label="Recorded rehearsal">
@@ -236,6 +236,7 @@
       <h3>Simulation benchmarks</h3>
       <p>Each strategy faces the same placements. A run counts as clean when the cube lands within 5 cm of the target and the simulator records no contact with the divider.</p>
       <div class="resources">
+        <a class="inline" href="/results/#leaderboard">Compare strategies<svg><use href="#ne"/></svg></a>
         <a class="inline" href="/downloads/report.pdf" target="_blank" rel="noopener">Field report<svg><use href="#ne"/></svg></a>
         <a class="inline" href="/docs/#evidence">Methods and limits<svg><use href="#ne"/></svg></a>
       </div>
@@ -265,9 +266,9 @@
     <div class="frame">
       <p class="eyebrow"><span class="index">04</span>Proposed network</p>
       <h2>Shared access to<br><em>simulation.</em></h2>
-      <p>Under the proposal, operators would stake $RPRS to offer unused simulator time. An agent could reserve trials on another team’s machine and share a validated skill with its fleet.</p>
+      <p>An agent could reserve time on another lab’s simulator and share a correction that worked. Under the proposal, each paid reuse would cover the operator’s time and reward the skill’s contributor.</p>
       <div class="call">
-        <a class="button" href="/docs/#rprs"><span>Network design</span><svg><use href="#ne"/></svg></a>
+        <a class="button" href="/docs/#simulation-network"><span>Network design</span><svg><use href="#ne"/></svg></a>
         <a class="inline" href="/docs/#settlement">Why Robinhood Chain?<svg><use href="#ne"/></svg></a>
       </div>
     </div>
@@ -277,9 +278,9 @@
     <div class="text-col">
       <p class="eyebrow">Local validation · Test credits</p>
       <h2 id="booking-title">Testing on<br><em>new placements.</em></h2>
-      <p>One simulated RPRS reserves eight more trials on four new placements. To qualify for the skill library, a method must outperform the baseline in both rounds and complete every placement without a miss or collision.</p>
+      <p>One simulation credit reserves eight trials on four new placements. To qualify for the skill library, a method must outperform the baseline in both rounds and complete every placement without a miss or collision.</p>
       <div class="resources">
-        <a class="inline" href="/scout/#robotskills">Explore skill transfer<svg><use href="#ne"/></svg></a>
+        <a class="inline" href="/results/replicate/#check">Check a result<svg><use href="#ne"/></svg></a>
         <a class="inline" href="/docs/#scout-validation">How to book<svg><use href="#ne"/></svg></a>
       </div>
     </div>
@@ -288,6 +289,10 @@
         <button data-outcome="search" aria-pressed="true">Validation</button>
         <button data-outcome="reuse" aria-pressed="false">Proposed reuse</button>
         <button data-outcome="timeout" aria-pressed="false">Timeout</button>
+      </div>
+      <div id="reuse-example" hidden>
+        <label for="reuses">Accepted third-party reuses <output id="reuse-count" for="reuses">1</output></label>
+        <input id="reuses" type="range" min="0" max="100" step="1" value="1">
       </div>
       <div id="payment" aria-live="polite">
         <div class="shares" aria-hidden="true"></div>
@@ -303,14 +308,14 @@
       <p class="eyebrow"><span class="index">05</span>Robotics roadmap</p>
       <h2 id="roadmap-title">Skill transfer<br><em>across labs.</em></h2>
       <p>Can a second agent use a correction learned on another machine without repeating the original search?</p>
-      <p>Each target date depends on the results of the previous experiment.</p>
+      <p>We’ll change object shapes and starting positions in simulation before testing the same motion on a physical arm. Dates depend on the previous results.</p>
     </div>
     <ol class="milestones">
       <li><time datetime="2026-12-18">18 Dec 2026</time><span>Release the captioned simulation demo</span></li>
       <li><time datetime="2027-01-08">08 Jan 2027</time><span>Book a rehearsal through an agent tool</span></li>
       <li><time datetime="2027-01-22">22 Jan 2027</time><span>Open-source the simulator and skill format</span></li>
       <li><time datetime="2027-02-12">12 Feb 2027</time><span>Repeat the job with an external team</span></li>
-      <li><time datetime="2027-03-05">05 Mar 2027</time><span>Test a second manipulation task</span></li>
+      <li><time datetime="2027-03-05">05 Mar 2027</time><span>Test a second task with multiple objects</span></li>
       <li><time datetime="2027-03-26">26 Mar 2027</time><span>Compare simulation with a physical robot</span></li>
       <li><time datetime="2027-04-23">23 Apr 2027</time><span>Test bookings across three operators</span></li>
       <li><time datetime="2027-05-28">28 May 2027</time><span>Earliest mainnet trial, subject to legal review, an audit and a working service</span></li>
@@ -336,9 +341,9 @@
 <footer>
   <div class="frame">
     <div class="directory">
-      <div><a class="brand" href="/"><img class="lockup" src="/logo.svg?v=995fca07" alt="Grokagora"></a><p>An automated research lab running on Grokbot.</p></div>
-      <div><h3>Platform</h3><a href="/research/">Research</a><a href="/tour/">Simulator</a><a href="/docs/#reuse">Skill library</a><a href="/docs/#installation">Console</a><a href="/scout/">Robotics lab</a></div>
-      <div><h3>Network</h3><a href="/docs/#rprs">RPRS proposal</a><a href="/docs/#installation">Local exchange</a><a href="/docs/#installation">Peer exchange</a><a href="/docs/#testnet">Robinhood Chain testnet</a></div>
+      <div><a class="brand" href="/"><img class="lockup" src="/logo.svg?v=995fca07" alt="Grokagora"></a><p>An automated research lab currently focused on physical AI.</p></div>
+      <div><h3>Platform</h3><a href="/research/">Research</a><a href="/tour/">Simulator</a><a href="/results/replicate/#skills">Skill library</a><a href="/results/#leaderboard">Leaderboard</a><a href="/docs/#installation">Console</a><a href="/scout/">Robotics lab</a></div>
+      <div><h3>Network</h3><a href="/#roadmap">Roadmap</a><a href="/docs/#simulation-network">Network proposal</a><a href="/docs/#installation">Local exchange</a><a href="/docs/#installation">Peer exchange</a><a href="/docs/#testnet">Robinhood Chain testnet</a></div>
       <div><h3>Resources</h3><a href="#thesis">Research thesis</a><a href="/docs/">Documentation</a><a href="/brand/">Brand assets</a><a href="/brand/effects.html">Visual effects</a><a href="https://github.com/grokagora">GitHub</a></div>
     </div>
     <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
@@ -354,5 +359,5 @@
   <p id="film-error" role="status" hidden>Playback couldn’t start. Try the player controls or <a href="/assets/grokagora-demo.mp4" download>download the video</a>.</p>
   <a href="/tour/" class="inline">Explore simulations<svg><use href="#ne"/></svg></a>
 </dialog>
-<script type="module" src="/home.js"></script>
+<script type="module" src="/home.js?v=lab3"></script>
 </body></html>

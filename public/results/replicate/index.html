@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rerun the lift · Grokagora</title>
+  <meta name="description" content="Run a Fetch robot in MuJoCo, verify ten recorded trials, test different divider heights and try a correction of your own.">
+  <link rel="canonical" href="https://grokagora.com/results/replicate/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:title" content="How high should a robot lift? · Grokagora">
+  <meta property="og:image" content="https://grokagora.com/results/cards/stress.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/results/results.css">
+  <link rel="stylesheet" href="/results/replicate/replicate.css">
+  <script type="module" src="/results/replicate/replicate.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to experiment</a>
+<header class="wrap">
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Research"><a href="#skills">Skills</a><a href="#check">Check files</a><a href="/results/#leaderboard">Leaderboard <i data-icon="arrow-up-right"></i></a></nav>
+</header>
+<main id="content">
+  <section class="wrap feature">
+    <div>
+      <p class="label">Replication kit <span>·</span> Fetch in MuJoCo</p>
+      <h1>Rerun <em>the lift.</em></h1>
+      <p class="lede">Can you place the cube with less travel and still clear the divider? Reproduce our ten measured trials, then change the lift or the scene.</p>
+      <div class="actions">
+        <a class="cta" href="/results/replicate/grokagora-kit.zip" download><i data-icon="download"></i>Download kit</a>
+        <a href="/results/">Watch the replay <i data-icon="arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="setup">
+      <p class="label">Start here <span>·</span> Python 3.12</p>
+      <p>Unzip the kit, review the scripts and open a terminal in that folder. After installation, the simulator runs offline on your CPU.</p>
+      <pre id="commands">python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python replay.py --output my-check.json</pre>
+      <div class="actions">
+        <button data-copy="commands"><i data-icon="copy"></i>Copy commands</button>
+        <a href="/results/replicate/README.md">Windows &amp; setup <i data-icon="arrow-up-right"></i></a>
+      </div>
+      <p class="hint">A match covers the eight practice trials and both runs on seed 107. A mismatch stops the check and names the differing fields.</p>
+    </div>
+  </section>
+  <section class="band" id="heights">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="label">Height challenge <span>·</span> 216 new trials</p>
+          <h2>One more <em>centimeter.</em></h2>
+        </div>
+        <div>
+          <p>On a 19.5 cm divider, a 22.75 cm lift matched the rehearsed lift on eight extra starts and saved 2.45 cm of travel on average.</p>
+          <p>We tried six heights on 12 new starts. At 20.5 cm the same fixed lift reached the target every time. It also hit the divider every time.</p>
+        </div>
+      </div>
+      <div class="experiment">
+        <div>
+          <figure class="elevation">
+            <div class="drawing">
+              <div class="print" aria-hidden="true">
+                <img src="/assets/courtyard.webp" alt="" loading="lazy">
+                <canvas class="digital-effect"></canvas>
+              </div>
+              <svg viewBox="0 0 450 227" aria-hidden="true">
+                <defs>
+                  <linearGradient id="stone" x2="1" y2="0">
+                    <stop stop-color="#f8e9c2"/><stop offset=".6" stop-color="#fff5d8"/><stop offset="1" stop-color="#d7bb8c"/>
+                  </linearGradient>
+                  <linearGradient id="bronze" x2=".8" y2="1">
+                    <stop stop-color="#fff2b0"/><stop offset=".6" stop-color="#c78038"/><stop offset="1" stop-color="#8f5124"/>
+                  </linearGradient>
+                  <pattern id="bands" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <path d="M0 6 6 0" fill="none" stroke="#876235" stroke-opacity=".35" stroke-width=".8"/>
+                  </pattern>
+                  <g id="block" stroke="#835929" stroke-width="1">
+                    <path fill="#f3cb81" d="M-13-10 -7-15H14L9-10Z"/>
+                    <path fill="#995520" d="M9-10 14-15V6L9 11Z"/>
+                    <path fill="url(#bronze)" d="M-13-10H9V11H-13Z"/>
+                    <path stroke="#fff1b7" fill="none" d="M-11 9V-8H7M-6 4Q-7-2 2-4Q2 3-6 4Z"/>
+                  </g>
+                </defs>
+                <g stroke="#766239" stroke-width="1" fill="none">
+                  <path fill="url(#stone)" d="M20 191H420L430 202H30Z"/>
+                  <path fill="#dbba88" d="M30 202H430V208H30Z"/>
+                  <path d="M34 205H426M225 208v3"/>
+                  <path id="barrier-side" fill="#caa876"/>
+                  <rect id="barrier" x="206" y="80" width="31" height="117" fill="url(#stone)"/>
+                  <rect id="engrave" x="206" y="80" width="31" height="117" fill="url(#bands)"/>
+                  <g id="capital">
+                    <path d="M203 0H240V6H203ZM203 0 197-5H234L240 0Z" fill="#ffefcb"/>
+                    <path d="M203 6 197 1V-5L203 0Z" fill="#c7a375"/>
+                    <path d="M204 3H239"/>
+                  </g>
+                </g>
+                <g class="guide" stroke="#31594e" fill="none">
+                  <path d="M49 32V197M47 197H56M47 169H56M47 141H56M47 113H56M47 85H56M47 57H56M47 29H56"/>
+                  <path stroke-dasharray="2 5" stroke-opacity=".45" d="M56 141H397M56 85H397M56 29H397"/>
+                </g>
+                <g class="scale" text-anchor="end">
+                  <text x="40" y="34">30</text><text x="40" y="90">20</text>
+                  <text x="40" y="146">10</text><text x="40" y="200">0</text>
+                </g>
+                <g id="fixed-level" class="level">
+                  <path d="M120 0H196M244 0H280" stroke="#945420" stroke-dasharray="5 3" fill="none"/>
+                  <use href="#block" x="120"/>
+                  <text x="120" y="-25">22.75</text>
+                  <text x="120" y="36">Fixed</text>
+                </g>
+                <g id="adaptive-level" class="level">
+                  <path d="M170 0H316" stroke="#1b5853" stroke-dasharray="3 3" fill="none"/>
+                  <use href="#block" x="321"/>
+                  <text x="321" y="-25" id="adaptive-value"></text>
+                  <text x="321" y="36">Adjusted</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="hint">Commanded lift heights in cm · Side view</figcaption>
+          </figure>
+          <div class="height-picker">
+            <label for="height">Divider height</label>
+            <output id="wall" for="height">20.5 cm</output>
+          </div>
+          <input type="range" min="0" max="5" value="3" step="1" id="height" aria-valuetext="20.5 cm" disabled>
+          <div class="range-ends"><span>16.5 cm</span><span>23.5 cm</span></div>
+
+        </div>
+        <div>
+          <div id="runs" aria-label="Results for the selected divider"></div>
+          <p id="outcome" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="hint">Each mark represents one placement. A check means clean, an exclamation mark means contact and a cross means a miss. A miss can also involve contact. We sample contacts at 25 Hz, so brief collisions may go undetected.</p>
+      <p class="summary">The fixed 22.75 cm lift cleared 36 of 72 cases. Adding 3.25 cm to the known height and always lifting to 27 cm both cleared all 72. Adjusting for height cut average travel from 126.03 to 118.87 cm. The same 12 starts repeat across heights.</p>
+      <div class="actions">
+        <button data-copy="challenge"><i data-icon="copy"></i>Copy challenge command</button>
+        <a href="/results/replicate/challenge.json" download>216 trials <i data-icon="download"></i></a>
+        <a href="/results/replicate/report.json" download>Eight extra starts <i data-icon="download"></i></a>
+        <a href="/results/replicate/challenge.md">Read the design <i data-icon="arrow-up-right"></i></a>
+      </div>
+      <pre id="challenge" hidden>.venv/bin/python challenge.py --output my-challenge.json</pre>
+    </div>
+  </section>
+  <section id="skills" class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="label">Skill library <span>·</span> fetch-lift</p>
+        <h2>Two versions <br><em>of one motion.</em></h2>
+      </div>
+      <div>
+        <p>Grasp, lift, cross, place. Only the lift command changed. Both versions use a scripted gripper and the same 19.5 cm divider on seed 107.</p>
+        <p>Each descriptor links to the original measurements by SHA-256. These examples apply to simulation only. They grant no commercial license.</p>
+      </div>
+    </div>
+    <div id="registry" class="analysis"></div>
+    <div class="actions links">
+      <a href="/results/skills.json" download><i data-icon="download"></i>Both descriptors</a>
+      <a href="/results/skill.schema.json" download><i data-icon="download"></i>JSON Schema</a>
+      <a href="/results/rehearsal.json" download>Original record <i data-icon="download"></i></a>
+      <a href="/docs/#portable-skills">Reuse proposal <i data-icon="arrow-up-right"></i></a>
+    </div>
+  </section>
+  <section class="band" id="check">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="label">Contributor preview</p>
+          <h2>Check <em>your run.</em></h2>
+        </div>
+        <p>Choose the CSV files from the kit, a replay report or the height challenge output. Your browser checks the files locally. It cannot certify who ran the simulation.</p>
+      </div>
+      <div class="analysis checker">
+        <div>
+          <label for="files" class="label">CSV or JSON · Up to 2 MB per file</label>
+          <input id="files" type="file" accept=".csv,.json" multiple disabled>
+          <div id="status" role="status"></div>
+          <p id="storage" class="hint">Only completed checks are saved in this browser. You can earn each once. Points have no monetary value or token eligibility.</p>
+          <div class="actions">
+            <button id="reset">Reset progress</button>
+            <button id="export" hidden><i data-icon="download"></i>Save skill draft</button>
+            <button id="summary" hidden><i data-icon="copy"></i>Copy comparison</button>
+          </div>
+        </div>
+        <div>
+          <p class="label">Local progress</p>
+          <h3 id="score" aria-live="polite">0 of 8 points</h3>
+          <ul id="tasks">
+            <li data-task="holdout">Lift transfer CSV <span>+1</span></li>
+            <li data-task="stress">New heights CSV <span>+1</span></li>
+            <li data-task="bypass">Detours CSV <span>+1</span></li>
+            <li data-task="reference">Match the ten replay measurements <span>+2</span></li>
+            <li data-task="heights">Match the full height challenge <span>+1</span></li>
+            <li data-task="candidate">Try a lift on eight new starts <span>+2</span></li>
+          </ul>
+        </div>
+      </div>
+      <details>
+        <summary>How do the checks work?</summary>
+        <p>The three CSVs must match the published SHA-256 digests byte for byte. To recalculate all rankings, confidence intervals and paired tests from the CSVs, run <code>python3.12 -I verify.py.txt</code> in the kit.</p>
+        <p>The replay check compares the original record’s hash, the selected option and all ten measurements. The height check compares all 216 outcomes and summaries. A supplied example can match the reference data. Comparisons with new seeds get a format and consistency check only.</p>
+        <a href="/results/protocol.md" class="arrow">Review the statistical protocol <i data-icon="arrow-up-right"></i></a>
+      </details>
+    </div>
+  </section>
+  <section class="wrap section invitation" id="challenge-us">
+    <div>
+      <p class="label">Propose a correction</p>
+      <h2>Can you <em>beat it?</em></h2>
+      <p>Choose your lift before looking at the new starts. Choose at least eight different seeds from 100 to 9999, excluding 107–115 and 8601–8612. Count misses and contacts first, then compare travel on placements both methods cleared.</p>
+    </div>
+    <div>
+      <pre id="candidate">.venv/bin/python replay.py --seeds 201 202 203 204 205 206 207 208 --carry-cm 23 --output my-comparison.json</pre>
+      <div class="actions"><button data-copy="candidate"><i data-icon="copy"></i>Copy example</button></div>
+      <p class="hint">Check your output above to export a local skill draft. Keep a copy of the exact report beside it as <code>comparison.json</code>. Include the command, versions, seeds and all outcomes with any challenge.</p>
+      <div class="actions">
+        <a class="cta" href="https://github.com/grokagora/.github/issues/new?template=research.yml">Propose a test <i data-icon="arrow-up-right"></i></a>
+        <a href="https://github.com/grokagora/.github/issues/new?template=bug.yml">Report a mismatch <i data-icon="arrow-up-right"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="/">Grokagora</a><a href="/results/">View results</a><a href="/docs/#evidence">Methods and limits</a><a href="#content">Back to top ↑</a></div></footer>
+<div id="notice" role="status"></div>
+</body>
+</html>

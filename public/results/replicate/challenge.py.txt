@@ -1,0 +1,77 @@
+"""Compare three frozen lift policies on the same starts and six divider heights."""
+
+import argparse
+from contextlib import closing
+from itertools import combinations
+import json
+from pathlib import Path
+from statistics import mean
+
+import replay
+
+
+WALLS_MM = (165, 185, 195, 205, 225, 235)
+SEEDS = range(8601, 8613)
+METHODS = ("frozen", "adaptive", "control")
+
+
+def measure():
+    for height in WALLS_MM:
+        with closing(replay.fetch(height)) as env:
+            for seed in SEEDS:
+                yield dict(wall_mm=height, seed=seed,
+                           frozen=replay.run(env, seed, 22.75),
+                           adaptive=replay.run(env, seed, height / 10 + 3.25),
+                           control=replay.run(env, seed, 27.0))
+
+
+def outcomes(cases):
+    totals = {}
+    for method in METHODS:
+        rows = [case[method] for case in cases]
+        misses = sum(not row["success"] for row in rows)
+        contacts = sum(row["contact_sample"] for row in rows)
+        totals[method] = dict(cases=len(rows), clean=sum(map(replay.clean, rows)),
+                              misses=misses, contacts=contacts, miss_rate=misses / len(rows),
+                              contact_rate=contacts / len(rows))
+    return totals
+
+
+def paired(cases, methods):
+    # A shorter failed motion cannot win a clean-path comparison.
+    shared = [case for case in cases if all(replay.clean(case[key]) for key in methods)]
+    paths = {key: round(mean(row[key]["path_cm"] for row in shared), 2) if shared else None
+             for key in methods}
+    return dict(methods=methods, clean_pairs=len(shared), mean_path_cm=paths)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="write the complete trial record to a new file")
+    args = parser.parse_args()
+    if args.output and args.output.exists():
+        parser.error("Choose a new output file.")
+
+    cases = list(measure())
+    totals = outcomes(cases)
+    by_height = {str(h): outcomes([case for case in cases if case["wall_mm"] == h]) for h in WALLS_MM}
+    paths = [paired(cases, pair) for pair in combinations(METHODS, 2)]
+    paths.append(paired(cases, METHODS))
+    if args.output:
+        report = dict(schema="grokagora-height-challenge-v1", seeds=list(SEEDS), walls_mm=WALLS_MM,
+                      totals=totals, by_height=by_height, paired_paths=paths, trials=cases)
+        with args.output.open("x", encoding="utf-8") as file:
+            json.dump(report, file, indent=2, allow_nan=False)
+            file.write("\n")
+
+    print("method      clean     misses     contacts")
+    for method, row in totals.items():
+        print(f"{method:<12}{row['clean']}/{row['cases']}     "
+              f"{row['misses']} ({row['miss_rate']:.1%})   "
+              f"{row['contacts']} ({row['contact_rate']:.1%})")
+    for group in paths:
+        print(f"{group['clean_pairs']} shared clean cases, mean gripper travel (cm)", group["mean_path_cm"])
+
+
+if __name__ == "__main__":
+    main()

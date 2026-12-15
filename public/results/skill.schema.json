@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grokagora.com/results/skill.schema.json",
+  "title": "Grokagora Fetch lift · version 1",
+  "description": "One simulation descriptor. Evaluate only with the named scene, units and recorded evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "parent", "contributor", "status", "scene", "steps", "carry_cm", "selection", "evaluation", "limits", "evidence", "reuse"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "parent": {"oneOf": [{"type":"null"}, {"type":"integer", "minimum": 1}]},
+    "contributor": {"type": "string", "minLength": 1},
+    "status": {"enum": ["simulation-example", "local-candidate"]},
+    "scene": {
+      "type": "object", "additionalProperties": false,
+      "required": ["robot", "layout", "divider_cm", "object"],
+      "properties": {
+        "robot": {"const": "Fetch"}, "layout": {"enum": ["straight", "diagonal"]},
+        "divider_cm": {"type": "number", "exclusiveMinimum": 0}, "object": {"const": "cube"}
+      }
+    },
+    "steps": {"const": ["grasp", "lift", "cross", "place"]},
+    "carry_cm": {"type": "number", "exclusiveMinimum": 0},
+    "selection": {"type": "string", "minLength": 1},
+    "evaluation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["seed", "error_cm", "travel_cm", "placed", "contact"],
+      "properties": {
+        "seed": {"type": "integer", "minimum": 0},
+        "error_cm": {"type": "number", "minimum": 0}, "travel_cm": {"type": "number", "exclusiveMinimum": 0},
+        "placed": {"type": "boolean"}, "contact": {"type": "boolean"}
+      }
+    },
+    "limits": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "evidence": {
+      "type":"object", "additionalProperties": false, "required":["file","sha256","pointer"],
+      "properties": {
+        "file":{"type":"string","pattern":"^[a-z0-9-]+[.]json$"},
+        "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+        "pointer":{"type":"string","pattern":"^/(result/(adapted|baseline)|comparisons/0/candidate)$"}
+      }
+    },
+    "reuse": {"type": "string", "minLength": 1}
+  },
+  "if":{"properties":{"version":{"const":1}}},
+  "then":{"properties":{"parent":{"type":"null"}}},
+  "else":{"properties":{"parent":{"type":"integer"}}}
+}
