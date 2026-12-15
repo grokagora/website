@@ -1,0 +1,181 @@
+input[type=range]:is(#reuses,#height,#amount,#pointer) {
+  --field-thumb: radial-gradient(circle, var(--paper) 0 2px, var(--field-dot,var(--ink)) 2.5px 6px, var(--paper) 6.5px);
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(to right, var(--ink) var(--field-fill,0%), var(--sage) 0) center / calc(100% - 20px) 4px no-repeat;
+  cursor: pointer;
+}
+input[type=range]:is(#reuses,#height,#amount,#pointer):enabled:is(:hover,:active,:focus-visible) {
+  --field-dot: var(--brass);
+}
+input[type=range]:is(#reuses,#height,#amount,#pointer)::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--brass);
+  border-radius: 50%;
+  background: var(--field-thumb);
+}
+input[type=range]:is(#reuses,#height,#amount,#pointer)::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--brass);
+  border-radius: 50%;
+  background: var(--field-thumb);
+}
+#pulse[type=checkbox] {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--sea);
+  background: var(--paper);
+}
+#pulse:checked {
+  background: var(--ink) center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-9' stroke='%23fff8eb' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");
+}
+#pulse:enabled:hover {
+  box-shadow: 0 0 0 3px var(--sage);
+}
+:is(#pulse,#reuses,#height,#amount,#pointer):disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.local-files {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px dashed var(--sage-edge);
+  background: #fffcf6ad;
+  color: var(--sea);
+  font: 300 15px/1.45 var(--sans);
+}
+.local-files span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 400;
+}
+.local-files svg { width: 18px; height: 18px }
+.local-files #files {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.local-files:has(#files:disabled) { opacity: .5 }
+.local-files #files:disabled { cursor: not-allowed }
+.local-files:has(#files:enabled):is(:hover,:focus-within,.dragging) {
+  border-color: var(--sea);
+  background: #e8eee4;
+}
+.local-files:has(#files:enabled):is(:hover,:focus-within,.dragging) span {
+  color: var(--ink);
+  background: var(--sage);
+}
+.local-files output {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (pointer:coarse), (max-width:480px) {
+  .local-files { padding: 0; border: 0 }
+  .local-files span { width: 100%; justify-content: center }
+  .local-files output { display: none }
+}
+
+:is(#details,#check details,.guide ~ details) > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 400;
+  color: var(--ink,#103f3d);
+}
+:is(#details,#check details,.guide ~ details) > summary::-webkit-details-marker { display: none }
+:is(#details,#check details,.guide ~ details) > summary::after {
+  content: "";
+  flex: none;
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  background: var(--brass,#946529);
+  mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m3 7 7 7 7-7' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+}
+:is(#details,#check details,.guide ~ details)[open] > summary::after { transform: rotate(180deg) }
+:is(#details,#check details,.guide ~ details) > summary:hover { color: var(--brass,#946529) }
+
+html:has(.copy-dialog[open]) { overflow: hidden }
+.copy-dialog {
+  width: min(520px,calc(100% - 32px));
+  padding: clamp(20px,4vw,36px);
+  border: 1px solid var(--sage-edge);
+  color: var(--ink);
+  background: var(--paper);
+  font: 300 16px/1.5 var(--sans);
+  box-shadow: 0 14px 60px #082c2833;
+}
+.copy-dialog::backdrop { background: #09282480 }
+.copy-dialog h2 {
+  margin: 0 34px 14px 0;
+  font: 300 36px/1.1 var(--serif);
+  letter-spacing: -.03em;
+}
+.copy-dialog button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+.copy-dialog textarea {
+  display: block;
+  width: 100%;
+  max-height: 40dvh;
+  margin-top: 16px;
+  padding: 14px;
+  resize: vertical;
+  border: 1px solid var(--sage-edge);
+  border-radius: 0;
+  color: inherit;
+  background: #fffdf8;
+  font: inherit;
+}
+:is(#pulse,#reuses,#height,#amount,#pointer):focus-visible,
+.local-files:has(:focus-visible),
+:is(#details,#check details,.guide ~ details) > summary:focus-visible,
+.copy-dialog :focus-visible {
+  outline: 2px solid var(--brass,#946529);
+  outline-offset: 3px;
+}
+@media (forced-colors:active) {
+  input#pulse[type=checkbox], input[type=range]:is(#reuses,#height,#amount,#pointer) {
+    appearance: auto;
+    background: revert;
+  }
+  :is(#details,#check details,.guide ~ details) > summary::after { background: ButtonText }
+}
