@@ -13,7 +13,7 @@ from io import BytesIO
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 from resvg_py import svg_to_bytes
 
 PUBLIC = Path("public")
@@ -90,13 +90,32 @@ def gradient(name, colors, direction='x2="0" y2="1"'):
 
 def sample(samples, tick):
     i = int(tick) - 1
-    a, b = samples[i], samples[min(i + 1, 99)]
+    prev, a, b, after = [
+        samples[max(0, min(i + j, len(samples) - 1))] for j in (-1, 0, 1, 2)
+    ]
     u = tick - int(tick)
+
+    # Monotone tangents preserve the recorded stops without overshoot.
+    def slope(a, b):
+        return 2 * a * b / (a + b) if a * b > 0 else 0
+
+    def curve(p, q, r, s):
+        left = slope(q - p, r - q)
+        right = slope(r - q, s - r)
+        return (
+            q
+            + (r - q) * u * u * (3 - 2 * u)
+            + u * (1 - u) * ((1 - u) * left - u * right)
+        )
+
     data = {
-        k: [p + u * (q - p) for p, q in zip(a[k], b[k])]
-        for k in ("block", "grip", "quat", "grip_quat")
+        k: [curve(*coords) for coords in zip(prev[k], a[k], b[k], after[k])]
+        for k in ("block", "grip")
     }
-    data["opening"] = a["opening"] + u * (b["opening"] - a["opening"])
+    data["opening"] = curve(
+        prev["opening"], a["opening"], b["opening"], after["opening"]
+    )
+    data["quat"] = [p + u * (q - p) for p, q in zip(a["quat"], b["quat"])]
     return data
 
 
@@ -108,31 +127,67 @@ def roll(q):
 ASSETS = PUBLIC / "assets"
 PANEL = (950, 660)
 ATLAS = Image.open(ASSETS / "replay.webp").convert("RGBA")
-UPPER = ATLAS.crop((0, 1280, 156, 1450))
-FOREARM = ATLAS.crop((156, 1280, 312, 1510))
+UPPER = ImageOps.mirror(ATLAS.crop((576, 1280, 732, 1560)))
+FOREARM = ImageOps.mirror(ATLAS.crop((732, 1280, 888, 1600)))
+# Feather the overlapping marble at the shoulder and elbow.
+join = raster(
+    '<path d="M0 0H156V215H100V240C100 274 49 274 49 240V215H0Z" fill="#fff"/>',
+    156,
+    280,
+)
+UPPER.putalpha(ImageChops.multiply(UPPER.getchannel("A"), join.getchannel("A")))
+for part, start, end in [(UPPER, 56, 94), (FOREARM, 69, 105)]:
+    opacity = Image.new("L", (1, part.height))
+    opacity.putdata(
+        [
+            round(255 * min(1, max(0, (y - start) / (end - start))))
+            for y in range(part.height)
+        ]
+    )
+    part.putalpha(ImageChops.multiply(part.getchannel("A"), opacity.resize(part.size)))
 HAND = ImageOps.mirror(ATLAS.crop((888, 1280, 1152, 1540)))
 THUMB = HAND.copy()
 ImageDraw.Draw(THUMB).polygon(
-    [(0, 0), (0, 173), (94, 173), (131, 215), (131, 260), (264, 260), (264, 0)], fill=0
+    [(0, 0), (0, 175), (91, 175), (129, 210), (129, 260), (264, 260), (264, 0)], fill=0
 )
 ImageDraw.Draw(HAND).polygon(
-    [(0, 193), (101, 193), (130, 224), (130, 260), (0, 260)], fill=0
+    [(0, 190), (93, 190), (129, 217), (129, 260), (0, 260)], fill=0
 )
-SLEEVE = ATLAS.crop((20, 430, 270, 688))
+
+
+FINGERS = HAND.copy()
+ImageDraw.Draw(FINGERS).polygon(
+    [
+        (0, 0),
+        (264, 0),
+        (264, 170),
+        (155, 165),
+        (140, 162),
+        (127, 167),
+        (112, 188),
+        (0, 195),
+    ],
+    fill=0,
+)
+ImageDraw.Draw(HAND).polygon(
+    [
+        (112, 190),
+        (123, 186),
+        (138, 178),
+        (149, 160),
+        (264, 160),
+        (264, 260),
+        (112, 260),
+    ],
+    fill=0,
+)
 
 
 def terrace():
-    # The same courtyard and articulated sculpture as the interactive replay.
-    garden = Image.open(ASSETS / "lift.webp").convert("RGB")
-    clean = ATLAS.crop((0, 0, 576, 240))
-    garden.paste(clean, (400, 390), clean)
-    shadow = raster(
-        '<path d="M2 62L111 8L134 13L29 69Z" fill="#6f3a13" fill-opacity=".29"/>',
-        140,
-        74,
-    )
-    garden.paste(shadow, (663, 584), shadow)
-    return garden
+    bay = Image.open(ASSETS / "transfer-wide.webp").convert("RGB")
+    clean = ATLAS.crop((576, 768, 1152, 1280))
+    bay.paste(clean, (540, 140), clean)
+    return ImageOps.mirror(bay).crop((351, 34, 1281, 680))
 
 
 def partition(garden):
@@ -151,7 +206,7 @@ def partition(garden):
         + f"""
         <g transform="translate(7 58)" stroke="#bc8853" stroke-width=".7" stroke-linejoin="round">
         <path d="M0 0H22V105H0Z" fill="url(#face)"/>
-        <g transform="translate(22 0) skewY(-29)">
+        <g transform="translate(22 0) skewY(-12)">
           <path d="M0 0H86V105H0Z" fill="url(#shaded)"/>
           {flutes}
           <path d="M0 6H86V10H0ZM0 93H86V96H0Z" fill="url(#lip)"/>
@@ -160,15 +215,15 @@ def partition(garden):
         <path d="M4 13H18V89H4Z" fill="none" stroke="#d7a364"/>
         <path d="M11 21V83 M11 34Q4 30 7 26Q12 26 11 34M11 42Q17 40 15 35Q11 37 11 42 M11 51Q6 48 7 44Q11 44 11 51 M11 61Q17 58 15 53Q11 54 11 61M11 69Q6 65 7 61Q11 63 11 69" fill="#d2a368"/>
         <path d="M0 6H22V10H0Z M0 93H22V96H0Z" fill="url(#lip)"/>
-        <path d="M-1 0L85 -48H109L22 0Z" fill="#fff3d4" stroke="#f8ce90"/>
-        <path d="M0 0H22L108 -48 M0 90H22L108 42 M0 97H22L108 49" stroke="#fff5c3" stroke-width="1.8" fill="none"/>
+        <path d="M-1 0L85 -18H109L22 0Z" fill="#fff3d4" stroke="#f8ce90"/>
+        <path d="M0 0H22L108 -18 M0 90H22L108 72 M0 97H22L108 79" stroke="#fff5c3" stroke-width="1.8" fill="none"/>
         </g>""",
         124,
         170,
     )
 
     marble = (
-        garden.crop((887, 604, 1057, 728))
+        garden.crop((523, 478, 693, 602))
         .transpose(Image.Transpose.ROTATE_90)
         .convert("RGBA")
     )
@@ -178,8 +233,14 @@ def partition(garden):
 
 
 GARDEN = terrace()
-WALL = partition(GARDEN)
-GARDEN.paste(WALL, (658, 483), WALL)
+WALL = partition(GARDEN).resize((67, 144), Image.Resampling.LANCZOS)
+WALL_POS = (696, 391)
+shade = raster(
+    '<path d="M5 24L51 9L61 9L89 16L35 28L4 25Z" fill="#6d471f" fill-opacity=".29"/>',
+    104,
+    57,
+)
+GARDEN.paste(shade, (696, 506), shade.filter(ImageFilter.GaussianBlur(2.4)))
 
 
 def project(point):
@@ -188,7 +249,7 @@ def project(point):
     start, target = source["block"], source["target"]
     u = (y - start[1]) / (target[1] - start[1])
     depth = x - start[0] - u * (target[0] - start[0])
-    return 598 + u * 239 - depth * 292, 618 - u * 3 + depth * 190 - (z - 0.4) * 552
+    return 613 + u * 190 - depth * 162, 497 + u * 31 + depth * 128 - (z - 0.4) * 461
 
 
 def pivot(image, part, center, origin, angle, scale=1, length=1):
@@ -221,49 +282,75 @@ def pivot(image, part, center, origin, angle, scale=1, length=1):
     image.paste(patch, (left, top), patch)
 
 
-def limb(image, part, start, end, size):
+def limb(image, part, start, end):
     dx, dy = end[0] - start[0], end[1] - start[1]
     angle = math.atan2(-dx, dy)
-    y = 75 if part is UPPER else 62
-    pivot(image, part, start, (78, y), angle, 1, math.hypot(dx, dy) / size)
+    if part is UPPER:
+        pivot(image, part, start, (75, 93), angle, 0.89, math.hypot(dx, dy) / 154)
+    else:
+        pivot(image, part, start, (78, 83), angle, 0.66, math.hypot(dx, dy) / 211)
+
+
+def clamp(x):
+    return min(1, max(0, x))
+
+
+def solve_elbow(shoulder, wrist, depth):
+    # The elbow moves on the circle where two fixed-length bones can meet.
+    dx, dy = wrist[0] - shoulder[0], wrist[1] - shoulder[1]
+    d = math.hypot(dx, dy, depth)
+    a, b = 184, 187
+    along = (a * a - b * b + d * d) / (2 * d)
+    radius = math.sqrt(a * a - along * along)
+    ux, uy, uz = dx / d, dy / d, depth / d
+    pole = (-0.26, 1, -0.29)
+    dot = sum(v * p for v, p in zip((ux, uy, uz), pole))
+    px, py, pz = (p - dot * u for p, u in zip(pole, (ux, uy, uz)))
+    scale = radius / math.hypot(px, py, pz)
+    return shoulder[0] + along * ux + scale * px, shoulder[1] + along * uy + scale * py
 
 
 def arm(image, pose):
     gx, gy = project(pose["grip"])
-    bx, _ = project(pose["block"])
-    spread = max(0, min(1, (pose["opening"] - 0.05) / 0.052))
-    # The fingers straddle the block as the gripper slips on contact.
-    x = gx - 0.78 * (gx - bx) * (1 - spread) + spread * 8
-    y = gy - 4
-    reach = min(1, max(0, (x - 598) / 239))
-    placing = reach**4 * max(0, (gy - 460) / 142)
-    angle = (
-        -0.24 + 0.38 * reach + 0.30 * placing + math.radians(roll(pose["grip_quat"]))
-    )
-    wrist = (
-        x - 84 * math.cos(angle) + 77 * math.sin(angle),
-        y - 84 * math.sin(angle) - 77 * math.cos(angle),
-    )
-    # A bent elbow rests behind the sleeve until the arm stretches across the ledge.
-    extension = max(0, (wrist[0] - 510) / 250)
-    shoulder = (467, 535)
-    elbow = (
-        459 + 146 * extension,
-        568 + (wrist[1] - 525) * 0.22 - 42 * extension - 50 * placing,
-    )
-    limb(image, UPPER, shoulder, elbow, 68)
-    image.paste(SLEEVE, (360, 412), SLEEVE)
-    limb(image, FOREARM, elbow, wrist, 150)
-    pivot(image, HAND, (x, y), (132, 232), angle)
-    joint = (
-        x - 49 * math.cos(angle) + 52 * math.sin(angle),
-        y - 49 * math.sin(angle) - 52 * math.cos(angle),
-    )
-    pivot(image, THUMB, joint, (83, 180), angle + 0.39 * spread)
-    dx, dy = wrist[0] - elbow[0], wrist[1] - elbow[1]
-    tilt = math.atan2(dy, dx)
-    cuff = (wrist[0] - 16 * math.cos(tilt), wrist[1] - 16 * math.sin(tilt))
-    pivot(image, CUFF, cuff, (14, 30), tilt)
+    bx, by = project(pose["block"])
+    spread = clamp((pose["opening"] - 0.05) / 0.052)
+    x = gx + (bx - gx) * 0.9 * clamp(1 - abs(gy - by) / 18)
+    y = gy - 1
+    reach = clamp((x - 613) / 190)
+    height = clamp((497 + reach * 31 - gy - 12) / 100)
+    angle = -0.035 + 0.38 * reach - 0.32 * height
+    release = reach * spread * clamp((by - gy - 2) / 42)
+    y -= 15 * release
+    angle -= 0.09 * release
+    scale = 0.655
+    c, s = math.cos(angle) * scale, math.sin(angle) * scale
+    wrist = x - 84 * c + 81 * s, y - 84 * s - 81 * c
+    shoulder = (453 + 4 * reach, 267 + 2 * reach)
+    elbow = solve_elbow(shoulder, wrist, -246 + 220 * reach)
+    grip = x, y
+    limb(image, UPPER, shoulder, elbow)
+    limb(image, FOREARM, elbow, wrist)
+    # The hand passes behind the divider as the cube descends on the far side.
+    across = x > WALL_POS[0] + WALL.width + 10
+    if not across:
+        image.paste(WALL, WALL_POS, WALL)
+
+    def digit(part, u, v, rotation):
+        point = (
+            grip[0] + (u - 132) * c - (v - 239) * s,
+            grip[1] + (u - 132) * s + (v - 239) * c,
+        )
+        pivot(image, part, point, (u, v), angle + rotation, scale, scale)
+
+    digit(FINGERS, 140, 177, -0.15 * spread - 0.17 * release)
+    pivot(image, HAND, grip, (132, 239), angle, scale, scale)
+    cube(image, pose)
+    digit(THUMB, 83, 180, 0.06 + 0.21 * spread - 0.26 * release)
+    tilt = math.atan2(wrist[1] - elbow[1], wrist[0] - elbow[0])
+    cuff = wrist[0] - 8 * math.cos(tilt), wrist[1] - 8 * math.sin(tilt)
+    pivot(image, CUFF, cuff, (14, 30), tilt, 0.48, 0.54)
+    if across:
+        image.paste(WALL, WALL_POS, WALL)
 
 
 CUFF = raster(
@@ -318,7 +405,7 @@ def cube(image, pose):
         corners = " ".join(f"{points[n][0]:.2f},{points[n][1]:.2f}" for n in indices)
         svg += f'<polygon points="{corners}" fill="{color}" stroke="#825024" stroke-width="1" stroke-linejoin="round"/>'
     a, b = points[0]
-    svg += f"""<g transform="translate({a} {b}) rotate({-roll(pose["quat"])})">
+    svg += f"""<g transform="translate({a} {b}) rotate({9 - roll(pose["quat"])}) scale(.80)">
         <path d="M1 1H27V26H1Z" stroke="#ffe59a" stroke-width=".8" fill="none"/>
         <path d="M3 3H25V24H3Z" stroke="#975124" stroke-width=".55" fill="none"/>
         <path d="M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8" fill="#ffe18b" stroke="#9e6124" stroke-width=".9"/>
@@ -342,12 +429,11 @@ def stage(side, tick, zoom):
             fill=(80, 42, 12, round(7 * n / (1 + 19 * rise))),
         )
     image.paste(shadow, (round(x) - 45, round(floor) - 16), shadow)
-    cube(image, pose)
     arm(image, pose)
-    width = 905 - zoom * 226
+    width = 927 - zoom * 116
     height = width * PANEL[1] / PANEL[0]
-    x = 533 + 82 * zoom
-    y = 410 + 13 * zoom
+    x = 465 + 47 * zoom
+    y = 323 + 14 * zoom
     return image.resize(
         PANEL,
         Image.Resampling.LANCZOS,
@@ -393,29 +479,40 @@ def backdrop():
     return image
 
 
-# Slow the crossing and interpolate only between adjacent recorded poses.
+# Ease each gesture in recording order. Leave time to close and relax the grip.
 KEYS = [
     (0, 1),
-    (0.85, 14),
-    (2.0, 30),
-    (3.3, 40),
-    (3.65, 46),
-    (5.15, 53),
-    (6.3, 60),
-    (6.75, 69),
-    (7.7, 80),
-    (8.2, 90),
+    (0.83, 5.6),
+    (0.98, 14),
+    (1.81, 18.55),
+    (1.91, 24),
+    (2.32, 26),
+    (2.5, 30),
+    (3.77, 38),
+    (3.95, 46),
+    (6.22, 60),
+    (6.36, 69),
+    (7.54, 77),
+    (7.65, 83),
+    (8.02, 84),
+    (8.11, 90),
+    (8.96, 94),
     (9, 100),
 ]
 
 
-def frame(base, t, results=False):
+def tick_at(t):
     i = bisect_right(KEYS, (t, 101))
-    tick = 100
-    if i < len(KEYS):
-        t0, a = KEYS[i - 1]
-        t1, b = KEYS[i]
-        tick = a + (b - a) * (t - t0) / (t1 - t0)
+    if i == len(KEYS):
+        return 100
+    t0, a = KEYS[i - 1]
+    t1, b = KEYS[i]
+    u = (t - t0) / (t1 - t0)
+    return a + (b - a) * u * u * (3 - 2 * u)
+
+
+def frame(base, t, results=False):
+    tick = tick_at(t)
     image = base.copy()
     draw = ImageDraw.Draw(image)
     progress = min(1, max(0, (t - 0.7) / 3.9))
@@ -458,10 +555,10 @@ VTT = f"""WEBVTT
 00:00:00.000 --> 00:00:02.000 line:0
 Grokagora · Illustrated MuJoCo replay, seed 107.
 
-00:00:02.000 --> 00:00:05.650 line:0
+00:00:02.000 --> 00:00:05.100 line:0
 Left, a 19 cm lift. Right, the 24 cm lift selected after practice.
 
-00:00:05.650 --> 00:00:09.000 line:0
+00:00:05.100 --> 00:00:09.000 line:0
 The original lift hits the 19.5 cm divider. The higher lift clears it.
 
 00:00:09.000 --> 00:00:12.000 line:0

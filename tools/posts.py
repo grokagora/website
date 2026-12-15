@@ -136,7 +136,7 @@ def replay(record):
         f'The original lift hit a {height:g} cm divider in simulation. After {len(result["trials"])} '
         f'practice trials, the robot lifted the cube {lift:g} cm higher.\n\nFrom a new starting position, '
         f'placement error fell {errors}.\n\nCompare the two lifts and repeat the experiment.',
-        f'Grokagora. “What does {lift:g} cm change?” In two views of a Greco-Roman courtyard, a marble '
+        f'Grokagora. “What does {lift:g} cm change?” On a terrace overlooking an ancient harbor, a marble '
         f'figure replays the recorded MuJoCo lifts for seed {seed}. On the left, the original lift '
         f'hits the divider. On the right, the '
         f'higher lift clears it and places the gold cube on the target. Final distance drops {errors}.',
