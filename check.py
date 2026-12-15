@@ -78,9 +78,13 @@ for path in ('index.html', 'docs/index.html', 'tour/index.html', 'brand/index.ht
         raise FileNotFoundError(path)
 
 for name in ('c024.png', 'paths.png', 'motion.png', 'scores.png', 'fields.png', 'stacks.png', 'c024-forecast.png',
-             'a7.png', 'deblend.png', 'displacement.png'):
+             'a7.png', 'deblend.png', 'displacement.png', 'prediction.png'):
     if not (ROOT / 'research' / name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):
         raise ValueError(f'Invalid research figure {name}')
+
+for name in ('interval.pdf', 'two-vectors.pdf'):
+    if not (ROOT / 'research' / name).read_bytes().startswith(b'%PDF-'):
+        raise ValueError(f'Invalid research note {name}')
 
 for motion in json.loads((ROOT / 'results/motions.json').read_text()):
     if not motion['points'] or len(motion['points']) != len(motion['grips']):
