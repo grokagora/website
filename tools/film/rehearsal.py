@@ -282,6 +282,127 @@ def pivot(image, part, center, origin, angle, scale=1, length=1):
     image.paste(patch, (left, top), patch)
 
 
+# The phone hero contains the largest version of the original painted fittings.
+HERO = Image.open(ASSETS / "mobile.webp").convert("RGB")
+
+
+def fitting(box, contour):
+    x, y = box[:2]
+    part = HERO.crop(box)
+    shape = raster(
+        f'<path d="{contour}" transform="translate({-x} {-y})" fill="white"/>',
+        *part.size,
+    )
+    part.putalpha(shape.getchannel("A").filter(ImageFilter.GaussianBlur(0.52)))
+    return ImageOps.mirror(part)
+
+
+EAR = fitting(
+    (1022, 200, 1068, 244), "M1024 221A21 20 0 1 1 1066 223A21 20 0 1 1 1024 221"
+)
+NECK = fitting(
+    (1028, 292, 1116, 356),
+    "M1031 326Q1048 301 1097 295L1098 299Q1104 299 1101 303L1103 307Q1107 306 1106 311L1108 314Q1113 314 1111 318L1114 323Q1073 350 1050 354L1048 349Q1041 350 1044 345L1041 341Q1037 341 1039 337L1036 333Q1032 333 1034 328Z",
+)
+SHOULDER = fitting(
+    (1154, 350, 1206, 400),
+    "M1156 370C1158 345 1194 348 1203 373C1212 404 1157 405 1156 370Z",
+)
+ELBOW = fitting(
+    (1178, 505, 1242, 566),
+    "M1180 518Q1184 507 1212 511L1219 519C1233 524 1240 534 1239 543C1237 561 1211 566 1205 548Q1201 535 1192 531L1181 526Z",
+)
+INNER_SHOULDER = fitting(
+    (944, 382, 1000, 442),
+    "M948 392Q951 383 972 388Q996 395 997 425L995 436L978 440Q994 406 964 394Z",
+)
+HINGE = fitting(
+    (873, 408, 915, 460), "M876 411C915 403 922 456 894 459L882 458Q897 432 876 418Z"
+)
+WRIST = fitting(
+    (1035, 573, 1072, 614),
+    "M1038 581Q1054 571 1060 578Q1073 590 1066 607L1046 613Q1055 593 1038 581Z",
+)
+
+
+def seams(surface, path, width=1.1):
+    relief = raster(
+        f"""
+        <g fill="none" stroke-linecap="round" stroke-width="{width}">
+          <path d="{path}" stroke="#fff4cc" stroke-opacity=".86" transform="translate(-.6 1.15)"/>
+          <path d="{path}" stroke="#714516" stroke-opacity=".58"/>
+        </g>""",
+        *surface.size,
+    )
+    if surface.mode == "RGBA":
+        relief.putalpha(
+            ImageChops.multiply(relief.getchannel("A"), surface.getchannel("A"))
+        )
+    surface.paste(relief, (0, 0), relief)
+
+
+# Keep the engraving on the individual segments as the fingers close.
+seams(FOREARM, "M41 194Q76 176 106 192 M45 196Q76 180 104 196", 1.3)
+seams(
+    HAND, "M85 183Q79 156 112 144M103 182Q97 159 120 148 M117 167Q120 156 131 154", 1.2
+)
+seams(
+    FINGERS,
+    "M132 190Q135 182 148 183 M136 213Q146 206 155 211 M137 216Q146 209 155 214 M151 181Q154 174 159 176 M154 207L165 204",
+    1.5,
+)
+seams(
+    THUMB, "M88 215Q93 208 101 207 M90 218Q95 211 103 210 M105 230Q112 225 116 227", 1.5
+)
+
+
+def neck_rings():
+    # Project the ribs around the cylinder of the tilted neck.
+    rings = NECK.rotate(22, Image.Resampling.BICUBIC, expand=True)
+    radius, drop = 40, 42
+    w, h = rings.width, rings.height + drop
+
+    def offset(x):
+        u = (x - w / 2) / radius
+        return -drop * math.sqrt(max(0, 1 - u * u))
+
+    strips = []
+    for x in range(w):
+        a, b = offset(x), offset(x + 1)
+        quad = (x, a, x, a + h, x + 1, b + h, x + 1, b)
+        strips.append(((x, 0, x + 1, h), quad))
+    return rings.transform(
+        (w, h), Image.Transform.MESH, strips, Image.Resampling.BICUBIC
+    )
+
+
+def resting_joints():
+    seams(
+        GARDEN,
+        "M276 352Q296 329 328 333 M268 274Q281 294 290 338 M286 341L293 338L295 342 "
+        "M260 275Q247 276 244 289 M295 344L311 378 "
+        "M368 455Q372 430 394 425 M335 407Q348 411 380 436",
+        0.87,
+    )
+    seams(
+        GARDEN,
+        "M477 507Q470 494 486 499 M488 499Q484 488 497 492 M498 491Q497 483 507 486 "
+        "M492 509Q492 501 498 500 M495 510Q495 503 501 502 "
+        "M507 505Q507 498 511 496 M510 506Q510 500 514 497 "
+        "M519 497Q518 491 523 489 M522 499Q521 494 526 491 "
+        "M500 484Q499 480 503 480 M534 495L537 492",
+        1.05,
+    )
+    pivot(GARDEN, EAR, (412.5, 140.5), (23, 22), 0, 0.87, 0.87)
+    pivot(GARDEN, neck_rings(), (375, 211), (53, 71), math.radians(40), 0.89, 0.70)
+    pivot(GARDEN, SHOULDER, (263, 255), (26, 25), -0.16, 0.95, 0.95)
+    pivot(GARDEN, ELBOW, (318, 398), (22, 25), -0.65, 0.96, 0.96)
+    pivot(GARDEN, WRIST, (442, 489), (18, 23), 0.22, 0.92, 0.92)
+
+
+resting_joints()
+
+
 def limb(image, part, start, end):
     dx, dy = end[0] - start[0], end[1] - start[1]
     angle = math.atan2(-dx, dy)
@@ -330,6 +451,11 @@ def arm(image, pose):
     grip = x, y
     limb(image, UPPER, shoulder, elbow)
     limb(image, FOREARM, elbow, wrist)
+    upper = math.atan2(elbow[1] - shoulder[1], elbow[0] - shoulder[0])
+    tilt = math.atan2(wrist[1] - elbow[1], wrist[0] - elbow[0])
+    socket = shoulder[0] + 30 * math.cos(upper), shoulder[1] + 30 * math.sin(upper)
+    pivot(image, INNER_SHOULDER, socket, (26, 30), upper - 0.29, 0.75, 0.90)
+    pivot(image, HINGE, elbow, (22, 26), tilt - 0.29, 0.83, 0.83)
     # The hand passes behind the divider as the cube descends on the far side.
     across = x > WALL_POS[0] + WALL.width + 10
     if not across:
@@ -346,23 +472,10 @@ def arm(image, pose):
     pivot(image, HAND, grip, (132, 239), angle, scale, scale)
     cube(image, pose)
     digit(THUMB, 83, 180, 0.06 + 0.21 * spread - 0.26 * release)
-    tilt = math.atan2(wrist[1] - elbow[1], wrist[0] - elbow[0])
-    cuff = wrist[0] - 8 * math.cos(tilt), wrist[1] - 8 * math.sin(tilt)
-    pivot(image, CUFF, cuff, (14, 30), tilt, 0.48, 0.54)
+    cuff = wrist[0] - 6 * math.cos(tilt), wrist[1] - 6 * math.sin(tilt)
+    pivot(image, WRIST, cuff, (18, 23), tilt - 0.38, 0.69, 0.81)
     if across:
         image.paste(WALL, WALL_POS, WALL)
-
-
-CUFF = raster(
-    "<defs>"
-    + gradient("b", ["aa743a", "f8daa0", "fff0bb", "c69556", "936032"])
-    + "</defs>"
-    '<path d="M4 10Q11 3 19 5Q29 26 21 54Q12 56 5 51Q11 33 4 10" fill="url(#b)" stroke="#936032" stroke-width=".8"/>'
-    '<path d="M11 7Q18 30 12 54" fill="none" stroke="#688572" stroke-width="4"/>'
-    '<path d="M14 6Q21 27 15 54" fill="none" stroke="#fff1bc" stroke-width="1"/>',
-    34,
-    60,
-)
 
 
 def cube(image, pose):
