@@ -18,6 +18,8 @@ The [California comparison](https://grokagora.com/research/#california) uses the
 
 The [Casey Station tables](https://grokagora.com/research/#casey) show the 10% review counts for each observer. Check the whole-recording and ten-minute rows against [the aggregate results](https://github.com/grokagora/.github/blob/main/research/bioacoustics/casey.csv), using pooled categories and any positive overlap. The date omissions are in [the sensitivity table](https://github.com/grokagora/.github/blob/main/research/bioacoustics/casey-sensitivity.csv).
 
+The [recording dates comparison](https://grokagora.com/research/#casey-dates) shows eight matched comparisons at 10% review. Refresh it with `python3 -I tools/sync_breadth.py path/to/research/bioacoustics` using [the public archive](https://github.com/grokagora/.github/tree/main/research/bioacoustics). Check the static tables against observer B, logistic regression with the local reference. The random averages use each review rule’s own quota.
+
 The [results page](http://127.0.0.1:3030/results/) compares three separate suites of recorded trials. The [replication page](http://127.0.0.1:3030/results/replicate/) covers a different experiment on seed 107 and a six-height challenge. Its file checks run in the browser. The browser stores completed checklist items locally, with no identity, payments or public rankings for participants.
 
 Run the following checks after changing measurements, drafts or example skills.

@@ -87,19 +87,19 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
   #coverage output{font-size:13px}
 }
 
-#california{scroll-margin:20px}
-#california figure{min-width:0}
+:is(#california,#casey-dates){scroll-margin:20px}
+:is(#california,#casey-dates) figure{min-width:0}
 #california strong{white-space:nowrap}
 #california .filters:not([hidden]){display:flex;gap:12px 24px;flex-wrap:wrap}
-#california label{flex:1 1 105px;font-size:14px;color:var(--sea)}
+:is(#california,#casey-dates) label{flex:1 1 105px;font-size:14px;color:var(--sea)}
 #california label:first-child{flex-basis:160px}
 #california label:last-child{flex-basis:135px}
-#california select{display:block;width:100%;margin-top:4px;padding:7px 0;font:400 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--sage-edge);cursor:pointer}
-#california table{border-collapse:collapse;width:100%;margin:16px 0 12px;color:var(--ink);text-align:right;font-size:15px}
-#california th{font-weight:400;font-size:14px}
-#california th:first-child{text-align:left}
-#california tbody tr{border-top:1px solid var(--hairline)}
-#california td{padding:9px 0;font:500 14px/1.6 var(--mono)}
+:is(#california,#casey-dates) select{display:block;width:100%;margin-top:4px;padding:7px 0;font:400 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--sage-edge);cursor:pointer}
+:is(#california,#casey-dates) table{border-collapse:collapse;width:100%;margin:16px 0 12px;color:var(--ink);text-align:right;font-size:15px}
+:is(#california,#casey-dates) th{font-weight:400;font-size:14px}
+:is(#california,#casey-dates) th:first-child{text-align:left}
+:is(#california,#casey-dates) tbody tr{border-top:1px solid var(--hairline)}
+:is(#california,#casey-dates) td{padding:9px 0;font:500 14px/1.6 var(--mono)}
 #california .changes tr>:nth-child(2){color:var(--brass)}
 #california .changes tr>:nth-child(3){display:none}
 #california .plotted tr>:nth-child(3){display:table-cell;width:56%;padding:0 12px}
@@ -112,9 +112,9 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
 #california .pair svg{display:block;width:100%;height:100%;stroke:var(--sage-edge)}
 #california .pair::before,#california .pair::after{content:"";position:absolute;top:15px;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:100%;background:var(--brass);left:var(--linear)}
 #california .pair::after{top:27px;left:var(--trees);background:var(--ink)}
-#california output{display:block;font:400 16px/1.5 var(--sans)}
-#california details{margin:14px 0;padding:10px 0;border-block:1px solid var(--hairline)}
-#california summary{cursor:pointer;font-size:15px;font-weight:400}
+:is(#california,#casey-dates) output{display:block;font:400 16px/1.5 var(--sans)}
+:is(#california,#casey-dates) details{margin:14px 0;padding:10px 0;border-block:1px solid var(--hairline)}
+:is(#california,#casey-dates) summary{cursor:pointer;font-size:15px;font-weight:400}
 #california .counts thead th{padding:0 0 8px;line-height:1.3}
 #california .counts th:first-child{text-align:right}
 #california .counts tr>:first-child[rowspan],#california .counts tbody th{text-align:left;font-variant-numeric:tabular-nums}
@@ -144,4 +144,19 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
 @media(max-width:550px){
   #casey caption{font-size:15px}
   #casey th,#casey td{font-size:12px}
+}
+
+#casey-dates .filters:not([hidden]){display:grid;grid-template-columns:1fr 2fr 1.7fr;gap:12px 20px}
+#casey-dates thead th{padding:0 0 8px;line-height:1.35;color:var(--sea);vertical-align:bottom}
+#casey-dates tr>:nth-child(2){color:var(--brass)}
+#casey-dates details p{font-size:14px;color:var(--sea);margin:8px 0}
+#breadth-counts td{font:400 27px/1.3 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+@media(max-width:550px),(min-width:901px) and (max-width:1080px){
+  #casey-dates .filters:not([hidden]){grid-template-columns:1fr 2.4fr;gap:12px}
+  #casey-dates label:last-child{grid-column:1/-1}
+}
+@media(max-width:550px){
+  #casey-dates th,#casey-dates td{font-size:12px}
+  #casey-dates th:first-child{width:30%;line-height:1.3}
+  #casey-dates #breadth-counts td{font-size:22px}
 }

@@ -62,6 +62,11 @@ coverage['verify'](json.loads(dataset))
 transfer = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_transfer.py'))
 comparison = research.split(transfer['MARKER'])[1].split('</script>', 1)[0]
 transfer['verify'](json.loads(comparison))
+breadth = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_breadth.py'))
+dates = research.split(breadth['MARKER'])[1].split('</script>', 1)[0]
+breadth['verify'](json.loads(dates))
+if research.count('id="casey-dates"') != 1 or 'href="#casey-dates"' not in research:
+    raise ValueError('Missing Casey date comparison or section link')
 if research.count('id="california"') != 1 or 'href="/research/#california"' not in home:
     raise ValueError('Missing California model comparison or home link')
 for field in ('bioacoustics', 'casey', 'astronomy', 'lunar', 'mathematics', 'manufacturing', 'coastal', 'robotics'):
