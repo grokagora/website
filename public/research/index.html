@@ -13,9 +13,10 @@
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/research/research.css?v=429d4057">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
   <script defer src="/research/coverage.js?v=fd713084"></script>
   <script defer src="/research/transfer.js?v=1330d895"></script>
+  <script defer src="/research/breadth.js?v=88647850"></script>
   <script defer src="/research/fractions.js?v=ccd17245"></script>
 </head>
 <body>
@@ -174,7 +175,7 @@
         <p>At Casey, comparing each clip with the previous minute helped both models reach more marked fin whale sounds. The gains held with ten-minute quotas and when we ranked each recording as a whole. In <a href="#california">California</a>, logistic regression had lost marks under that rule.</p>
         <p>We trained both models on one sample of 120,000 clips from six other Antarctic sites. We fixed the comparison and saved the queues for 187 recordings from Casey’s 2018–19 deployment before opening the annotations.</p>
         <p>Ranking across a whole recording reached 19–60 more marks than ten-minute quotas in all 24 comparisons at 5%, 10% and 20% review. Leaving out one date at a time preserved all four ten-minute gains from adding the reference at 10%. For observer A, omitting one date erased the 11-mark gain for boosted trees across whole recordings.</p>
-        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#casey-station">Check the Casey results ↗</a>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#casey-station">Check the Casey results ↗</a> · <a href="#casey-dates">Compare dates ↓</a>
       </div>
       <figure>
         <p class="label">Marks reached at 10% review</p>
@@ -200,6 +201,63 @@
           </tbody>
         </table>
         <figcaption id="casey-caption">Each queue held 13,121 five-second clips. Any overlap counted once per mark. Both observers reviewed audio from one station. Unmarked clips may still contain calls.</figcaption>
+      </figure>
+    </section>
+    <section class="feature paths" id="casey-dates" aria-labelledby="casey-dates-title">
+      <div>
+        <p class="label">First Signal · Casey Station · Exploratory</p>
+        <h2 id="casey-dates-title">60 more marks, two fewer dates</h2>
+        <p>For observer B, logistic regression with the local reference reached 507 marks when it ranked each recording as a whole, up from 447 with ten-minute quotas. It reached marks on <strong>32 of 45 dates</strong>, down from 34. It also reached two fewer of those dates’ earliest eligible marks.</p>
+        <p>Whole-recording review reached more marks in all eight comparisons of models, inputs and observers at 10% review. Date counts fell in two and tied in six. Three ties hid a change in which dates reached the reviewer.</p>
+        <p>We used the same 187 recordings from one archive, one per date. The earliest mark reflects what an observer annotated. It cannot tell us when a whale arrived.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#which-recordings-reach-the-reviewer">Check the date comparisons ↗</a>
+      </div>
+      <figure>
+        <p class="label">10% review · 13,121 five-second clips</p>
+        <div class="filters" hidden>
+          <label>Observer
+            <select id="date-observer"><option>A</option><option selected>B</option></select>
+          </label>
+          <label>Model
+            <select id="date-model"><option value="logistic">Logistic regression</option><option value="trees">Boosted trees</option></select>
+          </label>
+          <label>Input
+            <select id="date-input"><option value="current">Clip alone</option><option value="relative" selected>With reference</option></select>
+          </label>
+        </div>
+        <div class="default-view">Observer B · Logistic regression · With reference</div>
+        <table id="breadth-counts" aria-label="Marks and recording dates reached" aria-describedby="breadth-caption">
+          <thead>
+            <tr>
+              <th scope="col">Review<br>window</th>
+              <th scope="col">Marks<br>of <span>2,176</span></th>
+              <th scope="col">Dates<br>of <span>45</span></th>
+              <th scope="col">First marks<br>of <span>45</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Every 10 min</th><td>447</td><td>34</td><td>15</td></tr>
+            <tr><th scope="row">Whole recording</th><td>507</td><td>32</td><td>13</td></tr>
+            <tr><th scope="row">Month</th><td>677</td><td>30</td><td>14</td></tr>
+          </tbody>
+        </table>
+        <output for="date-observer date-model date-input" aria-live="polite">Whole-recording review reached 60 more marks than ten-minute quotas. It added 1 date and lost 3.</output>
+        <details>
+          <summary>Expected counts with random review</summary>
+          <p>These averages assume random selection without replacement within each window, keeping the same number of clips.</p>
+          <table id="breadth-random" aria-label="Expected marks and dates under random selection">
+            <thead>
+              <tr><th scope="col">Review window</th><th scope="col">Marks</th><th scope="col">Dates</th><th scope="col">First marks</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Every 10 min</th><td>287.22</td><td>27.98</td><td>6.14</td></tr>
+              <tr><th scope="row">Whole recording</th><td>286.87</td><td>27.93</td><td>6.15</td></tr>
+              <tr><th scope="row">Month</th><td>286.78</td><td>27.90</td><td>6.15</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <figcaption id="breadth-caption">A date counts if a selected clip overlaps any mark on it. First marks count only the earliest eligible annotation on each date. Monthly review pools the slots for all recordings that started in the same month.</figcaption>
+        <script type="application/json" id="breadth-data">{"A":{"marks":517,"days":10,"random":[[69.80786044,5.960389404,1.093560041],[69.741424284,5.940211635,1.094710523],[69.717807857,5.931963579,1.094608701]],"logistic":{"current":{"counts":[[125,5,2],[144,5,2],[211,6,3]],"added":0,"lost":0},"relative":{"counts":[[146,4,1],[186,4,2],[255,6,3]],"added":0,"lost":0}},"trees":{"current":{"counts":[[118,4,1],[163,4,2],[172,5,3]],"added":0,"lost":0},"relative":{"counts":[[131,4,3],[174,4,3],[209,6,4]],"added":1,"lost":1}}},"B":{"marks":2176,"days":45,"random":[[287.222612866,27.975858124,6.140813589],[286.872540417,27.930977206,6.147505119],[286.782598871,27.900185787,6.145709711]],"logistic":{"current":{"counts":[[382,35,11],[414,34,11],[629,36,16]],"added":0,"lost":1},"relative":{"counts":[[447,34,15],[507,32,13],[677,30,14]],"added":1,"lost":3}},"trees":{"current":{"counts":[[338,36,15],[386,36,13],[480,35,12]],"added":1,"lost":1},"relative":{"counts":[[399,35,13],[458,35,15],[582,35,13]],"added":1,"lost":1}}}}</script>
       </figure>
     </section>
   </article>
