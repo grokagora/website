@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whale calls in reverse · Grokagora</title>
+  <meta name="description" content="We reversed every five-second clip from seven days of ocean recordings. Our detector’s choices reached 97% as many fin whale marks but kept only 63% of the original matches.">
+  <link rel="canonical" href="https://grokagora.com/research/backwards/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/backwards/">
+  <meta property="og:title" content="Whale calls in reverse · Grokagora">
+  <meta property="og:description" content="A detector built for falling notes still reached 97% as many fin whale marks when we reversed the clips. Which marks changed?">
+  <meta property="og:image" content="https://grokagora.com/research/backwards/comparison.png?v=546ed27c">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="At 10% review in the Azores, the forward list reached 4,024 marked fin whale pulses and the reversed list reached 3,902. The two lists shared 2,523 marks.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/backwards/study.css?v=2abdd5cc">
+  <script defer src="/research/backwards/study.js?v=38f3faa4"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="spread opening" aria-labelledby="headline">
+    <div>
+      <p class="label">First Signal · <time datetime="2026-12-16">16 December 2026</time></p>
+      <h1 id="headline">Whale calls <em>in reverse</em></h1>
+      <p class="lead">We built a detector to listen for a falling note. Then we reversed every five-second clip from seven days of ocean recordings in the Azores.</p>
+      <p class="lead">Its top 10% of clips still reached <strong>97% as many</strong> marked fin whale pulses. Only <strong>63% of the original matches</strong> remained.</p>
+    </div>
+    <figure id="sweep">
+      <div class="trace" role="img" aria-labelledby="direction-note">
+        <div class="pitch" aria-hidden="true">
+          <span>30 Hz</span><span>25 Hz</span><span>20 Hz</span><span>15 Hz</span>
+        </div>
+        <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60H600M0 120H600M0 180H600M0 240H600M63.16 0V300M221.05 0V300M378.95 0V300M536.84 0V300"/>
+          <path id="slope" d="M63.16 60L536.84 240"/>
+        </svg>
+        <canvas width="900" height="450" aria-hidden="true"></canvas>
+        <div class="needle" hidden></div>
+        <div class="seconds" aria-hidden="true">
+          <span>0 s</span><span>0.75</span><span>1.5</span><span>2.25 s</span>
+        </div>
+      </div>
+      <div class="player" hidden>
+        <button id="play" type="button" aria-describedby="example">Play pulse</button>
+        <fieldset>
+          <legend class="sr-only">Pulse direction</legend>
+          <input type="radio" name="direction" id="forward" checked>
+          <label for="forward">Forward</label>
+          <input type="radio" name="direction" id="reverse">
+          <label for="reverse">Reversed</label>
+        </fieldset>
+      </div>
+      <figcaption id="example">
+        <span id="direction-note" aria-live="polite">A synthetic pulse falls from 30 to 15 Hz over 2.25 seconds.</span>
+        <span id="playback" hidden>For playback we raise the pitch twelvefold and keep the original timing.</span>
+        <span id="audio-error" role="status"></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="compare" class="spread" aria-labelledby="compare-title">
+    <div>
+      <p class="label">The Azores · 168 hours</p>
+      <h2 id="compare-title">What the totals hide</h2>
+      <p>We used seven days of recordings from December 2022, setting aside the first minute of each hour. Analysts marked <strong>11,490</strong> intervals in the remaining audio. We counted a mark once if a selected clip overlapped it, even briefly.</p>
+      <p>The detector chose 71 of the 708 eligible clips each hour, reaching <strong>4,024</strong> marks. We reversed the sound inside each clip, kept its place in time and ran the detector again. It reached <strong>3,902</strong> marks. Random selection would reach about 2,148 on average.</p>
+      <p>The count fell by just 122. But the new list lost <strong>1,501</strong> marks and picked up <strong>1,379</strong> others. Only 2,523 marks appeared on both lists.</p>
+    </div>
+    <figure id="paired">
+      <div class="filters" hidden>
+        <label>Recording site
+          <select id="site">
+            <option value="azores">Azores</option>
+            <option value="california">California</option>
+            <option value="stellwagen">Stellwagen Bank</option>
+            <option value="casey_A">Casey · Observer A</option>
+            <option value="casey_B">Casey · Observer B</option>
+          </select>
+        </label>
+        <label>Clips reviewed
+          <select id="budget"><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option></select>
+        </label>
+      </div>
+      <p class="label" id="default-plot">Azores · 10% of clips</p>
+      <div class="bars">
+        <p>Forward <span><b id="original-total">4,024</b> marks</span></p>
+        <div class="bar" aria-hidden="true"><div class="common"></div><div class="lost"></div></div>
+        <p>Reversed <span><b id="reverse-total">3,902</b> marks</span></p>
+        <div class="bar" aria-hidden="true"><div class="common"></div><div class="gained"></div></div>
+      </div>
+      <dl>
+        <div><dt><i class="common"></i>Both</dt><dd id="shared">2,523</dd></div>
+        <div><dt><i class="lost"></i>Forward only</dt><dd id="lost">1,501</dd></div>
+        <div><dt><i class="gained"></i>Reversed only</dt><dd id="gained">1,379</dd></div>
+      </dl>
+      <output id="pair-summary" for="site budget" aria-live="polite" aria-atomic="true">The reversed list reached 97.0% as many marks and kept 62.7% of the original matches.</output>
+      <figcaption id="pair-context">Each list had 11,928 clips, with 5,552 in common. Of 11,490 marks, 6,087 appeared in neither list.</figcaption>
+      <script id="pair-data" type="application/json">{"azores":{"5":{"annotations":11490,"selected":6048,"both":1073,"forward_only":1104,"method_only":1033,"shared_clips":2366},"10":{"annotations":11490,"selected":11928,"both":2523,"forward_only":1501,"method_only":1379,"shared_clips":5552},"20":{"annotations":11490,"selected":23856,"both":5685,"forward_only":1476,"method_only":1344,"shared_clips":13733}},"casey_A":{"5":{"annotations":517,"selected":6652,"both":74,"forward_only":77,"method_only":57,"shared_clips":2261},"10":{"annotations":517,"selected":13121,"both":176,"forward_only":83,"method_only":52,"shared_clips":4874},"20":{"annotations":517,"selected":26239,"both":309,"forward_only":69,"method_only":43,"shared_clips":11632}},"casey_B":{"5":{"annotations":2176,"selected":6652,"both":163,"forward_only":329,"method_only":162,"shared_clips":2261},"10":{"annotations":2176,"selected":13121,"both":425,"forward_only":421,"method_only":196,"shared_clips":4874},"20":{"annotations":2176,"selected":26239,"both":851,"forward_only":469,"method_only":189,"shared_clips":11632}},"stellwagen":{"5":{"annotations":42546,"selected":6048,"both":2790,"forward_only":3203,"method_only":2854,"shared_clips":2893},"10":{"annotations":42546,"selected":11928,"both":7492,"forward_only":4021,"method_only":3332,"shared_clips":7794},"20":{"annotations":42546,"selected":23856,"both":17573,"forward_only":3759,"method_only":2478,"shared_clips":19034}},"california":{"5":{"annotations":2947,"selected":16774,"both":2144,"forward_only":171,"method_only":161,"shared_clips":12581},"10":{"annotations":2947,"selected":33545,"both":2608,"forward_only":99,"method_only":79,"shared_clips":24428},"20":{"annotations":2947,"selected":67090,"both":2841,"forward_only":37,"method_only":25,"shared_clips":46938}}}</script>
+    </figure>
+  </section>
+
+  <section class="spread" aria-labelledby="regions-title">
+    <div>
+      <p class="label">Four regions · 10% of clips</p>
+      <h2 id="regions-title">A test in new waters</h2>
+      <p>The first clue came from California. Reversing the clips there changed the total by just 20 marks. In Antarctica, the drop was larger and varied by observer.</p>
+      <p>For a fresh test, we fixed the Azores rankings before we opened the annotations. We asked whether the forward list would beat random selection and the reversed list would reach at least 90% as many marks as the forward list.</p>
+      <p>Both conditions held across the seven days combined. On six days the ratio cleared 90%. On 10 December it fell to 47 marks against 72, or 65%.</p>
+    </div>
+    <figure>
+      <table>
+        <caption>Marks reached in each archive</caption>
+        <thead><tr><th scope="col">Site</th><th scope="col">Forward</th><th scope="col">Reversed</th><th scope="col">Both</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Azores</th><td>4,024</td><td>3,902</td><td>2,523</td></tr>
+          <tr><th scope="row">California</th><td>2,707</td><td>2,687</td><td>2,608</td></tr>
+          <tr><th scope="row">Stellwagen Bank</th><td>11,513</td><td>10,824</td><td>7,492</td></tr>
+          <tr><th scope="row">Casey A</th><td>259</td><td>228</td><td>176</td></tr>
+          <tr><th scope="row">Casey B</th><td>846</td><td>621</td><td>425</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Each site has its own annotation rules and recording conditions. Casey A and B refer to two observers who marked the same recordings. We used California, Stellwagen Bank and Casey to explore the question before testing it in the Azores.</figcaption>
+    </figure>
+  </section>
+
+  <section class="spread" aria-labelledby="control-title">
+    <div>
+      <p class="label">Testing the detector</p>
+      <h2 id="control-title">Can it tell which way the note goes?</h2>
+      <p>In a controlled test, yes. The detector ranks clips by how closely they match three falling notes after adjusting for background noise. We put each of those notes into white noise and reversed the clips. The detector scored the original higher in <strong>all 1,800 pairs</strong>.</p>
+      <p>Ocean recordings are more complicated. Reversal changes the order of sounds but preserves how much energy a clip has at each frequency. A simple rule comparing power in the target band with nearby frequencies reached <strong>4,098 marks</strong> in the Azores, 74 more than our detector.</p>
+    </div>
+    <div>
+      <h3>Why it matters for review</h3>
+      <p>A high count alone can’t tell us whether the detector recognized the shape of the call. Even the choice of what to count matters. When we required the clips to cover an entire mark, the reversed list edged ahead in the Azores, 624 to 592.</p>
+      <p>We measured overlap with existing marks. The recordings include periods selected for frequent calls, and an unmarked clip may contain a call. These results can’t tell us what fraction of all whales or calls the detector would find in the wild.</p>
+      <a href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/backwards">Review the methods, sources and counts ↗</a>
+    </div>
+  </section>
+</main>
+<footer><a href="/research/">← All research</a><a href="#content">Back to top ↑</a></footer>
+</body>
+</html>
