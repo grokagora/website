@@ -86,3 +86,34 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
   #coverage label{font-size:14px}
   #coverage output{font-size:13px}
 }
+
+#california{scroll-margin:20px}
+#california figure{min-width:0}
+#california strong{white-space:nowrap}
+#california .filters:not([hidden]){display:flex;gap:12px 24px;flex-wrap:wrap}
+#california label{flex:1 1 124px;font-size:14px;color:var(--sea)}
+#california select{display:block;width:100%;margin-top:4px;padding:7px 0;font:400 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--sage-edge);cursor:pointer}
+#california table{border-collapse:collapse;width:100%;margin:16px 0 12px;color:var(--ink);text-align:right;font-size:15px}
+#california th{font-weight:400;font-size:14px}
+#california th:first-child{text-align:left}
+#california tbody tr{border-top:1px solid var(--hairline)}
+#california td{padding:9px 0;font:500 14px/1.6 var(--mono)}
+#california tr>:nth-child(2){color:var(--brass)}
+#california tr>:nth-child(3){display:none}
+#california .plotted tr>:nth-child(3){display:table-cell;width:56%;padding:0 12px}
+#california .plotted thead th{padding-bottom:8px;vertical-align:bottom;line-height:1.25}
+#california .axis,#california .pair{display:block;position:relative}
+#california .axis{font:500 11px/1.5 var(--mono);color:var(--sea);text-align:left}
+#california .axis span{position:absolute;left:28.5714%;transform:translateX(-50%)}
+#california .axis span:last-child{left:auto;right:0;transform:none}
+#california .pair{height:42px;background:linear-gradient(to right,transparent calc(28.5714% - .5px),var(--sage-edge) 28.5714%,transparent calc(28.5714% + .5px))}
+#california .pair i{position:absolute;top:50%;height:1px;background:var(--sage-edge);left:var(--linear);right:calc(100% - var(--trees))}
+#california .pair i::before,#california .pair i::after{content:"";position:absolute;top:0;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:100%;background:var(--brass);left:0}
+#california .pair i::after{left:100%;background:var(--ink)}
+#california output{display:block;font:400 16px/1.5 var(--sans)}
+@media(max-width:550px){
+  #california .plotted tr>:nth-child(3){width:43%;padding:0 9px}
+  #california th,#california td{font-size:12px}
+  #california .axis{font-size:10px}
+  #california .filters:not([hidden]){gap:12px}
+}
