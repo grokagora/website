@@ -55,7 +55,33 @@ def check_clearance():
             raise ValueError(f'Update the clearance results for {name}')
 
 
+def check_review_queue():
+    page = (ROOT / 'research/index.html').read_text()
+    panel = page.split('id="upcalls"', 1)[1].split('</section>', 1)[0]
+    groups = json.loads(panel.split('<script type="application/json">')[1].split('</script>')[0])
+    parts = [groups['initial'], groups['additional']]
+    combined = groups['all']
+    for field in ('references', 'slots', 'candidates'):
+        if combined[field] != sum(part[field] for part in parts):
+            raise ValueError(f'Inconsistent right whale {field}')
+    hits = [sum(pair) for pair in zip(*(part['hits'] for part in parts), strict=True)]
+    if hits != combined['hits'] or len(hits) != 4:
+        raise ValueError('Check the four upcall totals')
+    if f"{combined['slots']:,} review slots · {combined['references']:,} reference calls" not in panel:
+        raise ValueError('Review budget differs from the static table')
+    passes = [combined['candidates'], 0, combined['slots'] * 2, combined['candidates']]
+    for row, count, clips in zip(panel.split('<th scope="row">')[1:], hits, passes, strict=True):
+        cells = row.split('</tr>')[0]
+        if f'<td>{count:,}</td>' not in cells or not cells.endswith(f'>{clips:,}</td>'):
+            raise ValueError('Refresh the static upcall comparison')
+    for asset in ('upcalls.js', 'upcalls.css'):
+        digest = hashlib.sha256((ROOT / 'research' / asset).read_bytes()).hexdigest()[:8]
+        if f'/research/{asset}?v={digest}' not in page:
+            raise ValueError(f'Refresh the reference to {asset}')
+
+
 check_clearance()
+check_review_queue()
 kit_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'kit.py'))
 kit_tools['verify']()
 copy_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'public_copy.py'))
