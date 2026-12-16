@@ -93,3 +93,33 @@
     result.value = 'This browser lacks a feature needed for the score check. Try the offline replay below.';
   }
 })();
+
+(() => {
+  const selector = document.querySelector('#transfer-budget');
+  const summary = document.querySelector('#transfer-summary');
+  const groups = document.querySelector('#site-results').tBodies;
+  const number = cell => Number(cell.textContent.replaceAll(',', ''));
+
+  for (const group of groups) {
+    for (const heading of group.querySelectorAll('th[scope="row"]')) {
+      const row = heading.parentElement;
+      const marks = number(row.cells[1]);
+      if (!marks) continue;
+      for (const cell of [row.cells[2], row.cells[3]]) {
+        cell.style.setProperty('--share', 100 * number(cell) / marks + '%');
+      }
+    }
+  }
+
+  function showSites() {
+    for (const group of groups) {
+      group.hidden = group.dataset.budget !== selector.value;
+      if (!group.hidden) summary.value = group.dataset.summary;
+    }
+  }
+
+  selector.addEventListener('change', showSites);
+  showSites();
+  selector.parentElement.hidden = false;
+  summary.hidden = false;
+})();

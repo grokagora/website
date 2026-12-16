@@ -130,3 +130,31 @@ dd { font: 300 clamp(30px, 3vw, 44px)/1.1 var(--serif); font-variant-numeric: li
   dt i { display: block; margin-bottom: 6px }
   select { font-size: 15px }
 }
+
+#transfer label:not([hidden]) { display: flex; align-items: baseline; gap: 16px; font-size: 15px; color: var(--sea) }
+#transfer-budget { width: 6rem }
+#transfer-summary:not([hidden]) { display: block; margin-top: 16px; font-size: 16px; font-weight: 400 }
+#site-results { width: 100%; margin-top: 15px; border-collapse: collapse; text-align: right; font: 500 14px/1.35 var(--mono) }
+#site-results tr { border-bottom: 1px solid var(--hairline) }
+#site-results th { font: 400 14px/1.3 var(--sans); text-align: left }
+#site-results td, #site-results th { padding: 11px 0 }
+#site-results :is(td, th):not(:first-child) { width: 17%; padding-left: 6px; text-align: right }
+#site-results thead, #site-results td:last-child { color: var(--sea) }
+#site-results td:last-child { font: 400 14px var(--sans) }
+#site-results th[scope="rowgroup"] { color: var(--brass) }
+#transfer-summary:not([hidden]) + table tr:first-child:has(th[scope="rowgroup"]) { display: none }
+#site-results td[style]::after {
+  content: "";
+  display: block;
+  background: linear-gradient(to right, var(--tone, var(--ink)) var(--share), #e3e5d7 var(--share));
+  height: 5px;
+  margin-top: 4px;
+}
+#site-results td:nth-child(4) { --tone: var(--brass) }
+#direction-bars .bar, #quota-bars .bar { height: 17px }
+#direction-bars i, #quota-bars i { background: var(--sea) }
+#quota-bars .bar:last-child i { background: var(--ink) }
+@media (max-width: 470px) {
+  #site-results, #site-results th, #site-results td:last-child { font-size: 12px }
+  #site-results :is(td, th):not(:first-child) { padding-left: 4px }
+}
