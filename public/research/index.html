@@ -13,7 +13,7 @@
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/research/research.css?v=8601c501">
+  <link rel="stylesheet" href="/research/research.css?v=429d4057">
   <script defer src="/research/coverage.js?v=fd713084"></script>
   <script defer src="/research/transfer.js?v=1330d895"></script>
   <script defer src="/research/fractions.js?v=ccd17245"></script>
@@ -111,7 +111,7 @@
         <p>We trained two models on Antarctic audio to rank five-second clips. We then added a local reference, the difference between each clip’s sound features and their median over the previous minute.</p>
         <p>At 10% review across each recording, the reference brought <strong>280–467 more marks</strong> into the queue for boosted trees and <strong>88–146 fewer</strong> for logistic regression. We counted any overlap with a marked note.</p>
         <p>With the same 33,545 slots spread evenly across ten-minute intervals, trees gained <strong>94–127 marks</strong> and logistic regression gained <strong>32–52</strong>. The logistic result flipped largely because the clip alone reached 126–183 fewer marks. With the reference, trees lost 187–367 marks compared with whole-recording review.</p>
-        <p>Analysts marked 2,947 fin whale notes in selected sections of five recordings at one California site. A second implementation reproduced the queues on those recordings. The true detection rate remains unknown.</p>
+        <p>Analysts marked 2,947 fin whale notes in selected sections of five recordings at one California site. A second implementation reproduced the queues on those recordings. The true detection rate remains unknown. We repeated the comparison on <a href="#casey">new recordings from Casey Station</a>.</p>
         <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#review-windows">Review the evidence ↗</a>
       </div>
       <figure>
@@ -165,6 +165,41 @@
         </details>
         <figcaption id="transfer-caption">Each row uses the same 120,000 training clips for both models. Positive values mean the reference reached more marks than the clip alone. Both review windows select the same number of clips from each recording.</figcaption>
         <script type="application/json" id="transfer-data">{"file":{"5":{"any":[[847,737,695,958],[834,763,651,1041],[846,750,736,944],[860,751,778,1050],[770,700,621,923]],"half":[[773,682,648,897],[761,710,607,973],[771,700,690,886],[781,701,725,983],[691,646,572,863]],"complete":[[384,365,344,482],[382,388,330,537],[383,377,372,494],[390,377,389,547],[345,345,297,474]]},"10":{"any":[[1174,1028,1084,1429],[1173,1085,1037,1504],[1184,1086,1120,1408],[1200,1079,1170,1519],[1110,1000,1019,1299]],"half":[[1071,960,995,1340],[1071,1014,959,1417],[1083,1015,1037,1322],[1096,1008,1092,1422],[1002,927,940,1215]],"complete":[[561,538,548,747],[565,574,545,791],[568,574,595,759],[571,565,608,796],[527,527,539,682]]},"20":{"any":[[1604,1450,1633,1964],[1598,1495,1613,2029],[1598,1519,1684,1975],[1619,1509,1718,2052],[1536,1428,1576,1809]],"half":[[1447,1332,1499,1852],[1437,1369,1494,1906],[1451,1404,1571,1856],[1463,1393,1591,1931],[1384,1313,1446,1684]],"complete":[[848,827,932,1157],[854,855,945,1170],[857,878,987,1137],[860,863,977,1178],[812,811,897,1033]]}},"uniform":{"5":{"any":[[571,604,555,622],[569,613,569,644],[574,620,563,632],[577,614,578,634],[547,599,554,613]],"half":[[513,555,503,575],[509,563,520,599],[515,572,522,589],[519,563,524,589],[488,548,500,570]],"complete":[[236,280,242,308],[240,288,271,310],[236,290,253,312],[241,284,265,320],[219,269,244,304]]},"10":{"any":[[1010,1042,1030,1134],[1005,1048,1039,1166],[1024,1076,1056,1152],[1017,1058,1058,1152],[984,1018,988,1112]],"half":[[903,957,927,1051],[906,965,954,1092],[915,999,975,1070],[903,973,957,1068],[872,932,900,1036]],"complete":[[434,469,470,555],[445,491,488,580],[447,512,483,556],[431,486,489,563],[421,472,453,551]]},"20":{"any":[[1614,1605,1731,1930],[1612,1635,1722,1951],[1624,1657,1779,1944],[1621,1643,1747,1934],[1566,1610,1671,1813]],"half":[[1441,1469,1578,1804],[1437,1496,1586,1812],[1450,1518,1632,1804],[1446,1504,1613,1807],[1391,1467,1534,1681]],"complete":[[787,846,872,1002],[789,862,889,994],[785,874,896,990],[788,860,886,991],[759,832,863,926]]}}}</script>
+      </figure>
+    </section>
+    <section class="feature paths" id="casey" aria-labelledby="casey-title">
+      <div>
+        <p class="label">First Signal · Casey Station · 16 December 2026</p>
+        <h2 id="casey-title">Both models gained at Casey</h2>
+        <p>At Casey, comparing each clip with the previous minute helped both models reach more marked fin whale sounds. The gains held with ten-minute quotas and when we ranked each recording as a whole. In <a href="#california">California</a>, logistic regression had lost marks under that rule.</p>
+        <p>We trained both models on one sample of 120,000 clips from six other Antarctic sites. We fixed the comparison and saved the queues for 187 recordings from Casey’s 2018–19 deployment before opening the annotations.</p>
+        <p>Ranking across a whole recording reached 19–60 more marks than ten-minute quotas in all 24 comparisons at 5%, 10% and 20% review. Leaving out one date at a time preserved all four ten-minute gains from adding the reference at 10%. For observer A, omitting one date erased the 11-mark gain for boosted trees across whole recordings.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#casey-station">Check the Casey results ↗</a>
+      </div>
+      <figure>
+        <p class="label">Marks reached at 10% review</p>
+        <p id="casey-key">Clip alone → With the local reference</p>
+        <table aria-describedby="casey-key casey-caption">
+          <caption>Observer A · 517 marks across 10 dates</caption>
+          <thead>
+            <tr><th scope="col">Review window</th><th scope="col">Logistic regression</th><th scope="col">Boosted trees</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Every 10 min</th><td>125 → 146</td><td>118 → 131</td></tr>
+            <tr><th scope="row">Whole recording</th><td>144 → 186</td><td>163 → 174</td></tr>
+          </tbody>
+        </table>
+        <table aria-describedby="casey-key casey-caption">
+          <caption>Observer B · 2,176 marks across 45 dates</caption>
+          <thead>
+            <tr><th scope="col">Review window</th><th scope="col">Logistic regression</th><th scope="col">Boosted trees</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Every 10 min</th><td>382 → 447</td><td>338 → 399</td></tr>
+            <tr><th scope="row">Whole recording</th><td>414 → 507</td><td>386 → 458</td></tr>
+          </tbody>
+        </table>
+        <figcaption id="casey-caption">Each queue held 13,121 five-second clips. Any overlap counted once per mark. Both observers reviewed audio from one station. Unmarked clips may still contain calls.</figcaption>
       </figure>
     </section>
   </article>
