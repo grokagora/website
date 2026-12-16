@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The missing hour · Grokagora</title>
+  <meta name="description" content="Can the gaps between fin whale pulses identify an Antarctic recording? Test any of 81 timing patterns against 1,113 hours in your browser.">
+  <link rel="canonical" href="https://grokagora.com/research/clock/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/clock/">
+  <meta property="og:title" content="The missing hour · Grokagora">
+  <meta property="og:description" content="We removed the recording names and shifted the clock. The spacing of whale pulses still identified 33 of 81 recordings and their exact shifts.">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="clock.css">
+  <script defer src="clock.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="pair opening">
+    <div>
+      <p class="label">First Signal · 16 December 2026</p>
+      <h1>The missing <em>hour</em></h1>
+      <p class="lead">Can the gaps between whale calls tell us which recording they came from?</p>
+      <p>We took 81 patterns of fin whale pulses, removed the station names and dates, and shifted each pattern around a clock. The search had <strong>1,113 recordings</strong> and <strong>708 possible alignments</strong> to choose from.</p>
+      <p>It recovered the recording and the exact shift to within a five-second bin in <strong>33 of 81 cases</strong>. Almost every success came from a pattern with at least 20 marked clips.</p>
+      <a class="evidence" href="#results">Where the search failed ↓</a>
+    </div>
+    <figure aria-labelledby="plot-title">
+      <div class="legend" id="plot-title"><span>Marked clips</span><span id="rank-label" hidden>Energy rank</span></div>
+      <canvas id="signal" role="img" aria-label="Timing pattern across 59 minutes" hidden></canvas>
+      <div class="controls" hidden>
+        <label for="query">Timing pattern</label>
+        <select id="query"></select>
+        <button id="run" type="button">Find the hour</button>
+      </div>
+      <p id="result" aria-live="polite"></p>
+      <noscript>Choose a pattern with JavaScript enabled, or use the independent Python replay linked below.</noscript>
+      <figcaption>Each row spans 9 minutes 50 seconds. The rows read across, then down. Gold marks show five-second clips containing a pulse midpoint. The search downloads 1.58 MB of energy ranks and runs on your device.</figcaption>
+    </figure>
+  </section>
+  <section id="results" class="pair">
+    <div>
+      <p class="label">The full set · Antarctica</p>
+      <h2>More marks make a difference</h2>
+      <p>The search recovered 31 of 44 recordings with at least 20 marked clips. Those 44 patterns came from just two locations, Balleny Islands and Kerguelen. With fewer than 20 marks, it recovered 2 of 37. With four or fewer it recovered none.</p>
+      <p>We also tried keeping every gap but shuffling their order. Across 100 runs, even allowing any clock shift, the search found an average of <strong>0.42 correct recordings out of 81</strong>. The best shuffled run found two.</p>
+    </div>
+    <figure>
+      <h3>Recording and shift both correct</h3>
+      <div class="comparison">
+        <div>20 or more marked clips <b>31 / 44</b></div>
+        <div class="track" aria-hidden="true"><i style="width:70.455%"></i></div>
+        <div>5 to 19 marked clips <b>2 / 14</b></div>
+        <div class="track" aria-hidden="true"><i style="width:14.286%"></i></div>
+        <div>1 to 4 marked clips <b>0 / 23</b></div>
+        <div class="track" aria-hidden="true"></div>
+      </div>
+      <figcaption>All 81 patterns are available in the selector, including the 48 misses. Pattern 02 is a successful example. Pattern 08 has 63 marked clips and still fails.</figcaption>
+    </figure>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">Method · Exploratory study</p>
+      <h2>A search over 788,004 possibilities</h2>
+      <p>Each recording contributes 59 minutes after we set aside the first minute. The clock wraps around at the end. Shifting by one position moves every mark by five seconds. This test assumes we know the recording boundaries.</p>
+      <p>We ranked clips within each recording by how much sound energy they contained between 15 and 27 Hz, after scaling against the surrounding five minutes. For every alignment, we compared the average rank at the marks with the average away from them. The largest difference wins. A positive offset moves the gold marks forward through the recording.</p>
+    </div>
+    <div>
+      <h3>What the result means</h3>
+      <p>The order of the gaps helps match an annotation list to a recording in this archive. We chose the energy measure after comparing methods on the same recordings with the clocks aligned. An independent implementation reproduced the counts. Fresh recording collections are still needed to test how widely the result holds.</p>
+      <p>The test uses human annotations. It cannot identify an individual whale, infer the meaning of its calls or recover arbitrary cuts from an audio stream.</p>
+      <a class="evidence" href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/">Get the data and reproduce the search ↗</a>
+      <p class="sources">Derived from the <a href="https://doi.org/10.26179/5e6056035c01b">IWC-SORP library</a> and <a href="https://doi.org/10.5281/zenodo.18832958">BioDCASE development data</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+  </section>
+</main>
+<footer><a href="/research/">← All research</a><a href="/research/one-bit/#pacific">Pacific station test →</a></footer>
+</body>
+</html>

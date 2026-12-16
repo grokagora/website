@@ -1,0 +1,38 @@
+header,header nav { font-size:14px }
+.pair { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(38px,6vw,88px); align-items:center; padding:clamp(44px,6vw,86px) 0 }
+.pair + .pair { border-top:1px solid var(--hairline) }
+h1 { font-size:clamp(62px,7vw,100px); line-height:.97; text-wrap:balance }
+h2 { font-size:clamp(42px,4.4vw,64px); text-wrap:balance }
+h3 { font-size:clamp(30px,2.7vw,40px) }
+section p:not(.label) { color:#2c504a; margin-top:17px; max-width:60ch; text-wrap:pretty }
+.lead { font-size:clamp(20px,1.65vw,24px); line-height:1.45 }
+.evidence { display:inline-block; margin-top:20px }
+.legend,.comparison div { display:flex; justify-content:space-between; align-items:baseline; gap:8px }
+.legend { color:var(--brass);font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase }
+.legend span::before { content:"";display:inline-block;width:8px;height:8px;background:currentColor;margin-right:8px }
+#rank-label { color:var(--sea) }
+canvas { width:100%;height:clamp(235px,21vw,310px);margin:10px 0 0 }
+.controls:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px 20px; margin-top:10px }
+label { grid-column:1/-1;color:var(--sea);font-size:14px }
+select,button { font:400 15px var(--sans);color:var(--ink);cursor:pointer }
+select { background:transparent;padding:10px 0;min-width:0;border:0;border-bottom:1px solid var(--sage-edge);width:100% }
+button { padding:12px 19px;background:var(--sage);border:0;border-radius:26px;box-shadow:var(--press-edge) }
+button:hover { background:var(--sage-hover) }
+button:disabled { opacity:.65;cursor:progress }
+section #result { color:var(--ink); font-size:16px; font-weight:400;min-height:3.2em;line-height:1.55 }
+.sources,figcaption { font-size:14px;text-wrap:pretty }
+.comparison { margin:26px 0;font-size:15px;font-weight:400 }
+.comparison b { font:500 15px var(--mono);white-space:nowrap }
+.track { background:#e7e7d8;height:18px;margin:6px 0 18px }
+.track i { background:var(--sea);height:100% }
+@media(max-width:850px) {
+  .pair { grid-template-columns:1fr;gap:32px;padding:42px 0 }
+  h1 { font-size:clamp(57px,12vw,80px) }
+  .controls:not([hidden]) { gap:3px 9px }
+  footer { font-size:14px;gap:12px }
+}
+@media(max-width:410px) {
+  select,button { font-size:14px }
+  button { padding:12px }
+  .comparison { font-size:14px }
+}
