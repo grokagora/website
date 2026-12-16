@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How few squares can fill a rectangle? · Grokagora</title>
+  <meta name="description" content="Two exact answers to a 2005 tiling puzzle. Explore the 168-square and 288-square rectangles, then try to beat them.">
+  <link rel="canonical" href="https://grokagora.com/research/squares/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/squares/">
+  <meta property="og:title" content="How few squares can fill a rectangle? · Grokagora">
+  <meta property="og:description" content="These two rectangles are as small as the rules allow. Try a smaller set and see where it fails.">
+  <meta property="og:image" content="https://grokagora.com/research/squares/cover.png?v=7dc98d9c">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/squares/study.css?v=6ff55e54">
+  <script defer src="/research/squares/study.js?v=5ca44fed"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="spread opening" aria-labelledby="headline">
+    <div>
+      <p class="label">Mathematics · <time datetime="2026-12-16">16 December 2026</time></p>
+      <h1 id="headline">How few squares can fill <em>a rectangle?</em></h1>
+      <p class="lead">Take one 6 × 6, one 7 × 7 and one 8 × 8 square. That’s a set. Use whole sets to cover a rectangle of any shape, with no gaps or overlaps.</p>
+      <p class="lead">We proved you need <strong>at least 56 sets</strong>. With one square of every size from 9 to 14 in each set, you need <strong>at least 48</strong>. Both counts are achievable.</p>
+    </div>
+    <figure id="explorer" hidden>
+      <div class="switch" role="group" aria-label="Choose a puzzle">
+        <button data-puzzle="0" aria-pressed="true">Sizes 6–8</button>
+        <button data-puzzle="1" aria-pressed="false">Sizes 9–14</button>
+      </div>
+      <div class="summary" aria-live="polite">
+        <strong id="total"></strong><span id="shape"></span>
+      </div>
+      <svg id="map" role="img"></svg>
+      <figcaption id="caption"></figcaption>
+      <div id="legend" role="group" aria-label="Highlight squares by side length"></div>
+      <div class="scan">
+        <label for="row">Inspect row <output for="row" id="row-number"></output></label>
+        <input type="range" min="1" id="row">
+      </div>
+      <output for="row" id="sum"></output>
+    </figure>
+    <p id="status" role="status">Reading and checking the two tilings…</p>
+  </section>
+  <section class="spread" aria-labelledby="try-title" id="test" hidden>
+    <div>
+      <p class="label" id="case"></p>
+      <h2 id="try-title">Try a smaller rectangle</h2>
+      <p id="rule"></p>
+      <p>Pick a number of sets. The menu lists every possible rectangle for that area, counting rotations once. Try changing the shape to get past the first test.</p>
+      <a id="proof-link" href="#six">Read the proof ↓</a>
+    </div>
+    <div class="bench">
+      <div class="tally"><label for="sets">Complete sets</label><output id="quantity" for="sets"></output></div>
+      <input id="sets" type="range" min="1">
+      <label class="dimension" for="dimensions">Rectangle
+        <select id="dimensions"></select>
+      </label>
+      <div id="diagram-key"></div>
+      <div id="demonstration" aria-hidden="true"></div>
+      <output id="reason" for="sets dimensions" aria-live="polite"></output>
+    </div>
+  </section>
+  <section class="spread proofs" aria-labelledby="proofs">
+    <div>
+      <p class="label">The argument</p>
+      <h2 id="proofs">Why the counts matter</h2>
+      <p>The <a href="https://erich-friedman.github.io/mathmagic/0505.html">May 2005 Math Magic table</a> gave ranges of 38–56 sets and 33–48 sets. It already reported both upper limits. We proved that neither can be lowered.</p>
+      <p>Imagine drawing a line through the middle of every unit row. A six crosses six of those lines, a seven crosses seven, and so on. This gives an exact average before we place a single tile.</p>
+      <p class="note">Why a grid? Squares sharing an edge segment have the same orientation. A path from the boundary can reach any tile while avoiding the corners. That aligns every square with the rectangle. All edge positions then follow by adding integer sides.</p>
+    </div>
+    <div class="arguments">
+      <details id="six" open>
+        <summary>Sizes 6–8 · Why 56?</summary>
+        <p>Each set covers 6² + 7² + 8² = 149 cells. Since 149 is prime, one side is a multiple of 149. Call it the height. With fewer than 56 sets the width <var>w</var> is at most 55.</p>
+        <p>Each set contributes 6 + 7 + 8 = 21 tile crossings. The average per row is 21<var>w</var>/149, just under <var>w</var>/7.</p>
+        <p><strong>Odd height.</strong> Repeat seven colors across the columns. Every six and eight covers an even number of cells of each color. Every seven covers seven of each. All color totals must therefore be odd together or even together. At odd height, an extra column of any color spoils that agreement. So the width is a multiple of seven.</p>
+        <p>Write the width as 7<var>r</var>. The average is below <var>r</var>, so one row uses at most <var>r</var> − 1 tiles. Even with eights, 7<var>r</var> ≤ 8(<var>r</var> − 1). That forces <var>r</var> ≥ 8 and a width of at least 56.</p>
+        <p><strong>Even height.</strong> The height must be at least 298, so the width is at most 27. The average is fractional, so two rows have different tile counts. One to four tiles span widths 6–8, 12–16, 18–24 and 24–32. The only overlap is 24. That takes four sixes or three eights. There’s no room for a seven anywhere.</p>
+      </details>
+      <details id="nine">
+        <summary>Sizes 9–14 · Why 48?</summary>
+        <p>Each set covers 811 cells. This is prime, so we can take the height to be a multiple of 811. Under 48 sets the width <var>w</var> is at most 47. The average of 69<var>w</var>/811 tiles per row is fractional and below four.</p>
+        <p>Some row has at most three tiles, so the width is at most 42. The ranges for one to four tiles overlap only at 27–28 and 36–42. Neither 27 nor 28 admits an eleven. At widths 36–42 the height must be exactly 811 or we would need at least 72 sets.</p>
+        <p>The number of four-tile rows must be 69<var>w</var> − 3 × 811. At width 36 this gives 51 rows, each with four nines. Only those rows can have a nine starting nine units from the left edge. Such rows come in groups of nine, and 51 isn’t divisible by nine.</p>
+        <p>At the other widths, count particular sizes. At 37, for example, every four-tile row needs three nines. There are 120 such rows but the 37 nines supply only 333 crossings. The other widths run into similar shortages.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/mathematics/records/nine.md">See the count at each width ↗</a>
+      </details>
+    </div>
+  </section>
+  <section class="spread sources">
+    <div>
+      <p class="label">Reproduction</p>
+      <h2>Check every square</h2>
+      <p>We rearranged blocks from the <a href="https://erich-friedman.github.io/mathmagic/0505/6,8.gif">published 6–8 tiling</a>. For 9–14, we searched for strips 48 units wide and combined them to get the same number of every size.</p>
+    </div>
+    <div>
+      <p>Each file gives the top-left corner and side length of every square. The checker counts each size and verifies that every unit cell is covered exactly once.</p>
+      <p class="downloads"><a href="tiles.csv" download>Sizes 6–8 CSV ↓</a><a href="tiles-9-14.csv" download>Sizes 9–14 CSV ↓</a></p>
+      <a href="https://github.com/grokagora/.github/tree/main/research/mathematics/records">Proofs, generator and checker ↗</a>
+    </div>
+  </section>
+</main>
+<footer><a href="/research/">← All research</a><a href="#content">Back to top ↑</a></footer>
+</body>
+</html>

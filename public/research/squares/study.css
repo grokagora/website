@@ -1,0 +1,131 @@
+header, header nav { font-size: 14px }
+[hidden] { display: none !important }
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(36px, 5vw, 82px);
+  align-items: center;
+  padding-block: clamp(52px, 5.5vw, 84px);
+}
+.spread + .spread { border-top: 1px solid var(--hairline) }
+h1 { font-size: clamp(56px, 6vw, 86px); line-height: .99 }
+h1 em { white-space: nowrap }
+h2 { font-size: clamp(38px, 4vw, 60px); text-wrap: balance }
+section p:not(.label) { color: #2c504a; margin-top: 16px; max-width: 62ch; text-wrap: pretty }
+.lead { font-size: clamp(18px, 1.43vw, 21px); line-height: 1.54 }
+h1 + .lead { padding-top: 6px }
+strong { color: var(--ink) }
+.note { font-size: 15px }
+button, select, input, summary { cursor: pointer; touch-action: manipulation }
+button, select {
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 400 16px var(--sans);
+}
+button { min-height: 42px }
+.switch, .summary, .tally, .dimension, .scan, .downloads {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.switch { border-bottom: 1px solid var(--hairline); justify-content: flex-start; gap: 28px }
+.switch button { padding: 8px 0 12px; color: var(--sea); border-bottom: 2px solid transparent; margin-bottom: -1px }
+.switch [aria-pressed=true] { border-color: var(--brass); color: var(--ink); font-weight: 500 }
+.switch button:hover, summary:hover { color: var(--brass) }
+.summary { margin: 22px 0 14px }
+.summary strong { font: 400 clamp(24px, 2.45vw, 35px)/1.1 var(--serif); letter-spacing: -.025em }
+.summary span, #sum, #quantity, #row-number, #diagram-key { font: 500 13px/1.5 var(--mono); color: var(--sea) }
+.summary strong, summary, .lead, .bench, .arguments { font-variant-numeric: lining-nums tabular-nums }
+[data-side="6"], [data-side="9"] { --color: #226866; --digit: #fff8eb }
+[data-side="7"], [data-side="12"] { --color: #a7c7b2 }
+[data-side="8"], [data-side="10"] { --color: #eabe7a }
+[data-side="11"] { --color: #a34128; --digit: #fff8eb }
+[data-side="13"] { --color: #83b3c2 }
+[data-side="14"] { --color: #e09b73 }
+#map { display: block; width: 100%; overflow: visible; user-select: none }
+#map g { cursor: pointer }
+#map rect, #map path { vector-effect: non-scaling-stroke; stroke: var(--paper); stroke-width: 1.3 }
+#map rect { fill: var(--color) }
+#map text {
+  fill: var(--digit, var(--ink));
+  text-anchor: middle;
+  dominant-baseline: central;
+  font: 500 2.15px var(--mono);
+  pointer-events: none;
+}
+#map.tall text { font-size: 3.8px }
+#map .dim { opacity: .16 }
+#map g:hover { opacity: 1 }
+#map g:hover rect { stroke: var(--ink); stroke-width: 2.5 }
+#map path { pointer-events: none; stroke-dasharray: 4 3; stroke-width: 1.5 }
+#map .edge { stroke: var(--ink); stroke-width: 2.8 }
+#legend { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 }
+#legend button { font: 500 14px var(--mono); padding: 5px 12px }
+#legend button:not(:first-child)::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -.04em;
+  width: .88em;
+  height: .88em;
+  margin-right: 7px;
+  background: var(--color);
+}
+#legend button:hover { background: #e6ecdc }
+#legend [aria-pressed=true] { background: var(--ink); color: var(--paper) }
+#legend [aria-pressed=true]::before { outline: 1px solid var(--paper) }
+.scan, .tally, .dimension, #caption { font-size: 15px; color: var(--sea) }
+input[type=range] { width: 100%; margin: 0; height: 36px; accent-color: var(--ink) }
+.scan input { flex: 1 1 120px }
+#sum { display: block; margin-top: 6px; color: var(--ink) }
+#proof-link, .arguments a { display: inline-block; margin-top: 20px }
+.bench { padding: clamp(20px, 3.2vw, 44px); background: #f1eddb; border-block: 1px solid var(--hairline) }
+#quantity { color: var(--ink); font-size: 15px }
+#sets { margin: 5px 0 }
+.dimension { padding-bottom: 20px; border-bottom: 1px solid var(--hairline) }
+select { padding: 7px 16px 7px 0; border-bottom: 1px solid var(--sage-edge); font-family: var(--mono) }
+#diagram-key { margin: 22px 0 8px; font-size: 12px }
+#demonstration { display: flex; gap: 1px; min-height: 34px }
+#demonstration i, #demonstration span { flex: 1; background: var(--sage) }
+#demonstration i:nth-child(7n+1) { background: #226866 }
+#demonstration i:nth-child(7n+2) { background: #eabe7a }
+#demonstration i:nth-child(7n+3) { background: #a34128 }
+#demonstration i:nth-child(7n+4) { background: #a7c7b2 }
+#demonstration i:nth-child(7n+5) { background: #83b3c2 }
+#demonstration i:nth-child(7n+6) { background: #e09b73 }
+#demonstration i:nth-child(7n+7) { background: #526055 }
+#demonstration span { display: grid; place-items: center; font: 500 13px var(--mono) }
+#demonstration .fits { background: var(--ink); color: var(--paper) }
+#reason { display: block; margin-top: 18px; min-height: 5em; text-wrap: pretty }
+.proofs { align-items: start }
+details { border-bottom: 1px solid var(--hairline); padding-block: 22px; scroll-margin-top: 24px }
+details:first-child { border-top: 1px solid var(--hairline) }
+summary { font: 400 clamp(23px, 2.1vw, 32px)/1.15 var(--serif); letter-spacing: -.02em }
+summary::marker { color: var(--brass); font-size: .68em }
+var { font-family: var(--serif); font-weight: 400 }
+.downloads { justify-content: flex-start; margin-bottom: 16px }
+@media (max-width: 940px) {
+  .spread { grid-template-columns: 1fr; gap: 30px; padding-block: 38px }
+  h1 { font-size: clamp(46px, 9.5vw, 74px); max-width: 16ch }
+  h1 em { white-space: normal }
+  #reason { min-height: auto }
+}
+@media (max-width: 590px) {
+  #legend { gap: 2px }
+  #legend button { padding-inline: 8px; font-size: 13px }
+  #legend button:not(:first-child)::before { margin-right: 4px }
+  #caption { font-size: 14px }
+  #map text { display: none }
+  #map rect { stroke-width: .8 }
+  #sum, #row-number, .summary span, #demonstration span { font-size: 12px }
+  .summary { gap: 6px 12px; margin: 18px 0 10px }
+  .bench { padding-inline: 14px }
+  #quantity { font-size: 13px }
+  #demonstration { min-height: 30px }
+}
+@media (max-width: 385px) {
+  #demonstration span { font-size: 10px }
+  #legend button { padding-inline: 6px }
+}
