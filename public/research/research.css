@@ -128,3 +128,20 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
   #california .axis{font-size:10px}
   #california .filters:not([hidden]){gap:12px}
 }
+
+#casey{scroll-margin:20px}
+#casey figure{min-width:0}
+#casey .label{margin-bottom:4px}
+#casey #casey-key{margin:0;color:var(--ink);font-weight:400}
+#casey table{width:100%;margin:24px 0 16px;border-collapse:collapse;table-layout:fixed;text-align:right}
+#casey caption{padding-bottom:10px;text-align:left;font-size:16px;font-weight:400}
+#casey th{font-size:14px;font-weight:400;line-height:1.35}
+#casey th:first-child{text-align:left}
+#casey thead th{padding:0 0 8px;vertical-align:bottom;color:var(--sea)}
+#casey tbody tr{border-block:1px solid var(--hairline)}
+#casey td{padding:10px 0;font:500 14px/1.5 var(--mono);white-space:nowrap}
+#casey tr>:nth-child(2){color:var(--brass)}
+@media(max-width:550px){
+  #casey caption{font-size:15px}
+  #casey th,#casey td{font-size:12px}
+}

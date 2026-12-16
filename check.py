@@ -64,7 +64,7 @@ comparison = research.split(transfer['MARKER'])[1].split('</script>', 1)[0]
 transfer['verify'](json.loads(comparison))
 if research.count('id="california"') != 1 or 'href="/research/#california"' not in home:
     raise ValueError('Missing California model comparison or home link')
-for field in ('bioacoustics', 'astronomy', 'lunar', 'mathematics', 'manufacturing', 'coastal', 'robotics'):
+for field in ('bioacoustics', 'casey', 'astronomy', 'lunar', 'mathematics', 'manufacturing', 'coastal', 'robotics'):
     if research.count(f'id="{field}"') != 1 or f'href="/research/#{field}"' not in home or f'href="#{field}"' not in research:
         raise ValueError(f'Missing research section or home link for {field}')
 

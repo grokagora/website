@@ -16,6 +16,8 @@ The [First Signal chart](https://grokagora.com/research/#bioacoustics) uses the 
 
 The [California comparison](https://grokagora.com/research/#california) uses the [review window counts](https://github.com/grokagora/.github/blob/main/research/bioacoustics/DATA.md#review-windows). Run `python3 -I tools/sync_transfer.py path/to/research/bioacoustics` with the public archive directory to refresh the chart. The chart shows changes relative to each classifier’s clip-only baseline. The table gives absolute counts for both models under the selected review rule.
 
+The [Casey Station tables](https://grokagora.com/research/#casey) show the 10% review counts for each observer. Check the whole-recording and ten-minute rows against [the aggregate results](https://github.com/grokagora/.github/blob/main/research/bioacoustics/casey.csv), using pooled categories and any positive overlap. The date omissions are in [the sensitivity table](https://github.com/grokagora/.github/blob/main/research/bioacoustics/casey-sensitivity.csv).
+
 The [results page](http://127.0.0.1:3030/results/) compares three separate suites of recorded trials. The [replication page](http://127.0.0.1:3030/results/replicate/) covers a different experiment on seed 107 and a six-height challenge. Its file checks run in the browser. The browser stores completed checklist items locally, with no identity, payments or public rankings for participants.
 
 Run the following checks after changing measurements, drafts or example skills.
