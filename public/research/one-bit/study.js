@@ -123,3 +123,19 @@
   selector.parentElement.hidden = false;
   summary.hidden = false;
 })();
+
+(() => {
+  const panel = document.querySelector('#pacific');
+  const controls = panel.querySelector('.filters');
+  const stations = panel.querySelector('#station-set');
+  const unit = panel.querySelector('#station-unit');
+  function showStations() {
+    const group = stations.value + '-' + unit.value;
+    for (const rows of panel.querySelectorAll('tbody')) {
+      rows.hidden = rows.dataset.group !== group;
+    }
+  }
+  controls.addEventListener('change', showStations);
+  showStations();
+  controls.hidden = false;
+})();

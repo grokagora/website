@@ -20,8 +20,8 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/research/research.css?v=38df790d">
-  <link rel="stylesheet" href="/research/one-bit/study.css?v=47ecf1c8">
-  <script defer src="/research/one-bit/study.js?v=0fba07df"></script>
+  <link rel="stylesheet" href="/research/one-bit/study.css?v=83ee0f6b">
+  <script defer src="/research/one-bit/study.js?v=48636c70"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to study</a>
@@ -36,7 +36,7 @@
       <h1 id="headline">A month at sea, <em>one bit at a time</em></h1>
       <p class="lead">An underwater microphone off the Azores recorded <strong>744 hours</strong> of ocean sound. We built a search index for the entire month that downloads in <strong>4.41 MB</strong>.</p>
       <p class="lead">For this Azores recording, we selected 10% of each hour’s clips. The index reached <strong>98.3% as many marked fin whale pulses</strong> as our best method using the full signal.</p>
-      <a class="evidence" href="#transfer">Compare seven Antarctic sites ↓</a>
+      <a class="evidence" href="#pacific">Explore the Pacific recorder test ↓</a>
     </div>
     <figure id="month">
       <div class="location"><span>São Jorge · October 2022</span><span>UTC</span></div>
@@ -130,13 +130,69 @@
     </figure>
   </section>
 
+  <section id="pacific" class="spread" aria-labelledby="pacific-title">
+    <div>
+      <p class="label">Pacific Ocean · Five stations</p>
+      <h2 id="pacific-title">Which recorder heard the call?</h2>
+      <p>Two files named for different stations shared <strong>2,358 identical time and frequency pairs</strong>, in the same order. The archive’s review notes placed them at Axial Base. Could the recordings confirm that?</p>
+      <p>We compared the same timestamps across four or five stations. A filter that follows a falling note picked the documented station on <strong>all 19 dates</strong>, using either underwater microphones or seismometers. Shorter windows exposed mistakes.</p>
+      <p>Only two stations supplied marks. We chose the filter after comparing those two, then kept it fixed when we added the other three. This checks where the labels came from. It cannot locate a whale.</p>
+      <a class="evidence" href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/one-bit/transfer/pacific/">Reproduce the station test ↗</a>
+    </div>
+    <figure>
+      <h3>Correct station assignments</h3>
+      <div class="filters" hidden>
+        <label>Stations
+          <select id="station-set" aria-controls="station-results">
+            <option value="available">All available</option>
+            <option value="complete">All five</option>
+          </select>
+        </label>
+        <label>Group by
+          <select id="station-unit" aria-controls="station-results">
+            <option value="date">Date</option>
+            <option value="window">10 min</option>
+          </select>
+        </label>
+      </div>
+      <table id="station-results" aria-label="Correct station assignments by method and instrument" aria-live="polite">
+        <thead><tr><th scope="col">Method</th><th scope="col">Hydrophone</th><th scope="col">Seismometer</th></tr></thead>
+        <tbody data-group="available-date">
+          <tr><th colspan="3" scope="rowgroup">All available · dates</th></tr>
+          <tr><th scope="row">Single sweep</th><td>19 / 19</td><td>19 / 19</td></tr>
+          <tr><th scope="row">Band energy</th><td>19 / 19</td><td>7 / 19</td></tr>
+          <tr><th scope="row">One-bit search</th><td>18 / 19</td><td>19 / 19</td></tr>
+        </tbody>
+        <tbody data-group="available-window">
+          <tr><th colspan="3" scope="rowgroup">All available · windows</th></tr>
+          <tr><th scope="row">Single sweep</th><td>52 / 58</td><td>52.5 / 58</td></tr>
+          <tr><th scope="row">Band energy</th><td>58 / 58</td><td>25 / 58</td></tr>
+          <tr><th scope="row">One-bit search</th><td>51 / 58</td><td>50 / 58</td></tr>
+        </tbody>
+        <tbody data-group="complete-date">
+          <tr><th colspan="3" scope="rowgroup">All five · dates</th></tr>
+          <tr><th scope="row">Single sweep</th><td>14 / 14</td><td>14 / 14</td></tr>
+          <tr><th scope="row">Band energy</th><td>14 / 14</td><td>4 / 14</td></tr>
+          <tr><th scope="row">One-bit search</th><td>14 / 14</td><td>14 / 14</td></tr>
+        </tbody>
+        <tbody data-group="complete-window">
+          <tr><th colspan="3" scope="rowgroup">All five · windows</th></tr>
+          <tr><th scope="row">Single sweep</th><td>34 / 39</td><td>35 / 39</td></tr>
+          <tr><th scope="row">Band energy</th><td>39 / 39</td><td>14 / 39</td></tr>
+          <tr><th scope="row">One-bit search</th><td>34 / 39</td><td>34 / 39</td></tr>
+        </tbody>
+      </table>
+      <figcaption>One station was missing on five dates. Each date contributes one hour of recordings. Ties split the credit. Band energy matched all 58 windows on hydrophones and 25 on seismometers.</figcaption>
+    </figure>
+  </section>
+
   <section id="playback" class="spread" aria-labelledby="playback-title">
     <div>
       <p class="label">Playback direction · Six recording groups</p>
       <h2 id="playback-title">Which way did the pulse play?</h2>
       <p>A fin whale’s 20 Hz pulse usually falls in pitch. We took five seconds of sound, reduced it to <strong>500 bits</strong> and asked which way round the bits best matched that falling note.</p>
       <p>On <strong>78,760 clips</strong> that contained the midpoint of a marked pulse, the rule chose the right direction <strong>81.5%</strong> of the time. Across all eligible audio it scored 51.2%. This tests what survives compression when we already know where a pulse is.</p>
-      <p>For this experiment we rebuilt the index with a filter that treats both directions equally. The browser demo above uses the original filter.</p>
+      <p>For this experiment we rebuilt the index with a filter that treats both directions equally. The browser demo above uses the original filter. A <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/one-bit/transfer/pacific/boundary-results.md">check for resampling artifacts</a> reproduced the pattern in Antarctica and the October Azores recordings.</p>
       <a class="evidence" href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/one-bit/transfer/playback.md">See the playback tests ↗</a>
     </div>
     <figure>
