@@ -56,6 +56,11 @@ for file in ROOT.rglob('*'):
 
 research = (ROOT / 'research/index.html').read_text()
 home = (ROOT / 'index.html').read_text()
+backwards = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_backwards.py'))
+backwards['verify'](backwards['PAGE'].read_text())
+for source in (home, research, (ROOT / 'docs/index.html').read_text()):
+    if 'href="/research/backwards/"' not in source:
+        raise ValueError('Missing link to the time reversal study')
 coverage = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_coverage.py'))
 dataset = research.split(coverage['MARKER'])[1].split('</script>', 1)[0]
 coverage['verify'](json.loads(dataset))

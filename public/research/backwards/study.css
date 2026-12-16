@@ -1,0 +1,145 @@
+header, header nav { font-size: 14px }
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(38px, 6vw, 88px);
+  align-items: center;
+  padding-block: clamp(54px, 6.2vw, 94px);
+}
+.spread + .spread { border-top: 1px solid var(--hairline) }
+h1 { font-size: clamp(58px, 6.9vw, 99px); line-height: .96 }
+h1 em { display: block }
+h2 { font-size: clamp(40px, 4vw, 62px); text-wrap: balance }
+section p:not(.label) { color: #2c504a; margin-top: 16px; max-width: 62ch; text-wrap: pretty }
+.lead { font-size: clamp(18px, 1.48vw, 22px); line-height: 1.55 }
+h1 + .lead { padding-top: 8px }
+strong { color: var(--ink) }
+section:last-child a { display: inline-block; margin-top: 20px }
+.sr-only, input[type="radio"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.trace {
+  position: relative;
+  height: clamp(220px, 20vw, 300px);
+  margin: 0 0 46px 54px;
+  color: var(--sea);
+  font: 500 12px var(--mono);
+  user-select: none;
+}
+.trace svg, .trace canvas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.trace svg { stroke: var(--hairline); fill: none; stroke-dasharray: 2 4 }
+.trace path { vector-effect: non-scaling-stroke }
+.trace #slope { stroke: var(--sea); stroke-width: 2; stroke-dasharray: none }
+.trace.reversed svg, .trace.reversed canvas { transform: scaleX(-1) }
+.pitch { position: absolute; inset: 20% calc(100% + 10px) 20% auto; white-space: nowrap }
+.pitch span { position: absolute; right: 0; transform: translateY(-50%) }
+.pitch span:nth-child(2) { top: 33.333% }
+.pitch span:nth-child(3) { top: 66.667% }
+.pitch span:last-child { top: 100% }
+.seconds { position: absolute; inset: 100% 0 auto; border-top: 1px solid var(--sage-edge); padding-top: 8px }
+.seconds span { position: absolute; transform: translateX(-50%) }
+.seconds span:first-child { left: 10.526% }
+.seconds span:nth-child(2) { left: 36.842% }
+.seconds span:nth-child(3) { left: 63.158% }
+.seconds span:last-child { left: 89.474%; white-space: nowrap }
+.needle { position: absolute; height: 100%; width: 1px; background: var(--brass) }
+.needle::before { content: ''; position: absolute; top: var(--pitch); width: 9px; height: 9px; transform: translate(-50%, -50%); border: 2px solid var(--paper); border-radius: 50%; background: var(--brass) }
+.player:not([hidden]), fieldset { display: flex; align-items: center; justify-content: space-between }
+.player { margin-bottom: 15px; flex-wrap: wrap; gap: 12px }
+fieldset { margin: 0; padding: 0; border: 0 }
+fieldset label, button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 15px var(--sans);
+  cursor: pointer;
+  min-height: 42px;
+}
+fieldset label { padding: 0 15px; border-bottom: 1px solid var(--hairline); color: var(--sea) }
+fieldset label:hover { color: var(--brass) }
+input:checked + label { border-color: var(--ink); color: var(--ink); box-shadow: inset 0 -1px var(--ink) }
+input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px }
+button { min-width: 132px; border: 0; background: var(--ink); color: var(--paper); gap: 10px }
+button:hover { background: var(--sea) }
+button::before { content: ''; width: 10px; height: 11px; background: currentColor; clip-path: polygon(0 0,100% 50%,0 100%) }
+button.playing::before { clip-path: none; height: 10px }
+
+#compare { scroll-margin-top: 16px }
+.filters:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 24px }
+.filters label { color: var(--sea); font-size: 14px }
+select {
+  display: block;
+  width: 100%;
+  padding: 7px 0;
+  color: var(--ink);
+  font: 400 16px var(--sans);
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  border-bottom: 1px solid var(--sage-edge);
+}
+#paired {
+  --both: 62.69881%;
+  --added: 34.26938%;
+  font-variant-numeric: tabular-nums;
+}
+.bars { margin-top: 26px }
+#paired .bars p { display: flex; justify-content: space-between; max-width: none; font-size: 15px; font-weight: 400; margin: 16px 0 5px }
+.bars b { font: 500 15px var(--mono) }
+.bar { display: flex; background: #e7e7d8; height: 26px }
+.bar .common { width: var(--both) }
+.bar .lost { flex: 1 }
+.bar .gained { width: var(--added) }
+.common { background: var(--ink) }
+.lost { background: repeating-linear-gradient(130deg, #ab6e34 0 2px, #ecd3aa 2px 5px) }
+.gained { background: repeating-linear-gradient(50deg, #408d82 0 2px, #bce1cf 2px 5px) }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0 17px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline) }
+dt { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sea) }
+dt i { width: 12px; height: 12px; flex: none }
+dd { font: 300 clamp(30px, 3vw, 44px)/1.1 var(--serif); font-variant-numeric: lining-nums tabular-nums; margin: 6px 0 0 }
+output { display: block; font-size: 16px; font-weight: 400; text-wrap: pretty }
+figcaption { text-wrap: pretty }
+table { width: 100%; border-collapse: collapse; text-align: right }
+caption { text-align: left; font-weight: 400; margin-bottom: 18px }
+th { font-weight: 400; font-size: 15px; line-height: 1.35 }
+th:first-child { text-align: left }
+thead th { font-size: 14px; color: var(--sea); padding-bottom: 10px }
+tbody tr { border-block: 1px solid var(--hairline) }
+td { font: 500 14px/1.6 var(--mono); padding: 14px 0 }
+tbody tr:first-child { color: var(--brass) }
+
+@media (max-width: 900px) {
+  .spread { grid-template-columns: 1fr; gap: 32px; padding-block: 42px }
+  .opening { gap: 24px }
+  .trace { height: clamp(168px, 39vw, 296px) }
+  h1 { font-size: clamp(53px, 10.5vw, 84px) }
+  h1 em { display: inline }
+  h1 + .lead { padding-top: 0 }
+}
+@media (max-width: 550px) {
+  h1 em { display: block }
+  .label { margin-bottom: 14px }
+  .opening { gap: 18px }
+  .trace { font-size: 11px; margin: 0 20px 38px 43px }
+  fieldset label, button { font-size: 14px }
+  fieldset label { padding-inline: 9px }
+  button { min-width: 114px; gap: 8px }
+  .player { gap: 6px }
+  .filters:not([hidden]) { gap: 13px }
+  .filters label { font-size: 13px }
+  dl { gap: 3px; grid-template-columns: .8fr 1.05fr 1.1fr }
+  dt { font-size: 12px; gap: 4px }
+  dt i { width: 9px; height: 9px }
+  td, tbody th, thead th { font-size: 12px }
+  td { padding-left: 6px }
+  th:first-child { max-width: 80px }
+  tbody th { overflow-wrap: anywhere }
+}
+@media (max-width: 370px) {
+  dt { display: block }
+  dt i { display: block; margin-bottom: 6px }
+  fieldset label { padding-inline: 7px }
+  button { min-width: 106px }
+  select { font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .needle { display: none }
+}
