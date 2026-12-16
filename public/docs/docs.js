@@ -114,6 +114,7 @@ document.addEventListener('click', event => {
   if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0) return;
   event.preventDefault();
   if (dialog.open) dialog.close();
+  if (a.hash === '#top') return jumpPage('#content', true);
   if (location.hash!==a.hash) history.pushState(null,'',a.hash);
   jumpPage(a.hash, true);
 });

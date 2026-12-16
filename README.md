@@ -16,6 +16,14 @@ The site loads public measurements from the API and falls back to the bundled re
 
 ## Results and replication
 
+The [216-run clearance comparison](https://grokagora.com/results/#clearance) found 72 clean placements for the fixed 3.25 cm margin and 63 each for a local rule and a decision tree. The [12 height groups](public/results/clearance.csv) match the [published measurements](https://github.com/grokagora/.github/tree/main/research/robotics). These runs are separate from the 912 leaderboard trials.
+
+In [The missing hour](https://grokagora.com/research/clock/), the search recovered 33 of 81 Antarctic recordings and shifts. A [three-ocean follow-up](https://grokagora.com/research/clock/#missing) required both halves of a pattern to agree. Of 261 searches with the correct source present, 83 succeeded and 178 declined. Removing each source left one false match. [Check the stations and replay the search](https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/transfer).
+
+The [Pacific station audit](https://grokagora.com/research/one-bit/#pacific) found 2,358 duplicate annotations. The [playback test](https://grokagora.com/research/one-bit/#playback) measured the direction of marked clips separately from the [search for pulses at new sites](https://grokagora.com/research/one-bit/#transfer). The research index also links the [five Apollo sites](https://grokagora.com/research/apollo/), [two tiling proofs](https://grokagora.com/research/squares/) and [eclipse timings](https://grokagora.com/research/#astronomy).
+
+Rebuild the [dated research brief](public/downloads/report.pdf) with `python3 tools/report.py` using ReportLab, Pillow and `fonttools[woff]`. Check the release date, figures and destinations before updating the PDF links.
+
 The [First Signal chart](https://grokagora.com/research/#bioacoustics) uses the [published Antarctic counts](https://github.com/grokagora/.github/blob/main/research/bioacoustics/annotation-extent.csv). To refresh the chart, run `python3 -I tools/sync_coverage.py path/to/annotation-extent.csv` with that file. Check the static table, caption and findings against the study before publishing.
 
 The [California comparison](https://grokagora.com/research/#california) uses the [review window counts](https://github.com/grokagora/.github/blob/main/research/bioacoustics/DATA.md#review-windows). Run `python3 -I tools/sync_transfer.py path/to/research/bioacoustics` with the public archive directory to refresh the chart. The chart shows changes relative to each classifier’s clip-only baseline. The table gives absolute counts for both models under the selected review rule.
@@ -46,6 +54,8 @@ Use `python3 -I tools/posts.py --export output/posts` to prepare four local draf
 The three full-size cards are in `public/results/cards`. After changing one, regenerate its preview with `magick name.jpg -strip -resize 768x432 -quality 78 name-preview.webp` and update its alt text. To render the landing demo and leaderboard replay from recorded poses, install FFmpeg and run `uv run tools/film/demo.py` and `uv run tools/film/rehearsal.py`, respectively. The films share the paired trials embedded in the simulator. The opening lift and final detour use the additional tracks in `tools/film/poses.json`. After rendering the demo, update the MP4, WebM and caption URLs in `public/index.html` with the first eight characters of each file’s SHA-256 digest.
 
 ## Publishing
+
+Edit `tools/footer.html` and `public/footer.css` for the shared footer. Run `python3 -I tools/sync_footer.py` after edits or adding an HTML page. The two standalone files embed the logo and styles, with absolute links back to the site. The publication check rejects missing or out-of-date footers.
 
 The standalone replay embeds the viewer, effects and scene artwork so it can play offline. After editing those files, run `python3 -I sync_tour.py` to refresh the embedded copies.
 

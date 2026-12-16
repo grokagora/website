@@ -22,11 +22,10 @@ a svg,button svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke
 }
 .frame{width:min(88%,1480px);margin-inline:auto}
 .bar .lockup{width:clamp(148px,11.4vw,178px)}
-footer .lockup{width:clamp(169px,13.2vw,216px)}
 header{position:relative;z-index:3}
 body{background:var(--sky-paper);background-size:100% 560px,220px auto;background-repeat:no-repeat,repeat}
 main{background:var(--paper)}
-.bar,.bar-actions,#links,#links>a,#platform,.button,.inline,.call,.resources,.page-arrow,.film-head,.motion-control,.chart-footer,.legal{display:flex;align-items:center}
+.bar,.bar-actions,#links,#links>a,#platform,.button,.inline,.call,.resources,.page-arrow,.film-head,.motion-control,.chart-footer{display:flex;align-items:center}
 .bar{width:91%;max-width:1760px;min-height:clamp(72px,5.6vw,88px);justify-content:space-between;border-bottom:1px solid var(--rule)}
 #links,.bar-actions{font-size:14px;font-weight:400;letter-spacing:-.005em}
 #links{gap:clamp(24px,2.7vw,44px)}
@@ -114,7 +113,7 @@ h1 em{letter-spacing:-.03em}
 #replay{grid-area:play;justify-self:start}
 #replay:disabled{opacity:.6;cursor:default}
 #scene-launch{grid-area:lab;justify-self:end}
-.motion-control,.chart-footer,.legal,.film-head{justify-content:space-between}
+.motion-control,.chart-footer,.film-head{justify-content:space-between}
 .motion-title{display:flex;flex-direction:column;text-align:center;align-items:center;gap:2px}
 #motion-name{font:300 clamp(23px,2vw,34px)/1.2 var(--serif);letter-spacing:-.032em}
 #view{color:var(--sea);text-transform:none}
@@ -241,14 +240,6 @@ th:last-child{width:40%;text-align:right}
     linear-gradient(var(--paper),#fff8eb99 6%,transparent 19%),var(--veil);
 }
 #research .text-col{width:43%;margin-left:auto}
-.directory{display:grid;grid-template-columns:1.8fr 1fr 1fr .85fr;gap:44px;padding:clamp(68px,6vw,120px) 0}
-.directory>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.directory p,.directory a:not(.brand){font-size:15px;color:#37584e;display:flex;align-items:center;gap:6px}
-.directory p{max-width:20em;text-wrap:pretty}
-.directory h3{margin:0 0 6px;font-size:16px;font-weight:400}
-footer .socials{margin-left:-12px}
-footer a:hover{text-decoration:underline;text-underline-offset:5px}
-.legal{border-top:1px solid var(--hairline);font-size:13px;padding:26px 0;color:#37584e}
 dialog{border:none;background:var(--paper);padding:4px 20px 10px;color:inherit;width:min(92vw,980px,145vh)}
 dialog::backdrop{background:#072522b0;backdrop-filter:blur(7px)}
 .film-head{min-height:56px;font-weight:400}
@@ -264,7 +255,6 @@ html:has(dialog[open]){overflow:hidden}
   .step h2{font-size:22px}
   .step p{font-size:14px}
   .split{gap:6%}
-  .directory{gap:24px;grid-template-columns:1.35fr .85fr 1.15fr 1fr}
   .resources{gap:16px}
 }
 @media(max-width:1040px){
@@ -279,7 +269,6 @@ html:has(dialog[open]){overflow:hidden}
   .temple{left:13%;top:1%}
   .outpost{left:71%;top:15%}
   .text-col h2,#network h2{font-size:50px}
-  .directory p,.directory a:not(.brand){font-size:14px}
   .tabs{gap:18px;font-size:15px}
 }
 @media(max-width:915px){
@@ -291,8 +280,6 @@ html:has(dialog[open]){overflow:hidden}
   .step h2{font-size:clamp(19px,2.45vw,22px)}
   .step>svg{width:18px;height:18px}
   .summary{font-size:16px;max-width:24em}
-  .directory{grid-template-columns:repeat(3,1fr)}
-  .directory>div:first-child{grid-column:1/-1}
   .split{grid-template-columns:1fr 1fr}
   #benchmarks .split{grid-template-columns:.8fr 1.2fr}
   .errors{gap:12px}
@@ -366,11 +353,6 @@ html:has(dialog[open]){overflow:hidden}
   #network{padding:58px 0 47vw}
   .crossing{aspect-ratio:1610/977}
   #network .inline{font-size:14px}
-  .directory{grid-template-columns:1fr 1fr;gap:32px 12px;padding-block:48px}
-  .directory>div{gap:10px}
-  .directory p,.directory a:not(.brand){font-size:14px}
-  .directory>div:nth-child(3){order:4;grid-column:span 2}
-  .legal{padding-block:22px}
   #film{padding:0 12px 6px}
   .film-head{font-size:15px}
 }
@@ -413,7 +395,7 @@ html:has(dialog[open]){overflow:hidden}
   .milestones time{font-size:11px}
   .summary{font-size:15px}
   .resources{gap:14px}
-  .directory a:not(.brand),.resources .inline{font-size:13px}
+  .resources .inline{font-size:13px}
   .bar .lockup{width:105px}
   .step{gap:12px}
   .step p{font-size:13px}

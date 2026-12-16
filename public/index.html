@@ -23,12 +23,13 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/home.css?v=627a7073">
+  <link rel="stylesheet" href="/home.css?v=f7a88d29">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
-  <script defer src="/fields.js?v=61c0054e"></script>
+  <script defer src="/fields.js?v=20127868"></script>
   <script defer src="/media-controls.js?v=7d65ef8a"></script>
   <script>if(['#lab','#skills','#exchange'].includes(location.hash))location.replace('/docs/#installation')</script>
+<link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -41,8 +42,6 @@
   <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
   <symbol id="bars" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
   <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-  <symbol id="social-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
-  <symbol id="social-github" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></symbol>
 </svg>
 <header id="top">
  <div class="frame bar">
@@ -65,8 +64,8 @@
   </nav>
   <div class="bar-actions">
     <div class="socials">
-      <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true"><use href="#social-x"/></svg></a>
-      <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true"><use href="#social-github"/></svg></a>
+      <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#social-x"/></svg></a>
+      <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#social-github"/></svg></a>
     </div>
     <a class="button secondary" href="/docs/#installation"><span>Set up console</span><svg><use href="#ne"/></svg></a>
     <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><svg><use href="#bars"/></svg></button>
@@ -98,7 +97,7 @@
   <section class="route-band" aria-label="Platform tools">
     <div class="frame tools">
       <a class="step" href="#discovery">
-        <div><h2>Experiments</h2><p>Four methods, 32 trials</p></div><svg><use href="#down"/></svg>
+        <div><h2>Experiments</h2><p>First four tests · 32 runs</p></div><svg><use href="#down"/></svg>
       </a>
       <a class="step" id="launch" href="/tour/">
         <div><h2>Simulations</h2><p>Compare three motion strategies</p></div><svg><use href="#ne"/></svg>
@@ -123,13 +122,15 @@
     <div class="questions">
       <h3 class="eyebrow">Studies in seven fields</h3>
       <details name="fields" open>
-        <summary>Robotics <small>32 trials</small></summary>
-        <p>All 32 simulated placements finished near the target, but five involved contact with the divider. The difference shows why our evaluation measures both accuracy and contact.</p>
-        <a class="inline" href="/research/#robotics">Inspect the trials<svg><use href="#ne"/></svg></a>
+        <summary>Robotics <small>216 new runs</small></summary>
+        <p>Across 72 placements, a fixed 3.25 cm margin cleared the divider every time. A learned decision tree touched it nine times. All three rules landed every cube near the target.</p>
+        <p>In our <a href="/research/#robotics">first 32 runs</a>, final position alone hid five contacts.</p>
+        <a class="inline" href="/results/#clearance">Compare the rules<svg><use href="#ne"/></svg></a>
       </details>
       <details name="fields">
         <summary>Bioacoustics <small>Whale recordings</small></summary>
-        <p>Can the gaps between fin whale calls identify a recording? <a href="/research/clock/">Search 1,113 Antarctic hours</a> with the names and clock times removed. Or score a month of <a href="/research/#bioacoustics">ocean recordings</a> in the Azores and <a href="/research/one-bit/#transfer">compare sites</a>.</p>
+        <p>The spacing of whale calls identified <a href="/research/clock/">33 of 81 Antarctic recordings</a> and their clock shifts. In a <a href="/research/clock/#missing">three-ocean test</a>, one false match led to another receiver in the same hour.</p>
+        <p>Score a month of <a href="/research/#bioacoustics">Azores recordings</a>, <a href="/research/one-bit/#transfer">compare sites</a> or inspect a <a href="/research/one-bit/#pacific">Pacific station mix-up</a>.</p>
         <a class="inline" href="/research/one-bit/">Score the month<svg><use href="#ne"/></svg></a>
         <p>Compare <a href="/research/backwards/">reversed audio</a>, <a href="/research/#california">review windows in California</a> and <a href="/research/#casey-dates">date coverage</a> at <a href="/research/#casey">Casey Station</a>.</p>
       </details>
@@ -253,10 +254,11 @@
     <div class="split">
      <div class="text-col">
       <h3>Simulation benchmarks</h3>
+      <p>These three benchmarks cover 912 trials. A <a href="/results/#clearance">separate clearance test</a> compared three rules on 72 new placements.</p>
       <p>We test each strategy on the same set of placements. A run counts as clean if the cube lands within 5 cm of the target and the simulator records no contact with the divider.</p>
       <div class="resources">
         <a class="inline" href="/results/#leaderboard">Compare strategies<svg><use href="#ne"/></svg></a>
-        <a class="inline" href="/downloads/report.pdf" target="_blank" rel="noopener">Research report (PDF)<svg><use href="#ne"/></svg></a>
+        <a class="inline" href="/downloads/report.pdf?v=f45cc842" target="_blank" rel="noopener">Research report (PDF)<svg><use href="#ne"/></svg></a>
         <a class="inline" href="/docs/#evidence">Methods and limits<svg><use href="#ne"/></svg></a>
       </div>
      </div>
@@ -357,23 +359,44 @@
    </div>
   </section>
 </main>
-<footer>
-  <div class="frame">
-    <div class="directory">
-      <div>
-        <a class="brand" href="/"><img class="lockup" src="/logo.svg?v=995fca07" alt="Grokagora"></a>
-        <p>Building autonomous systems for scientific discovery.</p>
-        <div class="socials">
-          <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true"><use href="#social-x"/></svg></a>
-          <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true"><use href="#social-github"/></svg></a>
-        </div>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
       </div>
-      <div><h3>Platform</h3><a href="/research/">Research</a><a href="/tour/">Simulator</a><a href="/results/replicate/#skills">Skill library</a><a href="/results/#leaderboard">Leaderboard</a><a href="/docs/#installation">Console</a><a href="/scout/">Robotics lab</a></div>
-      <div><h3>Network</h3><a href="/#roadmap">Roadmap</a><a href="/docs/#simulation-network">Network proposal</a><a href="/docs/#installation">Local exchange</a><a href="/docs/#installation">Peer exchange</a><a href="/docs/#testnet">Robinhood Chain testnet</a></div>
-      <div><h3>Resources</h3><a href="#thesis">Research thesis</a><a href="/docs/">Documentation</a><a href="/brand/">Brand assets</a><a href="/brand/effects.html">Visual effects</a></div>
     </div>
-    <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
   </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <dialog id="film" aria-labelledby="film-title">
   <div class="film-head"><span id="film-title">A simulated robot adapts its lift</span><button aria-label="Close demo" id="closeFilm"><svg><use href="#cross"/></svg></button></div>

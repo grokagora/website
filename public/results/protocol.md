@@ -2,6 +2,8 @@
 
 The leaderboard ranks robot motion strategies by the number of clean placements, then by average gripper travel on successful, contact-free trials. We report three sets of recorded MuJoCo experiments separately. Within each set, every strategy faces the same placements.
 
+The [clearance follow-up](https://grokagora.com/results/#clearance) compares three rules on 72 new placements. Its 216 runs are separate from these rankings. The kit includes their grouped counts and common path totals in `clearance.csv`. See the [height groups and verification](https://github.com/grokagora/.github/tree/main/research/robotics).
+
 ## Verify the results offline
 
 Save [verify.py.txt](https://grokagora.com/results/verify.py.txt), [leaderboard.json](https://grokagora.com/results/leaderboard.json), [holdout.csv](https://grokagora.com/results/holdout.csv), [stress.csv](https://grokagora.com/results/stress.csv) and [bypass_trials.csv](https://grokagora.com/results/bypass_trials.csv) in one directory. Keep the filenames. Read the script before running it. It uses Python 3.9 or later and the standard library.
