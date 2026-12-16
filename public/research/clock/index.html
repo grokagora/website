@@ -31,8 +31,8 @@
       <h1>The missing <em>hour</em></h1>
       <p class="lead">Can the gaps between whale calls tell us which recording they came from?</p>
       <p>We took 81 patterns of fin whale pulses, removed the station names and dates, and shifted each pattern around a clock. The search had <strong>1,113 recordings</strong> and <strong>708 possible alignments</strong> to choose from.</p>
-      <p>It recovered the recording and the exact shift to within a five-second bin in <strong>33 of 81 cases</strong>. Almost every success came from a pattern with at least 20 marked clips.</p>
-      <a class="evidence" href="#results">Where the search failed ↓</a>
+      <p>It recovered the recording and the correct five-second offset in <strong>33 of 81 cases</strong>. Almost every success came from a pattern with at least 20 marked clips.</p>
+      <a class="evidence" href="#results">How the 81 patterns fared ↓</a>
     </div>
     <figure aria-labelledby="plot-title">
       <div class="legend" id="plot-title"><span>Marked clips</span><span id="rank-label" hidden>Energy rank</span></div>
@@ -66,6 +66,35 @@
       </div>
       <figcaption>All 81 patterns are available in the selector, including the 48 misses. Pattern 02 is a successful example. Pattern 08 has 63 marked clips and still fails.</figcaption>
     </figure>
+  </section>
+<section id="missing" class="pair">
+    <div>
+      <p class="label">Three oceans · 2,241 hours</p>
+      <h2>When the right recording is missing</h2>
+      <p>We expanded the search to 261 patterns from Antarctica, the Pacific and the North Atlantic. We split each pattern at random and searched with each half separately. Both halves had to pick the same recording and shift for the search to give an answer.</p>
+      <p>With the source present, the search answered <strong>83 times</strong> and got every one right. It declined the other 178. When we removed the source, it declined 260 times. The one wrong answer led us to another recorder at Axial Seamount.</p>
+      <p>Shorter patterns proved harder. When we also hid the receiver on a North Atlantic array, the search answered only five of 92 times. Two answers were wrong.</p>
+    </div>
+    <div>
+      <h3>The right hour on a different recorder</h3>
+      <p>The wrong answer came from a nearby hydrophone, ten seconds later on our five-second grid. We then tested five more seismometers. Each picked the same hour and delay from 19 possible hours. A finer comparison using the recordings alone put the delays slightly earlier.</p>
+      <figure>
+        <div class="comparison delays">
+          <div>AXAS1 <b>+8.2 s</b></div>
+          <div class="track" aria-hidden="true"><i style="width:82%"></i></div>
+          <div>AXAS2 <b>+9.4 s</b></div>
+          <div class="track" aria-hidden="true"><i style="width:94%"></i></div>
+          <div>AXEC1 <b>+8.2 s</b></div>
+          <div class="track" aria-hidden="true"><i style="width:82%"></i></div>
+          <div>AXEC3 <b>+7.4 s</b></div>
+          <div class="track" aria-hidden="true"><i style="width:74%"></i></div>
+          <div>AXID1 <b>+7.1 s</b></div>
+          <div class="track" aria-hidden="true"><i style="width:71%"></i></div>
+        </div>
+        <figcaption>Peak correlation with the Axial Base hydrophone on 8 October 2020, from 04:00 UTC. The scale runs from 0 to 10 seconds. Several sensors can hear the same events. Across eight Axial dates, the search found the hour in 29 of 40 tests.</figcaption>
+      </figure>
+      <a class="evidence" href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/transfer/">Check the five stations and replay the hourly search ↗</a>
+    </div>
   </section>
   <section class="pair">
     <div>
