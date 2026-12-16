@@ -195,13 +195,36 @@
       <p>Our <a href="/research/apollo/">possible deep moonquake</a> at 06:06 falls in a Type 1 window under either reading. The date match cannot tell us whether two sources were active then.</p>
     </div>
   </section>
+  <section class="pair" id="stations">
+    <div>
+      <p class="label">04 · Across stations</p>
+      <h2>Do the other dates agree?</h2>
+      <p>Every timed entry at Apollo 14 and 16 gives the same date in both columns. At Apollo 15 the difference can reach <strong>ten days</strong>. In every conflict, the date given by year and day number falls outside the entire recording window. A recording that runs past midnight cannot explain it.</p>
+      <table>
+        <caption>Same catalog release · Three stations</caption>
+        <thead><tr><th scope="col">Station</th><th scope="col">Timed rows</th><th scope="col">Date conflicts</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Apollo 14</th><td>10,822</td><td>0</td></tr>
+          <tr><th scope="row">Apollo 15</th><td>10,060</td><td><strong>7,995</strong></td></tr>
+          <tr><th scope="row">Apollo 16</th><td>8,079</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>One test came up empty</h3>
+      <p>Could the length of a recording window help us check more labels? We measured how often each type had a given length at the other stations. Then we used those counts to pick between the two labels for 6,184 Apollo 15 windows.</p>
+      <p>Apollo 14 lengths favored the proposed label <strong>50.1%</strong> of the time. Apollo 16 lengths favored it <strong>48.9%</strong> of the time. Rotating the labels within each day gave similarly inconclusive results.</p>
+      <p class="note">The frequency tests check a small set of disagreements. Window length alone gives us no reason to extend those results to the entire catalog.</p>
+      <a href="https://github.com/grokagora/.github/tree/main/research/lunar/replication/five/calendar#can-window-lengths-predict-the-labels">See the duration test and its limits ↗</a>
+    </div>
+  </section>
   <section class="pair" id="sources">
     <div>
-      <p class="label">04 · Scope</p>
+      <p class="label">05 · Scope</p>
       <h2>What the evidence covers</h2>
       <p>We checked the Apollo 15 short-period file in version 1.0.0 of the <a href="https://doi.org/10.5281/zenodo.8373651">High frequency moonquake catalog</a>. Of its 10,075 numbered rows, the last 15 lack times.</p>
       <p>The <a href="https://doi.org/10.1029/2023JE008153">classification paper</a> has a published correction to tables and a figure. It does not specify changes to these catalog columns. We do not know what caused the discrepancy, who first noticed it or whether it affected the original scientific analysis.</p>
-      <p>Both tests focused on selected label disagreements. Other types and dates may behave differently. We offer the proposed pairings for independent review.</p>
+      <p>The proposed pairings are available for independent review. The analysis uses a saved copy of the release. A new download was unavailable when we checked, so compare the file hashes before using the results.</p>
     </div>
     <div>
       <p class="label">Data and methods</p>
