@@ -50,6 +50,30 @@ def directions(folder):
         yield f'        <div class="bar" aria-hidden="true"><i style="width:{scores[key]:.2f}%"></i></div>'
 
 
+def pacific(folder):
+    data = read(folder / 'pacific' / 'summary.csv')
+    methods = [('centered_review_single', 'Single sweep'), ('band_rank', 'Band energy'),
+               ('original_review_bits', 'One-bit search')]
+    for scope, availability in (('available', 'All available'), ('complete', 'All five')):
+        for unit, period in (('date', 'dates'), ('window', 'windows')):
+            block = [r for r in data if r['scope'] == scope and r['unit'] == unit]
+            label = availability + ' · ' + period
+            yield f'        <tbody data-group="{scope}-{unit}">'
+            yield f'          <tr><th colspan="3" scope="rowgroup">{label}</th></tr>'
+            for method, name in methods:
+                values = []
+                for channel in ('HDH', 'HHZ'):
+                    rows = [r for r in block if r['channel'] == channel and r['method'] == method]
+                    if len(rows) != 2:
+                        raise ValueError(f'Check station counts for {method} {channel}')
+                    count = sum(int(r['units']) for r in rows)
+                    score = sum(float(r['right']) for r in rows)
+                    values.append(f'<td>{score:g} / {count}</td>')
+                cells = ''.join(values)
+                yield f'          <tr><th scope="row">{name}</th>{cells}</tr>'
+            yield '        </tbody>'
+
+
 def pooling(folder):
     rows = {int(row['hours']): row for row in read(folder / 'pooled-days.csv')
             if row['method'] == 'bits' and row['budget'] == '10'}
@@ -71,13 +95,18 @@ def verify(folder=None):
     sites = page.split('<table id="site-results"', 1)[1].split('</thead>', 1)[1].split('\n      </table>', 1)[0]
     quotas = page.split('<div id="quota-bars" class="bars">', 1)[1].split('\n      </div>', 1)[0]
     playback = page.split('<div class="bars" id="direction-bars">', 1)[1].split('\n      </div>', 1)[0]
+    stations = page.split('<table id="station-results"', 1)[1].split('</thead>', 1)[1].split('\n      </table>', 1)[0]
     if folder is not None:
+        if stations != '\n' + '\n'.join(pacific(folder)):
+            raise ValueError('Check the Pacific station results')
         if playback != '\n' + '\n'.join(directions(folder)):
             raise ValueError('Check the six playback scores')
         if sites != '\n' + '\n'.join(tables(folder)):
             raise ValueError('Check site counts and outcomes against comparison.csv')
         if quotas != '\n' + '\n'.join(pooling(folder)):
             raise ValueError('Check October quotas against pooled-days.csv')
+    if hashlib.sha256(stations.encode()).hexdigest() != '76a42aadba4acbea8108fbd1e9441c96dfcbdc7d8beb3843dca1331f07dcf5a4':
+        raise ValueError('Review the Pacific station results')
     if hashlib.sha256((sites + quotas + playback).encode()).hexdigest() != '3860459185bd3df59e66d7e7c3e39f01aee2f18a2ba8499326f8093f53563dd7':
         raise ValueError('Review the site and allocation charts against the source tables')
 
