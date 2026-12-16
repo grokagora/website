@@ -1,0 +1,72 @@
+.opening{gap:clamp(28px,5vw,70px)}
+.pair>*{min-width:0}
+main h1{font-size:clamp(52px,6.2vw,90px)}
+main h2{font-size:clamp(36px,3.8vw,56px)}
+#inspect{scroll-margin:20px}
+.options,.score,.legend,.dates,.readings{display:flex;align-items:center}
+.options button{flex:1;padding-inline:5px}
+.options button+button{border-left:0}
+.score{gap:16px;justify-content:space-between;margin:22px 0 12px}
+.score b{font:300 clamp(54px,5.9vw,86px)/.95 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.05em}
+.score span,.readings{font:500 13px/1.5 var(--mono);color:var(--sea)}
+.score span{text-align:right;max-width:19ch}
+#grid{display:grid;grid-template-columns:repeat(20,1fr);aspect-ratio:1.75;cursor:crosshair;margin:-1px}
+#grid span{position:relative;border:1px solid var(--paper);background:var(--sky)}
+#grid .win,.legend span:first-child::before{background:var(--ink)}
+#grid .chosen::before{content:"";position:absolute;inset:-1px;box-shadow:inset 0 0 0 2px var(--paper),0 0 0 2px var(--accent);z-index:1}
+#grid span:hover{outline:2px solid var(--accent);outline-offset:-1px;z-index:2}
+.legend{gap:10px 24px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:16px;height:10px;background:var(--sky);margin-right:7px}
+#reading{display:block;color:var(--brass);font-size:14px;font-weight:400;margin-top:8px;white-space:pre-line;font-variant-numeric:tabular-nums}
+#inspector{margin-top:24px}
+.dates,.readings{gap:32px}
+.dates label,.readings div{flex:1;min-width:0}
+.dates label{font-size:14px;color:var(--sea)}
+.dates select{display:block;width:100%;padding:5px 0 8px;color:var(--ink);font:400 18px var(--sans);border:0;border-bottom:1px solid var(--sage-edge);background:transparent;cursor:pointer}
+.readings{margin-top:8px}
+.readings span{display:block;color:var(--ink);font:400 16px/1.6 var(--sans)}
+#inspector table{margin-top:14px;font-size:15px}
+#inspector td{white-space:nowrap}
+#inspector td span{display:block;color:var(--sea);font-size:14px}
+#inspector .active>*{background:#e5eddf}
+#inspector tr>*{padding-inline:7px}
+#inspector td b{font-weight:500;display:block}
+#inspector tfoot{font-weight:500}
+.band{height:5px;background:var(--sky);margin:7px 0 3px}
+.band i{display:block;height:100%;background:var(--ink)}
+#eight i{background:var(--brass)}
+#verdict{display:block;padding:12px 0;color:var(--sea);font-size:16px}
+#results strong{white-space:nowrap}
+details{margin-top:16px;font-size:15px}
+summary{cursor:pointer;font-weight:500}
+@media(min-width:851px){
+  .opening{grid-template-columns:.94fr 1.06fr}
+}
+@media(max-width:850px){
+  .opening figure{width:100%;max-width:575px}
+  main h1{font-size:clamp(46px,9vw,68px)}
+}
+@media(max-width:540px){
+  .options button,.legend,.score span,.readings{font-size:13px}
+  .legend{column-gap:13px}
+  .dates,.readings{gap:12px}
+  .dates select{font-size:16px}
+  .readings span,#inspector table,#inspector td span,#inspector th{font-size:13px}
+  #inspector tr>*{padding-inline:3px}
+  #grid span{border-width:.6px}
+}
+#same-day{align-items:start}
+.day-chart{display:grid;grid-template-columns:repeat(24,1fr);grid-template-rows:1fr 1fr;column-gap:clamp(2px,.4vw,6px);height:212px;background:linear-gradient(transparent calc(50% - .5px),var(--sage-edge) 50%,transparent calc(50% + .5px));margin-left:40px}
+.day-chart span{display:block;grid-row:1;background:var(--ink);align-self:end}
+.day-chart span.negative{grid-row:2;align-self:start;background:var(--brass)}
+.ruler{position:relative;margin:16px 0}
+.ruler>span{position:absolute;font:500 12px var(--mono);color:var(--sea)}
+.ruler>span:nth-child(2){top:50%;transform:translateY(-50%)}
+.ruler>span:nth-child(3){bottom:0}
+.years{display:grid;grid-template-columns:11fr 7fr 6fr;margin-left:40px;gap:4px;text-align:center;font:500 12px/1.5 var(--mono);color:var(--sea)}
+.years span{border-top:1px solid var(--hairline);padding-top:6px}
+#same-day .legend span:last-child::before{background:var(--brass)}
+#same-day table{font-size:14px}
+#same-day td:last-child{font-weight:500}
+#same-day .negative td:last-child{color:var(--brass)}
+#sources{align-items:start}

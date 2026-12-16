@@ -117,13 +117,16 @@ for source in (home, research, (ROOT / 'docs/index.html').read_text()):
         raise ValueError('Missing link to the one-bit study')
     if 'href="/research/backwards/"' not in source:
         raise ValueError('Missing link to the time reversal study')
-    for study in ('apollo', 'squares', 'clock'):
+    for study in ('apollo', 'apollo/calendar', 'squares', 'clock'):
         if f'href="/research/{study}/"' not in source:
             raise ValueError(f'Missing link to {study}')
 for name, digest in {
     'clock/patterns.txt': '086c5e29ace0b0c721e833dc5dc84dc86f0c7c9455364abdc95fe43c5d4f9122',
     'clock/ranks.bin': 'c5e5f69df07cd304aab3f3ca1b6570b3807d5dbdb62eb76d58738333cfd8e781',
     'clock/answers.csv': '07151bf960bcbf966a215503538cfc449d3195d0aefd858dc75719407d6d14f3',
+    'apollo/april.json': '46ffd2f36c5a49b9cc55cf062fed0f05966417596bd836dbcbb9ba7315ebb473',
+    'apollo/september.json': 'ffa0c607299fe89877d4ec8d0cce77183f4416e3cbc662cd5d9849a40575b5a2',
+    'apollo/calendar/calendar.js': 'e0908723e545d8aa432d6c3654e6dd0a2f2838a99759db48a7c4ef888eff5168',
     'apollo/waveforms.json': '6f9bd6803ead80c21c3677e3fdd4de32641671c599aa99b3b733178d4d927d91',
     'apollo/lroc_color_2k.jpg': 'f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170',
     'squares/tiles.csv': '9713e9e7bd45ac59c4a3823b5909a7cfbbaa481320558704c5efec7fdbff0922',

@@ -50,3 +50,10 @@ small{display:block;color:var(--sea)}
   .controls{gap:10px}
   #globe figcaption{font-size:11px}
 }
+#dates{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#dates button{flex:1;padding:12px 8px;white-space:nowrap;min-width:132px}
+#date-info{font:500 13px/1.6 var(--mono);color:var(--sea);margin-bottom:20px}
+#date-info a{white-space:nowrap}
+#listen .track button{flex-basis:172px}
+@media(min-width:621px){.axis{margin-left:196px}}
+#dates[hidden]{display:none}
