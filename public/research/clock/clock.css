@@ -36,3 +36,5 @@ section #result { color:var(--ink); font-size:16px; font-weight:400;min-height:3
   button { padding:12px }
   .comparison { font-size:14px }
 }
+.delays { margin:20px 0 15px }
+.delays .track { height:7px; margin:4px 0 11px }
