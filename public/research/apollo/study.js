@@ -170,17 +170,29 @@ function selectSite(item) {
   for (const button of byId('sites').children) {
     button.setAttribute('aria-pressed', String(button.value === station.station));
   }
-  const channels = { LSG: 'Surface gravimeter', MH1: 'Horizontal motion', MHZ: 'Vertical motion' };
+  const channels = { LSG: 'Surface gravimeter', MH1: 'Horizontal motion', MHZ: 'Long-period vertical', SHZ: 'Short-period vertical' };
   byId('instrument').textContent = channels[item.channel] + ' · ' + item.rate_hz + ' samples/s';
   byId('match').textContent = 'Eight-minute correlation ' + item.correlation.toFixed(3) +
-    (item.lag_s ? ' · Alignment +' + item.lag_s + ' s' : ' · Fixed alignment');
+    (item.lag_s ? ' · Alignment ' + (item.lag_s > 0 ? '+' : '') + item.lag_s + ' s' : ' · Fixed alignment');
   tracks.forEach(button => draw(button));
 }
 
-async function load() {
-  const response = await fetch('waveforms.json?v=6f9bd680');
+let recording;
+
+async function selectDate(date) {
+  stop();
+  recording = date;
+  for (const button of byId('dates').children) {
+    button.setAttribute('aria-pressed', String(date === button));
+  }
+  byId('player').hidden = true;
+  byId('status').textContent = 'Loading traces…';
+  const response = await fetch(date.value);
   if (!response.ok) throw new Error('Missing traces');
-  const { stations } = await response.json();
+  const { stations, anchor_utc } = await response.json();
+  if (date !== recording) return;
+
+  byId('sites').replaceChildren();
   for (const item of stations) {
     const button = document.createElement('button');
     button.value = item.station;
@@ -188,21 +200,36 @@ async function load() {
     button.onclick = () => selectSite(item);
     byId('sites').append(button);
   }
+  byId('anchor').textContent = anchor_utc.replace('T', ' · ').replace('Z', ' UTC') + ' · Reference time';
+  byId('download').href = date.value;
   for (const button of tracks) {
-    button.setAttribute('aria-pressed', 'false');
-    button.onclick = () => play(button).catch(() => {
-      stop();
-      byId('status').textContent = 'Playback unavailable. Download the data to inspect the traces.';
-    });
+    const label = button.dataset.trace === 'candidate' ? date.dataset.month + ' signal' : date.dataset.family + ' reference';
+    button.textContent = label;
+    button.nextElementSibling.setAttribute('aria-label', label);
   }
   byId('status').textContent = '';
   byId('player').hidden = false;
-  selectSite(stations.find(item => item.station === 'S17'));
-  new ResizeObserver(() => tracks.forEach(button => draw(button))).observe(byId('player'));
-  window.addEventListener('pagehide', stop);
+  selectSite(stations.find(item => item.station === date.dataset.site));
 }
 
+for (const button of tracks) {
+  button.setAttribute('aria-pressed', 'false');
+  button.onclick = () => play(button).catch(() => {
+    stop();
+    byId('status').textContent = 'Playback unavailable. Download the data to inspect the traces.';
+  });
+}
+for (const date of byId('dates').children) {
+  date.onclick = () => selectDate(date).catch(() => {
+    if (date === recording) byId('status').textContent = 'Could not load the traces. Select a date to retry.';
+  });
+}
+const dates = byId('dates');
+dates.hidden = false;
+byId('hear-september').onclick = () => dates.lastElementChild.click();
+new ResizeObserver(() => {
+  if (station && !byId('player').hidden) tracks.forEach(button => draw(button));
+}).observe(byId('player'));
+window.addEventListener('pagehide', stop);
 labelMap();
-load().catch(() => {
-  byId('status').textContent = 'Could not load the traces. Try reloading this page.';
-});
+(location.hash === '#september' ? dates.lastElementChild : dates.firstElementChild).click();
