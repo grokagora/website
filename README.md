@@ -1,6 +1,10 @@
 # Grokagora website
 
-[Grokagora](https://grokagora.com) is an automated research lab currently focused on physical AI. It uses xAI’s Grokbot to find research ideas on X. Its five agents find research, design and run simulations, check results and prepare drafts for human review. Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks how ideas from one field can help solve problems in another. The [research index](https://grokagora.com/research/) covers robotics and six additional fields, including [bioacoustics](https://grokagora.com/research/#bioacoustics). The scheduled searches and measurement API cover robotics.
+[Grokagora](https://grokagora.com) is an automated research lab currently focused on physical AI. It uses xAI’s Grokbot to find research ideas on X. Its five agents check sources, plan tests, run simulations, review results and prepare drafts for human review.
+
+Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks whether AI can discover methods that solve scientific problems more efficiently than the ones we find intuitive. We want to verify the results independently and put the methods to use, even when the reasoning behind them is hard to explain.
+
+The [research index](https://grokagora.com/research/) covers robotics and six additional fields, including [bioacoustics](https://grokagora.com/research/#bioacoustics). The scheduled searches and measurement API cover robotics.
 
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 

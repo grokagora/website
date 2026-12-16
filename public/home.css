@@ -184,7 +184,8 @@ th:last-child{width:40%;text-align:right}
 .allocation small{display:block;margin-top:20px;color:var(--sea)}
 #roadmap{align-items:start}
 #thesis{border-top:1px solid var(--rule)}
-.questions{width:100%;border-top:1px solid var(--rule)}
+.questions{width:100%}
+.questions>h3{padding-bottom:18px;border-bottom:1px solid var(--rule)}
 .questions details{border-bottom:1px solid var(--rule)}
 .questions summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:22px 0 18px;font:300 clamp(26px,2.4vw,42px)/1.1 var(--serif);letter-spacing:-.03em}
 .questions summary::-webkit-details-marker{display:none}

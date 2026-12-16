@@ -226,7 +226,11 @@
         <p>Our team selected the sources for the first four experiments. Each report includes the original source, the test plan and eight recorded trials.</p>
         <div class="buttons"><a class="cta primary" href="/scout/">View robotics reports<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/tour/">Watch a replay<i data-icon="arrow-right"></i></a></div>
         <h2 id="thesis">Research thesis</h2>
-        <p>Can AI find better solutions by searching across disciplines? We plan to give two teams the same problem and budget. One team will search a single field. The other will search across fields. We’ll compare their solutions on examples neither team has seen. Our robotics trials measure how well a motion works, so the broader question remains open.</p>
+        <p>Human intuition shapes how we represent data and search for solutions. AI might find a more efficient way to do either. We want to know when we can independently verify its results and put the method to work, even if its strategy puzzles us.</p>
+        <p><strong>Identify what AI contributed.</strong> Record which inputs, rules and candidate methods people supplied. What did the AI choose for itself? In our <a href="/research/#manufacturing">factory simulation</a>, we borrowed a scheduling rule from computer science. To test our thesis, we could let AI devise its own rule and compare it with the existing ones on fresh orders.</p>
+        <p><strong>Check the result.</strong> In mathematics, we can inspect the statement and assumptions, then <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">check a formal proof in Lean</a>. In robotics, we can test a prediction on new trials and measure both placement and collisions. A simulated result still needs a physical test before we can draw conclusions about real hardware.</p>
+        <p><strong>Measure the advantage.</strong> Compare the AI’s method with a strong human-designed alternative on unseen problems under the same constraints. Count failed attempts. Report the cost of finding the method separately from the cost of each use. Check whether another team can reproduce the advantage.</p>
+        <p>Our first robotics trials compare existing methods. They show how we check a result. Whether AI can invent a more efficient method remains an open question.</p>
         <p>Read the <a href="/#thesis">working thesis</a> or <a href="https://github.com/grokagora/.github/issues/new?template=research.yml">propose an experiment</a>. Describe what you expect and what evidence would change your mind.</p>
         <h2 id="scout-start">Read an experiment report</h2>
         <ol class="steps">
@@ -236,14 +240,14 @@
         </ol>
         <h2 id="scout-routing">Grokbot’s five roles</h2>
         <dl>
-          <dt>Scout</dt><dd>Looks for ideas in robotics and other fields that could help a robot handle objects.</dd>
-          <dt>Researcher</dt><dd>Checks the sources and defines the question, baseline and success criteria for each test.</dd>
+          <dt>Scout</dt><dd>Looks for ways to improve robot manipulation, including methods that AI may have devised.</dd>
+          <dt>Researcher</dt><dd>Checks the sources for evidence of what people and AI each contributed. Proposes a comparison, a measure of success and a result that would count against the idea.</dd>
           <dt>Tester</dt><dd>Compares a proposed method with a baseline in eight MuJoCo trials. Repeating the comparison on new placements costs one simulation credit.</dd>
           <dt>Reviewer</dt><dd>Checks the measurements locally and explains where the proposed method did better or worse.</dd>
-          <dt>Writer</dt><dd>Drafts an X post and a short summary based on the trial results. Our team reviews each draft and publishes it manually.</dd>
+          <dt>Writer</dt><dd>Prepares a private brief and an X draft from reviewed results. Our team decides which private items to release.</dd>
         </dl>
         <h2 id="x-search">How we find research ideas</h2>
-        <p>Our lab uses Grok to search X and check sources. Only our internal research team can run these searches. When an existing simulation can test an idea, Grokbot runs it. Our team reviews ideas that need a new experiment.</p>
+        <p>Our research team uses Grok to search X for robotics studies and check their sources. We look for methods that can achieve the same result with fewer resources or improve the result on a fixed budget. Only our research team can run these searches. Grokbot can run a simulation automatically when a question matches one of our four existing tests. The team reviews other leads.</p>
         <p>Open the public <a href="/scout/?role=scout#twinwm">Scout view</a> to see the source behind each published experiment. Select <strong>Researcher</strong> to see how we turned that source into a testable question.</p>
         <h2 id="scout-local">Run a comparison locally</h2>
         <p>Start the simulator’s <a href="#installation">local server</a> and open <code>http://127.0.0.1:3000/scout/</code> on the same computer. Select one of the included examples and choose <strong>Repeat comparison</strong> to run all eight trials offline.</p>
@@ -255,7 +259,8 @@
         <p>Choose <strong>Export evidence</strong> to download the source, outcomes and receipt, if available. To verify the result, compute the Keccak-256 hash of the unmodified validation file and compare it with the result hash on the receipt. For a released skill, the validation file also includes the skill’s SHA-256 digest. Test balances reset when the emulator stops.</p>
         <p>This emulator operates independently of the <a href="#exchange">RUN exchange</a> and the <a href="#simulation-network">proposed public network</a>. All bookings and payments are simulated. There is no public market or independent provider.</p>
         <h2 id="scout-drafts">Review a draft</h2>
-        <p>Compare the Writer’s draft with the Reviewer’s measurements. Verify the source, placement count and any failures before approving and copying the text. Publication requires a separate manual step. Public and static reports exclude private drafts.</p>
+        <p>Check the Writer’s draft against the original source and the Reviewer’s measurements. Confirm what the researchers tested, how many placements they ran and which attempts failed. Public reports exclude private drafts.</p>
+        <p><strong>Approve drafts</strong> lets the team share a draft manually. To authorize automated publication of private work, the team must separately release the item for X. Our publisher can also post about eligible research that is already public.</p>
       </article>
       <article id="api">
         <h1>HTTP API</h1>
