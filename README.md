@@ -6,6 +6,10 @@ Our [research thesis](https://github.com/grokagora/.github/blob/main/research/th
 
 The [research index](https://grokagora.com/research/) covers robotics and six additional fields, including [bioacoustics](https://grokagora.com/research/#bioacoustics). The scheduled searches and measurement API cover robotics.
 
+Our [six-receiver test](https://grokagora.com/research/clock/#receivers) recovered one exact answer in 120 searches on new dates in the Azores. In California two searches selected a neighbor after the source disappeared. On [bird recordings in Maine](https://grokagora.com/research/clock/#forests), the rule found 124 of 198 file and shift pairs exactly, with five timing errors.
+
+The [right whale comparison](https://grokagora.com/research/#upcalls) held 2,890 review slots fixed. Two-stage ranking gained 43 matches over the original hybrid. Only one recording day was timed. Five additional days were already familiar from earlier baseline work. The replay measures one model’s workload, and the cost of discovering the rule remains unknown.
+
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 
 ## Local preview

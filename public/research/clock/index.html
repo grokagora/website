@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The missing hour · Grokagora</title>
-  <meta name="description" content="Can the gaps between fin whale pulses identify an Antarctic recording? Test any of 81 timing patterns against 1,113 hours in your browser.">
+  <meta name="description" content="Test 81 Antarctic whale-call patterns in your browser. See how the search performed on new dates and why it can select the wrong recorder.">
   <link rel="canonical" href="https://grokagora.com/research/clock/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:type" content="article">
@@ -33,7 +33,7 @@
       <p class="lead">Can the gaps between whale calls tell us which recording they came from?</p>
       <p>We took 81 patterns of fin whale pulses, removed the station names and dates, and shifted each pattern around a clock. The search had <strong>1,113 recordings</strong> and <strong>708 possible alignments</strong> to choose from.</p>
       <p>It recovered the recording and the correct five-second offset in <strong>33 of 81 cases</strong>. Almost every success came from a pattern with at least 20 marked clips.</p>
-      <a class="evidence" href="#results">How the 81 patterns fared ↓</a> · <a class="evidence" href="#missing">Missing sources ↓</a>
+      <a class="evidence" href="#results">How the 81 patterns fared ↓</a> · <a class="evidence" href="#missing">Missing sources ↓</a> · <a class="evidence" href="#receivers">Field tests ↓</a>
     </div>
     <figure aria-labelledby="plot-title">
       <div class="legend" id="plot-title"><span>Marked clips</span><span id="rank-label" hidden>Energy rank</span></div>
@@ -99,6 +99,44 @@
       <p><a href="/research/one-bit/#pacific">Compare the Pacific station test →</a></p>
     </div>
   </section>
+  <section id="receivers" class="pair">
+    <div>
+      <p class="label">São Jorge · Six receivers</p>
+      <h2>One match in 120 searches</h2>
+      <p>We kept the two-half rule and tested eight more dates in the Azores. All the marks came from one instrument. Each search considered 1,152 hours across six receivers.</p>
+      <p>The search recovered <strong>one recording and its shift</strong>. It declined 119 times. Even though 116 patterns contained at least 20 marked clips, their density alone could not pick out the source.</p>
+      <p>With the source removed the search declined every time. That tells us little about reliability when it so rarely gave an answer in the first place.</p>
+      <a class="evidence" href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/limits/">Check the field surveys ↗</a>
+    </div>
+    <div>
+      <h3>Two halves can agree on the wrong recorder</h3>
+      <p>Off California, we tested a separate rule on blue whale calls. We scored the strongest 600 milliseconds in each five-second clip, adjusting for the background at each frequency.</p>
+      <p>With the source missing in 134 searches, both halves picked a neighboring recorder twice, each time in the same hour with a 15-second shift. Removing both recorders eliminated those answers. A finer audio check supported only one of the two offsets.</p>
+      <p>On four new files the rule recovered <strong>5 of 36</strong> recording and shift pairs. All five came from one day. Scoring the entire five seconds with the same adjustment recovered three.</p>
+      <a class="evidence" href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/receivers/">Compare receivers ↗</a>
+    </div>
+  </section>
+  <section id="forests" class="pair">
+    <div>
+      <p class="label">Bird recordings · Held-out dates</p>
+      <h2>The right file, half a second late</h2>
+      <p>For bird calls, we counted how many frequencies rose well above their usual power. We searched in half-second steps and asked both halves of each annotation pattern to pick the same file and shift.</p>
+      <p>In Maine, the search found <strong>124 exact matches</strong>, missed the clock by half a second five times and declined 69 times. That exceeded our 1% error limit. A simpler power score found 121 exact matches with four timing errors.</p>
+      <p><a href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/receivers/">Maine methods and timing checks</a> · <a href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/limits/">Spanish and Arctic comparisons</a></p>
+    </div>
+    <figure>
+      <h3>Exact file and shift</h3>
+      <div class="comparison">
+        <div>Maine <b>124 / 198</b></div>
+        <div class="track" aria-hidden="true"><i style="width:62.626%"></i></div>
+        <div>Doñana <b>0 / 43</b></div>
+        <div class="track" aria-hidden="true"></div>
+        <div>Arctic survey <b>2 / 80</b></div>
+        <div class="track" aria-hidden="true"><i style="width:2.5%"></i></div>
+      </div>
+      <figcaption>Each bar shows the share of queries answered exactly on the reserved dates. The surveys have different candidate sets and annotation densities. Their results describe separate tests.</figcaption>
+    </figure>
+  </section>
   <section class="pair">
     <div>
       <p class="label">Method · Exploratory study</p>
@@ -108,7 +146,7 @@
     </div>
     <div>
       <h3>What the result means</h3>
-      <p>The order of the gaps helps match an annotation list to a recording in this archive. We chose the energy measure after comparing methods on the same recordings with the clocks aligned. An independent implementation reproduced the counts. Fresh recording collections are still needed to test how widely the result holds.</p>
+      <p>The order of the gaps helps match an annotation list to a recording in this archive. We chose the energy measure after comparing methods on the same recordings with the clocks aligned. An independent implementation reproduced the counts. The later surveys above show how strongly coverage depends on the collection. We have no measured advantage in search cost or evidence that AI independently invented the method.</p>
       <p>The test uses human annotations. It cannot identify an individual whale, infer the meaning of its calls or recover arbitrary cuts from an audio stream.</p>
       <a class="evidence" href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/">Get the data and reproduce the search ↗</a>
       <p class="sources">Derived from the <a href="https://doi.org/10.26179/5e6056035c01b">IWC-SORP library</a> and <a href="https://doi.org/10.5281/zenodo.18832958">BioDCASE development data</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

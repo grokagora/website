@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Grokagora</title>
-  <meta name="description" content="Explore Grokagora’s research across seven disciplines, with evidence, methods and data for independent review.">
+  <meta name="description" content="Grokagora tests how AI might find more efficient methods. Compare simulations, field recordings and proofs across seven disciplines.">
   <link rel="canonical" href="https://grokagora.com/research/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Research across seven disciplines · Grokagora">
@@ -14,6 +14,8 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/upcalls.css?v=73cd560d">
+  <script defer src="/research/upcalls.js?v=118208cf"></script>
   <script defer src="/research/coverage.js?v=fd713084"></script>
   <script defer src="/research/transfer.js?v=1330d895"></script>
   <script defer src="/research/breadth.js?v=88647850"></script>
@@ -30,7 +32,7 @@
   <div class="intro">
     <p class="label">Research reports · <time datetime="2026-12-16">16 December 2026</time></p>
     <h1>Research across <em>seven disciplines.</em></h1>
-    <p>Our <a href="/results/#clearance">latest lift test</a> found nine contacts that final position alone would miss. In a <a href="/research/clock/#missing">three-ocean search</a>, one false match survived when the right recording was missing. <a href="/downloads/report.pdf?v=f45cc842">Read the research report (PDF)</a>.</p>
+    <p>Our <a href="/results/#clearance">latest lift test</a> found nine contacts that final position alone would miss. On <a href="/research/clock/#receivers">new dates in the Azores</a>, a recording search declined 119 of 120 queries. A separate <a href="#upcalls">right whale study</a> tested how many clips need a second model. <a href="/downloads/report.pdf?v=f45cc842">Read the research report (PDF)</a>.</p>
     <p><a href="/research/clock/">Try the Antarctic search</a>, <a href="/research/apollo/">hear a possible moonquake</a>, <a href="/research/squares/">test two tiling proofs</a>, <a href="/research/one-bit/">score a month of ocean sound</a> or <a href="/research/backwards/">listen to a pulse in reverse</a>.</p>
   </div>
   <nav class="index" aria-label="Fields">
@@ -112,13 +114,44 @@
         <p class="label">First Signal · Three oceans</p>
         <h2 id="ocean-title">When should a search decline a match?</h2>
         <p>We recovered the recording and simulated shift for 33 of 81 Antarctic patterns. Across 2,241 hours from three oceans, requiring two halves of each pattern to agree gave 83 exact matches and 178 declines. With each source removed, one wrong match survived. Five more seismometers picked the same hour and ten-second shift on a five-second grid.</p>
-        <a href="/research/clock/#missing">Compare the search rules</a>
+        <a href="/research/clock/#missing">Compare the search rules</a> · <a href="/research/clock/#receivers">See the new tests</a>
       </div>
       <div>
         <h3>What survived compression?</h3>
         <p>The one-bit index came close to the strongest full-signal method in October in the Azores. It missed at least one target at <a href="/research/one-bit/#transfer">all six Antarctic sites with eligible marks</a>.</p>
         <p>A <a href="/research/one-bit/#playback">playback test</a> found the correct bit order in 81.48% of marked clips but only 51.21% of all eligible clips. A <a href="/research/one-bit/#pacific">Pacific audit</a> found 2,358 duplicate annotations. A falling sweep picked the documented station on 19 selected dates, with errors on shorter windows.</p>
       </div>
+    </section>
+    <section class="feature paths" id="upcalls" aria-labelledby="upcall-title">
+      <div>
+        <p class="label">First Signal · Right whale calls</p>
+        <h2 id="upcall-title">Which clips need a second model?</h2>
+        <p>We gave four methods the same number of clips to send to a reviewer. One used a tree model to narrow the list before applying Perch, a model for audio. In a replay of saved scores, this matched <strong>43 more calls</strong> than the original hybrid and would require Perch to score 5,780 of 36,992 candidates.</p>
+        <p>We chose the rule on seven groups. On five more days already studied with the original method, it gained 18 matches. Trees alone gained 16. A new deployment would give a stronger test.</p>
+        <p>On one day of audio, the two stages took 14.84 seconds and matched 85 calls. The hybrid took 83.69 seconds and matched 86. Trees alone matched 85 in 2.16 seconds. Times are medians of three warm CPU runs.</p>
+        <a href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/upcalls/">Review the data and timings ↗</a>
+      </div>
+      <figure>
+        <label hidden>Recording groups
+          <select id="upcall-sample">
+            <option value="all">All twelve groups</option>
+            <option value="initial">Seven used to choose the rule</option>
+            <option value="additional">Five additional recorder-days</option>
+          </select>
+        </label>
+        <output for="upcall-sample">2,890 review slots · 3,228 reference calls</output>
+        <table aria-label="Right whale calls matched and clips scored by Perch" aria-describedby="upcall-note">
+          <thead><tr><th scope="col">Method</th><th scope="col">Matches</th><th scope="col">Perch clips</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original hybrid</th><td>1,344</td><td style="--share:100%">36,992</td></tr>
+            <tr><th scope="row">Trees alone</th><td>1,349</td><td style="--share:0%">0</td></tr>
+            <tr><th scope="row">Two stages</th><td>1,387</td><td style="--share:15.625%">5,780</td></tr>
+            <tr><th scope="row">Full combination</th><td>1,393</td><td style="--share:100%">36,992</td></tr>
+          </tbody>
+        </table>
+        <figcaption id="upcall-note">Bars show the share of candidates Perch would score in a replay of saved rankings. Each reference can match once, within 1.5 seconds. These counts exclude training, tree scoring and listening time.</figcaption>
+        <script type="application/json">{"all":{"references":3228,"slots":2890,"candidates":36992,"hits":[1344,1349,1387,1393]},"initial":{"references":2982,"slots":1690,"candidates":21632,"hits":[1140,1129,1165,1176]},"additional":{"references":246,"slots":1200,"candidates":15360,"hits":[204,220,222,217]}}</script>
+      </figure>
     </section>
     <section class="feature paths" id="california" aria-labelledby="california-title">
       <div>
