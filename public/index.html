@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grokagora · Autonomous research across disciplines</title>
-  <meta name="description" content="We build autonomous research systems that uncover connections across scientific fields and test their potential. Our first frontier is physical AI.">
+  <title>Grokagora · An automated research lab for physical AI</title>
+  <meta name="description" content="Can AI discover more efficient ways to do science than the ones we find intuitive? Grokagora is an automated research lab focused on physical AI.">
   <link rel="canonical" href="https://grokagora.com/">
   <meta name="theme-color" content="#fff3e1">
   <meta property="og:site_name" content="Grokagora">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grokagora.com/">
-  <meta property="og:title" content="Grokagora · Autonomous research across disciplines">
-  <meta property="og:description" content="We build autonomous research systems that uncover connections across scientific fields and test their potential. Our first frontier is physical AI.">
+  <meta property="og:title" content="Grokagora · An automated research lab for physical AI">
+  <meta property="og:description" content="Can AI discover more efficient ways to do science than the ones we find intuitive? Grokagora is an automated research lab focused on physical AI.">
   <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png?v=2d2b1b77">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/home.css?v=609f40c9">
+  <link rel="stylesheet" href="/home.css?v=e2998596">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/fields.js?v=61c0054e"></script>
@@ -80,7 +80,7 @@
     <div class="frame intro">
       <div class="hero-copy">
         <h1>An automated<br><em>research lab.</em></h1>
-        <p class="summary">We build autonomous research systems that uncover connections across scientific fields and test their potential. Our first frontier is <strong>physical AI</strong>.</p>
+        <p class="summary">What if human intuition limits scientific discovery? Our first focus is <strong>physical AI</strong>. We use xAI’s Grokbot to find research ideas and test them in simulation.</p>
         <div class="call">
           <a class="button" id="explore" href="/results/"><span>View results</span><svg><use href="#ne"/></svg></a>
           <button class="button secondary" id="watch" aria-haspopup="dialog"><span>Watch demo · 20s</span><svg><use href="#play"/></svg></button>
@@ -103,17 +103,24 @@
   </section>
   <section id="thesis" class="frame split" aria-labelledby="thesis-title">
     <div class="text-col">
-      <p class="eyebrow">Research across seven fields</p>
-      <h2 id="thesis-title">What transfers<br><em>between fields?</em></h2>
-      <p>Research on digital twins inspired a simple way to calibrate a robot’s height sensor. After measuring an object of known height, the simulated gripper cleared the divider in all four trials, up from two.</p>
-      <p>In a factory simulation, a scheduling rule from computer science reduced late orders from eight to two. We kept the original rule because the new schedule exceeded our overtime limit.</p>
+      <p class="eyebrow">Our research thesis</p>
+      <h2 id="thesis-title">Beyond human<br><em>intuition.</em></h2>
+      <p>Human intuition shapes how we organize data and look for answers. AI may find more efficient ways to do both, even when its methods make little sense to us.</p>
+      <p>Imagine an AI invents a way to find mathematical proofs. We could use a proof checker like Lean to verify each proof and still struggle to explain the strategy.</p>
+      <p>Our goal is to find these methods and put them to work. We need to verify the results independently and measure what each method saves on problems it has never seen.</p>
       <div class="resources">
         <a class="inline" href="https://github.com/grokagora/.github/blob/main/research/thesis.md">Read our research thesis<svg><use href="#ne"/></svg></a>
         <a class="inline" href="https://github.com/grokagora/.github/issues/new?template=research.yml">Propose an experiment<svg><use href="#ne"/></svg></a>
       </div>
     </div>
     <div class="questions">
+      <h3 class="eyebrow">Studies in seven fields</h3>
       <details name="fields" open>
+        <summary>Robotics <small>32 trials</small></summary>
+        <p>All 32 simulated placements finished near the target, but five involved contact with the divider. The difference shows why our evaluation measures both accuracy and contact.</p>
+        <a class="inline" href="/research/#robotics">Inspect the trials<svg><use href="#ne"/></svg></a>
+      </details>
+      <details name="fields">
         <summary>Bioacoustics <small>Whale recordings</small></summary>
         <p>On <a href="/research/#casey">187 Antarctic recordings</a>, one review queue reached 60 more <a href="/research/#bioacoustics">marked whale sounds</a> but covered two fewer dates. We kept the listening time fixed and changed <a href="/research/#california">how we divided it</a>.</p>
         <a class="inline" href="/research/#casey-dates">Compare recording dates<svg><use href="#ne"/></svg></a>
@@ -143,11 +150,6 @@
         <p>Combining readings from Atlantic City and Cape May helped identify rapid changes in water level at Lewes more reliably than Atlantic City alone. In a second sample, Cape May alone performed best.</p>
         <a class="inline" href="/research/#coastal">Inspect the observations<svg><use href="#ne"/></svg></a>
       </details>
-      <details name="fields">
-        <summary>Robotics <small>32 trials</small></summary>
-        <p>All 32 simulated placements finished near the target, but five involved contact with the divider. The difference shows why our evaluation measures both accuracy and contact.</p>
-        <a class="inline" href="/research/#robotics">Inspect the trials<svg><use href="#ne"/></svg></a>
-      </details>
     </div>
   </section>
   <section id="discovery" aria-labelledby="discovery-title">
@@ -155,7 +157,7 @@
       <div class="text-col">
         <p class="eyebrow"><span class="index">01</span>Robotics methodology</p>
         <h2 id="discovery-title">How we test<br><em>robot skills.</em></h2>
-        <p>We use xAI’s Grokbot to find research on X. Its five agents evaluate sources, design experiments, run simulations, review the results and draft reports. Our team approves each report before publication.</p>
+        <p>We use xAI’s Grokbot to find robotics research on X. Its five agents check sources, plan tests, run simulations, review results and draft reports. Our team approves each report before publication.</p>
         <p>Our team selected the sources for the first four experiments. For each experiment, we compared two methods across four simulated scenes. Relative to their baselines, calibration yielded two more collision-free placements and skill transfer yielded one more. Learned clearance and feedback each yielded one fewer.</p>
         <div class="resources">
           <a class="inline" href="/docs/#scout-routing">How Grokbot works<svg><use href="#ne"/></svg></a>
