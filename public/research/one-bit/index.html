@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A month at sea, one bit at a time · Grokagora</title>
-  <meta name="description" content="Score 535,680 clips on your device. A one-bit index of ocean sound reached 98.3% as many marked fin whale pulses as our best full-precision comparison.">
+  <meta name="description" content="Score 535,680 clips on your device. See how a one-bit index for fin whale calls performed in the Azores and at seven Antarctic sites.">
   <link rel="canonical" href="https://grokagora.com/research/one-bit/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:type" content="article">
@@ -20,8 +20,8 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/research/research.css?v=38df790d">
-  <link rel="stylesheet" href="/research/one-bit/study.css?v=777eebe2">
-  <script defer src="/research/one-bit/study.js?v=94dffe94"></script>
+  <link rel="stylesheet" href="/research/one-bit/study.css?v=47ecf1c8">
+  <script defer src="/research/one-bit/study.js?v=0fba07df"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to study</a>
@@ -35,7 +35,8 @@
       <p class="label">First Signal · <time datetime="2026-12-16">16 December 2026</time></p>
       <h1 id="headline">A month at sea, <em>one bit at a time</em></h1>
       <p class="lead">An underwater microphone off the Azores recorded <strong>744 hours</strong> of ocean sound. We built a search index for the entire month that downloads in <strong>4.41 MB</strong>.</p>
-      <p class="lead">When we selected 10% of clips for review, the index reached <strong>98.3% as many marked fin whale pulses</strong> as our best method using the full signal.</p>
+      <p class="lead">For this Azores recording, we selected 10% of each hour’s clips. The index reached <strong>98.3% as many marked fin whale pulses</strong> as our best method using the full signal.</p>
+      <a class="evidence" href="#transfer">Compare seven Antarctic sites ↓</a>
     </div>
     <figure id="month">
       <div class="location"><span>São Jorge · October 2022</span><span>UTC</span></div>
@@ -97,7 +98,7 @@
       <h2 id="compare-title">Only 57 marks apart</h2>
       <p>Analysts marked <strong>9,516 intervals</strong> in the audio eligible for review. We set aside each hour’s first minute, then chose 71 of the remaining 708 clips. Any overlap counted once per mark.</p>
       <p>The one-bit index reached <strong>3,260</strong> marks, or 34.3% of the total. The strongest of nine full-precision methods reached <strong>3,317</strong>. A random selection would reach about 1,543 on average.</p>
-      <p>The two lists shared just <strong>1,911</strong> marks. As in our <a href="/research/backwards/">time reversal experiment</a>, nearly equal scores hid a much larger change in what a reviewer would hear.</p>
+      <p>The two lists shared just <strong>1,911</strong> marks. As in our <a href="/research/backwards/">time reversal experiment</a>, nearly equal scores hid a much larger change in what a reviewer would hear. <a href="#pooling">What if we remove the hourly quota?</a></p>
     </div>
     <figure id="comparison">
       <div class="filters" hidden>
@@ -129,6 +130,113 @@
     </figure>
   </section>
 
+  <section id="playback" class="spread" aria-labelledby="playback-title">
+    <div>
+      <p class="label">Playback direction · Six recording groups</p>
+      <h2 id="playback-title">Which way did the pulse play?</h2>
+      <p>A fin whale’s 20 Hz pulse usually falls in pitch. We took five seconds of sound, reduced it to <strong>500 bits</strong> and asked which way round the bits best matched that falling note.</p>
+      <p>On <strong>78,760 clips</strong> that contained the midpoint of a marked pulse, the rule chose the right direction <strong>81.5%</strong> of the time. Across all eligible audio it scored 51.2%. This tests what survives compression when we already know where a pulse is.</p>
+      <p>For this experiment we rebuilt the index with a filter that treats both directions equally. The browser demo above uses the original filter.</p>
+      <a class="evidence" href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/one-bit/transfer/playback.md">See the playback tests ↗</a>
+    </div>
+    <figure>
+      <h3>Correct direction on marked clips</h3>
+      <div class="bars" id="direction-bars">
+        <div>Stellwagen <b>88.2%</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:88.15%"></i></div>
+        <div>Azores · October <b>79.6%</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:79.63%"></i></div>
+        <div>California <b>78.6%</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:78.55%"></i></div>
+        <div>Antarctica <b>78.0%</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:78.03%"></i></div>
+        <div>Casey · Additional years <b>76.1%</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:76.09%"></i></div>
+        <div>Azores · December <b>67.9%</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:67.94%"></i></div>
+      </div>
+      <figcaption>Each clip counts once. Ties earn half credit. Scrambling the timing while keeping the same power at each frequency brought the pooled score down to 50.0%. Stellwagen contributed nearly half the marked clips. Excluding it gives 75.6%.</figcaption>
+    </figure>
+  </section>
+
+  <section id="transfer" class="spread" aria-labelledby="transfer-title">
+    <div>
+      <p class="label">Antarctica · 11 deployments</p>
+      <h2 id="transfer-title">Would the result travel?</h2>
+      <p>We kept the one-bit scoring rule fixed and ranked clips within each of <strong>6,591 files</strong>. At 10% review per file, the index reached <strong>5,745 of 17,895</strong> marked pulses. None of the six sites we could evaluate met both goals. Ross Sea had no eligible marks.</p>
+      <p>At each site, the index had to reach at least 90% of the best full-signal count and retain at least 90% of that method’s gain over random review. Both methods had to beat chance.</p>
+      <p>Elephant Island and Kerguelen accounted for 92% of the marks. Greenwich had just two. We had studied this archive before and used other Casey recordings to develop the index. These counts cannot tell us how many calls went unmarked.</p>
+      <a class="evidence" href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/one-bit/transfer/">See the Antarctic data ↗</a>
+    </div>
+    <figure>
+      <label hidden>Review per file
+        <select id="transfer-budget" aria-controls="site-results">
+          <option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option>
+        </select>
+      </label>
+      <output hidden id="transfer-summary" for="transfer-budget" aria-live="polite" aria-atomic="true"></output>
+      <table id="site-results" aria-label="Marked fin whale pulses reached by site" aria-describedby="site-key">
+        <thead>
+          <tr><th scope="col">Site</th><th scope="col">Eligible marks</th><th scope="col">One-bit</th><th scope="col">Full signal</th><th scope="col">Both goals?</th></tr>
+        </thead>
+        <tbody data-budget="10" data-summary="5,745 of 17,895 marks reached · 0 of 6 sites met both goals">
+          <tr><th colspan="5" scope="rowgroup">10% review per file</th></tr>
+          <tr><th scope="row">Balleny Islands</th><td>1,088</td><td>427</td><td>519</td><td>No</td></tr>
+          <tr><th scope="row">Casey</th><td>261</td><td>81</td><td>94</td><td>No</td></tr>
+          <tr><th scope="row">Elephant Island</th><td>10,725</td><td>3,376</td><td>3,577</td><td>No</td></tr>
+          <tr><th scope="row">Greenwich</th><td>2</td><td>0</td><td>2</td><td>No</td></tr>
+          <tr><th scope="row">Kerguelen</th><td>5,791</td><td>1,850</td><td>2,016</td><td>No</td></tr>
+          <tr><th scope="row">Maud Rise</th><td>28</td><td>11</td><td>20</td><td>No</td></tr>
+          <tr><th scope="row">Ross Sea</th><td>0</td><td>0</td><td>0</td><td>N/A</td></tr>
+        </tbody>
+        <tbody data-budget="5" data-summary="3,360 of 17,895 marks reached · 1 of 6 sites met both goals">
+          <tr><th colspan="5" scope="rowgroup">5% review per file</th></tr>
+          <tr><th scope="row">Balleny Islands</th><td>1,088</td><td>233</td><td>317</td><td>No</td></tr>
+          <tr><th scope="row">Casey</th><td>261</td><td>50</td><td>50</td><td>Yes</td></tr>
+          <tr><th scope="row">Elephant Island</th><td>10,725</td><td>2,097</td><td>2,245</td><td>No</td></tr>
+          <tr><th scope="row">Greenwich</th><td>2</td><td>0</td><td>1</td><td>No</td></tr>
+          <tr><th scope="row">Kerguelen</th><td>5,791</td><td>973</td><td>1,097</td><td>No</td></tr>
+          <tr><th scope="row">Maud Rise</th><td>28</td><td>7</td><td>15</td><td>No</td></tr>
+          <tr><th scope="row">Ross Sea</th><td>0</td><td>0</td><td>0</td><td>N/A</td></tr>
+        </tbody>
+        <tbody data-budget="20" data-summary="10,344 of 17,895 marks reached · 1 of 6 sites met both goals">
+          <tr><th colspan="5" scope="rowgroup">20% review per file</th></tr>
+          <tr><th scope="row">Balleny Islands</th><td>1,088</td><td>677</td><td>755</td><td>No</td></tr>
+          <tr><th scope="row">Casey</th><td>261</td><td>144</td><td>160</td><td>No</td></tr>
+          <tr><th scope="row">Elephant Island</th><td>10,725</td><td>6,106</td><td>6,428</td><td>Yes</td></tr>
+          <tr><th scope="row">Greenwich</th><td>2</td><td>0</td><td>2</td><td>No</td></tr>
+          <tr><th scope="row">Kerguelen</th><td>5,791</td><td>3,397</td><td>3,656</td><td>No</td></tr>
+          <tr><th scope="row">Maud Rise</th><td>28</td><td>20</td><td>25</td><td>No</td></tr>
+          <tr><th scope="row">Ross Sea</th><td>0</td><td>0</td><td>0</td><td>N/A</td></tr>
+        </tbody>
+      </table>
+      <figcaption id="site-key">Bar lengths show the share of each site’s eligible marks reached. We compared the index with the best of nine full-signal methods at each site and budget. We excluded the first minute of each file and rounded the number of clips up.</figcaption>
+    </figure>
+  </section>
+
+  <section id="pooling" class="spread" aria-labelledby="pooling-title">
+    <div>
+      <p class="label">Back in the Azores · October 2022</p>
+      <h2 id="pooling-title">Where the listening time goes</h2>
+      <p>We kept the same one-bit scores and the same budget of <strong>52,824 clips</strong>. Choosing the highest scores across the month instead of setting an hourly quota raised the count from <strong>3,260 to 8,842</strong>.</p>
+      <p>Only <strong>80 of 744 hours</strong> contained eligible marks. Pooling moved more review time into those hours. That makes the result sensitive to where analysts worked. It cannot establish how well the method would find calls in the field.</p>
+    </div>
+    <figure>
+      <h3>Marks reached out of 9,516</h3>
+      <div id="quota-bars" class="bars">
+        <div>Each hour <b>3,260</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:34.258%"></i></div>
+        <div>Every six hours <b>3,718</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:39.071%"></i></div>
+        <div>Each day <b>4,660</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:48.970%"></i></div>
+        <div>Whole month <b>8,842</b></div>
+        <div class="bar" aria-hidden="true"><i style="width:92.917%"></i></div>
+      </div>
+      <figcaption>Each bar shows a different way of dividing up the review time. <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/one-bit/transfer/pooled-days.csv">See all review windows ↗</a></figcaption>
+    </figure>
+  </section>
+
   <section class="spread" aria-labelledby="method-title">
     <div>
       <p class="label">From sound to a search index</p>
@@ -152,8 +260,8 @@
 
   <section class="spread" aria-labelledby="limits-title">
     <div>
-      <p class="label">Scope and checks</p>
-      <h2 id="limits-title">One site, five marked days</h2>
+      <p class="label">Azores · Scope and checks</p>
+      <h2 id="limits-title">Five marked days</h2>
       <p>We developed the method on earlier tests, including December at this site, and fixed the October selections before grading. Analysts focused on periods of frequent calls. All October marks fell on <strong>17–21 October</strong>, more than half on the 19th.</p>
       <p>Leaving out any one marked date gave 96.6% to 99.2% as many marks as the power method. On 21 October alone, the index reached just <strong>34 of 91</strong> against 48. Unmarked clips can contain calls. The experiment cannot tell us how many calls we would miss in the wild.</p>
     </div>
