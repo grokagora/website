@@ -13,8 +13,9 @@
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/research/research.css?v=d65194c5">
+  <link rel="stylesheet" href="/research/research.css?v=78994333">
   <script defer src="/research/coverage.js?v=fd713084"></script>
+  <script defer src="/research/transfer.js?v=01032ef1"></script>
   <script defer src="/research/fractions.js?v=ccd17245"></script>
 </head>
 <body>
@@ -25,7 +26,7 @@
 </header>
 <main id="content">
   <div class="intro">
-    <p class="label">Research reports · <time datetime="2026-12-15">15 December 2026</time></p>
+    <p class="label">Research reports · <time datetime="2026-12-16">16 December 2026</time></p>
     <h1>Research across <em>seven disciplines.</em></h1>
     <p>How much of a whale call makes it into a review queue? Can a predicted orbit lead us to an object in archived images? Each report explains how we tested the idea, what we found and where the evidence falls short.</p>
   </div>
@@ -94,8 +95,8 @@
       </section>
       <section>
         <h3>Across oceans</h3>
-        <p>Trained only on Antarctic audio, the local comparison reached 1,429 of 2,947 marked fin whale notes off California, up from 1,084. The five recordings come from one selectively labeled location. The true detection rate remains unknown.</p>
-        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/pacific-seed-controls.csv">Compare training runs</a>
+        <p>In the first California test, boosted trees reached 1,429 marks using the local reference, up from 1,084 with the clip alone. Switching to logistic regression reversed the effect.</p>
+        <a href="#california">Compare the classifiers ↓</a>
       </section>
       <section>
         <h3>After a gap</h3>
@@ -103,6 +104,48 @@
         <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/cape/daily.csv">Review each day</a>
       </section>
     </div>
+    <section class="feature paths" id="california" aria-labelledby="california-title">
+      <div>
+        <p class="label">First Signal · California · 16 December 2026</p>
+        <h2 id="california-title">One feature, opposite results</h2>
+        <p>Does a whale note stand out against the previous minute of sound? We tested two models on five-second clips, first using the clip alone and then adding the difference between its features and their median over the previous minute.</p>
+        <p>At 10% review, boosted trees reached <strong>280–467 more marks</strong> with the comparison. Logistic regression reached <strong>88–146 fewer</strong>. Requiring full coverage of each mark gave mixed results for logistic regression.</p>
+        <p>We trained both models on Antarctic audio. We tested them on five recordings from one site off California. We counted how many of the 2,947 marked fin whale notes reached the queue. Analysts labeled selected sections, so the true detection rate remains unknown.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#california-transfer">Check the paired results ↗</a>
+      </div>
+      <figure>
+        <p class="label">Change in marks reached per training sample</p>
+        <div class="filters" hidden>
+          <label>Clips reviewed
+            <select id="budget"><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option></select>
+          </label>
+          <label>Required coverage
+            <select id="metric"><option value="any">Any overlap</option><option value="half">At least half</option><option value="complete">Full interval</option></select>
+          </label>
+        </div>
+        <div class="default-view">10% of clips reviewed · Any overlap</div>
+        <table aria-label="Change in marks reached after adding the preceding-minute comparison" aria-describedby="transfer-caption">
+          <thead>
+            <tr>
+              <th scope="col">Sample</th>
+              <th scope="col">Logistic<br>regression</th>
+              <th aria-hidden="true"><span class="axis">−200<span>0</span><span>+500</span></span></th>
+              <th scope="col">Boosted<br>trees</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>−146</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+345</td></tr>
+            <tr><th scope="row">2</th><td>−88</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+467</td></tr>
+            <tr><th scope="row">3</th><td>−98</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+288</td></tr>
+            <tr><th scope="row">4</th><td>−121</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+349</td></tr>
+            <tr><th scope="row">5</th><td>−110</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+280</td></tr>
+          </tbody>
+        </table>
+        <output for="budget metric" aria-live="polite"></output>
+        <figcaption id="transfer-caption">Each row compares both models on the same sample of 120,000 training clips. Positive numbers mean the model reached more marks than it did with the clip alone. Results pool all five recordings.</figcaption>
+        <script type="application/json" id="transfer-data">{"5":{"any":[[-110,263],[-71,390],[-96,208],[-109,272],[-70,302]],"half":[[-91,249],[-51,366],[-71,196],[-80,258],[-45,291]],"complete":[[-19,138],[6,207],[-6,122],[-13,158],[0,177]]},"10":{"any":[[-146,345],[-88,467],[-98,288],[-121,349],[-110,280]],"half":[[-111,345],[-57,458],[-68,285],[-88,330],[-75,275]],"complete":[[-23,199],[9,246],[6,164],[-6,188],[0,143]]},"20":{"any":[[-154,331],[-103,416],[-79,291],[-110,334],[-108,233]],"half":[[-115,353],[-68,412],[-47,285],[-70,340],[-71,238]],"complete":[[-21,225],[1,225],[21,150],[3,201],[-1,136]]}}</script>
+      </figure>
+    </section>
   </article>
 
   <article id="astronomy">

@@ -14,6 +14,8 @@ The site loads public measurements from the API and falls back to the bundled re
 
 The [First Signal chart](https://grokagora.com/research/#bioacoustics) uses the [published Antarctic counts](https://github.com/grokagora/.github/blob/main/research/bioacoustics/annotation-extent.csv). To refresh the chart, run `python3 -I tools/sync_coverage.py path/to/annotation-extent.csv` with that file. Check the static table, caption and findings against the study before publishing.
 
+The [California comparison](https://grokagora.com/research/#california) uses the [two classifier tables](https://github.com/grokagora/.github/blob/main/research/bioacoustics/DATA.md#comparing-classifiers). Run `python3 -I tools/sync_transfer.py path/to/research/bioacoustics` with the public archive directory to refresh the chart. The numbers are changes relative to each classifier’s clip-only baseline.
+
 The [results page](http://127.0.0.1:3030/results/) compares three separate suites of recorded trials. The [replication page](http://127.0.0.1:3030/results/replicate/) covers a different experiment on seed 107 and a six-height challenge. Its file checks run in the browser. The browser stores completed checklist items locally, with no identity, payments or public rankings for participants.
 
 Run the following checks after changing measurements, drafts or example skills.
