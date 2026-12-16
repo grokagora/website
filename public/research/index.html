@@ -13,9 +13,9 @@
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/research/research.css?v=78994333">
+  <link rel="stylesheet" href="/research/research.css?v=8601c501">
   <script defer src="/research/coverage.js?v=fd713084"></script>
-  <script defer src="/research/transfer.js?v=01032ef1"></script>
+  <script defer src="/research/transfer.js?v=1330d895"></script>
   <script defer src="/research/fractions.js?v=ccd17245"></script>
 </head>
 <body>
@@ -95,8 +95,8 @@
       </section>
       <section>
         <h3>Across oceans</h3>
-        <p>In the first California test, boosted trees reached 1,429 marks using the local reference, up from 1,084 with the clip alone. Switching to logistic regression reversed the effect.</p>
-        <a href="#california">Compare the classifiers ↓</a>
+        <p>When we ranked clips across each California recording, the local reference helped boosted trees and hurt logistic regression. The result changed when we divided the review time evenly.</p>
+        <a href="#california">Compare review windows ↓</a>
       </section>
       <section>
         <h3>After a gap</h3>
@@ -107,15 +107,19 @@
     <section class="feature paths" id="california" aria-labelledby="california-title">
       <div>
         <p class="label">First Signal · California · 16 December 2026</p>
-        <h2 id="california-title">One feature, opposite results</h2>
-        <p>Does a whale note stand out against the previous minute of sound? We tested two models on five-second clips, first using the clip alone and then adding the difference between its features and their median over the previous minute.</p>
-        <p>At 10% review, boosted trees reached <strong>280–467 more marks</strong> with the comparison. Logistic regression reached <strong>88–146 fewer</strong>. Requiring full coverage of each mark gave mixed results for logistic regression.</p>
-        <p>We trained both models on Antarctic audio. We tested them on five recordings from one site off California. We counted how many of the 2,947 marked fin whale notes reached the queue. Analysts labeled selected sections, so the true detection rate remains unknown.</p>
-        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#california-transfer">Check the paired results ↗</a>
+        <h2 id="california-title">Where the review time goes</h2>
+        <p>We trained two models on Antarctic audio to rank five-second clips. We then added a local reference, the difference between each clip’s sound features and their median over the previous minute.</p>
+        <p>At 10% review across each recording, the reference brought <strong>280–467 more marks</strong> into the queue for boosted trees and <strong>88–146 fewer</strong> for logistic regression. We counted any overlap with a marked note.</p>
+        <p>With the same 33,545 slots spread evenly across ten-minute intervals, trees gained <strong>94–127 marks</strong> and logistic regression gained <strong>32–52</strong>. The logistic result flipped largely because the clip alone reached 126–183 fewer marks. With the reference, trees lost 187–367 marks compared with whole-recording review.</p>
+        <p>Analysts marked 2,947 fin whale notes in selected sections of five recordings at one California site. A second implementation reproduced the queues on those recordings. The true detection rate remains unknown.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/bioacoustics/README.md#review-windows">Review the evidence ↗</a>
       </div>
       <figure>
         <p class="label">Change in marks reached per training sample</p>
         <div class="filters" hidden>
+          <label>Review window
+            <select id="window"><option value="file">Whole recording</option><option value="uniform">Every 10 min</option></select>
+          </label>
           <label>Clips reviewed
             <select id="budget"><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option></select>
           </label>
@@ -123,8 +127,8 @@
             <select id="metric"><option value="any">Any overlap</option><option value="half">At least half</option><option value="complete">Full interval</option></select>
           </label>
         </div>
-        <div class="default-view">10% of clips reviewed · Any overlap</div>
-        <table aria-label="Change in marks reached after adding the preceding-minute comparison" aria-describedby="transfer-caption">
+        <div class="default-view">Whole recording · 10% of clips reviewed · Any overlap</div>
+        <table class="changes" aria-label="Change in marks reached after adding the preceding-minute comparison" aria-describedby="transfer-caption">
           <thead>
             <tr>
               <th scope="col">Sample</th>
@@ -134,16 +138,33 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">1</th><td>−146</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+345</td></tr>
-            <tr><th scope="row">2</th><td>−88</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+467</td></tr>
-            <tr><th scope="row">3</th><td>−98</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+288</td></tr>
-            <tr><th scope="row">4</th><td>−121</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+349</td></tr>
-            <tr><th scope="row">5</th><td>−110</td><td aria-hidden="true"><span class="pair"><i></i></span></td><td>+280</td></tr>
+            <tr><th scope="row">1</th><td>−146</td><td aria-hidden="true"><span class="pair"><svg><line y1="15" y2="27"/></svg></span></td><td>+345</td></tr>
+            <tr><th scope="row">2</th><td>−88</td><td aria-hidden="true"><span class="pair"><svg><line y1="15" y2="27"/></svg></span></td><td>+467</td></tr>
+            <tr><th scope="row">3</th><td>−98</td><td aria-hidden="true"><span class="pair"><svg><line y1="15" y2="27"/></svg></span></td><td>+288</td></tr>
+            <tr><th scope="row">4</th><td>−121</td><td aria-hidden="true"><span class="pair"><svg><line y1="15" y2="27"/></svg></span></td><td>+349</td></tr>
+            <tr><th scope="row">5</th><td>−110</td><td aria-hidden="true"><span class="pair"><svg><line y1="15" y2="27"/></svg></span></td><td>+280</td></tr>
           </tbody>
         </table>
-        <output for="budget metric" aria-live="polite"></output>
-        <figcaption id="transfer-caption">Each row compares both models on the same sample of 120,000 training clips. Positive numbers mean the model reached more marks than it did with the clip alone. Results pool all five recordings.</figcaption>
-        <script type="application/json" id="transfer-data">{"5":{"any":[[-110,263],[-71,390],[-96,208],[-109,272],[-70,302]],"half":[[-91,249],[-51,366],[-71,196],[-80,258],[-45,291]],"complete":[[-19,138],[6,207],[-6,122],[-13,158],[0,177]]},"10":{"any":[[-146,345],[-88,467],[-98,288],[-121,349],[-110,280]],"half":[[-111,345],[-57,458],[-68,285],[-88,330],[-75,275]],"complete":[[-23,199],[9,246],[6,164],[-6,188],[0,143]]},"20":{"any":[[-154,331],[-103,416],[-79,291],[-110,334],[-108,233]],"half":[[-115,353],[-68,412],[-47,285],[-70,340],[-71,238]],"complete":[[-21,225],[1,225],[21,150],[3,201],[-1,136]]}}</script>
+        <output for="window budget metric" aria-live="polite"></output>
+        <details>
+          <summary>Marks reached out of 2,947</summary>
+          <table class="counts" aria-label="Marks reached with each clip alone and with the local reference">
+            <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Training<br>seed</th><th scope="colgroup" colspan="2">Logistic regression</th><th scope="colgroup" colspan="2">Boosted trees</th></tr>
+              <tr><th scope="col">Clip<br>alone</th><th scope="col">With<br>reference</th><th scope="col">Clip<br>alone</th><th scope="col">With<br>reference</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">20261215</th><td>1,174</td><td>1,028</td><td>1,084</td><td>1,429</td></tr>
+              <tr><th scope="row">20261216</th><td>1,173</td><td>1,085</td><td>1,037</td><td>1,504</td></tr>
+              <tr><th scope="row">20261217</th><td>1,184</td><td>1,086</td><td>1,120</td><td>1,408</td></tr>
+              <tr><th scope="row">20261218</th><td>1,200</td><td>1,079</td><td>1,170</td><td>1,519</td></tr>
+              <tr><th scope="row">20261219</th><td>1,110</td><td>1,000</td><td>1,019</td><td>1,299</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <figcaption id="transfer-caption">Each row uses the same 120,000 training clips for both models. Positive values mean the reference reached more marks than the clip alone. Both review windows select the same number of clips from each recording.</figcaption>
+        <script type="application/json" id="transfer-data">{"file":{"5":{"any":[[847,737,695,958],[834,763,651,1041],[846,750,736,944],[860,751,778,1050],[770,700,621,923]],"half":[[773,682,648,897],[761,710,607,973],[771,700,690,886],[781,701,725,983],[691,646,572,863]],"complete":[[384,365,344,482],[382,388,330,537],[383,377,372,494],[390,377,389,547],[345,345,297,474]]},"10":{"any":[[1174,1028,1084,1429],[1173,1085,1037,1504],[1184,1086,1120,1408],[1200,1079,1170,1519],[1110,1000,1019,1299]],"half":[[1071,960,995,1340],[1071,1014,959,1417],[1083,1015,1037,1322],[1096,1008,1092,1422],[1002,927,940,1215]],"complete":[[561,538,548,747],[565,574,545,791],[568,574,595,759],[571,565,608,796],[527,527,539,682]]},"20":{"any":[[1604,1450,1633,1964],[1598,1495,1613,2029],[1598,1519,1684,1975],[1619,1509,1718,2052],[1536,1428,1576,1809]],"half":[[1447,1332,1499,1852],[1437,1369,1494,1906],[1451,1404,1571,1856],[1463,1393,1591,1931],[1384,1313,1446,1684]],"complete":[[848,827,932,1157],[854,855,945,1170],[857,878,987,1137],[860,863,977,1178],[812,811,897,1033]]}},"uniform":{"5":{"any":[[571,604,555,622],[569,613,569,644],[574,620,563,632],[577,614,578,634],[547,599,554,613]],"half":[[513,555,503,575],[509,563,520,599],[515,572,522,589],[519,563,524,589],[488,548,500,570]],"complete":[[236,280,242,308],[240,288,271,310],[236,290,253,312],[241,284,265,320],[219,269,244,304]]},"10":{"any":[[1010,1042,1030,1134],[1005,1048,1039,1166],[1024,1076,1056,1152],[1017,1058,1058,1152],[984,1018,988,1112]],"half":[[903,957,927,1051],[906,965,954,1092],[915,999,975,1070],[903,973,957,1068],[872,932,900,1036]],"complete":[[434,469,470,555],[445,491,488,580],[447,512,483,556],[431,486,489,563],[421,472,453,551]]},"20":{"any":[[1614,1605,1731,1930],[1612,1635,1722,1951],[1624,1657,1779,1944],[1621,1643,1747,1934],[1566,1610,1671,1813]],"half":[[1441,1469,1578,1804],[1437,1496,1586,1812],[1450,1518,1632,1804],[1446,1504,1613,1807],[1391,1467,1534,1681]],"complete":[[787,846,872,1002],[789,862,889,994],[785,874,896,990],[788,860,886,991],[759,832,863,926]]}}}</script>
       </figure>
     </section>
   </article>

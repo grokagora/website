@@ -91,15 +91,17 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
 #california figure{min-width:0}
 #california strong{white-space:nowrap}
 #california .filters:not([hidden]){display:flex;gap:12px 24px;flex-wrap:wrap}
-#california label{flex:1 1 124px;font-size:14px;color:var(--sea)}
+#california label{flex:1 1 105px;font-size:14px;color:var(--sea)}
+#california label:first-child{flex-basis:160px}
+#california label:last-child{flex-basis:135px}
 #california select{display:block;width:100%;margin-top:4px;padding:7px 0;font:400 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--sage-edge);cursor:pointer}
 #california table{border-collapse:collapse;width:100%;margin:16px 0 12px;color:var(--ink);text-align:right;font-size:15px}
 #california th{font-weight:400;font-size:14px}
 #california th:first-child{text-align:left}
 #california tbody tr{border-top:1px solid var(--hairline)}
 #california td{padding:9px 0;font:500 14px/1.6 var(--mono)}
-#california tr>:nth-child(2){color:var(--brass)}
-#california tr>:nth-child(3){display:none}
+#california .changes tr>:nth-child(2){color:var(--brass)}
+#california .changes tr>:nth-child(3){display:none}
 #california .plotted tr>:nth-child(3){display:table-cell;width:56%;padding:0 12px}
 #california .plotted thead th{padding-bottom:8px;vertical-align:bottom;line-height:1.25}
 #california .axis,#california .pair{display:block;position:relative}
@@ -107,10 +109,19 @@ figcaption{margin-top:12px;font-size:14px;color:var(--sea)}
 #california .axis span{position:absolute;left:28.5714%;transform:translateX(-50%)}
 #california .axis span:last-child{left:auto;right:0;transform:none}
 #california .pair{height:42px;background:linear-gradient(to right,transparent calc(28.5714% - .5px),var(--sage-edge) 28.5714%,transparent calc(28.5714% + .5px))}
-#california .pair i{position:absolute;top:50%;height:1px;background:var(--sage-edge);left:var(--linear);right:calc(100% - var(--trees))}
-#california .pair i::before,#california .pair i::after{content:"";position:absolute;top:0;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:100%;background:var(--brass);left:0}
-#california .pair i::after{left:100%;background:var(--ink)}
+#california .pair svg{display:block;width:100%;height:100%;stroke:var(--sage-edge)}
+#california .pair::before,#california .pair::after{content:"";position:absolute;top:15px;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:100%;background:var(--brass);left:var(--linear)}
+#california .pair::after{top:27px;left:var(--trees);background:var(--ink)}
 #california output{display:block;font:400 16px/1.5 var(--sans)}
+#california details{margin:14px 0;padding:10px 0;border-block:1px solid var(--hairline)}
+#california summary{cursor:pointer;font-size:15px;font-weight:400}
+#california .counts thead th{padding:0 0 8px;line-height:1.3}
+#california .counts th:first-child{text-align:right}
+#california .counts tr>:first-child[rowspan],#california .counts tbody th{text-align:left;font-variant-numeric:tabular-nums}
+#california .counts [scope=colgroup]:nth-child(2),#california .counts thead tr+tr th:nth-child(-n+2),#california .counts td:nth-child(-n+3){color:var(--brass)}
+@media(max-width:550px),(min-width:901px) and (max-width:1000px){
+  #california label:first-child{flex-basis:100%}
+}
 @media(max-width:550px){
   #california .plotted tr>:nth-child(3){width:43%;padding:0 9px}
   #california th,#california td{font-size:12px}

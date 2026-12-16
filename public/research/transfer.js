@@ -1,34 +1,54 @@
 (() => {
   const panel = document.querySelector('#california');
   const data = JSON.parse(panel.querySelector('#transfer-data').textContent);
+  const review = panel.querySelector('#window');
   const budget = panel.querySelector('#budget');
   const metric = panel.querySelector('#metric');
-  const rows = panel.querySelectorAll('tbody tr');
-  const format = new Intl.NumberFormat('en-US', { signDisplay: 'exceptZero' });
+  const rows = panel.querySelectorAll('.changes tbody tr');
+  const totals = panel.querySelectorAll('.counts tbody tr');
+  const change = new Intl.NumberFormat('en-US', { signDisplay: 'exceptZero' });
+  const count = new Intl.NumberFormat('en-US');
 
   function compare() {
-    const pairs = data[budget.value][metric.value];
-    pairs.forEach(([linear, trees], i) => {
+    const samples = data[review.value][budget.value][metric.value];
+    samples.forEach((values, i) => {
       const row = rows[i];
-      row.cells[1].textContent = format.format(linear).replace('-', '−');
-      row.cells[3].textContent = format.format(trees);
+      const linear = values[1] - values[0];
+      const trees = values[3] - values[2];
+      row.cells[1].textContent = change.format(linear).replace('-', '−');
+      row.cells[3].textContent = change.format(trees);
+      values.forEach((value, j) => {
+        totals[i].cells[j + 1].textContent = count.format(value);
+      });
       const plot = row.querySelector('.pair');
-      plot.style.setProperty('--linear', (linear + 200) / 7 + '%');
-      plot.style.setProperty('--trees', (trees + 200) / 7 + '%');
+      const line = plot.querySelector('line');
+      const x1 = (linear + 200) / 7 + '%';
+      const x2 = (trees + 200) / 7 + '%';
+      plot.style.setProperty('--linear', x1);
+      plot.style.setProperty('--trees', x2);
+      line.setAttribute('x1', x1);
+      line.setAttribute('x2', x2);
     });
-    const wins = pairs.filter(([linear]) => linear > 0).length;
-    const losses = pairs.filter(([linear]) => linear < 0).length;
-    const outcome = losses === 5
-      ? 'In all five samples, boosted trees reached more marks and logistic regression reached fewer.'
-      : 'Boosted trees gained in all five samples. Logistic regression gained in ' + wins +
-        ', lost in ' + losses + (wins + losses === 5 ? '.' : ' and tied in one.');
+
+    const wins = samples.filter(([a, b]) => b > a).length;
+    const losses = samples.filter(([a, b]) => b < a).length;
+    const ties = samples.length - wins - losses;
+    const results = [];
+    if (wins) results.push('gained in ' + wins);
+    if (losses) results.push('lost in ' + losses);
+    if (ties) results.push('tied in ' + ties);
+    const outcome = wins === 5
+      ? 'Both models reached more marks in all five samples.'
+      : losses === 5
+        ? 'Boosted trees reached more marks and logistic regression reached fewer in all five samples.'
+        : 'Boosted trees gained in all five samples. Logistic regression ' +
+          new Intl.ListFormat('en-US').format(results) + '.';
     panel.querySelector('output').value = outcome;
   }
 
-  budget.addEventListener('change', compare);
-  metric.addEventListener('change', compare);
+  panel.querySelector('.filters').addEventListener('change', compare);
   compare();
   panel.querySelector('.filters').hidden = false;
   panel.querySelector('.default-view').hidden = true;
-  panel.querySelector('table').classList.add('plotted');
+  panel.querySelector('.changes').classList.add('plotted');
 })();
