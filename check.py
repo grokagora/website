@@ -1,6 +1,7 @@
 """Check the published tree without starting the research service."""
 
 import hashlib
+import csv
 import json
 import runpy
 from html.parser import HTMLParser
@@ -22,6 +23,9 @@ KIT_FILES = {
 }
 
 
+footer_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_footer.py'))
+
+
 class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
@@ -35,6 +39,23 @@ class Links(HTMLParser):
                 raise ValueError(f'Invalid public link {path}')
 
 
+def check_clearance():
+    with (ROOT / 'results/clearance.csv').open(newline='') as source:
+        rows = list(csv.DictReader(source))
+    cases = sum(int(row['cases']) for row in rows)
+    shared = sum(int(row['jointly_clean']) for row in rows)
+    if cases != 72 or shared != 61 or any(int(r['within_target_runs']) != 3 * int(r['cases']) for r in rows):
+        raise ValueError('Check the clearance placements and common subset')
+    results = (ROOT / 'results/index.html').read_text()
+    for key, name in [('fixed', 'Fixed margin'), ('local', 'Nearest heights'), ('tree', 'Learned tree')]:
+        hits = sum(int(r[f'{key}_contacts']) for r in rows)
+        path = sum(float(r[f'{key}_total_cm']) for r in rows) / shared
+        cells = f'<th scope="row">{name}</th><td>{cases - hits}/{cases}</td><td>{hits}</td><td>{path:.3f} cm</td>'
+        if cells not in results:
+            raise ValueError(f'Update the clearance results for {name}')
+
+
+check_clearance()
 kit_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'kit.py'))
 kit_tools['verify']()
 copy_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'public_copy.py'))
@@ -44,7 +65,10 @@ for file in ROOT.rglob('*'):
     if file.is_symlink() or file.name.startswith('.') or file.suffix in {'.py', '.db', '.pem', '.key', '.sqlite'}:
         raise ValueError(f'Unexpected publication path {file.name}')
     if file.suffix == '.html':
-        Links().feed(file.read_text())
+        html = file.read_text()
+        if html != footer_tools['refresh'](file, html):
+            raise ValueError(f'Run tools/sync_footer.py to refresh {file.relative_to(ROOT)}')
+        Links().feed(html)
     if file.suffix == '.zip' and file != kit_tools['ARCHIVE']:
         if file.relative_to(ROOT).as_posix() != 'brand/files/Grokagora-identity.zip':
             raise ValueError('Unrecognized public archive')

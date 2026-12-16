@@ -10,7 +10,7 @@ function fillSliders() {
 fillSliders();
 for (const slider of sliders) slider.addEventListener('input', fillSliders);
 window.addEventListener('pageshow', fillSliders);
-document.querySelector('footer #reset')?.addEventListener('click', () => requestAnimationFrame(fillSliders));
+document.querySelector('.effect-actions #reset')?.addEventListener('click', () => requestAnimationFrame(fillSliders));
 
 const files = document.querySelector('input#files[type=file]');
 if (files) {

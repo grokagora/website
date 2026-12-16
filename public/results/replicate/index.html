@@ -12,13 +12,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=80f2fccc">
+  <link rel="stylesheet" href="/results/results.css?v=3641de37">
   <link rel="stylesheet" href="/results/replicate/replicate.css?v=591e44f4">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
-  <script defer src="/fields.js?v=61c0054e"></script>
+  <script defer src="/fields.js?v=20127868"></script>
   <script type="module" src="/results/replicate/replicate.js?v=4dd59bbd"></script>
+<link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#content">Skip to experiment</a>
 <header class="wrap">
   <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
@@ -31,7 +32,7 @@
       <h1>Reproduce <em>the lift.</em></h1>
       <p class="lede">Run the ten recorded trials on your computer. Then vary the lift height and measure how far the gripper travels to clear the divider and place the cube.</p>
       <div class="actions">
-        <a class="cta" href="/results/replicate/grokagora-kit.zip" download><i data-icon="download"></i>Download kit</a>
+        <a class="cta" href="/results/replicate/grokagora-kit.zip?v=c2e6e85a" download><i data-icon="download"></i>Download kit</a>
         <a href="/results/">Watch the replay <i data-icon="arrow-right"></i></a>
       </div>
     </div>
@@ -137,6 +138,7 @@
         </div>
       </div>
       <p class="hint">Each mark represents one trial. A check indicates a clean placement, an exclamation mark indicates contact and a cross indicates a miss. A miss can also involve contact. The simulator checks for contact 25 times per second (25 Hz), so brief collisions may go undetected.</p>
+      <p>Our <a href="/results/#clearance">separate test of a learned rule</a> uses 72 different placements.</p>
       <p class="summary">The fixed 22.75 cm lift made 36 clean placements in 72 trials. Both the fixed 27 cm lift and the adjusted lift made all 72 placements cleanly. Setting the lift 3.25 cm above the known divider height reduced average gripper travel from 126.03 cm to 118.87 cm compared with the 27 cm lift.</p>
       <div class="actions">
         <button data-copy="challenge"><i data-icon="copy"></i>Copy challenge command</button>
@@ -225,7 +227,45 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a href="/">Grokagora</a><a href="/results/">View results</a><a href="/docs/#evidence">Methods and limits</a><a href="#content">Back to top ↑</a></div></footer>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+</footer>
 <div id="notice" role="status"></div>
 </body>
 </html>

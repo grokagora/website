@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Robot skill leaderboard and replays · Grokagora</title>
-  <meta name="description" content="See how lift height affects placement accuracy in MuJoCo. Compare robot motion strategies across 912 simulated trials and reproduce the lift experiment.">
+  <title>Research results and robot skill leaderboard · Grokagora</title>
+  <meta name="description" content="Compare three lift rules on 72 new placements, explore 912 separate benchmark trials and check the latest results across seven fields.">
   <link rel="canonical" href="https://grokagora.com/results/">
   <meta name="theme-color" content="#fff8eb">
   <meta property="og:title" content="Lift height and placement accuracy · Grokagora">
-  <meta property="og:description" content="See how a 5 cm increase in lift height affected one placement, then compare strategies across 912 separate simulation trials.">
+  <meta property="og:description" content="Every cube reached the target in 216 simulated runs. Only a fixed 3.25 cm clearance avoided divider contact on all 72 placements.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grokagora.com/results/">
   <meta property="og:image" content="https://grokagora.com/results/rehearsal-poster.webp?v=efd2206b">
@@ -18,26 +18,60 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=80f2fccc">
+  <link rel="stylesheet" href="/results/results.css?v=3641de37">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/choices.js?v=9a02f6cd"></script>
   <script defer src="/media-controls.js?v=7d65ef8a"></script>
   <script type="module" src="/results/results.js?v=8324677d"></script>
+<link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#content">Skip to results</a>
 <header class="wrap">
   <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
   <nav aria-label="Research"><a href="/research/">Research</a><a href="#leaderboard">Leaderboard</a><a href="/results/replicate/">Replication <i data-icon="arrow-up-right"></i></a></nav>
 </header>
 <main id="content">
+  <section id="clearance" class="wrap section" aria-labelledby="clearance-title">
+    <div class="section-head">
+      <div>
+        <p class="label">Robotics <span>·</span> 216 runs <span>·</span> 16 Dec 2026</p>
+        <h1 id="clearance-title">One margin, <em>72 clean lifts.</em></h1>
+      </div>
+      <p>All three rules landed the cube within 5 cm of its target on every placement. Only the rule that lifted it 3.25 cm above the divider avoided contact every time. We kept that rule.</p>
+    </div>
+    <table aria-describedby="clearance-note">
+      <caption class="sr">Three rules tested on the same 72 placements in MuJoCo</caption>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Clean</th><th scope="col">Contacts</th><th scope="col">Mean path</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fixed margin</th><td>72/72</td><td>0</td><td>115.108 cm</td></tr>
+        <tr><th scope="row">Nearest heights</th><td>63/72</td><td>9</td><td>114.919 cm</td></tr>
+        <tr><th scope="row">Learned tree</th><td>63/72</td><td>9</td><td>114.846 cm</td></tr>
+      </tbody>
+    </table>
+    <p id="clearance-note" class="hint">We tested 12 new divider heights in two layouts with three starts each. Mean travel uses the 61 placements all three rules completed cleanly. The tree saved 0.262 cm on those placements but touched the divider in nine others.</p>
+    <div class="actions">
+      <a href="https://github.com/grokagora/.github/tree/main/research/robotics">Check the comparison <i data-icon="arrow-up-right"></i></a>
+      <a href="/results/clearance.csv?v=3e525482" download><i data-icon="download"></i>Counts by height</a>
+      <a href="/downloads/report.pdf?v=f45cc842">Research report (PDF) <i data-icon="arrow-up-right"></i></a>
+    </div>
+  </section>
+  <div class="band">
+    <div class="wrap related">
+      <span class="label">Across the lab</span>
+      <a href="/research/clock/#missing">When the right recording is missing</a>
+      <a href="/research/apollo/">Two possible moonquakes</a>
+      <a href="/research/squares/">Two tiling proofs</a>
+      <a href="/research/">All seven fields →</a>
+    </div>
+  </div>
   <section class="wrap feature" aria-labelledby="title">
     <div>
       <p class="label">Robotics <span>·</span> MuJoCo <span>·</span> Seed 107</p>
-      <h1 id="title">Lift height<br><em>and accuracy</em></h1>
-      <p class="lede">After raising a simulated divider by 9 cm, we tested four lift heights in eight practice trials. On a new placement, the original lift struck the divider. The selected lift carried the cube 5 cm higher and cleared it.</p>
+      <h2 id="title">Lift height<br><em>and accuracy</em></h2>
+      <p class="lede">In a separate experiment, we raised a simulated divider by 9 cm and tested four lift heights in eight practice trials. On a new placement, the original lift struck the divider. The selected lift carried the cube 5 cm higher and cleared it.</p>
       <div class="readings">
         <div><small>Original error</small><strong>22.665 <small>cm</small></strong></div>
         <i data-icon="arrow-right"></i>
@@ -137,7 +171,45 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a href="/">Grokagora</a><a href="/research/">All studies</a><a href="/docs/#evidence">Methods and limits</a><a href="#content">Back to top ↑</a></div></footer>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+</footer>
 <div id="notice" role="status"></div>
 </body>
 </html>
