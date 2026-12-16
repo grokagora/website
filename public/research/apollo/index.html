@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two possible moonquakes in the Apollo tapes · Grokagora</title>
+  <meta name="description" content="Five Apollo sites recorded signals matching a recurring deep moonquake pattern in 1976 and 1977. Hear eight minutes of data in four seconds.">
+  <link rel="canonical" href="https://grokagora.com/research/apollo/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/apollo/">
+  <meta property="og:title" content="Two possible moonquakes in the Apollo tapes · Grokagora">
+  <meta property="og:description" content="Five Apollo sites recorded signals matching a recurring deep moonquake pattern in 1976 and 1977. Hear eight minutes of data in four seconds.">
+  <meta property="og:image" content="https://grokagora.com/research/apollo/cover.png?v=5cc327dd">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/apollo/study.css?v=e3e35ffc">
+  <script defer src="/research/apollo/study.js?v=9cd37a22"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="pair opening">
+    <div>
+      <p class="label">Lunar seismology · 16 December 2026</p>
+      <h1>Two possible moonquakes in the <em>Apollo tapes</em></h1>
+      <p class="lead">We found two signals that match a recurring deep moonquake pattern at <strong>five Apollo sites</strong>. Both times are absent from the expanded long-period catalog. A separate study logged short-period activity in both windows.</p>
+      <a class="listen" href="#listen">Listen to the March signal ↓</a>
+    </div>
+    <figure id="globe">
+      <canvas id="moon" width="1200" height="960" role="img" aria-label="The Moon’s near side with instrument locations at the Apollo 12, 14, 15, 16 and 17 landing sites."></canvas>
+      <figcaption>Near side · Locations of the five instruments</figcaption>
+    </figure>
+  </section>
+  <section id="listen">
+    <p class="label">11 March 1976 · 23:23:08.875 UTC · Reference time</p>
+    <h2>Listen for the match</h2>
+    <p>Moonquakes in the same family shake the ground in a similar way. To hear the resemblance, compare the March signal with a blend of known events from the family called A74.</p>
+    <div id="player" hidden>
+      <div class="controls">
+        <div id="sites" role="group" aria-label="Select an Apollo site"></div>
+        <span id="instrument"></span>
+      </div>
+      <div class="track">
+        <button data-trace="candidate">March signal</button>
+        <canvas aria-label="March signal" role="img"></canvas>
+      </div>
+      <div class="track">
+        <button data-trace="template">A74 reference</button>
+        <canvas aria-label="Known A74 reference" role="img"></canvas>
+      </div>
+      <div class="axis"><span>+2 min</span><span>+4</span><span>+6</span><span>+8</span><span>+10 min</span></div>
+      <div id="match" aria-live="polite"></div>
+    </div>
+    <p id="status" role="status">The five pairs of traces require JavaScript for playback.</p>
+    <p class="note">The traces show filtered, amplitude-limited readings played <strong>120 times faster</strong>. Each track compresses eight minutes into four seconds. The instruments recorded motion. We matched the overall signal levels for comparison. The plots show minutes two through ten. The formal gravimeter test below includes the first two minutes as well. <a href="waveforms.json" download>Download the traces</a>.</p>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">Testing the prediction</p>
+      <h2>Why the fifth site matters</h2>
+      <p>We searched 1,655 hours of recordings from Apollo 15 and 16 outside known event windows. Before looking at the other stations we <a href="https://github.com/grokagora/.github/blob/fd6f9ab/research/lunar/replication/five/selected.csv">published our picks</a>, including the times and the waveforms we expected.</p>
+      <p>Eleven of the 18 candidates also passed checks at Apollo 12 and 14 and on three vertical channels. We then <a href="https://github.com/grokagora/.github/blob/5f6771c/research/lunar/replication/five/tapes.csv">locked the tape list</a> for the final test.</p>
+    </div>
+    <div>
+      <h3>A different instrument</h3>
+      <p>Apollo 17 carried a surface gravimeter. We compared its first ten minutes at each predicted time with the same pattern shifted to thousands of other times on that tape.</p>
+      <table>
+        <caption>Final test · Two unlisted times passed</caption>
+        <thead><tr><th>Reference time in UTC</th><th>Shifts scoring as high</th></tr></thead>
+        <tbody>
+          <tr><td>11 Mar 1976 <small>23:23:08.875</small></td><td>0 of 30,669</td></tr>
+          <tr><td>28 May 1977 <small>06:06:14.250</small></td><td>2 of 34,173</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Both passed the preselected cutoff. A third A74 match on 24 June 1977 fell just short. The shifts overlap, so the ranks cannot tell us the probability that a quake occurred.</p>
+    </div>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">A second test</p>
+      <h2>Could these two recordings predict four others?</h2>
+      <p>We combined the two new Apollo 17 traces into a single pattern. We left out all three recordings used to find the original matches.</p>
+    </div>
+    <div>
+      <p>Four other known A74 events had Apollo 17 coverage in the archive intervals. Using Apollo 15 and 16 for timing, we <a href="https://github.com/grokagora/.github/blob/1d969d3/research/lunar/replication/five/forecasts.csv">published four predictions</a> before checking the gravimeter.</p>
+      <p><strong>All four passed.</strong> Both candidate traces contributed to every match. The original three-record pattern scored higher on all four. This gives us another reason to connect the signals to A74, though it tells us little about unrelated events.</p>
+    </div>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">What we know</p>
+      <h2>Two candidates, still open to challenge</h2>
+      <p>For each candidate, all six usable A74 recordings kept out of the training set matched better than all 160 recordings from other groups. That supports the family identification. The comparison reuses the discovery channels.</p>
+    </div>
+    <div>
+      <p>Some horizontal readings hit the limits of the instruments. After we masked glitches and clipped intervals, correlations stayed positive in all 19 comparisons for March and 18 of 19 for May. Only two of six known events passed the whole sequence of tests.</p>
+      <p>Times are matching anchors, not estimates of when the rock first moved. No start in the <a href="https://pds-geosciences.wustl.edu/missions/apollo/seismic_event_catalog.htm">expanded Apollo catalog</a> lies within half an hour of either time. A <a href="https://doi.org/10.1029/2023JE008153">short-period survey</a> lists overlapping activity at Apollo 14 in March and Apollo 15 in May. We repeated the affected checks without those stations. The remaining channels still beat all 78,110 comparison shifts in March and all 70,451 in May. Whether the short-period instruments caught the same events remains open.</p>
+      <p><a href="https://github.com/grokagora/.github/tree/main/research/lunar/replication/five">Read the protocol, results and replication code ↗</a></p>
+      <p class="note">Records from <a href="https://darts.isas.jaxa.jp/en/datasets/apollo-pse-data">JAXA DARTS</a> and the Apollo seismic archive. Map from <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS / LROC</a> with <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html">NASA instrument coordinates</a>.</p>
+    </div>
+  </section>
+</main>
+<footer><a href="/research/">← All research</a><a href="#content">Back to top ↑</a></footer>
+</body>
+</html>

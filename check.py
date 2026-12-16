@@ -1,5 +1,6 @@
 """Check the published tree without starting the research service."""
 
+import hashlib
 import json
 import runpy
 from html.parser import HTMLParser
@@ -65,6 +66,18 @@ for source in (home, research, (ROOT / 'docs/index.html').read_text()):
         raise ValueError('Missing link to the one-bit study')
     if 'href="/research/backwards/"' not in source:
         raise ValueError('Missing link to the time reversal study')
+    for study in ('apollo', 'squares'):
+        if f'href="/research/{study}/"' not in source:
+            raise ValueError(f'Missing link to {study}')
+for name, digest in {
+    'apollo/waveforms.json': '6f9bd6803ead80c21c3677e3fdd4de32641671c599aa99b3b733178d4d927d91',
+    'apollo/lroc_color_2k.jpg': 'f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170',
+    'squares/tiles.csv': '9713e9e7bd45ac59c4a3823b5909a7cfbbaa481320558704c5efec7fdbff0922',
+    'squares/tiles-9-14.csv': 'c05b5891e539c2785046f1f81e4182026d7d1db9f6f4c7fefcee5301ddb2d302',
+    'eclipses.png': 'd67af90723292ca4866cdfff9cb8372f1d1a97d31461558a47632b8c059a2296',
+}.items():
+    if hashlib.sha256((ROOT / 'research' / name).read_bytes()).hexdigest() != digest:
+        raise ValueError(f'Check the research source for {name}')
 coverage = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_coverage.py'))
 dataset = research.split(coverage['MARKER'])[1].split('</script>', 1)[0]
 coverage['verify'](json.loads(dataset))
