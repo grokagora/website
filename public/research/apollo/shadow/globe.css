@@ -1,0 +1,74 @@
+#eclipse-globe {
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+  margin: 0 auto;
+  color: var(--ink);
+  container-type: inline-size;
+}
+#eclipse-globe canvas { width: 100%; height: auto; display: block }
+#eclipse-globe .shadow-player {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(9px, 3cqw, 18px);
+  align-items: center;
+  margin: 10px 0 0;
+  padding: 11px 0;
+  border-block: 1px solid var(--hairline);
+  font: 500 13px/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#eclipse-globe button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  width: 92px;
+  min-height: 44px;
+  font: 500 15px/1 var(--sans);
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+#eclipse-globe button:hover { background: var(--sea) }
+#eclipse-globe button::before {
+  content: "";
+  border-style: solid;
+  border-color: transparent transparent transparent currentColor;
+  border-width: 6px 0 6px 10px;
+}
+#eclipse-globe button[data-running]::before {
+  width: 4px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 3px;
+  box-sizing: content-box;
+}
+#eclipse-globe input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 44px;
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+#eclipse-globe time { text-align: right; white-space: pre-line; min-width: 9ch }
+#eclipse-globe .shadow-stations {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 0;
+  font: 500 clamp(11px, 3.4cqw, 13px)/1.4 var(--mono);
+  color: var(--sea);
+}
+#eclipse-globe .shadow-stations b { color: var(--ink); font-weight: 500 }
+#eclipse-globe .shadow-stations span { white-space: nowrap; min-width: 7ch; text-align: right }
+#eclipse-globe figcaption { margin-top: 0; font-size: 13px; text-align: center }
+@container (max-width: 360px) {
+  #eclipse-globe button { width: 77px; font-size: 14px }
+  #eclipse-globe .shadow-player { font-size: 12px }
+}

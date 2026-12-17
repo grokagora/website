@@ -1,0 +1,78 @@
+#scan > p:not(.label), #limits p:not(.label) { max-width: 82ch }
+#explorer { margin-top: 32px }
+.picker, #methods, #trace figcaption, .key, .thermal-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.picker, #trace figcaption { justify-content: space-between }
+#methods { gap: 5px }
+#strip {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 5px;
+  margin-top: 24px;
+}
+#strip button {
+  padding: 9px 0;
+  min-width: 0;
+  border: 0;
+  font: 500 14px/1.5 var(--mono);
+  background: var(--color, #e2e8db);
+  color: var(--tone, var(--ink));
+}
+#strip button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px }
+#strip button:hover, #strip button:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px }
+.total { --color: var(--ink); --tone: var(--paper) }
+.partial { --color: #e8ba7c }
+.penumbral { --color: #9fbeb2 }
+.key, .thermal-key, #trace figcaption, #difference, #reviews, .ticks {
+  font: 500 13px/1.6 var(--mono);
+  color: var(--sea);
+}
+.key { margin: 15px 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline) }
+.key span::before, .thermal-key span::before, #pick::before, #reference:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  margin-right: 7px;
+  width: 11px;
+  height: 11px;
+  background: var(--color, #e2e8db);
+  vertical-align: -1px;
+}
+#pick, .thermal-key span:first-child { --color: var(--ink); color: var(--ink) }
+#reference, .thermal-key span:last-child { --color: var(--brass); color: var(--brass) }
+#pick::before, .thermal-key span::before { border-radius: 50% }
+#reference:not(:empty)::before { width: 14px; height: 0; vertical-align: 4px; background: none; border-top: 2px dashed }
+#record {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 24px 10px 10px;
+  border: 1px solid var(--sage-edge);
+  font: 500 16px/1.5 var(--sans);
+  max-width: 100%;
+}
+#trace svg { display: block; width: 100%; height: clamp(165px, 20vw, 260px); margin: 24px 0 7px; overflow: visible }
+#trace path { vector-effect: non-scaling-stroke }
+.ticks { display: flex; justify-content: space-between }
+#trace figcaption { margin-top: 20px }
+#june { border: none; padding: 0; font: inherit; text-decoration: underline; text-underline-offset: .24em; font-weight: 400 }
+#june:hover { color: var(--brass); box-shadow: none }
+#cooling svg { width: 100%; display: block; fill: var(--sea); font: 500 15px var(--mono) }
+.thermal-key { margin-top: 12px }
+@media (max-width: 850px) {
+  #strip { grid-template-columns: repeat(12, 1fr) }
+  #cooling { width: 100%; max-width: 580px; justify-self: center }
+}
+@media (max-width: 580px) {
+  #strip { grid-template-columns: repeat(8, 1fr) }
+  #methods { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch }
+  #methods button { padding: 8px; font-size: 14px }
+  .key { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+  .key, #trace figcaption, .thermal-key { font-size: 12px }
+  #record { font-size: 14px; width: 100% }
+  #trace figcaption { gap: 6px }
+  th, td { padding-inline: 1px; font-size: 14px }
+  #cooling svg { font-size: 17px }
+}

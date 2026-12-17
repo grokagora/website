@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth’s shadow in the Apollo tapes · Grokagora</title>
+  <meta name="description" content="Two readings per minute at each Apollo station picked out all three total eclipses in 47 three-day recordings. Explore the search and the eclipse it missed.">
+  <link rel="canonical" href="https://grokagora.com/research/apollo/shadow/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/apollo/shadow/">
+  <meta property="og:title" content="Earth’s shadow in the Apollo tapes · Grokagora">
+  <meta property="og:description" content="Two readings per minute at each Apollo station picked out all three total eclipses in 47 three-day recordings. Explore the search and the eclipse it missed.">
+  <meta property="og:image" content="https://grokagora.com/research/apollo/shadow/cover.png?v=35fd9a8e">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/apollo/study.css?v=64d2de8f">
+  <link rel="stylesheet" href="/research/apollo/shadow/shadow.css?v=3300cc0b">
+  <link rel="stylesheet" href="/research/apollo/shadow/globe.css?v=4fe13163">
+  <script defer src="/research/apollo/shadow/shadow.js?v=70666b41"></script>
+  <script type="module" src="/research/apollo/shadow/globe.js?v=0a215611"></script>
+  <link rel="stylesheet" href="/footer.css?v=47017ea3">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="pair opening">
+    <div>
+      <p class="label">Lunar seismology · 17 December 2026</p>
+      <h1>Earth’s shadow in the <em>Apollo tapes</em></h1>
+      <p class="lead">Could a seismometer tell us when the Moon went dark? We aligned 47 three-day Apollo recordings. Using just <strong>two readings a minute</strong> per station, our search picked out all three total eclipses.</p>
+      <p>The search came within 16 minutes of maximum eclipse each time. It struggled with a fourth event, a partial eclipse that completely hid the Sun at every Apollo station.</p>
+      <a class="listen" href="#scan">Search the 47 recordings ↓</a>
+    </div>
+    <figure id="eclipse-globe" aria-label="Earth’s shadow crossing the Moon on June 4, 1974">
+      <canvas width="1080" height="900" role="img" aria-label="Earth-facing view of the Moon with Apollo 14, 15 and 16 labeled"></canvas>
+      <figcaption>June 4, 1974 · Modeled fraction of the Sun hidden at each site. <a href="#partial">Why partial?</a></figcaption>
+    </figure>
+  </section>
+  <section id="scan">
+    <p class="label">The test · 1974–77</p>
+    <h2>Which three would you open first?</h2>
+    <p>We hid the time of full moon at a varying position within each three-day recording. We knew the dates when we cut the clips. The search saw only vibrations and gaps in the data from Apollo 14, 15 and 16. It tried 121 possible times per recording and kept the strongest match.</p>
+    <p>Switch methods to see how far down the list you’d need to go to find all three totals. Select any recording to compare the peak with the eclipse catalog.</p>
+    <div id="explorer" hidden>
+      <div class="picker">
+        <div id="methods" role="group" aria-label="Search method">
+          <button type="button" value="search" aria-pressed="true">Learned pair</button>
+          <button type="button" value="adjacent" aria-pressed="false">Adjacent pair</button>
+          <button type="button" value="uniform" aria-pressed="false">30 seconds apart</button>
+        </div>
+        <output id="reviews"></output>
+      </div>
+      <div id="strip" aria-label="Recordings in rank order" role="group"></div>
+      <div class="key"><span class="total">Total eclipse</span><span class="partial">Partial</span><span class="penumbral">Penumbral</span><span>Other full moon</span></div>
+      <div class="picker">
+        <select id="record" aria-label="Choose a recording in rank order"></select>
+        <span id="difference" role="status"></span>
+      </div>
+      <figure id="trace">
+        <svg viewBox="0 0 960 208" preserveAspectRatio="none" role="img" aria-label="Match score every half hour"></svg>
+        <div class="ticks" aria-hidden="true"><span>6 h</span><span>21 h</span><span>36 h</span><span>51 h</span><span>66 h</span></div>
+        <figcaption><span id="pick"></span><span id="reference"></span></figcaption>
+      </figure>
+      <p class="note">Hours since the recording began. Each score compares a 12-hour window, leaving six hours at either end for context. Above the dotted zero line, the inner signal exceeds the background. Breaks indicate insufficient coverage. Timestamps use UTC, with catalog times in UT.</p>
+    </div>
+    <p id="fallback"><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/wide.csv">Read the full ranking and peak times</a></p>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">What worked</p>
+      <h2>Three for three. <em>Then a miss.</em></h2>
+      <p>The three totals came first, second and third. We also set a harder target. Could we put those three <em>and</em> the June 1974 partial in the first five? <strong>We missed.</strong> June came eighth, 39 minutes late.</p>
+      <p>Fourth was a penumbral eclipse, when the Moon crossed the faint outer shadow. Fifth was an ordinary full moon. Select <button type="button" id="june" hidden>the eighth recording</button><span id="inspect">June 4</span> to see how it compares.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Learned pair · three-day search</caption>
+        <thead><tr><th>Full moon</th><th>Rank</th><th>Peak</th><th>Late by</th></tr></thead>
+        <tbody>
+          <tr><td>18 Nov 1975</td><td>1</td><td>22:32</td><td>8m 34s</td></tr>
+          <tr><td>29 Nov 1974</td><td>2</td><td>15:17</td><td>3m 38s</td></tr>
+          <tr><td>25 May 1975</td><td>3</td><td>06:04</td><td>15m 59s</td></tr>
+          <tr><td>4 Jun 1974</td><td>8</td><td>22:55</td><td>39m 01s</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Differences from <a href="https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade1971.html">NASA’s global maximum</a>. We tried times 30 minutes apart. Differences are listed to the second for reproducibility. The search grid limits the precision.</p>
+    </div>
+  </section>
+  <section class="pair" id="partial">
+    <div>
+      <p class="label">June 4, 1974 · A view from the surface</p>
+      <h2>Partial from Earth. <em>Total at the landings.</em></h2>
+      <p>Part of the Moon stayed in sunlight. From the three sites we searched, Earth covered the entire Sun for about 98, 133 and 96 minutes respectively. A <a href="https://www.lpi.usra.edu/lunar/documents/ALSEP_Performance_Summary_Reports_1974%20.pdf#page=153">NASA report written three days later</a> records complete darkness at all five stations.</p>
+      <p>At Apollo 15, two sensors on surface cables cooled to <strong>143.2 K</strong> (−130 °C). One dropped by more than 220 degrees in four hours. Both recorded their lowest temperature just before and just after the predicted return of sunlight. These are cable temperatures. We don’t know whether the seismic response came from lunar material, hardware or operations.</p>
+      <a class="listen" href="#eclipse-globe">Replay the shadow ↑</a>
+    </div>
+    <figure id="cooling">
+      <p class="label">Apollo 15 · Cable temperature in kelvin</p>
+      <svg viewBox="0 0 550 287" role="img" aria-label="Both cable sensors cooled from about 339 and 366 kelvin respectively to 143 kelvin before recovering.">
+      <rect x="209.8" y="10" width="178.0" height="237" fill="var(--sky)"/>
+      <text x="298.8" y="32" text-anchor="middle">Full shadow</text>
+      <path d="M40 32.2h480" stroke="var(--hairline)"/><text x="0" y="37.2">350</text>
+      <path d="M40 78.5h480" stroke="var(--hairline)"/><text x="0" y="83.5">300</text>
+      <path d="M40 124.8h480" stroke="var(--hairline)"/><text x="0" y="129.8">250</text>
+      <path d="M40 171.0h480" stroke="var(--hairline)"/><text x="0" y="176.0">200</text>
+      <path d="M40 217.2h480" stroke="var(--hairline)"/><text x="0" y="222.2">150</text>
+      <text x="40" y="273" text-anchor="middle">19:00</text>
+      <text x="120" y="273" text-anchor="middle">20:00</text>
+      <text x="200" y="273" text-anchor="middle">21:00</text>
+      <text x="280" y="273" text-anchor="middle">22:00</text>
+      <text x="360" y="273" text-anchor="middle">23:00</text>
+      <text x="440" y="273" text-anchor="middle">00:00</text>
+      <text x="520" y="273" text-anchor="middle">01:00</text>
+      <g fill="var(--ink)"><title>TC12</title><circle cx="65.7" cy="42.8" r="2.4"/><circle cx="70.4" cy="42.8" r="2.4"/><circle cx="75.2" cy="42.6" r="2.4"/><circle cx="80.4" cy="42.7" r="2.4"/><circle cx="85.0" cy="42.7" r="2.4"/><circle cx="89.7" cy="42.6" r="2.4"/><circle cx="94.6" cy="42.7" r="2.4"/><circle cx="99.7" cy="42.7" r="2.4"/><circle cx="104.4" cy="42.5" r="2.4"/><circle cx="109.0" cy="42.6" r="2.4"/><circle cx="113.7" cy="42.8" r="2.4"/><circle cx="118.8" cy="43.6" r="2.4"/><circle cx="123.7" cy="45.3" r="2.4"/><circle cx="128.4" cy="47.7" r="2.4"/><circle cx="133.0" cy="51.1" r="2.4"/><circle cx="138.1" cy="54.6" r="2.4"/><circle cx="142.8" cy="58.9" r="2.4"/><circle cx="147.7" cy="63.6" r="2.4"/><circle cx="152.4" cy="69.2" r="2.4"/><circle cx="157.5" cy="74.9" r="2.4"/><circle cx="162.1" cy="81.3" r="2.4"/><circle cx="167.0" cy="87.9" r="2.4"/><circle cx="172.1" cy="94.6" r="2.4"/><circle cx="176.8" cy="102.7" r="2.4"/><circle cx="181.5" cy="111.4" r="2.4"/><circle cx="186.1" cy="120.6" r="2.4"/><circle cx="193.5" cy="134.5" r="2.4"/><circle cx="200.8" cy="148.7" r="2.4"/><circle cx="205.5" cy="158.3" r="2.4"/><circle cx="210.6" cy="166.8" r="2.4"/><circle cx="217.9" cy="176.7" r="2.4"/><circle cx="222.6" cy="181.8" r="2.4"/><circle cx="227.5" cy="186.1" r="2.4"/><circle cx="232.1" cy="189.8" r="2.4"/><circle cx="237.2" cy="193.0" r="2.4"/><circle cx="241.9" cy="195.7" r="2.4"/><circle cx="246.6" cy="198.2" r="2.4"/><circle cx="251.5" cy="200.1" r="2.4"/><circle cx="256.6" cy="202.2" r="2.4"/><circle cx="261.2" cy="203.7" r="2.4"/><circle cx="265.9" cy="205.7" r="2.4"/><circle cx="271.0" cy="206.9" r="2.4"/><circle cx="277.9" cy="208.8" r="2.4"/><circle cx="283.0" cy="209.9" r="2.4"/><circle cx="290.4" cy="211.7" r="2.4"/><circle cx="297.2" cy="213.1" r="2.4"/><circle cx="302.4" cy="213.7" r="2.4"/><circle cx="307.0" cy="214.8" r="2.4"/><circle cx="311.9" cy="215.7" r="2.4"/><circle cx="317.0" cy="216.1" r="2.4"/><circle cx="321.7" cy="216.9" r="2.4"/><circle cx="326.4" cy="217.6" r="2.4"/><circle cx="331.2" cy="218.2" r="2.4"/><circle cx="336.1" cy="218.6" r="2.4"/><circle cx="341.0" cy="219.3" r="2.4"/><circle cx="345.7" cy="219.8" r="2.4"/><circle cx="350.4" cy="220.4" r="2.4"/><circle cx="355.5" cy="220.9" r="2.4"/><circle cx="360.4" cy="221.6" r="2.4"/><circle cx="365.0" cy="222.0" r="2.4"/><circle cx="369.7" cy="222.2" r="2.4"/><circle cx="374.8" cy="222.6" r="2.4"/><circle cx="379.5" cy="223.1" r="2.4"/><circle cx="384.4" cy="223.5" r="2.4"/><circle cx="389.5" cy="223.5" r="2.4"/><circle cx="394.1" cy="222.8" r="2.4"/><circle cx="398.8" cy="219.9" r="2.4"/><circle cx="403.7" cy="214.1" r="2.4"/><circle cx="408.8" cy="204.1" r="2.4"/><circle cx="413.5" cy="190.1" r="2.4"/><circle cx="418.1" cy="174.4" r="2.4"/><circle cx="422.8" cy="157.8" r="2.4"/><circle cx="427.9" cy="142.2" r="2.4"/><circle cx="432.8" cy="127.3" r="2.4"/><circle cx="437.5" cy="113.7" r="2.4"/><circle cx="442.1" cy="101.9" r="2.4"/><circle cx="449.5" cy="88.2" r="2.4"/><circle cx="461.9" cy="68.4" r="2.4"/><circle cx="466.6" cy="62.5" r="2.4"/><circle cx="471.2" cy="57.3" r="2.4"/><circle cx="478.6" cy="51.1" r="2.4"/><circle cx="485.9" cy="46.8" r="2.4"/><circle cx="490.6" cy="45.2" r="2.4"/><circle cx="497.9" cy="44.0" r="2.4"/><circle cx="502.6" cy="43.6" r="2.4"/><circle cx="507.7" cy="43.5" r="2.4"/><circle cx="512.4" cy="43.2" r="2.4"/><circle cx="517.2" cy="43.1" r="2.4"/></g>
+      <g fill="var(--brass)"><title>TC22</title><circle cx="66.8" cy="17.6" r="2.4"/><circle cx="71.5" cy="17.6" r="2.4"/><circle cx="76.4" cy="17.6" r="2.4"/><circle cx="81.5" cy="17.6" r="2.4"/><circle cx="86.1" cy="17.6" r="2.4"/><circle cx="90.8" cy="17.7" r="2.4"/><circle cx="95.5" cy="17.6" r="2.4"/><circle cx="100.6" cy="17.6" r="2.4"/><circle cx="105.5" cy="17.6" r="2.4"/><circle cx="110.1" cy="17.7" r="2.4"/><circle cx="114.8" cy="18.1" r="2.4"/><circle cx="119.9" cy="19.6" r="2.4"/><circle cx="124.8" cy="21.7" r="2.4"/><circle cx="129.5" cy="24.9" r="2.4"/><circle cx="134.1" cy="28.7" r="2.4"/><circle cx="139.2" cy="33.4" r="2.4"/><circle cx="143.9" cy="38.4" r="2.4"/><circle cx="148.8" cy="44.1" r="2.4"/><circle cx="153.5" cy="50.7" r="2.4"/><circle cx="158.6" cy="57.5" r="2.4"/><circle cx="163.2" cy="65.4" r="2.4"/><circle cx="168.1" cy="73.5" r="2.4"/><circle cx="173.0" cy="81.9" r="2.4"/><circle cx="177.9" cy="90.6" r="2.4"/><circle cx="182.6" cy="100.8" r="2.4"/><circle cx="187.2" cy="111.7" r="2.4"/><circle cx="194.6" cy="128.5" r="2.4"/><circle cx="201.9" cy="145.2" r="2.4"/><circle cx="206.6" cy="156.0" r="2.4"/><circle cx="211.7" cy="165.6" r="2.4"/><circle cx="219.0" cy="176.0" r="2.4"/><circle cx="223.7" cy="181.4" r="2.4"/><circle cx="228.4" cy="185.8" r="2.4"/><circle cx="233.2" cy="189.6" r="2.4"/><circle cx="238.4" cy="192.8" r="2.4"/><circle cx="243.0" cy="195.5" r="2.4"/><circle cx="247.7" cy="198.1" r="2.4"/><circle cx="252.6" cy="200.0" r="2.4"/><circle cx="257.7" cy="202.1" r="2.4"/><circle cx="262.4" cy="203.9" r="2.4"/><circle cx="267.0" cy="205.4" r="2.4"/><circle cx="272.1" cy="206.9" r="2.4"/><circle cx="279.0" cy="208.7" r="2.4"/><circle cx="284.1" cy="209.8" r="2.4"/><circle cx="291.5" cy="211.6" r="2.4"/><circle cx="298.4" cy="213.2" r="2.4"/><circle cx="303.5" cy="213.9" r="2.4"/><circle cx="308.1" cy="214.7" r="2.4"/><circle cx="313.0" cy="215.6" r="2.4"/><circle cx="318.1" cy="216.3" r="2.4"/><circle cx="322.8" cy="216.7" r="2.4"/><circle cx="327.5" cy="217.6" r="2.4"/><circle cx="332.1" cy="218.1" r="2.4"/><circle cx="337.2" cy="218.5" r="2.4"/><circle cx="342.1" cy="219.4" r="2.4"/><circle cx="346.8" cy="219.8" r="2.4"/><circle cx="351.5" cy="220.1" r="2.4"/><circle cx="356.6" cy="221.0" r="2.4"/><circle cx="361.5" cy="221.1" r="2.4"/><circle cx="366.1" cy="221.5" r="2.4"/><circle cx="370.8" cy="222.1" r="2.4"/><circle cx="375.9" cy="222.3" r="2.4"/><circle cx="380.6" cy="223.3" r="2.4"/><circle cx="385.5" cy="223.5" r="2.4"/><circle cx="390.6" cy="223.5" r="2.4"/><circle cx="395.2" cy="220.6" r="2.4"/><circle cx="399.9" cy="216.1" r="2.4"/><circle cx="404.6" cy="206.5" r="2.4"/><circle cx="409.7" cy="191.9" r="2.4"/><circle cx="414.6" cy="174.2" r="2.4"/><circle cx="419.2" cy="154.8" r="2.4"/><circle cx="423.9" cy="136.3" r="2.4"/><circle cx="429.0" cy="119.8" r="2.4"/><circle cx="433.9" cy="103.9" r="2.4"/><circle cx="438.6" cy="89.5" r="2.4"/><circle cx="443.2" cy="78.5" r="2.4"/><circle cx="450.6" cy="62.9" r="2.4"/><circle cx="463.0" cy="43.4" r="2.4"/><circle cx="467.7" cy="37.3" r="2.4"/><circle cx="472.4" cy="32.2" r="2.4"/><circle cx="479.7" cy="26.2" r="2.4"/><circle cx="487.0" cy="22.4" r="2.4"/><circle cx="491.7" cy="21.2" r="2.4"/><circle cx="499.0" cy="20.7" r="2.4"/><circle cx="503.7" cy="20.2" r="2.4"/><circle cx="508.8" cy="20.1" r="2.4"/><circle cx="513.5" cy="20.0" r="2.4"/><circle cx="518.4" cy="19.8" r="2.4"/></g>
+      </svg><div class="thermal-key"><span>TC12</span><span>TC22</span>UTC · June 4–5</div>
+      <figcaption>Two sensors, sampled about four minutes apart in each series. Shading marks full solar coverage at Apollo 15. Each sensor reached its minimum on either side of 23:20:50 UTC. <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/catalog/sources.md">Check the temperatures</a>.</figcaption>
+    </figure>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">Our <a href="/#thesis">research thesis</a></p>
+      <h2>What did the search save?</h2>
+      <p>The lab’s AI proposed comparing two readings each minute. A program tried 5,670 variations on 36 earlier full moons. Its choice was oddly specific. Start 30 seconds in, wait <strong>51 samples</strong> (about 0.96 seconds), then take the absolute difference. Look for changes on both sides of the proposed eclipse and combine stations.</p>
+      <p>We <a href="https://github.com/grokagora/.github/commit/a4c4c1e">froze the rule</a> before scoring the later waveforms. When we supplied the full-moon times, a simpler method using neighboring readings tied it. When we hid the times in longer clips, the simpler method required opening seven recordings to reach all three totals. The learned rule took three.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Recordings to review for all three totals</caption>
+        <thead><tr><th>Method</th><th>12 hours</th><th>3 days</th></tr></thead>
+        <tbody>
+          <tr><td>Learned pair</td><td>3</td><td>3</td></tr>
+          <tr><td>Adjacent pair</td><td>3</td><td>7</td></tr>
+          <tr><td>30 seconds apart</td><td>8</td><td>16</td></tr>
+          <tr><td>4 and 8 Hz bands</td><td>4</td><td>6</td></tr>
+          <tr><td>Signal energy</td><td>5</td><td>11</td></tr>
+        </tbody>
+      </table>
+      <p class="note">All methods had their own settings chosen on early data. We added the last two three-day comparisons after scoring.</p>
+      <p class="note">The pair feature used one in 1,590 aligned values. We still had to download and align the full recordings. With preparation included, the 12-hour test took about 6.45 seconds through station scoring versus 7.17 for the frequency bands. The simple adjacent pair cost about the same as the learned pair.</p>
+    </div>
+  </section>
+  <section id="limits">
+    <p class="label">Evidence and limits</p>
+    <h2>What we can check</h2>
+    <p>In a follow-up we varied just the spacing. <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/lags.csv">25 of 105 spacings</a> put all three totals first, including exactly one second. There’s no evidence the learned interval is unique.</p>
+    <p>A second program reproduced all 17,061 scores and exclusions across the three paired methods. Both programs shared the station clock correction. Counting data gaps alone missed all four target times by over seven hours.</p>
+    <p>We had already seen a pattern in the published catalog. Only three total eclipses were available for the later test, and both searches used the same dates. The longer search is a follow-up on those events. We haven’t shown that the method can find eclipses in an uninterrupted mission archive.</p>
+    <p><a href="https://ntrs.nasa.gov/api/citations/19760026027/downloads/19760026027.pdf">Apollo researchers</a> and a <a href="https://doi.org/10.1029/2025JE009277">recent study of instrument glitches</a> already described eclipse effects. Our result concerns how little of the aligned signal a search can use. The temperature timing check remains inconclusive. Only one of eight additional station-dates had enough measurements.</p>
+    <p><a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse">Reproduce the search and inspect the costs</a> · <a href="https://doi.org/10.7914/SN/XA_1969">Apollo seismic archive</a> · <a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse/geometry">Shadow calculation</a></p>
+    <p class="note">The Earth-facing view uses <a href="https://svs.gsfc.nasa.gov/4720/">NASA’s lunar map</a> with enhanced contrast and geometric shading. It omits Earth’s atmosphere. The station percentages use the local view of the solar disk.</p>
+  </section>
+</main>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>
