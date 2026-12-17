@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding Apollo with five eclipses · Grokagora</title>
+  <meta name="description" content="Five times when Earth blocked the Sun placed two Apollo stations within 80 km of their known locations. Run the calculation from six bytes per site and a shared sky model.">
+  <link rel="canonical" href="https://grokagora.com/research/apollo/locate/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/apollo/locate/">
+  <meta property="og:title" content="Finding Apollo with five eclipses · Grokagora">
+  <meta property="og:description" content="Five times when Earth blocked the Sun placed two Apollo stations within 80 km of their known locations. Run the calculation from six bytes per site and a shared sky model.">
+  <meta property="og:image" content="https://grokagora.com/research/apollo/locate/cover.png?v=7428c909">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/apollo/study.css?v=64d2de8f">
+  <link rel="stylesheet" href="/research/apollo/locate/locate.css?v=2ba90dcd">
+  <script type="module" src="/research/apollo/locate/locate.js?v=a177b2ab"></script>
+  <link rel="stylesheet" href="/footer.css?v=47017ea3">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="pair opening">
+    <div>
+      <p class="label">Lunar field notes · Apollo 12 &amp; 15</p>
+      <h1>Finding Apollo <br>with <em>five eclipses</em></h1>
+      <p class="lead">Half a century ago, tiny solar cells on the Moon recorded Earth passing in front of the Sun. We used the timing of five eclipses to locate two Apollo stations. We came within <strong>73 km</strong> of Apollo 12 and <strong>77 km</strong> of Apollo 15.</p>
+      <p>The solver knew the dates and the motion of the Sun, Earth and Moon. It had no list of landing sites to choose from.</p>
+      <a class="listen" href="#solve">Run the calculation ↓</a>
+    </div>
+    <figure>
+      <canvas id="moon" width="1200" height="1016" role="img" aria-label="Estimated positions and known locations of the Apollo 12 and 15 instruments on the near side of the Moon"></canvas>
+      <figcaption class="key"><span class="cross">Estimated position</span><span class="dot">Known site</span></figcaption>
+    </figure>
+  </section>
+  <section id="solve">
+    <p class="label">01 / Recover a location</p>
+    <h2>Six bytes from <em>each station</em></h2>
+    <p>The solar cells first had to record thousands of readings. We reduced each eclipse to the midpoint of the dark interval, in 30-second steps from the time of full moon. Five bytes hold those five times. A sixth marks a gap in January 1972. The dates and sky model are shared inputs.</p>
+    <div id="status" role="status">Loading the measurements…</div>
+    <noscript>Read the <a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse/independent">full study</a> or enable JavaScript for the replay.</noscript>
+    <div id="lab" hidden>
+      <div class="settings">
+        <div class="buttons" role="group" aria-label="Station"><button data-site="12" aria-pressed="true">Apollo 12</button><button data-site="15" aria-pressed="false">Apollo 15</button></div>
+        <label><input id="adjust" type="checkbox" checked> Apply Apollo 14’s one-minute correction</label>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="pair work">
+        <div>
+          <div class="outcome" aria-live="polite"><strong id="error"></strong><span>from the known site</span></div>
+          <dl><dt>Estimate</dt><dd id="estimate"></dd><dt>Known site</dt><dd id="truth"></dd></dl>
+          <label for="omit">Leave one eclipse out</label>
+          <select id="omit"><option value="">Use all five</option></select>
+          <p class="note">With the correction on, dropping one event can move the error above 160 km. A few seconds matter much more for latitude than for longitude.</p>
+          <div id="packet" aria-label="Six timing bytes in hexadecimal"></div>
+          <small>Each byte counts half-minutes from full moon, with 128 added. Zero means missing. Dropping an event excludes it from the fit.</small>
+        </div>
+        <figure>
+          <canvas id="detail" width="1040" height="760" role="img" aria-label="Closer view of the predicted and known positions"></canvas>
+          <figcaption class="key"><span class="cross">Estimate</span><span class="dot">Known site</span><span class="ring">100 km radius</span></figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>What the browser calculates</summary>
+        <p>Starting at latitude and longitude zero, the solver tries positions that reduce the squared differences between predicted and observed times. The known position enters only when calculating the final distance. The lookup model uses a quadratic approximation to the full Earth–Sun geometry, computed separately for each date. We checked the two five-eclipse solutions and each corrected four-eclipse solution against the full calculation.</p>
+        <p>On five earlier examples from Apollo 14, the measured dark centers ran about one minute later than the geometric predictions. We fixed a one-minute correction before checking Apollo 12 or 15. Switch it off to test the same data without that assumption.</p>
+      </details>
+    </div>
+  </section>
+  <section id="light">
+    <p class="label">02 / Read the tapes</p>
+    <h2>When did the light <em>go out?</em></h2>
+    <p>The instruments were designed to monitor dust and solar-cell performance. The same radio transmission that carried seismic readings also carried these electrical measurements. Earth’s shadow left a long dip in the output.</p>
+    <div id="dates" aria-label="Compare eclipse recordings"></div>
+    <figure id="profiles">
+      <svg id="chart" viewBox="0 0 760 326" role="img" aria-label="Solar-cell readings from both Apollo stations"></svg>
+      <figcaption>Each line shows six hours of raw counts in one-minute bins, scaled to that station’s daytime level. The thin line marks 10% of daytime output. A vertical mark bisects the longest dark interval. Blank segments are missing readings.</figcaption>
+    </figure>
+    <p id="reading" aria-live="polite"></p>
+    <p>On 30 January 1972 a gap interrupted the dark stretch at both stations. We rejected that eclipse under a rule set before we examined these records. The same rule kept the other five.</p>
+  </section>
+  <section class="pair limits">
+    <div>
+      <p class="label">03 / Evidence and limits</p>
+      <h2>How much should we <em>trust it?</em></h2>
+      <p>We knew the real locations from orbital maps. We fixed the test before reading the target solar-cell measurements. Each location had to land within 100 km. Both passed. A second calculation using a different way to model Earth’s edge reproduced both distances within 30 metres.</p>
+    </div>
+    <div>
+      <p>That agreement checks the arithmetic. Timing uncertainty still limits the location estimate, especially north and south. Without the correction the errors were 55 and 98 km. This experiment used five eclipses spread over four years, a known calendar and a lunar ephemeris.</p>
+      <p>Researchers have studied <a href="https://doi.org/10.1016/S0927-0248(00)00343-3">eclipses in Apollo solar cells</a> and proposed <a href="https://doi.org/10.1016/S0032-0633(02)00016-8">using the shadow of Phobos to locate a lander on Mars</a>. Our question was how well archived timings alone could constrain these two lunar positions given the shared model.</p>
+    </div>
+  </section>
+  <section class="sources">
+    <p class="label">Data and methods</p>
+    <p><a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse/independent">Research report and independent checks</a> · <a href="https://github.com/grokagora/.github/commit/42704b1">Test plan</a> · <a href="times.bin" download>Timing bytes</a> · <a href="sky.json" download>Shared sky model</a> · <a href="signals.json" download>Solar-cell records</a></p>
+    <p class="note">Telemetry from <a href="https://darts.isas.jaxa.jp/en/datasets/apollo-pse-data">JAXA DARTS</a>. Map from <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS / LROC</a>. We used the <a href="https://www.lroc.asu.edu/data/support/downloads/2016_LROC_Coordinates_of_Human_Features.pdf">published seismometer coordinates</a> as references for the nearby solar cells. Explore the <a href="../pairs/">original seismic matches</a> and <a href="../shadow/">watch Earth’s shadow cross the Moon</a>.</p>
+  </section>
+</main>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+        <a href="https://discord.gg/67ywpuNbEj" aria-label="Join Grokagora on Discord" title="Join Grokagora on Discord"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-discord" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

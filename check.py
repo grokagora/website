@@ -127,7 +127,7 @@ for source in (home, research, (ROOT / 'docs/index.html').read_text()):
         raise ValueError('Missing link to the one-bit study')
     if 'href="/research/backwards/"' not in source:
         raise ValueError('Missing link to the time reversal study')
-    for study in ('apollo', 'apollo/calendar', 'apollo/shadow', 'apollo/pairs', 'apollo/dawn', 'squares', 'clock'):
+    for study in ('apollo', 'apollo/calendar', 'apollo/shadow', 'apollo/locate', 'apollo/pairs', 'apollo/dawn', 'squares', 'clock'):
         if f'href="/research/{study}/"' not in source:
             raise ValueError(f'Missing link to {study}')
 for name, digest in {
@@ -137,6 +137,10 @@ for name, digest in {
     'apollo/shadow/bands.bin': '929eac5bb61247b328de826a2f4149d97d30eea73890c7404d0f907f67dac503',
     'apollo/shadow/dates.json': '692f21b29ea1701142174929e1e9d23fdbea3eef782db0d35d953dd06e3f99c7',
     'apollo/shadow/globe.json': '053243e33001ebca22f68044af62ae84c96083eeb97c919505a6c9ecfda9e881',
+    'apollo/locate/times.bin': '6d43faafb55256e3341e53758ce2d63fa6e3b4161007b8bab985b65756273015',
+    'apollo/locate/sky.json': '005503ad39885ee1569b6d4a3940abd4bd4a7eff833effe7a30864aa640cd790',
+    'apollo/locate/sites.json': '2d941e1fe9abd9cdbe456fa0be5b3efcd3f2c51d31a37450816971313e636b38',
+    'apollo/locate/signals.json': 'ab0e7c0e240dcd223992fc38e77f20122dcb85df2ccb0fc669b53537ec3262f2',
     'apollo/pairs/clips.bin': '97dca3c1728a8554edf7b5c391981e664b4a743b8348f83830d01decf2e7e1ed',
     'apollo/pairs/answers.json': 'f1a7cbfe3c7f4a896279d8b69604169b5ca49793d1aafbb5fe80b843b58ca04f',
     'apollo/dawn/data.json': '10446ab55ef7a4f8ccfdaf0b3eef9865a3ba7bae3d88b17fbb4c1d9aaa382ede',
