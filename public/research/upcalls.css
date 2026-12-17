@@ -1,15 +1,19 @@
-#upcalls figure {min-width:0}
+:is(#upcalls,#short-clips) figure {min-width:0}
 #upcalls label {font-size:14px;font-weight:400}
 #upcalls select {color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--sage-edge);width:100%;padding:8px 0;font:400 16px var(--sans)}
 #upcalls output {display:block;margin:20px 0 12px;color:var(--sea);font-size:15px}
-#upcalls table {border-collapse:collapse;width:100%;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
-#upcalls th {font-weight:400}
-#upcalls tbody tr {border-top:1px solid var(--hairline)}
-#upcalls tr>:first-child {text-align:left}
-#upcalls tr>:last-child {width:34%}
-#upcalls td {font:500 14px/1.6 var(--mono);padding:14px 0}
-#upcalls td:last-child {background:linear-gradient(to right,var(--sea) var(--share),var(--hairline) var(--share)) bottom right / 100% 3px no-repeat}
+:is(#upcalls,#short-clips) table {border-collapse:collapse;width:100%;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+:is(#upcalls,#short-clips) th {font-weight:400}
+:is(#upcalls,#short-clips) tbody tr {border-top:1px solid var(--hairline)}
+:is(#upcalls,#short-clips) tr>:first-child {text-align:left}
+:is(#upcalls,#short-clips) tr>:last-child {width:34%}
+:is(#upcalls,#short-clips) td {font:500 14px/1.6 var(--mono);padding:14px 0}
+:is(#upcalls,#short-clips) td:last-child {background:linear-gradient(to right,var(--sea) var(--share),var(--hairline) var(--share)) bottom right / 100% 3px no-repeat}
 #upcalls tr:nth-child(3) {color:var(--sea)}
+#short-clips caption {text-align:left;color:var(--sea);margin-bottom:16px}
+#short-clips thead th {padding-bottom:10px;text-wrap:balance}
+#short-clips td:last-child {--share:calc(var(--hits) * 100% / 300)}
+#short-clips tbody tr:last-child {color:var(--sea)}
 @media(max-width:480px) {
-  #upcalls table, #upcalls td, #upcalls output {font-size:13px}
+  :is(#upcalls,#short-clips) table, :is(#upcalls,#short-clips) td, :is(#upcalls,#short-clips) output {font-size:13px}
 }

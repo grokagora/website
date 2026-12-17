@@ -14,7 +14,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/research/research.css?v=38df790d">
-  <link rel="stylesheet" href="/research/upcalls.css?v=73cd560d">
+  <link rel="stylesheet" href="/research/upcalls.css?v=ec26cab8">
   <script defer src="/research/upcalls.js?v=118208cf"></script>
   <script defer src="/research/coverage.js?v=fd713084"></script>
   <script defer src="/research/transfer.js?v=1330d895"></script>
@@ -151,6 +151,28 @@
         </table>
         <figcaption id="upcall-note">Bars show the share of candidates Perch would score in a replay of saved rankings. Each reference can match once, within 1.5 seconds. These counts exclude training, tree scoring and listening time.</figcaption>
         <script type="application/json">{"all":{"references":3228,"slots":2890,"candidates":36992,"hits":[1344,1349,1387,1393]},"initial":{"references":2982,"slots":1690,"candidates":21632,"hits":[1140,1129,1165,1176]},"additional":{"references":246,"slots":1200,"candidates":15360,"hits":[204,220,222,217]}}</script>
+      </figure>
+    </section>
+    <section class="feature paths" id="short-clips" aria-labelledby="short-title">
+      <div>
+        <p class="label">Right whales · A separate test</p>
+        <h2 id="short-title">Which clips should a reviewer hear first?</h2>
+        <p>A detector had already selected 30,000 two-second clips for the Cornell challenge. We ranked them with a tree model trained on Canadian audio. Its first 300 clips included <strong>264 labeled positives</strong>. A single rising sweep found 240 in the same number of slots.</p>
+        <p>The trees also improved average precision on two Canadian sets. In the first 1% of each set, all four methods tied. We can only measure calls in clips the detector kept.</p>
+        <a href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/upcalls#ranking-short-clips">Check all three sets and the repeat clips ↗</a>
+      </div>
+      <figure>
+        <table aria-describedby="short-note">
+          <caption>Cornell · 7,027 positive clips out of 30,000</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Average precision</th><th scope="col">Positives in first 300</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Single sweep</th><td>0.6381</td><td style="--hits:240">240</td></tr>
+            <tr><th scope="row">103 sweeps</th><td>0.6401</td><td style="--hits:209">209</td></tr>
+            <tr><th scope="row">Logistic regression</th><td>0.6597</td><td style="--hits:226">226</td></tr>
+            <tr><th scope="row">Trees</th><td>0.7214</td><td style="--hits:264">264</td></tr>
+          </tbody>
+        </table>
+        <figcaption id="short-note">Average precision measures the whole ranking. The bars show the first 300 clips. After removing 639 repeats, the trees found 259 positives in the first 294 clips and a single sweep found 235.</figcaption>
       </figure>
     </section>
     <section class="feature paths" id="california" aria-labelledby="california-title">
@@ -505,7 +527,7 @@
       <div>
         <p class="label">Mathematics · Two exact minima</p>
         <h2>How few squares can fill a rectangle?</h2>
-        <p>Tiling with equal numbers of squares of side lengths 6, 7 and 8 takes at least 56 of each size. With sides 9 through 14, it takes 48 of each. Both counts were achieved in a 2005 table. We proved why fewer cannot work.</p>
+        <p>Tiling with equal numbers of squares of side lengths 6, 7 and 8 takes at least 56 of each size. With sides 9 through 14, it takes 48 of each. The <a href="https://erich-friedman.github.io/mathmagic/0505.html">2005 table</a> reported both upper bounds. We proved why fewer cannot work.</p>
         <a href="/research/squares/">Explore both tilings and try smaller rectangles →</a>
         <p>In the separate no-three-in-line puzzle we propose a <a href="https://github.com/grokagora/.github/tree/main/research/mathematics/lines">small improvement to the large-grid bound</a>. It depends on a recent preprint and an earlier computer certificate.</p>
       </div>

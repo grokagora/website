@@ -74,6 +74,16 @@ def check_review_queue():
         cells = row.split('</tr>')[0]
         if f'<td>{count:,}</td>' not in cells or not cells.endswith(f'>{clips:,}</td>'):
             raise ValueError('Refresh the static upcall comparison')
+    clips = page.split('id="short-clips"', 1)[1].split('</section>', 1)[0]
+    expected = [
+        ('Single sweep', '0.6381', 240),
+        ('103 sweeps', '0.6401', 209),
+        ('Logistic regression', '0.6597', 226),
+        ('Trees', '0.7214', 264),
+    ]
+    for row, (name, ap, hits) in zip(clips.split('<th scope="row">')[1:], expected, strict=True):
+        if row.split('</tr>')[0] != f'{name}</th><td>{ap}</td><td style="--hits:{hits}">{hits}</td>':
+            raise ValueError(f'Check the Cornell clip ranking for {name}')
     for asset in ('upcalls.js', 'upcalls.css'):
         digest = hashlib.sha256((ROOT / 'research' / asset).read_bytes()).hexdigest()[:8]
         if f'/research/{asset}?v={digest}' not in page:

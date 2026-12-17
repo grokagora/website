@@ -10,6 +10,8 @@ Our [six-receiver test](https://grokagora.com/research/clock/#receivers) recover
 
 The [right whale comparison](https://grokagora.com/research/#upcalls) held 2,890 review slots fixed. Two-stage ranking gained 43 matches over the original hybrid. Only one recording day was timed. Five additional days were already familiar from earlier baseline work. The replay measures one model’s workload, and the cost of discovering the rule remains unknown.
 
+In a [separate ranking test](https://grokagora.com/research/#short-clips), a tree model trained on Canadian audio put 264 labeled positives in the first 300 of 30,000 Cornell clips. A single rising sweep put 240 there. A detector had already selected the clips. [Check the aggregate results](https://github.com/grokagora/.github/tree/main/research/bioacoustics/upcalls#ranking-short-clips).
+
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 
 ## Local preview
