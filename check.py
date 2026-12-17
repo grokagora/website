@@ -117,7 +117,7 @@ for source in (home, research, (ROOT / 'docs/index.html').read_text()):
         raise ValueError('Missing link to the one-bit study')
     if 'href="/research/backwards/"' not in source:
         raise ValueError('Missing link to the time reversal study')
-    for study in ('apollo', 'apollo/calendar', 'apollo/shadow', 'apollo/dawn', 'squares', 'clock'):
+    for study in ('apollo', 'apollo/calendar', 'apollo/shadow', 'apollo/pairs', 'apollo/dawn', 'squares', 'clock'):
         if f'href="/research/{study}/"' not in source:
             raise ValueError(f'Missing link to {study}')
 for name, digest in {
@@ -127,6 +127,8 @@ for name, digest in {
     'apollo/shadow/bands.bin': '929eac5bb61247b328de826a2f4149d97d30eea73890c7404d0f907f67dac503',
     'apollo/shadow/dates.json': '692f21b29ea1701142174929e1e9d23fdbea3eef782db0d35d953dd06e3f99c7',
     'apollo/shadow/globe.json': '053243e33001ebca22f68044af62ae84c96083eeb97c919505a6c9ecfda9e881',
+    'apollo/pairs/clips.bin': '97dca3c1728a8554edf7b5c391981e664b4a743b8348f83830d01decf2e7e1ed',
+    'apollo/pairs/answers.json': 'f1a7cbfe3c7f4a896279d8b69604169b5ca49793d1aafbb5fe80b843b58ca04f',
     'apollo/dawn/data.json': '10446ab55ef7a4f8ccfdaf0b3eef9865a3ba7bae3d88b17fbb4c1d9aaa382ede',
     'apollo/dawn/dawn.bin': '9fc5a7186a73095627f64f7c1ece816b18df140743989ee44a437e42b51f660e',
     'apollo/dawn/sightlines.json': 'e9b09c501eacc95b6f5082dd546df00c3bc91311257344582a39e00dfbad3851',
