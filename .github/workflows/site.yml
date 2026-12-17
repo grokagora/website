@@ -21,5 +21,6 @@ jobs:
       - run: python3 -I tools/posts.py --check
       - run: python3 -I -m unittest discover -s tools
       - run: node tools/check_dawn.mjs
+      - run: node tools/check_pairs.mjs
       - run: node tools/check_stations.mjs
-      - run: for file in public/*.js public/research/*.js public/research/apollo/dawn/*.js public/research/apollo/shadow/*.js public/scout/*.js public/results/*.js public/results/replicate/*.js; do node --input-type=module --check < "$file"; done
+      - run: for file in public/*.js public/research/*.js public/research/apollo/dawn/*.js public/research/apollo/pairs/*.js public/research/apollo/shadow/*.js public/scout/*.js public/results/*.js public/results/replicate/*.js; do node --input-type=module --check < "$file"; done

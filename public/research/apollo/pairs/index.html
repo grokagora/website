@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five eclipses, no dates · Grokagora</title>
+  <meta name="description" content="Can two Apollo stations recognize the same eclipse? Match five pairs of recordings without seeing their dates and try to fool the search.">
+  <link rel="canonical" href="https://grokagora.com/research/apollo/pairs/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/apollo/pairs/">
+  <meta property="og:title" content="Five eclipses, no dates · Grokagora">
+  <meta property="og:description" content="Can two Apollo stations recognize the same eclipse? Match five pairs of recordings without seeing their dates and try to fool the search.">
+  <meta property="og:image" content="https://grokagora.com/research/apollo/pairs/cover.png?v=ce320e55">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/apollo/study.css?v=64d2de8f">
+  <link rel="stylesheet" href="/research/apollo/pairs/pairs.css?v=0dac1756">
+  <script type="module" src="/research/apollo/pairs/pairs.js?v=eb2f31ec"></script>
+  <link rel="stylesheet" href="/footer.css?v=47017ea3">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="pair opening">
+    <div>
+      <p class="label">Apollo 14 × Apollo 16 · 1972–77</p>
+      <h1>Five eclipses,<br><em>no dates</em></h1>
+      <p class="lead">We hid the dates on 1,048 clips from two Apollo seismometers. The search paired all five known eclipses. The best fit put Apollo 16’s signal 15 minutes behind Apollo 14’s.</p>
+      <p>We supplied the number of pairs and centered the original clips on full moons. Take away the eclipses and the search still gives you five answers.</p>
+      <a class="listen" href="#replay">Try to fool the search ↓</a>
+    </div>
+    <figure>
+      <svg id="hero" viewBox="0 0 540 372" role="img" aria-label="Vibration levels at Apollo 14 and Apollo 16 on 25 May 1975 with the second trace aligned 15 minutes later"></svg>
+      <figcaption>Six hours of seismic data. Each line uses its own scale. The lower trace starts 15 minutes later.</figcaption>
+    </figure>
+  </section>
+  <section id="replay">
+    <p class="label">01 / Run the experiment</p>
+    <h2>Which recordings <em>belong together?</em></h2>
+    <p>Start with 68 full moons per station. Add clips from the surrounding days and watch ordinary trends outscore eclipses. Then turn on the screen. It keeps ten clips at each site with strong rises on both sides of the midpoint.</p>
+    <p id="status" role="status">Loading the recordings…</p>
+    <noscript>Enable JavaScript for the replay or read the <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/pair-results.md">full results</a>.</noscript>
+    <div id="play" hidden>
+      <div class="settings">
+        <fieldset id="pool">
+          <legend>Clips per station</legend>
+          <button data-group="0">68</button><button data-group="1">256</button><button data-group="2">524</button>
+        </fieldset>
+        <div class="options">
+          <label><input id="screen" type="checkbox" checked> Screen each station first</label>
+          <label><input id="remove" type="checkbox"> Remove all five eclipses</label>
+        </div>
+      </div>
+      <div class="pair workspace">
+        <div>
+          <div class="shift"><label for="lag">Apollo 16 shift</label><output id="delay" for="lag"></output></div>
+          <input type="range" min="-60" max="60" step="5" value="15" id="lag">
+          <div class="scale"><span>−60 min</span><span>0</span><span>+60 min</span></div>
+          <div class="buttons"><button id="best">Best shift</button><button id="zero">No shift</button></div>
+          <div id="summary" aria-live="polite"></div>
+          <p class="note" id="cost"></p>
+          <p class="note">Positive shifts compare Apollo 14 with later measurements at Apollo 16. The search chooses the highest mean correlation across five pairs. No recording can be used twice.</p>
+        </div>
+        <div>
+          <table>
+            <caption>Dates revealed after matching · select a row</caption>
+            <thead><tr><th>Apollo 14</th><th>Apollo 16</th><th>Score</th><th>Eclipse</th></tr></thead>
+            <tbody id="results"></tbody>
+          </table>
+          <p class="note">Dates mark full moons in UT. An offset like +12h means the clip center was 12 hours later. Only the same target eclipse at both sites counts.</p>
+        </div>
+      </div>
+      <figure id="detail">
+        <svg id="plot" viewBox="0 0 540 316" role="img" aria-label="Selected pair of seismic recordings"></svg>
+        <figcaption>Each point summarizes five minutes of changes between consecutive samples. Gaps mark missing data. Compare the shapes, since each trace has its own vertical scale.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">02 / The cost of the search</p>
+      <h2>What did the shortcut <em>save?</em></h2>
+      <p>Nearly six million comparisons became 2,500. Selection and matching took 4.6 milliseconds instead of 4.12 seconds on our machine. Both methods still spent about 35 seconds preparing the data. Together the measured stages took about 11% less time. Downloads are excluded.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Best shift across 25 choices · eclipses included</caption>
+        <thead><tr><th>Clips per site</th><th>Comparisons</th><th>Hits</th></tr></thead>
+        <tbody>
+          <tr><td>68</td><td>105,776</td><td>5 / 5</td></tr>
+          <tr><td>256</td><td>1,397,382</td><td>0 / 5</td></tr>
+          <tr><td>524</td><td>5,986,011</td><td>0 / 5</td></tr>
+          <tr><td>524, screened</td><td>2,500</td><td>5 / 5</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The screen alone placed four eclipses in the first five at each station. Apollo 14 missed July 1972. Apollo 16 missed June 1974.</p>
+    </div>
+  </section>
+  <section id="limits">
+    <p class="label">03 / Evidence and limits</p>
+    <h2>Why fifteen minutes?</h2>
+    <p>As Earth blocks the Sun, its <a href="../shadow/">shadow crosses the landing sites</a> at different times. The five recordings line up best as a group when we compare Apollo 14 with Apollo 16 a quarter hour later. Individual offsets vary. This tells us about changes in vibration levels. It cannot tell us how fast a seismic wave traveled or what set the instruments vibrating.</p>
+    <p>The <a href="https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade1971.html">1972 and June 1974 eclipses</a> were partial as seen from Earth. From both landing sites, Earth covered the entire Sun in our model. Apollo researchers <a href="https://ntrs.nasa.gov/api/citations/19760026027/downloads/19760026027.pdf">studied eclipse effects decades ago</a>.</p>
+    <p>We chose the screen after seeing the failure with 256 clips, then fixed it before adding 268 more clips per station. Those additions tested false matches. The five eclipses were familiar throughout. A separate trial pairing Apollo 14 with Apollo 15 fell short. Four of six target dates ranked in the first six. We required five.</p>
+    <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/pair-results.md">Methods, failures and independent replay</a> · <a href="https://doi.org/10.7914/SN/XA_1969">Apollo seismic archive</a> · <a href="clips.bin" download>Measurements</a> · <a href="answers.json" download>Answer key</a></p>
+  </section>
+</main>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

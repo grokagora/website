@@ -1,0 +1,45 @@
+.opening{min-height:480px;gap:4%}
+svg{display:block;width:100%;height:auto;color:var(--ink);fill:currentColor;font:500 14px var(--mono);letter-spacing:.02em}
+figcaption{font-size:14px;line-height:1.55;color:var(--sea);max-width:62ch;margin:12px auto 0}
+#replay>p:not(.label),#limits p{max-width:83ch}
+#status{color:var(--brass)}
+.settings,.options,.buttons,.shift,.scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.settings{border-block:1px solid var(--hairline);margin:28px 0;justify-content:space-between;padding:18px 0;gap:16px}
+fieldset{display:flex;align-items:center;gap:6px;border:0;padding:0;margin:0;min-width:0}
+legend{float:left;padding:0;margin-right:8px}
+.options{gap:10px 24px}
+.options label{display:flex;align-items:center;gap:8px;cursor:pointer}
+input{accent-color:var(--ink);cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;margin:0}
+#lag{margin:8px 0 0;width:100%;min-height:26px}
+.shift,.scale{justify-content:space-between}
+.scale,#cost{font:500 13px/1.6 var(--mono);color:var(--sea)}
+#delay,#summary{font:400 27px/1.2 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.buttons{margin:16px 0 26px}
+.workspace{grid-template-columns:4fr 5fr;gap:5%;align-items:start}
+.workspace caption{padding-top:0}
+#results{font-size:15px}
+#results tr{cursor:pointer}
+#results button{border:0;text-decoration:underline;text-underline-offset:.2em;text-align:left;padding:6px}
+#results tr:has([aria-pressed=true]){background:var(--sky)}
+#results td{padding:7px 4px;line-height:1.4}
+#results td:first-child{padding-left:0}
+#detail{display:grid;grid-template-columns:5fr 3fr;gap:5%;align-items:center;border-top:1px solid var(--hairline);margin-top:30px;padding:24px 0 8px}
+#detail figcaption{font-size:16px}
+#play[aria-busy=true] .workspace,#play[aria-busy=true] #detail{opacity:.5;pointer-events:none}
+@media(max-width:850px){
+  .workspace,#detail{grid-template-columns:1fr;gap:24px}
+  .opening{gap:24px}
+  .opening figure{width:min(100%,560px);margin:auto}
+  #detail figcaption{font-size:14px;margin:0}
+}
+@media(max-width:550px){
+  fieldset{flex-wrap:wrap}
+  legend{width:100%;float:none;margin-bottom:8px}
+  #results,#results button,th{font-size:13px}
+  #results button{padding:6px 3px}
+  #results td{padding:8px 2px}
+  .buttons button{padding:10px;font-size:14px}
+  #summary,#delay{font-size:22px}
+  svg{font-size:17px}
+}
