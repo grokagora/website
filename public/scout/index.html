@@ -3,16 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research Lab · Grokagora</title>
+  <title>Robotics experiments in MuJoCo · Grokagora</title>
   <meta name="description" content="Explore four robotics experiments and compare each method with its baseline across 32 simulated trials. Review the sources, methods and results.">
   <link rel="canonical" href="https://grokagora.com/scout/">
-  <meta name="theme-color" content="#fff8eb">
-  <meta property="og:title" content="Research Lab · Grokagora">
-  <meta property="og:description" content="Explore four robotics experiments and compare each method with its baseline across 32 simulated trials. Review the sources, methods and results.">
+  <meta name="robots" content="max-image-preview:large" data-seo>
+  <meta property="og:site_name" content="Grokagora">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://grokagora.com/scout/">
-  <meta property="og:image" content="https://grokagora.com/assets/grokagora-share.png?v=2d2b1b77">
-  <meta property="og:image:alt" content="The angled teal coin and Grokagora wordmark above a valley framed by marble figures.">
+  <meta property="og:title" content="Robotics experiments in MuJoCo · Grokagora">
+  <meta property="og:description" content="Explore four robotics experiments and compare each method with its baseline across 32 simulated trials. Review the sources, methods and results.">
+  <meta property="og:image" content="https://grokagora.com/og/scout/index.jpg?v=484debdb0ab7">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Grokagora. Robotics experiments in MuJoCo. A marble figure pours water from a jar.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@grokagora">
+  <meta name="twitter:title" content="Robotics experiments in MuJoCo · Grokagora">
+  <meta name="twitter:description" content="Explore four robotics experiments and compare each method with its baseline across 32 simulated trials. Review the sources, methods and results.">
+  <meta name="twitter:image" content="https://grokagora.com/og/scout/index.jpg?v=484debdb0ab7">
+  <meta name="twitter:image:alt" content="Grokagora. Robotics experiments in MuJoCo. A marble figure pours water from a jar.">
+  <script type="application/ld+json" id="site-schema">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://grokagora.com/#organization","name":"Grokagora","url":"https://grokagora.com/","logo":"https://grokagora.com/brand/files/Grokagora-symbol.png","sameAs":["https://github.com/grokagora","https://x.com/grokagora"]},{"@type":"WebSite","@id":"https://grokagora.com/#website","url":"https://grokagora.com/","name":"Grokagora","publisher":{"@id":"https://grokagora.com/#organization"}},{"@type":"CollectionPage","@id":"https://grokagora.com/scout/#webpage","url":"https://grokagora.com/scout/","name":"Robotics experiments in MuJoCo · Grokagora","description":"Explore four robotics experiments and compare each method with its baseline across 32 simulated trials. Review the sources, methods and results.","inLanguage":"en","isPartOf":{"@id":"https://grokagora.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://grokagora.com/og/scout/index.jpg?v=484debdb0ab7","width":1200,"height":630,"caption":"Grokagora. Robotics experiments in MuJoCo. A marble figure pours water from a jar."},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Grokagora","item":"https://grokagora.com/"},{"@type":"ListItem","position":2,"name":"Robotics experiments in MuJoCo","item":"https://grokagora.com/scout/"}]}}]}</script>
+  <meta name="theme-color" content="#fff8eb">
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/scout/scout.css?v=f2782601">
@@ -52,7 +64,24 @@
             <option value="regressed">Declined</option>
           </select>
         </div>
-        <div id="leads"><p role="status">Loading experiment reports…</p></div>
+        <div id="leads">
+          <div class="lead" id="egoexowm">
+            <strong><a href="https://arxiv.org/abs/2612.13857">EgoExoWM</a></strong>
+            <p>A fixed margin gave four clean placements. A rule based on nearby heights gave three.</p>
+          </div>
+          <div class="lead" id="twinwm">
+            <strong><a href="https://arxiv.org/abs/2612.08422">TwinWM</a></strong>
+            <p>Calibrating a height sensor raised clean placements from two to four.</p>
+          </div>
+          <div class="lead" id="robotskills">
+            <strong><a href="https://github.com/unitreerobotics/unitree_robotskills">Unitree RobotSkills</a></strong>
+            <p>Adjusting the lift to the divider height raised clean placements from three to four.</p>
+          </div>
+          <div class="lead" id="live-imitation">
+            <strong><a href="https://arxiv.org/abs/2612.16126">Live Imitation</a></strong>
+            <p>Updating the clearance after each trial led to one collision. The fixed margin avoided contact on all four placements.</p>
+          </div>
+        </div>
         <p id="context">Our team selected the sources for these four experiments. All results come from our own simulations.</p>
       </section>
       <article id="experiment" hidden>

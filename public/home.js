@@ -1,5 +1,5 @@
 import { measurements } from '/measurements.js';
-import { river } from '/river.js?v=f43e7908';
+import { river } from '/river.js?v=49f02cb1';
 import { viewer } from '/viewer.js?v=cad9489c';
 import { distortion } from '/brand/distortion.js';
 
@@ -51,7 +51,8 @@ distortion($('.plate .digital-effect'), $('.panorama'), {zone:'sky'});
 distortion($('.crossing canvas'), $('.crossing img'), {zone:'sky'});
 distortion($('#research canvas'), $('#research img'), {alignX:0});
 
-const art=$('#art img'), source=$('#art source'), layer=$('#art .digital-effect');
+const art=$('#art img'), layer=$('#art .digital-effect');
+const [compact,source]=all('#art source');
 const replay=$('#replay'), trail=$('#trail');
 const cases=[
   {
@@ -86,6 +87,7 @@ function drawMotion(){
   if(art.getAttribute('src')!==wide){
     effect?.dispose();
     effect=null;
+    compact.srcset=square.replace('/assets/','/assets/compact/');
     source.srcset=square;
     art.src=wide;
     art.alt=alt;
@@ -132,19 +134,31 @@ replay.onclick=()=>{
 // The compact website recordings use centimetres. The laboratory viewer uses metres.
 const metres=point=>point.map(v=>v/100);
 drawMotion();
-fetch('/results/motions.json').then(r=>r.json()).then(data=>{
-  projection=viewer(trail);
-  recordings=data.map(({layout,wall,points,grips,target})=>{
-    const goal=metres(target);
-    const frames=points.map((p,i)=>({block:metres(p),grip:metres(grips[i]),target:goal}));
-    return {layout,wall,frames};
-  });
-  drawMotion();
-}).catch(()=>{
-  recordings=[];
-  trail.hidden=replay.hidden=true;
-  $('#view').textContent='Replay unavailable';
-});
+const motionObserver=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  motionObserver.disconnect();
+  loadMotions();
+},{rootMargin:'480px'});
+motionObserver.observe($('#practice'));
+
+async function loadMotions(){
+  try{
+    const response=await fetch('/results/motions.json');
+    if(!response.ok)throw Error('Missing motion data');
+    const data=await response.json();
+    projection=viewer(trail);
+    recordings=data.map(({layout,wall,points,grips,target})=>{
+      const goal=metres(target);
+      const frames=points.map((p,i)=>({block:metres(p),grip:metres(grips[i]),target:goal}));
+      return {layout,wall,frames};
+    });
+    drawMotion();
+  }catch{
+    recordings=[];
+    trail.hidden=replay.hidden=true;
+    $('#view').textContent='Replay unavailable';
+  }
+}
 
 async function loadExperiments(){
   const buttons=all('[data-idea]');

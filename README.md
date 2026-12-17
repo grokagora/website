@@ -16,7 +16,7 @@ This repository contains the public site, recorded simulation replays, research 
 
 ## Local preview
 
-Run `python3 -m http.server 3030 --bind 127.0.0.1 --directory public` from the repository root. Open [the site](http://127.0.0.1:3030/) to check the landing page, [simulation replay](http://127.0.0.1:3030/tour/), [research index](http://127.0.0.1:3030/research/) and [robotics reports](http://127.0.0.1:3030/scout/).
+With Python 3.12 on your path, run `sh tools/build.sh`, then `python3 -m http.server 3030 --bind 127.0.0.1 --directory output/site` from the repository root. Open [the site](http://127.0.0.1:3030/) to check the landing page, [simulation replay](http://127.0.0.1:3030/tour/), [research index](http://127.0.0.1:3030/research/) and [robotics reports](http://127.0.0.1:3030/scout/).
 
 The site loads public measurements from the API and falls back to the bundled results for offline previews. The simulation operator, private research records and service credentials live outside this repository.
 
@@ -49,7 +49,7 @@ Run the following checks after changing measurements, drafts or example skills.
 ```sh
 python3 -I tools/benchmark.py
 python3 -I tools/posts.py --check
-python3 -I -m unittest discover -s tools
+output/build-env/bin/python -I -m unittest discover -s tools
 python3 -I check.py
 ```
 
@@ -59,6 +59,14 @@ Use `python3 -I tools/posts.py --export output/posts` to prepare four local draf
 
 The three full-size cards are in `public/results/cards`. After changing one, regenerate its preview with `magick name.jpg -strip -resize 768x432 -quality 78 name-preview.webp` and update its alt text. To render the landing demo and leaderboard replay from recorded poses, install FFmpeg and run `uv run tools/film/demo.py` and `uv run tools/film/rehearsal.py`, respectively. The films share the paired trials embedded in the simulator. The opening lift and final detour use the additional tracks in `tools/film/poses.json`. After rendering the demo, update the MP4, WebM and caption URLs in `public/index.html` with the first eight characters of each file’s SHA-256 digest.
 
+## Search and link previews
+
+Give each new HTML page a unique title, a descriptive meta description and a visible heading. Link to it from the most relevant existing page. Use a directory with `index.html` for a new section. Add the common footer with `python3 -I tools/sync_footer.py`.
+
+Every build discovers pages under `public/` and generates a canonical URL, Open Graph and X tags, a 1200 × 630 JPEG with alt text, linked structured data and a sitemap entry. A new route picks an illustration automatically. For a particular figure or illustration, specify it in `tools/social_card.py`. A page with an explicit noindex directive is omitted from the sitemap. Hash links and query parameters share the containing page’s preview.
+
+For a local refresh of the checked-in cards and metadata, run `output/build-env/bin/python -I tools/seo.py` after the first build. Use `output/build-env/bin/python -I tools/responsive.py` to refresh compact images when changing the original artwork. The production build runs both generators independently of the checked-in copies. The [technical audit](docs/production-audit-seo.md) covers the test results and remaining measurement gaps.
+
 ## Publishing
 
 Edit `tools/footer.html` and `public/footer.css` for the shared footer. Run `python3 -I tools/sync_footer.py` after edits or adding an HTML page. The two standalone files embed the logo and styles, with absolute links back to the site. The publication check rejects missing or out-of-date footers.
@@ -67,7 +75,7 @@ The standalone replay embeds the viewer, effects and scene artwork so it can pla
 
 Run `python3 -I tools/sync_study.py` after changing the shared type, artwork or controls used by the offline study.
 
-Run `python3 -I check.py` before submitting a change. Render serves only the `public` directory. Check the motion controls, media playback, links and narrow layouts when updating a page.
+Run `python3 -I check.py` before submitting a change. Render builds the main branch with `sh tools/build.sh` and serves only `output/site`. The build verifies the original materials first, then creates the site in a separate directory. It links the replay and study to shared graphics and individually requested video files. Each page also offers its original standalone HTML as a ZIP download. Check the motion controls, media playback, links and narrow layouts when updating a page.
 
 Read the [contribution guide](https://github.com/grokagora/.github/blob/main/CONTRIBUTING.md) and [security policy](https://github.com/grokagora/.github/blob/main/SECURITY.md). See the [research notes](https://github.com/grokagora/.github/tree/main/research) for the method behind the paired trials.
 
