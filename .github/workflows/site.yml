@@ -15,11 +15,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -I check.py
+      - run: sh tools/build.sh
       - run: python3 -I -m unittest discover -s api
       - run: python3 -I tools/benchmark.py
       - run: python3 -I tools/posts.py --check
-      - run: python3 -I -m unittest discover -s tools
+      - run: output/build-env/bin/python -I -m unittest discover -s tools
       - run: node tools/check_dawn.mjs
       - run: node tools/check_locations.mjs
       - run: node tools/check_pairs.mjs

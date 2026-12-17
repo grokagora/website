@@ -19,6 +19,8 @@ const mobile = [
 
 function reflections(canvas, image) {
   const banks = image.currentSrc.includes('/mobile.webp') ? mobile : terrain;
+  // Match the recorded contours even when the browser chose a smaller rendition.
+  const [refWidth, refHeight] = banks === mobile ? [1260, 1009] : [2172, 724];
   const wavelength = banks === mobile ? 11 : 7;
   const left = Math.min(...banks.map(row => row[1])) - 4;
   const top = banks[0][0] - 4;
@@ -26,14 +28,14 @@ function reflections(canvas, image) {
   const height = banks.at(-1)[0] - top + 4;
   canvas.width = width;
   canvas.height = height;
-  canvas.style.left = left / image.naturalWidth * 100 + '%';
-  canvas.style.top = top / image.naturalHeight * 100 + '%';
-  canvas.style.width = width / image.naturalWidth * 100 + '%';
-  canvas.style.height = height / image.naturalHeight * 100 + '%';
+  canvas.style.left = left / refWidth * 100 + '%';
+  canvas.style.top = top / refHeight * 100 + '%';
+  canvas.style.width = width / refWidth * 100 + '%';
+  canvas.style.height = height / refHeight * 100 + '%';
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  ctx.drawImage(image, left, top, width, height, 0, 0, width, height);
+  ctx.drawImage(image, -left, -top, refWidth, refHeight);
   const paint = ctx.getImageData(0, 0, width, height).data;
   const frame = ctx.createImageData(width, height);
   const pixels = frame.data;

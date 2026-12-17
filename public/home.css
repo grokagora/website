@@ -422,6 +422,9 @@ html:has(dialog[open]){overflow:hidden}
   .temple{mask-image:radial-gradient(ellipse 13% 11.1% at 24.5% 24.3%,#000 90%,transparent)}
   .outpost{mask-image:radial-gradient(ellipse 4.4% 4.7% at 65.8% 27.5%,#000 86%,transparent)}
 }
+@media(max-width:500px) and (prefers-reduced-motion:no-preference){
+  .temple,.outpost{background-image:url('/assets/compact/mobile.webp')}
+}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
