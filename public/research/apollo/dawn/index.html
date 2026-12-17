@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunrise on the Moon, bit by bit · Grokagora</title>
+  <meta name="description" content="Can you tell when the Sun rose from vibrations alone? Run a search across 823 days of Apollo seismic recordings with one bit per half hour.">
+  <link rel="canonical" href="https://grokagora.com/research/apollo/dawn/">
+  <meta name="theme-color" content="#fff8eb">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/apollo/dawn/">
+  <meta property="og:title" content="Sunrise on the Moon, bit by bit · Grokagora">
+  <meta property="og:description" content="Can you tell when the Sun rose from vibrations alone? Run a search across 823 days of Apollo seismic recordings with one bit per half hour.">
+  <meta property="og:image" content="https://grokagora.com/research/apollo/dawn/cover.png?v=2c082f6b">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=38df790d">
+  <link rel="stylesheet" href="/research/apollo/study.css?v=64d2de8f">
+  <link rel="stylesheet" href="/research/apollo/dawn/dawn.css?v=55e3bf8e">
+  <script type="module" src="/research/apollo/dawn/dawn.js?v=3f00e9b7"></script>
+  <link rel="stylesheet" href="/footer.css?v=47017ea3">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="pair opening">
+    <div>
+      <p class="label">Apollo · 17 December 2026</p>
+      <h1>Sunrise on the Moon, <em>bit by bit</em></h1>
+      <p class="lead">At Apollo 15, the Sun can take <strong>16 hours</strong> to clear the mountains after crossing a level horizon. Could you tell when morning came using only vibrations?</p>
+      <p>We reduced 823 days of seismic data at three landing sites to one yes-or-no answer every half hour at each site. Without dates, the search placed <strong>49 of 84 sunrises</strong> within an hour of the calculated time on a smooth Moon.</p>
+      <a class="listen" href="#reader">Run the search in your browser ↓</a>
+    </div>
+    <figure id="terrain">
+      <div class="sites" role="group" aria-label="Landing site for the terrain profile">
+        <button value="0">Apollo 14</button>
+        <button value="1" aria-pressed="true">Apollo 15</button>
+        <button value="2">Apollo 16</button>
+      </div>
+      <svg id="profile" viewBox="0 0 560 335" role="img" aria-label="Eastern ridge seen in cross section from the seismometer"></svg>
+      <figcaption id="ridge" aria-live="polite">July 1975 · Modeled first light. The cross section exaggerates height.</figcaption>
+    </figure>
+  </section>
+  <section class="pair" id="sightline">
+    <div>
+      <p class="label">Apollo 15 · View from the experiment site</p>
+      <h2>Find the ridge in a <em>1971 photograph</em></h2>
+      <p>Slide through 46 lunar mornings. The circle marks where the Sun’s edge would first appear above the <a href="https://www.usgs.gov/media/images/lunar-mountains-nicknamed-swann-range">Swann Range</a>, as calculated from the seismometer. In July 1975 the ridge was about 25.7 km away.</p>
+      <p>We used the skyline on either side of the predicted sunrise region to estimate the camera’s direction. In the stretch we left out, the July point fell about one pixel from the photographed edge. This checks the location. The photograph was taken four years before that sunrise.</p>
+      <p class="note"><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/geometry/register.md">See how the photograph and map line up</a>. The camera was near the instrument. Its exact position is uncertain.</p>
+    </div>
+    <figure id="frame">
+      <div class="exposure">
+        <img src="AS15-82-11055.jpg" alt="The hills of the Swann Range above the Apollo 15 experiment field" width="904" height="910">
+        <svg viewBox="0 0 904 910" aria-hidden="true">
+          <g id="mark" transform="translate(528 219)" fill="none">
+            <g stroke="#142b28" stroke-width="8"><path d="M0 -92V-21M0 21V42"/><circle r="15"/></g>
+            <g stroke="#ffce72" stroke-width="4"><path d="M0 -92V-21M0 21V42"/><circle r="15"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="panel">
+        <label for="dawn-date">Modeled first light</label>
+        <output for="dawn-date" id="exposure-time"></output>
+      </div>
+      <input type="range" min="0" max="45" id="dawn-date" value="18" step="1">
+      <div class="ticks"><span>1974</span><span>1977</span></div>
+      <figcaption>NASA / Johnson Space Center · <a href="https://www.apollojournals.org/alsj/a15/images15.html#11055">AS15-82-11055</a> · <a href="AS15-82-11055.jpg">Open the full scan</a></figcaption>
+    </figure>
+  </section>
+  <section id="reader">
+    <p class="label">The replay · July 1975 to September 1977</p>
+    <h2>Can a line of bits <em>give away the time?</em></h2>
+    <p>One bar represents half an hour. Dark means a measurement of vibrations crossed a threshold. A separate bit tells us whether the measurement was available. The program slides a four-day pattern learned from earlier mornings along this strip and picks 28 matches per site. It gets no dates or sunrise predictions.</p>
+    <p>Choose any one of the 84 mornings to compare the prediction to the calculated time. A mountain can delay the signal, so the template also learns how far the distinctive pattern falls after sunrise on a smooth Moon.</p>
+    <div id="playback" hidden>
+      <div class="panel">
+        <div class="sites" role="group" aria-label="Seismic recording">
+          <button value="0">Apollo 14</button>
+          <button value="1" aria-pressed="true">Apollo 15</button>
+          <button value="2">Apollo 16</button>
+        </div>
+        <output id="result"></output>
+      </div>
+      <div class="grid" role="group" id="mornings" aria-label="Mornings in chronological order"></div>
+      <div class="legend"><span>Within one hour</span><span>1–3 hours</span><span>More than three hours</span></div>
+      <div id="timeline">
+        <div class="panel">
+          <label>Morning <select id="date"></select></label>
+          <span id="residual" role="status"></span>
+        </div>
+        <div id="chart">
+          <canvas width="1920" height="226" role="img" aria-label="Measured bits and the expected morning pattern across four days"></canvas>
+          <div class="ticks" aria-hidden="true"><span>−48 h</span><span>−24 h</span><span>Sunrise</span><span>+24 h</span><span>+48 h</span></div>
+        </div>
+        <div class="legend signals"><span>Above threshold</span><span>Below</span><span>Missing</span></div>
+        <p id="times"></p>
+        <p class="note">The upper strip shows measured bits. The lower strip shows the pattern expected around the calculated sunrise. Darker means more training mornings had a 1. The solid line marks the calculated sunrise. A dashed line marks the nearest prediction if it falls in view.</p>
+      </div>
+    </div>
+    <p id="loading" role="status">Loading the recorded bits…</p>
+    <p class="note"><a href="dawn.bin" download>Download the bits and masks (29,628 bytes)</a> · <a href="data.json">Templates, terrain and reference times</a> · <a href="reader.js">Browser code</a></p>
+  </section>
+  <section class="pair" id="score">
+    <div>
+      <p class="label">The comparison</p>
+      <h2>How much did we lose?</h2>
+      <p>We gave both signal readers 18 months of examples, then froze their settings before testing later recordings. One reader keeps a single bit for every measured half hour. The other keeps a number that preserves differences in amplitude.</p>
+      <p>The one-bit reader scored <strong>49 of 84</strong> against <strong>50 of 84</strong> for full values. Both found the same 40 mornings. Nine were unique to the one-bit reader and ten to full values. We set a target of 63 for the one-bit reader. It fell short.</p>
+      <p>We also tried using gaps alone, and a calendar that adds 29.53059 days to the last known sunrise, repeatedly. The calendar never resets. If you already know the date and location, orbital calculations give the answer directly.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Mornings located within an hour</caption>
+        <thead><tr><th>Method</th><th>A14</th><th>A15</th><th>A16</th><th>All</th></tr></thead>
+        <tbody>
+          <tr><td>One bit</td><td>10</td><td>18</td><td>21</td><td>49</td></tr>
+          <tr><td>Full values</td><td>5</td><td>21</td><td>24</td><td>50</td></tr>
+          <tr><td>Calendar</td><td>4</td><td>5</td><td>4</td><td>13</td></tr>
+          <tr><td>Gaps only</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <p class="note">At least one station matched in each of the 28 cycles. All three matched in five cycles. The stations share the same lunar cycles, so they count as related observations. <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/dawn.md">Read the original targets</a>.</p>
+    </div>
+  </section>
+  <section class="pair">
+    <div>
+      <p class="label">The eastern skyline</p>
+      <h2>What happens behind the ridge?</h2>
+      <p>All three stations have high ground to their east. The first light to reach an instrument can come hours after sunrise on a perfectly smooth Moon. We used a <a href="https://imbrium.mit.edu/DATA/SLDEM2015/">lunar elevation map</a> and the Sun’s path to calculate when the edge of the Sun would first appear.</p>
+      <p>At Apollo 15, <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/catalog/cable_dawn.md">two sensors on surface cables</a> recorded rapid warming around 16½ hours after smooth-horizon sunrise across 12 mornings in 1974. The readings are roughly two hours apart. They give a rough check on local illumination.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Median delay from smooth-horizon sunrise</caption>
+        <thead><tr><th>Station</th><th>First light</th><th>Seismic peak</th></tr></thead>
+        <tbody>
+          <tr><td>Apollo 14</td><td>5.10 h</td><td>6.66 h</td></tr>
+          <tr><td>Apollo 15</td><td>15.67 h</td><td>16.63 h</td></tr>
+          <tr><td>Apollo 16</td><td>1.66 h</td><td>2.37 h</td></tr>
+        </tbody>
+      </table>
+      <p class="note">First light is modeled. The peak is the strongest half-hour energy in the next 24 hours, a separate measurement from the one-bit predictions. Only later mornings with enough data appear here.</p>
+      <p>Did the terrain help us predict how the peak would shift from month to month? On 80 mornings with enough data, it cut the average error from 48 to 43 minutes, capping each error at three hours. That saved about 10%. We had required 20%.</p>
+    </div>
+  </section>
+  <section id="evidence">
+    <p class="label">What this establishes</p>
+    <h2>A small record you can check</h2>
+    <p>The <a href="/#thesis">lab’s thesis</a> asks whether an AI can find a cheaper way to represent a problem and still give a verifiable answer. The program chose a different measurement at each site. At Apollo 14 it used two frequency bands. At Apollo 15 and 16 it used two readings a minute with different spacings.</p>
+    <p>The bits and masks take 29,628 bytes for the test period. Four-byte measurements with the same masks would take 488,862 bytes before compression. Including the two sets of trained rules brings the totals to <strong>40,538 versus 496,590 bytes</strong>, a 92% saving. Both approaches started with complete seismic records, including the work of downloading and correcting the clocks.</p>
+    <p><a href="https://www.lpi.usra.edu/lunar/ALSEP/pdf/Apollo_Lunar_Surface_Experiments_Package_Status_Reports_1972.pdf#page=144">Apollo operators</a> used a seismometer to estimate sunrise in 1972. <a href="https://doi.org/10.1029/2023JE008153">Researchers have studied</a> how the signals vary with sunlight. Our experiment tests how little information we can keep and still recover the timing. Heating can affect the instruments, landing equipment and the ground. This test cannot determine which produced the vibrations.</p>
+    <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/dawn-results.md">Methods, costs and independent replay</a> · <a href="https://doi.org/10.7914/SN/XA_1969">Apollo seismic archive</a> · <a href="../shadow/#archive">Eclipse search across the same archive</a></p>
+  </section>
+</main>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

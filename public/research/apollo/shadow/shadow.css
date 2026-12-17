@@ -76,3 +76,18 @@
   th, td { padding-inline: 1px; font-size: 14px }
   #cooling svg { font-size: 17px }
 }
+.follow-up { padding-top: clamp(40px, 5vw, 72px) }
+.follow-up > p:not(.label) { max-width: 82ch }
+#bands-start, #restore { margin-top: 20px }
+#bands-status:empty { display: none }
+#network { margin: 28px 0; padding: 18px 0 32px; border-block: 1px solid var(--hairline) }
+.network-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.network-controls div { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 6px }
+.network-controls input { flex: 1 1 130px; max-width: 300px; accent-color: var(--ink) }
+#threshold, #band-count, #daily { font: 500 13px/1.5 var(--mono); color: var(--sea) }
+#daily { width: 100%; height: 218px; display: block; fill: currentColor; margin-top: 22px }
+#network figure { margin-bottom: 20px }
+@media (max-width: 580px) {
+  .network-controls div { flex-basis: 100% }
+  .network-controls button, #restore { font-size: 14px; padding: 8px }
+}
