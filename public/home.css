@@ -272,7 +272,13 @@ html:has(dialog[open]){overflow:hidden}
   .tabs{gap:18px;font-size:15px}
 }
 @media(max-width:915px){
-  #links{gap:16px}
+  #menu{display:grid;place-items:center;height:44px;width:35px}
+  #menu svg{width:25px;height:25px}
+  #links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:0 4.5% 22px;box-shadow:0 20px 22px #172b2518;max-height:calc(100dvh - 70px);overflow:auto}
+  #links.open{display:block}
+  #links>a,#platform{width:100%;justify-content:space-between;padding-block:15px;border-top:1px solid var(--hairline)}
+  #platformLinks{position:static;width:auto;box-shadow:none;border:0;padding:0}
+  #platformLinks a{padding-left:20px}
   #discovery .split{gap:5%}
   .findings .tabs,#comparison table,.key{font-size:13px}
   .step{gap:8px;padding-inline:1.4vw}
@@ -291,19 +297,12 @@ html:has(dialog[open]){overflow:hidden}
   #research .text-col{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
   #research .resources{justify-content:center}
 }
-@media(840px < width <= 1040px){
+@media(915px < width <= 1040px){
   .bar-actions{gap:10px}
   .bar .button{--pad:.7em}
   .bar .button svg{display:none}
 }
 @media(max-width:840px){
-  #menu{display:grid;place-items:center;height:44px;width:35px}
-  #menu svg{width:25px;height:25px}
-  #links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:0 4.5% 22px;box-shadow:0 20px 22px #172b2518;max-height:calc(100dvh - 70px);overflow:auto}
-  #links.open{display:block}
-  #links>a,#platform{width:100%;justify-content:space-between;padding-block:15px;border-top:1px solid var(--hairline)}
-  #platformLinks{position:static;width:auto;box-shadow:none;border:0;padding:0}
-  #platformLinks a{padding-left:20px}
   .call{gap:12px}
   .text-col h2,#network h2{font-size:46px}
   .resources{gap:10px 20px}
@@ -370,7 +369,7 @@ html:has(dialog[open]){overflow:hidden}
   .bar-actions{gap:10px}
   .button{font-size:14px;--pad:1em;--size:44px}
 }
-@media(max-width:520px){
+@media(max-width:560px){
   .bar .button{display:none}
   #links>.setup{display:flex}
 }

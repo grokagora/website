@@ -27,7 +27,7 @@ document.addEventListener('keydown',e=>{
   if(!choices.hidden){platform(false);tools.focus();}
   else if(nav.classList.contains('open')){mobile(false);menu.focus();}
 });
-matchMedia('(max-width: 840px)').addEventListener('change',()=>mobile(false));
+matchMedia('(max-width: 915px)').addEventListener('change',()=>mobile(false));
 const film=$('#film'), video=$('#video'), filmError=$('#film-error');
 $('#watch').onclick=()=>{
   filmError.hidden=true;
