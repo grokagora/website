@@ -189,6 +189,58 @@
       <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/forecast.md#what-else-did-the-instruments-record">Inspect the receiver comparisons ↗</a> · <a href="/research/apollo/locate/#visits">Read the solar cells during a station visit</a></p>
     </div>
   </section>
+  <section class="pair" id="power">
+    <div>
+      <p class="label">Apollo 15 · Station power</p>
+      <h2>What cycled every <em>eight minutes?</em></h2>
+      <p>The station diverted spare current through a shunt. At 69 sampled lunar midnights through February 1977, the shunt reading rose and fell about every eight minutes. The cycle’s amplitude ranged from 7.46 to 9.75 digital counts. On the final seven nights it fell to 0.10–0.23 counts.</p>
+      <p>Of six thermometers in the ion detector, channel 4 showed the largest swing at that period on 12 recordings. In <strong>six more recordings</strong> from the same lunar nights, it did so again. Its fitted peak followed the power monitor’s by 11 to 20 seconds.</p>
+      <p>The change in power fits a four-watt heater. We have no direct record of the switch, and the full swing had already faded in the half hour before operators shut down the detector.</p>
+    </div>
+    <div>
+      <figure>
+        <svg width="100%" viewBox="0 0 460 324" role="img" aria-labelledby="cycle-title cycle-desc" font-size="17" fill="currentColor">
+          <title id="cycle-title">One cycle in the Apollo 15 power monitor and ion detector</title>
+          <desc id="cycle-desc">The shunt reading rises sharply a quarter of the way through the cycle and falls three quarters through. The temperature channel rises and falls more gradually. The scales differ by a factor of ten.</desc>
+          <g stroke="currentColor" stroke-opacity=".16" fill="none">
+            <path d="M48 38H432M48 86H432M48 134H432M48 186H432M48 234H432M48 282H432"/>
+            <path stroke-dasharray="3 5" d="M144 38V282M240 38V282M336 38V282"/>
+          </g>
+          <g text-anchor="end">
+            <text x="38" y="44">+8</text><text x="38" y="92">0</text><text x="38" y="140">−8</text>
+            <text x="38" y="192">+0.8</text><text x="38" y="240">0</text><text x="38" y="288">−0.8</text>
+          </g>
+          <g font-weight="500">
+            <text x="48" y="21">Shunt monitor</text>
+            <text x="48" y="169">Thermometer 4</text>
+          </g>
+          <g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <polyline stroke="#16675f" points="56,129.99 72,129.76 88,129.98 104,129.19 120,129.44 136,120.03 152,48.07 168,41.97 184,42.26 200,42.34 216,41.94 232,42.35 248,42.73 264,42.77 280,42.27 296,42.18 312,42.05 328,50.72 344,118.33 360,130.96 376,130.07 392,129.91 408,129.64 424,129.49"/>
+            <polyline stroke="#986126" points="56,270.03 72,273.36 88,271.42 104,268.92 120,259.01 136,240.63 152,225.09 168,216.42 184,213.36 200,210.17 216,209.54 232,203.63 248,201.58 264,202.80 280,207.00 296,212.25 312,211.42 328,216.42 344,218.92 360,227.51 376,246.10 392,268.56 408,268.92 424,271.42"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="48" y="312">0%</text><text x="144" y="312">25%</text><text x="240" y="312">50%</text><text x="336" y="312">75%</text><text x="432" y="312">100%</text>
+          </g>
+        </svg>
+        <figcaption>One cycle in 24 equal intervals, averaged across six recordings. Each trace shows digital counts above or below its mean. The scales differ by a factor of ten.</figcaption>
+      </figure>
+      <p>Could the power cycle explain the seismometer’s yearly pattern? Across 69 nights, the fitted February increase in seismic fluctuation over August was 9.2% at high shunt readings and 9.7% at low readings. The cause remains open.</p>
+      <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/README.md#the-eight-minute-cycle">Check the cycle and the seasonal fits ↗</a></p>
+    </div>
+  </section>
+  <section class="pair" id="recovery">
+    <div>
+      <p class="label">Core recovery · 2 August 1971</p>
+      <h2>When the crew <em>counted aloud</em></h2>
+      <p>The crew counted aloud to coordinate their pulls on a stuck drill stem. We compared the ten seconds after each of 12 calls with the next 18 minutes and 45 seconds of work after the stem came free. Six of those windows showed stronger seismic motion than any ten seconds of the later work.</p>
+      <p>Some windows overlap. When we exclude overlaps and stop before disassembly, three or four of nine windows still exceed that threshold. A window before the first count also cleared it.</p>
+    </div>
+    <div>
+      <p><strong>Could the signal identify the shaft?</strong> Grok suggested looking for a falling pitch as more of the stem came free. We set the frequency range and the rule for a decline before measuring the peaks.</p>
+      <p>The median peak rose from 5.0 Hz for the first five calls to 5.4 Hz for the last seven. None of 28 variations in duration, timing and treatment of clipped readings passed the test. The recording cannot separate the shaft from the crew pushing against the ground.</p>
+      <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/README.md#a-stronger-comparison-for-the-core-recovery">Inspect the controls and the failed prediction ↗</a></p>
+    </div>
+  </section>
   <section class="pair" id="sampling">
     <div>
       <p class="label">Sampling the seismic record</p>
