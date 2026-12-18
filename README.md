@@ -58,6 +58,8 @@ The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation
 
 ## Results and replication
 
+[One lift, two outcomes](public/research/friction/index.html) replays identical robot targets with two MuJoCo friction models. [Download the study](public/research/friction/friction-study.zip) and run `python -B -m discovery.cone.check` from the extracted folder to verify the counts. The site check pins the archive digest and compares the published targets of the download links and the interactive counts with the archive.
+
 The [216-run clearance comparison](https://grokagora.com/results/#clearance) found 72 clean placements for the fixed 3.25 cm margin and 63 each for a local rule and a decision tree. The [12 height groups](public/results/clearance.csv) match the [published measurements](https://github.com/grokagora/.github/tree/main/research/robotics). These runs are separate from the 912 leaderboard trials.
 
 In [The missing hour](https://grokagora.com/research/clock/), the search recovered 33 of 81 Antarctic recordings and shifts. A [three-ocean follow-up](https://grokagora.com/research/clock/#missing) required both halves of a pattern to agree. Of 261 searches with the correct source present, 83 succeeded and 178 declined. Removing each source left one false match. [Check the stations and replay the search](https://github.com/grokagora/.github/tree/main/research/bioacoustics/clock/transfer).
