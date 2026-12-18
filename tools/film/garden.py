@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 
 def garden():
-    image = Image.open(r.ASSETS / "detour-right-wide.webp").convert("RGB")
+    image = Image.open(r.ASSETS / "motion/detour-right-wide.webp").convert("RGB")
     clean = r.ATLAS.crop((1728, 768, 2304, 1280))
     image.paste(clean, (830, 260), clean)
     stone = r.raster(
@@ -73,23 +73,7 @@ ImageDraw.Draw(PALM).polygon(
 SHOULDER = r.ATLAS.crop((0, 1728, 128, 1856))
 ELBOW = ImageOps.mirror(r.ATLAS.crop((128, 1728, 256, 1856)))
 WRIST = ImageOps.mirror(r.ATLAS.crop((512, 1728, 640, 1856)))
-GOLD = r.raster(
-    "<defs>"
-    + r.gradient("gold", ["ffe8a5", "edac50", "b9762d"])
-    + "</defs>"
-    + """<g transform="translate(24 24)" stroke="#885322" stroke-width=".9" stroke-linejoin="round">
-      <path d="M-17 -9L-8 -17L17 -15L8 -7Z" fill="#ffebae"/>
-      <path d="M8 -7L17 -15V9L8 17Z" fill="#915523"/>
-      <path d="M-17 -9L8 -7V17L-17 15Z" fill="url(#gold)"/>
-      <g transform="translate(-17 -9) skewY(4)">
-        <path d="M1 1H24V23H1Z" stroke="#ffe59a" stroke-width=".8" fill="none"/>
-        <path d="M3 3H22V21H3Z" stroke="#975124" stroke-width=".55" fill="none"/>
-        <path d="M6 18Q6 6 19 5Q19 17 6 18ZM6 18L17 7" fill="#ffe18b"/>
-      </g>
-    </g>""",
-    48,
-    48,
-)
+GOLD = r.GOLD.resize((34, 34), Image.Resampling.LANCZOS)
 
 
 def fountain(image, t):
@@ -176,7 +160,7 @@ def stage(pose):
 
     digit(THUMB, 159, 159, 0.16 + 0.14 * spread)
     digit(PALM, 130, 239, 0)
-    r.pivot(image, GOLD, (bx, by), (24, 24), -math.radians(r.roll(pose["quat"])))
+    r.pivot(image, GOLD, (bx, by), (17, 17), -math.radians(r.roll(pose["quat"])))
     digit(FINGERS, 193, 176, 0.08 - 0.33 * spread)
     r.pivot(image, WRIST, wrist, (64, 64), lower - math.pi / 2, 0.62, 0.62)
     return image

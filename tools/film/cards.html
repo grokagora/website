@@ -54,13 +54,14 @@ code::after { left: 0; top: auto; bottom: -7px; transform: scaleX(-.83); opacity
 import { viewer } from '/viewer.js';
 const bypass = location.hash === '#bypass';
 const tableau = document.querySelector('#tableau');
-tableau.src = bypass ? '/assets/detour-right-wide.webp' : '/assets/transfer-wide.webp';
+tableau.src = bypass ? '/assets/motion/detour-right-wide.webp' : '/assets/motion/transfer-wide.webp';
 const runs = await fetch('/results/motions.json').then(response => response.json());
 const { points, grips, target, layout, wall } = runs.find(run => run.layout === (bypass ? 'bypass' : 'diagonal'));
 const metres = point => point.map(v => v / 100);
 const frames = points.map((point, i) => ({ block: metres(point), grip: metres(grips[i]), target: metres(target) }));
-viewer(document.querySelector('#trail')).load({ frames, side: bypass ? 'right' : undefined }, wall, { layout, poster: true });
-await Promise.all([tableau.decode(), document.fonts.ready]);
+const scene = viewer(document.querySelector('#trail'));
+scene.load({ frames, side: bypass ? 'right' : undefined }, wall, { layout, poster: true });
+await Promise.all([scene.ready, tableau.decode(), document.fonts.ready]);
 document.documentElement.dataset.ready = 'true';
 </script>
 </html>

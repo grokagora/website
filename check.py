@@ -175,6 +175,8 @@ for field in ('bioacoustics', 'casey', 'astronomy', 'lunar', 'mathematics', 'man
     if research.count(f'id="{field}"') != 1 or f'href="/research/#{field}"' not in home or f'href="#{field}"' not in research:
         raise ValueError(f'Missing research section or home link for {field}')
 
+runpy.run_path(str(ROOT.parent / 'tools' / 'stills.py'))['verify']()
+
 study_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'sync_study.py'))
 study = (ROOT / 'downloads/study.html').read_text()
 if study != study_tools['refresh'](study):

@@ -202,43 +202,9 @@ function shadow(pen, { x, floor, water, lift }, size) {
   pen.restore();
 }
 
-function cube(pen, { x, y }, size) {
-  pen.save();
-  pen.translate(x, y);
-  pen.scale(size / 32, size / 32);
-  pen.lineJoin = 'round';
-  pen.lineWidth = 1;
-  pen.strokeStyle = '#825024';
-  function face(path, color) {
-    const outline = new Path2D(path);
-    pen.fillStyle = color;
-    pen.fill(outline);
-    pen.stroke(outline);
-  }
-  const gold = pen.createLinearGradient(0, -10, 0, 16);
-  gold.addColorStop(0, '#ffe8a5');
-  gold.addColorStop(.5, '#edac50');
-  gold.addColorStop(1, '#b9762d');
-  face('M-16 -10L-3 -16L16 -13L4 -6Z', '#ffe094');
-  face('M4 -6L16 -13V9L4 16Z', '#946129');
-  face('M-16 -10L4 -6V16L-16 12Z', gold);
-
-  // Map the film's 28 × 27 engraving onto the projected front face.
-  pen.transform(20 / 28, 4 / 28, 0, 22 / 27, -16, -10);
-  pen.strokeStyle = '#ffe59a';
-  pen.lineWidth = .8;
-  pen.strokeRect(1, 1, 26, 25);
-  pen.strokeStyle = '#975124';
-  pen.lineWidth = .55;
-  pen.strokeRect(3, 3, 22, 21);
-  pen.strokeStyle = '#9e6124';
-  pen.lineWidth = .9;
-  face('M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8', '#ffe18b');
-  pen.restore();
-}
-
-export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82') {
+export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82', gold = '/assets/gold-cube.webp') {
   const atlas = new Image();
+  const cube = new Image();
   const painting = el.closest('.stage')?.querySelector('#tableau');
   const canvas = document.createElement('canvas');
   const pen = canvas.getContext('2d', { alpha: true });
@@ -278,7 +244,11 @@ export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82') {
     if (divider) pen.clip(divider, 'evenodd');
     shadow(pen, block, art.size);
     pen.restore();
-    cube(pen, block, art.size);
+    if (cube.naturalWidth) {
+      const half = art.size / 2;
+      pen.imageSmoothingQuality = 'high';
+      pen.drawImage(cube, block.x - half, block.y - half, art.size, art.size);
+    }
     if (moving) drawArm(pen, atlas, art, block);
     pen.restore();
   }
@@ -362,11 +332,12 @@ export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82') {
     zoom(Math.exp(-e.deltaY * .002), e.offsetX, e.offsetY);
   }, { passive: false });
 
-  atlas.addEventListener('load', draw);
+  cube.src = gold;
   atlas.src = sprites;
   new ResizeObserver(resize).observe(el);
   resize();
   return {
+    ready: Promise.all([cube.decode(), atlas.decode()]).then(draw),
     load(motion, cm, settings = {}) {
       run = motion;
       geometry = { ...settings, wall_cm: cm, layout: settings.layout ?? 'straight' };

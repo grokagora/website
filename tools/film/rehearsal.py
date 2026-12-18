@@ -184,7 +184,7 @@ ImageDraw.Draw(HAND).polygon(
 
 
 def terrace():
-    bay = Image.open(ASSETS / "transfer-wide.webp").convert("RGB")
+    bay = Image.open(ASSETS / "motion/transfer-wide.webp").convert("RGB")
     clean = ATLAS.crop((576, 768, 1152, 1280))
     bay.paste(clean, (540, 140), clean)
     return ImageOps.mirror(bay)
@@ -425,8 +425,24 @@ def arm(image, pose, project, scale, divider):
         image.paste(WALL, WALL_POS, WALL)
 
 
+GOLD = Image.open(ASSETS / "gold-cube.webp").convert("RGBA")
+
+
+def gold_face(corners):
+    # Unwrap each painted face once. QUAD takes corners counterclockwise from top left.
+    uv = tuple(v * GOLD.width / 384 for v in corners)
+    return GOLD.transform((96, 96), Image.Transform.QUAD, uv, Image.Resampling.BICUBIC)
+
+
+FACES = (
+    (3, 2, 0, gold_face((132, 1, 4, 57, 292, 70, 377, 13))),
+    (1, 2, 5, gold_face((292, 70, 292, 381, 382, 318, 380, 15))),
+    (0, 1, 4, gold_face((3, 57, 4, 371, 292, 381, 292, 70))),
+)
+
+
 def cube(image, pose, project):
-    # Rotate all eight vertices using the measured cube quaternion.
+    # Project the measured cube orientation, including its roll on contact.
     w, i, j, k = pose["quat"]
     x, y, z = pose["block"]
 
@@ -449,28 +465,22 @@ def cube(image, pose, project):
             (-1, -1, 1),
             (1, -1, -1),
             (1, 1, -1),
-            (-1, 1, -1),
         ]
     ]
     x0, y0 = project(pose["block"])
-    left, top = round(x0) - 36, round(y0) - 36
-    points = [(x - left, y - top) for x, y in points]
-    faces = [
-        ([0, 1, 2, 3], "#ffe094"),
-        ([1, 2, 6, 5], "#946129"),
-        ([0, 1, 5, 4], "url(#gold)"),
-    ]
-    svg = "<defs>" + gradient("gold", ["ffe8a5", "edac50", "b9762d"]) + "</defs>"
-    for indices, color in faces:
-        corners = " ".join(f"{points[n][0]:.2f},{points[n][1]:.2f}" for n in indices)
-        svg += f'<polygon points="{corners}" fill="{color}" stroke="#825024" stroke-width="1" stroke-linejoin="round"/>'
-    a, b = points[0]
-    svg += f"""<g transform="translate({a} {b}) rotate({9 - roll(pose["quat"])}) scale(.80)">
-        <path d="M1 1H27V26H1Z" stroke="#ffe59a" stroke-width=".8" fill="none"/>
-        <path d="M3 3H25V24H3Z" stroke="#975124" stroke-width=".55" fill="none"/>
-        <path d="M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8" fill="#ffe18b" stroke="#9e6124" stroke-width=".9"/>
-    </g>"""
-    patch = raster(svg, 72, 72)
+    left, top = round(x0) - 32, round(y0) - 32
+    patch = Image.new("RGBA", (192, 192))
+    points = [(3 * (x - left), 3 * (y - top)) for x, y in points]
+    for origin, right, bottom, texture in FACES:
+        # Invert the projected face basis to sample the gold engraving.
+        x, y = points[origin]
+        a, b = points[right][0] - x, points[right][1] - y
+        c, d = points[bottom][0] - x, points[bottom][1] - y
+        scale = texture.width / (a * d - b * c)
+        uv = tuple(v * scale for v in (d, -c, c * y - d * x, -b, a, b * x - a * y))
+        face = texture.transform(patch.size, Image.Transform.AFFINE, uv, Image.Resampling.BILINEAR)
+        patch.alpha_composite(face)
+    patch = patch.resize((64, 64), Image.Resampling.LANCZOS)
     image.paste(patch, (left, top), patch)
 
 
