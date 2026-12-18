@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 caption{text-align:left;color:var(--brass);font:500 12px/1.5 var(--mono);padding:24px 0 8px;letter-spacing:.04em;text-transform:uppercase}
 th,td{text-align:left;border-bottom:1px solid var(--hairline);padding:9px 3px}
 th{font-size:14px;font-weight:500}
-th+th,td+td{text-align:right}
+th+th,th+td,td+td{text-align:right}
 small{display:block;color:var(--sea)}
 @media(max-width:850px){
   .pair{grid-template-columns:1fr;gap:24px}
