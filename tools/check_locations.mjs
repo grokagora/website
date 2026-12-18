@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { decode, fit, distance } from "../public/research/apollo/locate/fit.js";
+import { decode, fit, distance, sensitivity } from "../public/research/apollo/locate/fit.js";
 
 const dir = new URL("../public/research/apollo/locate/", import.meta.url);
 const json = async name => JSON.parse(await readFile(new URL(name, dir), "utf8"));
@@ -39,6 +39,20 @@ for (const [site, shift, omit, lat, lon, km] of reference) {
   assert.ok(distance(pos, [lat,lon]) < .05, "Mismatch against full geometry");
   assert.ok(Math.abs(distance(pos, actual[site]) - km) < .05, "Site distance changed");
 }
+const readings = {"12": decode(sky, packet.subarray(0,6)), "15": decode(sky, packet.subarray(6))};
+const omissions = ["", "1971-08-06", "1974-06-04", "1974-11-29", "1975-05-25", "1975-11-18"];
+for (const shift of [60, 0]) {
+  const fits = sensitivity(readings, shift);
+  assert.deepEqual([...fits.keys()], omissions);
+  for (const [site, expected] of [
+    ["12", shift ? [73,71,131,103,31,49] : [55,53,106,84,31,25]],
+    ["15", shift ? [77,79,38,161,110,23] : [98,91,71,179,128,71]],
+  ]) {
+    const errors = [...fits.values()].map(row => Math.round(distance(row[site], actual[site])));
+    assert.deepEqual(errors, expected, "Unexpected comparison for Apollo "+site+" with shift "+shift);
+  }
+}
 assert.throws(() => decode(sky, packet), RangeError);
 assert.throws(() => fit([], 60));
 console.log("Verified the 12 timing bytes and all 14 optical solutions within 50 metres.");
+console.log("Verified all 24 displayed distances across both correction settings.");

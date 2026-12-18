@@ -1,4 +1,4 @@
-import {decode, distance, fit} from './fit.js';
+import {decode, distance, sensitivity} from './fit.js?v=453a80a9';
 
 const $ = id => document.getElementById(id);
 const rad = Math.PI/180;
@@ -10,8 +10,9 @@ const dates = new Intl.DateTimeFormat('en-GB', {dateStyle: 'medium', timeZone: '
 const day = d => dates.format(new Date(d));
 const clock = seconds => new Date(seconds*1000).toISOString().slice(11,19);
 const position = ([a,b]) => Math.abs(a).toFixed(2)+'°'+(a < 0 ? 'S' : 'N')+'  '+Math.abs(b).toFixed(2)+'°'+(b < 0 ? 'W' : 'E');
-let source, pixels, selected = '12', stations, signals, readings, packets;
+let source, pixels, selected = '12', stations, signals, readings, packets, corrected, raw;
 const maps = new Map();
+const comparisons = [];
 
 function project([lat,lon], [a,b]) {
   const phi = lat*rad, dx = (lon-b)*rad;
@@ -134,11 +135,50 @@ function detail(fitted) {
   ctx.restore();
 }
 
+function buildComparison() {
+  for (const date of corrected.keys()) {
+    const row = $('omissions').insertRow();
+    const header = document.createElement('th');
+    header.scope = 'row';
+    row.append(header);
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'omission';
+    radio.value = date;
+    const text = date ? day(date) : 'Use all five';
+    radio.setAttribute('aria-label', date ? 'Omit '+text : text);
+    radio.onchange = () => {
+      $('omit').value = date;
+      update();
+    };
+    label.append(radio, text);
+    header.append(label);
+    if (date) $('omit').add(new Option(text,date));
+    comparisons.push({radio, cells: sites.map(() => row.insertCell())});
+  }
+}
+
 function update() {
   const omit = $('omit').value;
-  const fitted = fit(readings[selected], $('adjust').checked ? 60 : 0, omit);
+  const fits = $('adjust').checked ? corrected : raw;
+  $('compare-adjust').checked = $('adjust').checked;
+  for (const {radio, cells} of comparisons) {
+    radio.checked = radio.value === omit;
+    const estimates = fits.get(radio.value);
+    sites.forEach((s,i) => {
+      const km = distance(estimates[s], stations[s]);
+      cells[i].textContent = Math.round(km)+' km';
+      cells[i].style.setProperty('--km', km);
+    });
+  }
+  const estimates = fits.get(omit);
+  const fitted = estimates[selected];
   const actual = stations[selected];
-  $('error').textContent = Math.round(distance(fitted, actual))+' km';
+  const error = s => Math.round(distance(estimates[s], stations[s]))+' km';
+  $('error').textContent = error(selected);
+  $('distances').textContent = 'Map of Apollo '+selected+'. Distance from each known site. '+
+    sites.map(s => 'Apollo '+s+', '+error(s)).join('. ')+'.';
   $('truth').textContent = position(actual);
   $('estimate').textContent = position(fitted);
   const cells = readings[selected].map(({date,time},i) => {
@@ -198,7 +238,8 @@ async function start() {
   if (packet.length !== 12 || sky.length !== 6) throw new Error('Missing measurements');
   packets = {'12': packet.slice(0,6), '15': packet.slice(6)};
   readings = Object.fromEntries(sites.map(s => [s,decode(sky,packets[s])]));
-  const fits = Object.fromEntries(sites.map(s => [s,fit(readings[s],60)]));
+  corrected = sensitivity(readings,60);
+  raw = sensitivity(readings,0);
   stations = await (await load('sites.json')).json();
   signals = await (await load('signals.json')).json();
   source = new Image();
@@ -210,7 +251,8 @@ async function start() {
   const ctx = buffer.getContext('2d');
   ctx.drawImage(source,0,0);
   pixels = ctx.getImageData(0,0,source.width,source.height).data;
-  globe(fits);
+  globe(corrected.get(''));
+  buildComparison();
   for (const btn of document.querySelectorAll('[data-site]')) {
     btn.onclick = () => {
       selected = btn.dataset.site;
@@ -218,14 +260,17 @@ async function start() {
       update();
     };
   }
-  readings['12'].forEach(({date,time}, i) => {
-    if (time) $('omit').add(new Option(day(date),date));
+  readings['12'].forEach(({date}, i) => {
     const button = document.createElement('button');
     button.textContent = day(date);
     button.onclick = () => traces(i);
     $('dates').append(button);
   });
   $('omit').onchange = $('adjust').onchange = update;
+  $('compare-adjust').onchange = () => {
+    $('adjust').checked = $('compare-adjust').checked;
+    update();
+  };
   $('reset').onclick = () => {
     $('omit').value = '';
     $('adjust').checked = true;
@@ -235,6 +280,10 @@ async function start() {
   traces(2);
   $('status').textContent = '';
   $('lab').hidden = false;
+  if (location.hash === '#sensitivity') {
+    $('sensitivity').scrollIntoView();
+    if (document.activeElement === document.body) $('sensitivity').focus({preventScroll:true});
+  }
 }
 
 start().catch(e => {

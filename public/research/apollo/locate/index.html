@@ -31,8 +31,8 @@
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/research/research.css?v=ffd8c7e4">
   <link rel="stylesheet" href="/research/apollo/study.css?v=64d2de8f">
-  <link rel="stylesheet" href="/research/apollo/locate/locate.css?v=81f34b10">
-  <script type="module" src="/research/apollo/locate/locate.js?v=a177b2ab"></script>
+  <link rel="stylesheet" href="/research/apollo/locate/locate.css?v=7c6a749e">
+  <script type="module" src="/research/apollo/locate/locate.js?v=88a98da2"></script>
   <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -62,6 +62,7 @@
     <div id="status" role="status">Loading the measurements…</div>
     <noscript>Read the <a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse/independent">full study</a> or enable JavaScript for the replay.</noscript>
     <div id="lab" hidden>
+      <div id="distances" role="status"></div>
       <div class="settings">
         <div class="buttons" role="group" aria-label="Station"><button data-site="12" aria-pressed="true">Apollo 12</button><button data-site="15" aria-pressed="false">Apollo 15</button></div>
         <label><input id="adjust" type="checkbox" checked> Apply Apollo 14’s one-minute correction</label>
@@ -69,17 +70,34 @@
       </div>
       <div class="pair work">
         <div>
-          <div class="outcome" aria-live="polite"><strong id="error"></strong><span>from the known site</span></div>
+          <div class="outcome"><strong id="error"></strong><span>from the known site</span></div>
           <dl><dt>Estimate</dt><dd id="estimate"></dd><dt>Known site</dt><dd id="truth"></dd></dl>
           <label for="omit">Leave one eclipse out</label>
           <select id="omit"><option value="">Use all five</option></select>
-          <p class="note">With the correction on, dropping one event can move the error above 160 km. A few seconds matter much more for latitude than for longitude.</p>
+          <p class="note"><a href="#sensitivity">Compare all five omissions at both stations ↓</a></p>
           <div id="packet" aria-label="Six timing bytes in hexadecimal"></div>
           <small>Each byte counts half-minutes from full moon, with 128 added. Zero means missing. Dropping an event excludes it from the fit.</small>
         </div>
         <figure>
           <canvas id="detail" width="1040" height="760" role="img" aria-label="Closer view of the predicted and known positions"></canvas>
           <figcaption class="key"><span class="cross">Estimate</span><span class="dot">Known site</span><span class="ring">100 km radius</span></figcaption>
+        </figure>
+      </div>
+      <div id="sensitivity" class="pair work" role="region" aria-labelledby="sensitivity-title" tabindex="-1">
+        <div>
+          <p class="label">Sensitivity to a missing observation</p>
+          <h3 id="sensitivity-title">How much does one <em>eclipse matter?</em></h3>
+          <p>Omit the November 1974 eclipse and both errors grow. Omit November 1975 and both shrink.</p>
+          <p>Select a date, then <a href="#solve">check the map ↑</a>.</p>
+          <label><input id="compare-adjust" type="checkbox" checked> Apply Apollo 14’s one-minute correction</label>
+        </div>
+        <figure>
+          <table>
+            <caption>Distance from each known site</caption>
+            <thead><tr><th scope="col">Eclipse omitted</th><th scope="col">Apollo 12</th><th scope="col">Apollo 15</th></tr></thead>
+            <tbody id="omissions"></tbody>
+          </table>
+          <figcaption>Each line marks the original 100 km target.</figcaption>
         </figure>
       </div>
       <details>

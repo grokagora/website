@@ -48,3 +48,15 @@ export function fit(events, correction, omitted = '') {
   }
   throw new Error('Fit did not converge');
 }
+
+export function sensitivity(readings, correction) {
+  const sites = Object.keys(readings);
+  const dates = readings[sites[0]]
+    .filter(({date}) => sites.every(s => readings[s].some(e => e.date === date && e.time !== null)))
+    .map(e => e.date);
+  const estimates = new Map();
+  for (const date of ['', ...dates]) {
+    estimates.set(date, Object.fromEntries(sites.map(s => [s, fit(readings[s], correction, date)])));
+  }
+  return estimates;
+}
