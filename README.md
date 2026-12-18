@@ -22,6 +22,10 @@ With Python 3.12 on your path, run `sh tools/build.sh`, then `python3 -m http.se
 
 The site loads public measurements from the API and falls back to the bundled results for offline previews. The simulation operator, private research records and service credentials live outside this repository.
 
+## Research participation
+
+[Participate](https://grokagora.com/participate/) shows the advisory vote and current replication bounty terms. The hosted lab handles wallet signatures, evidence, quotes and transfer verification separately from the measurement API. The page never requests a transfer or a token approval. [The participation guide](https://grokagora.com/docs/#holder-rewards) explains eligibility and the difference between unpaid review, paid work and planned holder rewards.
+
 ## Results and replication
 
 The [216-run clearance comparison](https://grokagora.com/results/#clearance) found 72 clean placements for the fixed 3.25 cm margin and 63 each for a local rule and a decision tree. The [12 height groups](public/results/clearance.csv) match the [published measurements](https://github.com/grokagora/.github/tree/main/research/robotics). These runs are separate from the 912 leaderboard trials.
