@@ -108,7 +108,7 @@ def bypass(suite):
         f'In simulation, both methods placed the cube cleanly in all {n} '
         f'trials. The gripper traveled an average of {edge["avg_clean_path_cm"]:.2f} cm around '
         f'the nearest edge and {search["avg_clean_path_cm"]:.2f} cm when the agent searched for a route.',
-        '“The shorter way around.” A marble figure with mechanical joints reaches around a barrier for a gold cube '
+        '“The shorter way around.” A marble figure with mechanical joints reaches around a barrier for a gold cube engraved with a leaf '
         'beside a lily pond.',
     )
 
