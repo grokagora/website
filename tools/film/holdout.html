@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>When replay falls short · Grokagora</title>
+<link rel="stylesheet" href="/brand.css">
+<style>
+body { margin: 0; background: var(--paper); color: var(--ink) }
+main { position: relative; width: 768px; height: 432px; overflow: hidden }
+.stage { position: absolute; width: 1066px; height: 533px; left: 0; top: -37px }
+.stage>* { position: absolute; inset: 0; width: 100%; height: 100% }
+canvas { width: 100%; height: 100% }
+.veil { position: absolute; inset: 0; background: linear-gradient(90deg, #fff8ebd9, #fff8eb66 48%, transparent 69%), radial-gradient(ellipse 44% 63% at 18% 49%, #fff8ebdb, #fff8ebb5 51%, transparent 81%) }
+#trail { z-index: 1 }
+.logo { position: absolute; width: 163px; top: 32px; left: 41px }
+h1 { position: absolute; left: 40px; top: 154px; margin: 0; font: 400 58px/1.065 var(--serif); letter-spacing: -.006em }
+em { color: var(--sea) }
+footer { position: absolute; left: 41px; bottom: 47px; font: 600 16px var(--sans); background: none; box-shadow: none }
+code { position: absolute; color: var(--paper); font: 500 9px/.97 var(--mono); text-align: center; opacity: .9 }
+code span { display: table; background: var(--ink); margin: 0 auto; padding: 0 3px; box-shadow: -12px 0 #205d5a80, 8px 0 #e4a85488 }
+code span:nth-child(2) { margin-left: 9px; background: #296261; box-shadow: 19px 0 #1d5e575c }
+code::before,code::after { content: ""; position: absolute; left: -24px; width: 79px; top: -5px; height: 3px; background: #24534e52; box-shadow: 13px -2px #bd73345c, -11px -6px #24534e52 }
+code::after { left: 0; top: auto; bottom: -7px; transform: scaleX(-.83); opacity: .58 }
+</style>
+<main>
+  <div class="stage">
+    <img id="tableau" src="/assets/transfer-wide.webp" alt="">
+    <div id="trail"></div>
+  </div>
+  <div class="veil"></div>
+  <img class="logo" src="/logo.svg" alt="Grokagora">
+  <h1>When replay<br><em>falls short</em></h1>
+  <code style="left:340px;top:125px"><span>A3&lt;/3&gt;</span><span>E1&lt;89D/</span></code>
+  <code style="left:633px;top:182px"><span>4E444&lt;A8</span><span>5B67+3=B</span><span>D47BE/2</span></code>
+  <code style="left:308px;top:340px"><span>E&lt;996=0&lt;</span><span>9EF0+87</span><span>&lt;7622&gt;</span></code>
+  <code style="left:562px;top:379px"><span>/E/0BA=</span></code>
+  <footer>grokagora.com</footer>
+</main>
+<script type="module">
+import { viewer } from '/viewer.js';
+const runs = await fetch('/results/motions.json').then(response => response.json());
+const { points, grips, target, layout, wall } = runs.find(run => run.layout === 'diagonal');
+const metres = point => point.map(v => v / 100);
+const frames = points.map((point, i) => ({ block: metres(point), grip: metres(grips[i]), target: metres(target) }));
+viewer(document.querySelector('#trail')).load({ frames }, wall, { layout, poster: true });
+document.documentElement.dataset.ready = 'true';
+</script>
+</html>

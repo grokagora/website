@@ -30,9 +30,11 @@ The site loads public measurements from the API and falls back to the bundled re
 
 The first buyback on 18 December 2026 put **2.89M $GRORA** into a reserve for future replication bounties. Grokagora spent 0.011915152527660604 ETH from its first 0.023830305055321209 ETH creator fee claim to buy 2,890,348.726644058364890551 tokens.
 
+The first automated purchase on the same day spent 0.014416742783217678 ETH and added 3,325,553.71821924904179124 tokens. The reserve reached 6,215,902.444863307406681791 tokens after these two purchases.
+
 Daily checks allocate half of newly collected creator fees to buybacks and half to research. The separate 1% trading fee is excluded. Small balances and price or gas limits can delay purchases. Buybacks do not burn tokens, pay holders or open a bounty. [Check current bounty terms](https://grokagora.com/participate/#replicate) before starting work.
 
-The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation page read the balance, cumulative purchases, ETH spent and source block from the [public reserve endpoint](https://grokagora-research.onrender.com/api/participate/reserve). If the endpoint is unavailable, the pages retain the dated first purchase.
+The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation page read the balance, cumulative purchases, ETH spent and source block from the [public reserve endpoint](https://grokagora-research.onrender.com/api/participate/reserve). The homepage rounds the latest finalized balance for display. If the endpoint is unavailable, the pages retain the dated figures from the first two purchases.
 
 ## Results and replication
 
@@ -71,7 +73,9 @@ To rebuild, run `python3 -I tools/benchmark.py --write`, `python3 -I tools/skill
 
 Use `python3 -I tools/posts.py --export output/posts` to prepare four local drafts with their media, alt text and canonical links. Pick a fresh output directory for each export. This command never publishes. Keep drafts local until the links are live and the results have been reviewed.
 
-The three full-size cards are in `public/results/cards`. After changing one, regenerate its preview with `magick name.jpg -strip -resize 768x432 -quality 78 name-preview.webp` and update its alt text. To render the landing demo and leaderboard replay from recorded poses, install FFmpeg and run `uv run tools/film/demo.py` and `uv run tools/film/rehearsal.py`, respectively. The films share the paired trials embedded in the simulator. The opening lift and final detour use the additional tracks in `tools/film/poses.json`. After rendering the demo, update the MP4, WebM and caption URLs in `public/index.html` with the first eight characters of each file’s SHA-256 digest.
+The three full-size cards are in `public/results/cards`. The holdout card uses the same viewer and recording as the homepage. Serve `tools/film/holdout.html` at the local preview root and capture the page at 768 × 432 CSS pixels with a 10/3 device scale factor once `html[data-ready]` and the fonts have loaded. After changing a card, regenerate its preview with `magick name.jpg -strip -resize 768x432 -quality 78 name-preview.webp` and update its alt text. To render the landing demo and leaderboard replay from recorded poses, install FFmpeg and run `uv run tools/film/demo.py` and `uv run tools/film/rehearsal.py`, respectively. The films share the paired trials embedded in the simulator. The opening lift and final detour use the additional tracks in `tools/film/poses.json`.
+
+After rendering the demo, run `python3 -I tools/film/score_demo.py "path/to/14 Bronze Dusk - Afterglow.wav"` with the original stereo master to restore the score. Then update the MP4, WebM and caption URLs in `public/index.html` with the first eight characters of each file’s SHA-256 digest.
 
 ## Search and link previews
 
