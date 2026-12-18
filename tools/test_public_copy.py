@@ -14,7 +14,7 @@ class ReserveTickerTests(TestCase):
     def test_public_display(self):
         for page, tag, section in [('index.html', 'section', 'reserve'),
                                    ('participate/index.html', 'section', 'replicate'),
-                                   ('docs/index.html', 'article', 'holder-rewards')]:
+                                   ('docs/index.html', 'article', 'token-utility')]:
             with self.subTest(page=page):
                 html = f'<{tag} id="{section}">\n  <strong>2.89M {self.ticker}</strong>\n</{tag}>'
                 public_copy.check_file(page, html.encode())

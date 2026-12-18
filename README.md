@@ -24,7 +24,7 @@ The site loads public measurements from the API and falls back to the bundled re
 
 ## Research participation
 
-[Participate](https://grokagora.com/participate/) shows the advisory vote and current replication bounty terms. The hosted lab handles wallet signatures, evidence, quotes and transfer verification separately from the measurement API. The page never requests a transfer or a token approval. [The participation guide](https://grokagora.com/docs/#holder-rewards) explains eligibility and the difference between unpaid review, paid work and planned holder rewards.
+[Participate](https://grokagora.com/participate/) shows the advisory vote and current replication bounty terms. The hosted lab handles wallet signatures, evidence, quotes and transfer verification separately from the measurement API. The page never requests a transfer or a token approval. The [token utility guide](https://grokagora.com/docs/#token-utility) explains how to earn a replication bounty, vote on research priorities and commission a new study. Holding the token alone earns no payout.
 
 ### Replication reserve
 
@@ -38,7 +38,7 @@ The [weekly burn policy](https://grokagora.com/docs/#weekly-burns) applies only 
 
 For the first six calls, one 1M payout would leave 5M to burn alongside any other uncommitted buybacks. Even if all six awards are paid, the lab still burns the rest of the uncommitted balance. Transfers to the dead address leave the contract’s reported total supply unchanged.
 
-The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation page read the available balance, cumulative purchases, reserve burns, ETH spent and source block from the [public reserve endpoint](https://grokagora-research.onrender.com/api/participate/reserve). The homepage rounds the latest finalized balance for display. If the endpoint is unavailable, the pages show the dated balance after the first six awards were funded.
+The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation page read the available balance, cumulative purchases, reserve burns, ETH spent and source block from the [public reserve endpoint](https://grokagora-research.onrender.com/api/participate/reserve). The homepage shows the sum of finalized buybacks, rounded for display, separately from the value of open bounties. All three pages check for updates every five minutes while visible and on return. If the endpoint fails, they show the last verified figures with their timestamp and retry after a minute. The dated funding record serves as the initial fallback.
 
 ## Results and replication
 
