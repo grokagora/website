@@ -45,3 +45,15 @@ summary{cursor:pointer;color:var(--sea);font-weight:500}
   #dates button{min-width:120px;padding:8px 5px}
   #chart{font-size:22px}
 }
+#forecast figure,#visits>div{min-width:0}
+#forecast table,#visits table{font-size:15px;line-height:1.45}
+#forecast th:not(:first-child),#forecast td{width:22%;text-align:right}
+#forecast tbody td{vertical-align:top}
+#forecast tbody td:after{content:'';display:block;margin-top:5px;height:7px;background:linear-gradient(to right,transparent calc(17.14286% - .5px),var(--ink) calc(17.14286% - .5px) calc(17.14286% + .5px),transparent calc(17.14286% + .5px)),linear-gradient(to right,var(--fill,var(--sea)) calc(var(--seconds)*100%/700),var(--sky) 0)}
+#forecast tbody td:nth-child(2){--fill:var(--brass)}
+#forecast tbody td:last-child{--fill:var(--sage-edge)}
+#forecast small{font-size:12px;font-weight:300}
+#visits td:first-child{white-space:nowrap}
+@media(max-width:480px){
+  #forecast :is(th,td),#visits :is(th,td){font-size:13px;padding:8px 2px}
+}
