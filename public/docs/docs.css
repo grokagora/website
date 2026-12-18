@@ -337,6 +337,7 @@ h2 {
   letter-spacing: -0.033em;
 }
 article {
+  scroll-margin-top: 56px;
   color: var(--body);
   overflow-wrap: anywhere;
 }
