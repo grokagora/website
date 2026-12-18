@@ -189,6 +189,28 @@
       <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/forecast.md#what-else-did-the-instruments-record">Inspect the receiver comparisons ↗</a> · <a href="/research/apollo/locate/#visits">Read the solar cells during a station visit</a></p>
     </div>
   </section>
+  <section class="pair" id="sampling">
+    <div>
+      <p class="label">Sampling the seismic record</p>
+      <h2>Which ten minutes <em>should you keep?</em></h2>
+      <p>Take ten minutes of readings in one stretch, or take ten seconds every six minutes. Which gives a better estimate of typical motion over six hours?</p>
+      <p>After testing at Apollo 15, we fixed the comparison for new recordings at Apollo 14 and 16. Of 286 windows, 274 had enough data. Spreading the samples gave a smaller median error in <strong>273 of 274</strong>.</p>
+      <p>We still processed the full recordings to calculate the reference values. The test measures accuracy at a fixed sampling budget. It gives no estimate of time saved.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Windows where spreading the samples won</caption>
+        <thead><tr><th scope="col">Station</th><th scope="col">Day before</th><th scope="col">Day after</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Apollo 14</th><td>71 of 71</td><td>70 of 70</td></tr>
+          <tr><th scope="row">Apollo 16</th><td>66 of 66</td><td>66 of 67</td></tr>
+        </tbody>
+      </table>
+      <p>We sampled one Earth day before and after each Apollo 15 midnight. For each window we compared the median errors across paired starting positions. Some windows share the same lunar night.</p>
+      <p><strong>Does the exact spacing matter?</strong> Across individual starts, the regular schedule beat ten consecutive minutes 79.7% of the time. Against one randomly placed block per six-minute interval it won just 50.3%.</p>
+      <p><a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse/independent/controls">Check the sampling comparison and controls ↗</a></p>
+    </div>
+  </section>
 </main>
 <footer id="site-footer">
   <div class="directory">
