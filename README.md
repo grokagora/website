@@ -30,11 +30,13 @@ The site loads public measurements from the API and falls back to the bundled re
 
 The first buyback on 18 December 2026 put **2.89M $GRORA** into a reserve for future replication bounties. Grokagora spent 0.011915152527660604 ETH from its first 0.023830305055321209 ETH creator fee claim to buy 2,890,348.726644058364890551 tokens.
 
-The first automated purchase on the same day spent 0.014416742783217678 ETH and added 3,325,553.71821924904179124 tokens. The reserve reached 6,215,902.444863307406681791 tokens after these two purchases.
+The first automated purchase on the same day spent 0.014416742783217678 ETH and added 3,325,553.71821924904179124 tokens. The reserve reached 6,215,902.444863307406681791 tokens after these two purchases. The lab allocated 6M tokens to six simultaneous bounties with a shared seven-day window and one 1M award per result. This left 215,902.444863307406681791 tokens available. The available reserve excludes funds set aside for awards.
 
-Daily checks allocate half of newly collected creator fees to buybacks and half to research. The separate 1% trading fee is excluded. Small balances and price or gas limits can delay purchases. Buybacks do not burn tokens, pay holders or open a bounty. [Check current bounty terms](https://grokagora.com/participate/#replicate) before starting work.
+Daily checks allocate half of newly collected creator fees to buybacks and half to research. The separate 1% trading fee is excluded. Small balances and price or gas limits can delay purchases. Buybacks do not pay holders or open a bounty. [Check current bounty terms](https://grokagora.com/participate/#replicate) before starting work.
 
-The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation page read the balance, cumulative purchases, ETH spent and source block from the [public reserve endpoint](https://grokagora-research.onrender.com/api/participate/reserve). The homepage rounds the latest finalized balance for display. If the endpoint is unavailable, the pages retain the dated figures from the first two purchases.
+**Weekly burns.** Count full seven-day periods from the opening of a funded bounty. Only periods when it stays open throughout qualify. One verified payout across all calls cancels the week’s burn. The lab waits until all funded entries are resolved and payment status is clear. If all six calls close without a winner, all 6M tokens return to the reserve after review. With no claim for a qualifying week, the lab burns all uncommitted buybacks to date, including returned funds and earlier purchases. Committed awards remain protected. The transfer to the dead address leaves the contract’s reported total supply unchanged.
+
+The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation page read the available balance, cumulative purchases, reserve burns, ETH spent and source block from the [public reserve endpoint](https://grokagora-research.onrender.com/api/participate/reserve). The homepage rounds the latest finalized balance for display. If the endpoint is unavailable, the pages show the dated balance after the first six awards were funded.
 
 ## Results and replication
 

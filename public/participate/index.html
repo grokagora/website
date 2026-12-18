@@ -29,9 +29,9 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/participate/participate.css?v=42aae55e">
-  <script type="module" src="/participate/participate.js?v=7570403e"></script>
-  <script type="module" src="/reserve.js?v=0d1d4861"></script>
+  <link rel="stylesheet" href="/participate/participate.css?v=7f21cf7d">
+  <script type="module" src="/participate/participate.js?v=e20fc794"></script>
+  <script type="module" src="/reserve.js?v=fec7d16f"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -125,7 +125,7 @@
   </section>
 
   <section id="replicate" class="band" aria-labelledby="replication-title">
-    <div class="wrap grid">
+    <form id="replication" class="wrap grid" data-action="replicate" autocomplete="off">
       <div>
         <p class="label">02 &nbsp;·&nbsp; Independent review</p>
         <h2 id="replication-title">Replicate <em>a result.</em></h2>
@@ -135,20 +135,22 @@
           <a href="/results/replicate/">Get the lift kit ↗</a>
         </div>
         <div class="notice">
-          <p class="label" id="bounty-status">Replication bounty</p>
-          <div id="bounty"></div>
-          <p class="hint">Only the winning entry for a funded bounty earns tokens. Read the terms before beginning work.</p>
-        </div>
-        <div class="notice">
-          <p class="label">Replication reserve</p>
-          <p>Our first buyback on 18 December 2026 put <strong>2.89M <span id="reserve-symbol">$GRORA</span></strong> into the reserve for future bounties. The first automated buyback later that day brought the total to <strong>6.22M tokens</strong>.</p>
-          <div data-reserve role="status"></div>
-          <p class="hint">We check new creator fees daily and set aside 50% for buybacks. A small balance, high price or high gas costs can delay a purchase. <a href="/docs/#token-reserve">How the reserve works ↗</a></p>
+          <div class="row heading">
+            <p class="label" id="bounty-status" aria-live="polite">Replication bounties</p>
+            <button type="button" class="text-button" id="reload-bounties" disabled>Refresh calls</button>
+          </div>
+          <p class="hint">Each funded result has one award. Read its terms before you start. You can enter once per wallet for each result.</p>
+          <fieldset id="bounty" disabled>
+            <legend class="sr">Choose a funded result or unpaid review</legend>
+            <div id="review-options"></div>
+          </fieldset>
         </div>
       </div>
-      <form data-action="replicate" autocomplete="off">
+      <div>
+        <h3>Submit evidence</h3>
         <fieldset disabled>
           <legend class="sr">Submit replication evidence</legend>
+          <p id="entry-summary" aria-live="polite">Choose a review option.</p>
           <label>Study or result
             <input name="study" required minlength="3" maxlength="120" placeholder="Study title or identifier">
           </label>
@@ -160,12 +162,18 @@
             <textarea name="summary" rows="5" required minlength="30" maxlength="2000" placeholder="Include the original result, your measurements and any differences in method."></textarea>
           </label>
           <p class="hint">30–2,000 characters</p>
-          <div id="review-options"></div>
         </fieldset>
         <button class="button" type="submit" disabled>Sign and submit evidence</button>
         <p role="status"></p>
-      </form>
-    </div>
+        <div class="notice">
+          <p class="label">Replication reserve</p>
+          <p>Our first buyback on 18 December 2026 put <strong>2.89M <span id="reserve-symbol">$GRORA</span></strong> into the reserve for future bounties. The second purchase brought the total to <strong>6.22M tokens</strong>. We set aside 6M for six results, with 1M per award. The available balance excludes funds set aside for awards.</p>
+          <div data-reserve role="status"></div>
+          <p class="hint">Each day we allocate 50% of new creator fees to buybacks and 50% to research. <a href="/docs/#token-reserve">How the reserve works ↗</a></p>
+          <p class="hint">We count full weeks from a funded bounty’s opening. One verified award across all calls cancels that week’s burn. If none is claimed, we wait for reviews and payments to clear, return unused awards to the reserve and burn all uncommitted tokens bought back to date. <a href="/docs/#weekly-burns">Weekly burn policy ↗</a></p>
+        </div>
+      </div>
+    </form>
   </section>
 
   <section id="commission" class="wrap grid" aria-labelledby="commission-title">
