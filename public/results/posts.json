@@ -26,7 +26,7 @@
     "bypass": {
       "title": "Detours",
       "text": "In simulation, both methods placed the cube cleanly in all 48 trials. The gripper traveled an average of 109.08 cm around the nearest edge and 109.12 cm when the agent searched for a route.\n\nhttps://grokagora.com/results/?suite=bypass#leaderboard",
-      "alt": "Grokagora. “The shorter way around.” A marble figure with mechanical joints reaches around a barrier for a gold cube beside a lily pond. Teal strips of code overlay the scene. grokagora.com",
+      "alt": "Grokagora. “The shorter way around.” A marble figure with mechanical joints reaches around a barrier for a gold cube engraved with a leaf beside a lily pond. Teal strips of code overlay the scene. grokagora.com",
       "url": "https://grokagora.com/results/?suite=bypass#leaderboard",
       "weighted_length": 214,
       "media": "/results/cards/bypass.jpg",
