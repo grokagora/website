@@ -189,6 +189,51 @@
       <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/forecast.md#what-else-did-the-instruments-record">Inspect the receiver comparisons ↗</a> · <a href="/research/apollo/locate/#visits">Read the solar cells during a station visit</a></p>
     </div>
   </section>
+  <section class="pair" id="night-forecast">
+    <div>
+      <p class="label">Apollo 15 · Testing a forecast</p>
+      <h2>Does the <em>season</em> help?</h2>
+      <p>We used the first 42 lunar nights to predict how much a seismometer reading would change from one sample to the next. One forecast used the time of night. Three others added a repeating cycle.</p>
+      <p>The annual forecast beat time of night alone on <strong>21 of 31 nights</strong>. Its error fell by 8.9%. We recorded the forecasts before requesting these hourly clips, though we had studied the dates before.</p>
+      <p>We also checked the sensor’s response to 630 calibration steps. It showed no comparable February rise. The difference was less clear when we measured the background within minutes of the tests.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Forecast error · 175 hours</caption>
+        <thead><tr><th scope="col">Cycle added</th><th scope="col">Log RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">None</th><td>0.07541</td></tr>
+          <tr><th scope="row">27.32 days</th><td>0.07025</td></tr>
+          <tr><th scope="row">354.37 days</th><td>0.06962</td></tr>
+          <tr><th scope="row">365.24 days</th><td>0.06868</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Lower is better. Each night and each half of the night had equal weight. Of 204 hours on 34 nights, 175 met both the hourly and nightly coverage rules.</p>
+      <p>Remove the two nights that helped the annual forecast most in each comparison and both other cycles edge ahead. The annual forecast still beats time of night alone.</p>
+      <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/night.md">Check the forecasts and calibration ↗</a></p>
+    </div>
+  </section>
+  <section class="pair" id="waves">
+    <div>
+      <p class="label">Apollo 17 · Four ground sensors</p>
+      <h2>How far did the <em>vibration</em> travel?</h2>
+      <p>Four sensors recorded stronger vibrations during two lunar eclipses. If a wave crossed the ground, we would expect a longer delay between sensors farther apart.</p>
+      <p>We tested for a match near 1.4 seconds on the short paths and 2.4 seconds on the long ones. Both eclipses ranked above all four ordinary full moons with enough data. They also beat the same hours one day earlier and later.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Match to the sensor spacing</caption>
+        <thead><tr><th scope="col">Eclipse</th><th scope="col">Day before</th><th scope="col">During</th><th scope="col">Day after</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nov 1976</th><td>−0.64</td><td>+2.30</td><td>+1.27</td></tr>
+          <tr><th scope="row">Apr 1977</th><td>+1.40</td><td>+2.10</td><td>−0.40</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Spacing score × 1,000. Positive values favor the actual spacing over swapping the expected delays. We chose the adjacent days as a further check after seeing the eclipse results.</p>
+      <p>Removing either of two sensors cost the eclipses their top two places. The timing fits waves in the soil. Cooling equipment could also set the ground in motion.</p>
+      <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/waves.md">Inspect the six paths and controls ↗</a></p>
+    </div>
+  </section>
   <section class="pair" id="power">
     <div>
       <p class="label">Apollo 15 · Station power</p>
