@@ -19,8 +19,11 @@ def refresh(html):
     embedded = script.split('const paintings=', 1)[1]
     images, tail = embedded.split(';\n', 1)
     paintings = {}
-    for key in json.loads(images):
-        data = (PUBLIC / 'assets' / f'{key}.webp').read_bytes()
+    for key in dict.fromkeys([*json.loads(images), 'gold-cube']):
+        folder = PUBLIC / 'assets'
+        if key not in ('replay', 'gold-cube'):
+            folder /= 'motion'
+        data = (folder / f'{key}.webp').read_bytes()
         paintings[key] = 'data:image/webp;base64,' + base64.b64encode(data).decode('ascii')
 
     viewer = (PUBLIC / 'viewer.js').read_text().strip()

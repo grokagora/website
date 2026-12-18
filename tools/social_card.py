@@ -115,7 +115,10 @@ def landscape(path):
         index = int.from_bytes(sha256(path.encode()).digest()[:4], 'big') % len(choices)
         scene, alt = SCENES[choices[index]]
     image = Image.new('RGB', (SIZE[0] * SCALE, SIZE[1] * SCALE), PAPER)
-    with Image.open(PUBLIC / 'assets' / f'{scene}.webp') as art:
+    folder = PUBLIC / 'assets'
+    if scene in ('lift', 'lift-wide', 'transfer', 'detour-right'):
+        folder /= 'stills'
+    with Image.open(folder / f'{scene}.webp') as art:
         width = min(image.width, round(image.height * art.width / art.height))
         if scene == 'lift-wide':
             plate = ImageOps.fit(art, (810 * SCALE, image.height), Image.Resampling.LANCZOS, centering=(0, .5))

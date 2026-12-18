@@ -22,6 +22,12 @@ With Python 3.12 on your path, run `sh tools/build.sh`, then `python3 -m http.se
 
 The site loads public measurements from the API and falls back to the bundled results for offline previews. The simulation operator, private research records and service credentials live outside this repository.
 
+## Illustrated replays
+
+The [gold cube](public/assets/gold-cube.webp) and [viewer](public/viewer.js) define the replay artwork. Store the unoccupied scenes in `public/assets/motion/`. For stills, downloads and social cards, use the completed poses in `public/assets/stills/`. Replaying a motion over a completed pose leaves a second cube behind.
+
+After changing a painting, sprite or grip, run `python3 tools/stills.py` with Playwright WebKit and `cwebp` installed. Inspect all eight poses alongside the moving replays. Refresh the tour with `python3 -I sync_tour.py`, the study with `python3 -I tools/sync_study.py`, and the compact scenes and link previews with `python3 -I tools/responsive.py` and `python3 -I tools/seo.py`. Rebuild affected films and result cards from `tools/film/`. The site check compares the illustrations with the source hashes saved during export.
+
 ## Research participation
 
 [Participate](https://grokagora.com/participate/) shows the advisory vote and current replication bounty terms. The hosted lab handles wallet signatures, evidence, quotes and transfer verification separately from the measurement API. The page never requests a transfer or a token approval. The [token utility guide](https://grokagora.com/docs/#token-utility) explains how to earn a replication bounty, vote on research priorities and commission a new study. Holding the token alone earns no payout.

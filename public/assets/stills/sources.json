@@ -1,0 +1,21 @@
+{
+  "viewer.js": "dfa21d56a9b32ca90f23e6e62d7151ed1dc349939c628080544f817501d23868",
+  "results/motions.json": "cfb179ae11eb58db6610c3ab67c5a0c48baced6e2c3216392ab72e0e5a996662",
+  "assets/gold-cube.webp": "db1cb3636ac85d6c13f373e069dc6aedbf04779bcd9d805b3a9ae6631f5f0778",
+  "assets/motion/lift.webp": "a0e2916a66d212826e1ea1ac7dc07e5c5d3ec6e31b67e07abcbc6073ae9fa6e3",
+  "assets/motion/lift-wide.webp": "302696e79e30801cb55b6d266cf6acb6a62240ad141af0a4a789809538a93595",
+  "assets/motion/transfer.webp": "1422c00ea74f7e1c8cf4755c8cf59c7ec3f28e0f49adf3b112e193da017bf4de",
+  "assets/motion/transfer-wide.webp": "c9e89aac1435a6bac6fbb5070676e888c839fb9f245aca02efe64ded860dadd8",
+  "assets/motion/detour.webp": "2c952d07cd588e2f15a3b21b2587550cb353a4b12705579d57210ecb97f08d0b",
+  "assets/motion/detour-wide.webp": "1e80104a2d81c6217832f8f1994e6d9ead031fd9a11d6691535ab6e7c3210f75",
+  "assets/motion/detour-right.webp": "4373187e1a1d6806f3cf16cec4ac722894e8fc48c2d51eafcd6f8d2befbf4c0f",
+  "assets/motion/detour-right-wide.webp": "a12568d41d5117f67f1bfc4697f2393ae049a0941ce1299cc2fbea8551b193be",
+  "assets/stills/lift.webp": "955ef9c2d552c217a80dada8cc49909443cfa5339af7118901ed4a7d619f7d40",
+  "assets/stills/lift-wide.webp": "1e448f40140cdd7c9b96077db30e59bab97b7750dbdb1e99712aab9fe19121b5",
+  "assets/stills/transfer.webp": "4f2f4eb0154e68900c24d0675a6afc0464740c46c334938d41981b6e06ef1079",
+  "assets/stills/transfer-wide.webp": "4de9263677c710d3159607d0b3dc87863b6fa39ae99f5eb5a5be363add6f82c6",
+  "assets/stills/detour.webp": "d6bfc08bf544ecea36591a87e498fd9983bbfb9d9e47513756f294d8ae2dcb2b",
+  "assets/stills/detour-wide.webp": "60c037721d119a74f7388a606ebc8091f877970a35424ec56068f6bfd0465096",
+  "assets/stills/detour-right.webp": "1617a18ff7a856f12ed107a0f4aeeca7a081c7b87dc6c919141d1953c5d713ad",
+  "assets/stills/detour-right-wide.webp": "14b248fddded885c18857caa7affae41bb8c67c4772ab423f9a9e70b001c71da"
+}

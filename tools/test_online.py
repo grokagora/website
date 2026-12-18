@@ -19,10 +19,10 @@ class WebEditions(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(temp.cleanup)
         cls.site = Path(temp.name)
-        for pattern in (*PAGES.values(), 'logo.svg', 'mark.svg', 'vendor/*.woff2', 'assets/*.webp'):
+        for pattern in (*PAGES.values(), 'logo.svg', 'mark.svg', 'vendor/*.woff2', 'assets/*.webp', 'assets/stills/*.webp', 'assets/motion/*.webp'):
             for path in PUBLIC.glob(pattern):
                 target = cls.site / path.relative_to(PUBLIC)
-                target.parent.mkdir(exist_ok=True)
+                target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, target)
         online.build(cls.site)
 
@@ -43,8 +43,10 @@ class WebEditions(unittest.TestCase):
         self.assertIn("font-src 'self'; img-src 'self' blob:; connect-src 'self'", html)
         paintings = json.loads(html.split('const paintings=', 1)[1].split(';\n', 1)[0])
         self.assertIn('replay', paintings)
+        self.assertIn('gold-cube', paintings)
         for scene, path in paintings.items():
-            self.assertEqual(path, f'/assets/{scene}.webp')
+            folder = 'assets' if scene in ('gold-cube', 'replay') else 'assets/motion'
+            self.assertEqual(path, f'/{folder}/{scene}.webp')
         self.assertNotIn(';base64,', html)
 
     def test_recordings_and_results(self):
@@ -56,6 +58,7 @@ class WebEditions(unittest.TestCase):
         self.assertIn('film.src=item().media[id+type]', html)
         self.assertIn('preload="metadata"', html)
         self.assertNotIn(';base64,', html)
+        self.assertIn('poster="/assets/compact/lift-wide.webp"', html)
         study = data(html)
         for case in study['cases'].values():
             for key, path in case['media'].items():

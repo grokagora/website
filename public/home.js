@@ -1,6 +1,6 @@
 import { measurements } from '/measurements.js';
 import { river } from '/river.js?v=49f02cb1';
-import { viewer } from '/viewer.js?v=c5dc39c3';
+import { viewer } from '/viewer.js?v=dfa21d56';
 import { distortion } from '/brand/distortion.js';
 
 const $ = q=>document.querySelector(q);
@@ -58,18 +58,18 @@ const cases=[
   {
     name:'Straight lift', layout:'straight', query:'run=seed',
     caption:'Lifting the cube 5 cm higher reduced placement error from 22.7 cm to 0.9 cm.',
-    wide:'/assets/lift-wide.webp', square:'/assets/lift.webp', alt:art.alt,
+    wide:'/assets/stills/lift-wide.webp', square:'/assets/stills/lift.webp', alt:art.alt,
   },
   {
     name:'Diagonal transfer', layout:'diagonal', query:'layout=diagonal',
     caption:'Lowering the lift by 3 cm shortened the gripper’s path by 5.9 cm.',
-    wide:'/assets/transfer-wide.webp', square:'/assets/transfer.webp',
+    wide:'/assets/stills/transfer-wide.webp', square:'/assets/stills/transfer.webp',
     alt:'At the harbor, the muse reaches across the seawall to place the cube inside an engraved ring.',
   },
   {
     name:'Around the divider', layout:'bypass', query:'layout=bypass',
     caption:'Both detours cleared the divider. The left route was 1.3 cm shorter.',
-    wide:'/assets/detour-wide.webp', square:'/assets/detour.webp',
+    wide:'/assets/stills/detour-wide.webp', square:'/assets/stills/detour.webp',
     alt:'At a spring, the muse guides the cube around a carved partition along the edge of a lily pool.',
   },
 ];
@@ -82,14 +82,17 @@ function stop(){
 }
 function drawMotion(){
   stop();
+  trail.style.visibility='hidden';
   const {name,layout,query,wide,square,alt}=cases[example];
+  const record=recordings?.find(r=>r.layout===layout);
+  const scene=path=>record?path.replace('/stills/','/motion/'):path;
   $('#practice').dataset.motion=layout;
-  if(art.getAttribute('src')!==wide){
+  if(art.getAttribute('src')!==scene(wide)){
     effect?.dispose();
     effect=null;
-    compact.srcset=square.replace('/assets/','/assets/compact/');
-    source.srcset=square;
-    art.src=wide;
+    compact.srcset=record?square.replace('/stills/','/compact/'):square;
+    source.srcset=scene(square);
+    art.src=scene(wide);
     art.alt=alt;
   }
   effect??=distortion(layer,art);
@@ -98,8 +101,7 @@ function drawMotion(){
   const destination='/tour/?'+query;
   $('#scene-launch').href=destination;
   $('#launch').href=destination;
-  const record=recordings?.find(r=>r.layout===layout);
-  replay.disabled=!record;
+  replay.disabled=true;
   if(!record){
     $('#view').textContent=recordings?'Replay unavailable':(example+1)+' of '+cases.length;
     return;
@@ -107,7 +109,14 @@ function drawMotion(){
   $('#view').textContent=(example+1)+' / '+cases.length+' · '+record.wall+' cm divider';
   trail.setAttribute('aria-label',name+', recorded path at a '+record.wall+' cm divider');
   frames=record.frames;
-  projection.load(record, record.wall, {layout, poster:true});
+  projection.load(record, record.wall, {layout,poster:true});
+  art.decode().then(()=>{
+    if(frames!==record.frames)return;
+    trail.style.visibility='visible';
+    replay.disabled=false;
+  }).catch(()=>{
+    if(frames===record.frames)$('#view').textContent='Replay unavailable';
+  });
 }
 function step(n){example=(example+n+cases.length)%cases.length;drawMotion();}
 $('#backMotion').onclick=()=>step(-1);
@@ -119,6 +128,7 @@ replay.onclick=()=>{
   if(request!=null)return stop();
   replay.querySelector('span').textContent='Stop motion';
   replay.querySelector('use').setAttribute('href','#halt');
+  projection.frame(frames[0]);
   const start=performance.now();
   function move(now){
     const t=Math.max(0,now-start)/40,i=Math.floor(t);
@@ -147,6 +157,7 @@ async function loadMotions(){
     if(!response.ok)throw Error('Missing motion data');
     const data=await response.json();
     projection=viewer(trail);
+    await projection.ready;
     recordings=data.map(({layout,wall,points,grips,target})=>{
       const goal=metres(target);
       const frames=points.map((p,i)=>({block:metres(p),grip:metres(grips[i]),target:goal}));

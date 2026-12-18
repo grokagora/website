@@ -14,6 +14,9 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / 'public', OUT)
+    # Legacy direct links to the paintings should also download the finished pose.
+    for still in (OUT / 'assets/stills').glob('*.webp'):
+        shutil.copyfile(still, OUT / 'assets' / still.name)
     for module in ('seo', 'responsive', 'online'):
         runpy.run_path(str(TOOLS / f'{module}.py'))['build'](OUT)
     runpy.run_path(str(TOOLS / 'public_copy.py'))['check_release'](OUT)

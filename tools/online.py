@@ -43,7 +43,8 @@ def build(public: Path):
     if public.resolve() == Path(__file__).resolve().parents[1] / 'public':
         raise ValueError('Use a staged copy of public to preserve the standalone originals')
 
-    files = [public / 'mark.svg', public / 'logo.svg', *public.glob('vendor/*.woff2'), *public.glob('assets/*.webp')]
+    files = [public / 'mark.svg', public / 'logo.svg', *public.glob('vendor/*.woff2'), *public.glob('assets/*.webp'),
+             *public.glob('assets/stills/*.webp'), *public.glob('assets/motion/*.webp')]
     assets = {hashlib.sha256(f.read_bytes()).digest(): '/' + f.relative_to(public).as_posix() for f in files}
 
     def lookup(match):
@@ -69,7 +70,7 @@ def build(public: Path):
             preload = '<link rel="preload" as="image" href="/assets/compact/lift.webp" media="(max-width: 500px)" fetchpriority="high">'
         else:
             html = study(html, downloads / 'study-media')
-            html = html.replace('poster="/assets/lift-wide.webp"', 'poster="/assets/compact/lift-wide.webp"')
+            html = html.replace('poster="/assets/stills/lift-wide.webp"', 'poster="/assets/compact/lift-wide.webp"')
             preload = '<link rel="preload" as="image" href="/assets/compact/lift-wide.webp" fetchpriority="high">'
 
         html = html.replace('</head>', preload + '\n</head>', 1)

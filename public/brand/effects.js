@@ -2,10 +2,10 @@ import { defaultEffect, distortion, saveArtPreferences } from './distortion.js';
 
 const $ = q => document.querySelector(q);
 const scenes = {
-  'lift-wide': '/assets/lift-wide.webp',
-  'transfer-wide': '/assets/transfer-wide.webp',
-  'detour-wide': '/assets/detour-wide.webp',
-  'detour-right-wide': '/assets/detour-right-wide.webp',
+  'lift-wide': '/assets/stills/lift-wide.webp',
+  'transfer-wide': '/assets/stills/transfer-wide.webp',
+  'detour-wide': '/assets/stills/detour-wide.webp',
+  'detour-right-wide': '/assets/stills/detour-right-wide.webp',
   crossing: '/assets/crossing.webp',
   forum: '/assets/forum.webp',
 };

@@ -101,9 +101,6 @@
               <title id="graph-title">Cube path across the divider, side view</title>
               <desc id="graph-detail">Adapted lift clears the divider.</desc>
               <defs>
-                <linearGradient id="cube-gold" x2="0" y2="1">
-                  <stop stop-color="#ffe8a5"/><stop offset=".5" stop-color="#edac50"/><stop offset="1" stop-color="#b9762d"/>
-                </linearGradient>
                 <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#141615" opacity=".14"/></pattern>
                 <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#969996" stroke-width="2"/></pattern>
               </defs>
@@ -116,14 +113,7 @@
               <rect x="110.4" y="159.5" width="32.5" height="32.5" rx="2" fill="#eeeeea" stroke="#6b706d" stroke-dasharray="4 3"/>
               <rect x="381.9" y="159.5" width="32.5" height="32.5" rx="2" fill="#cdded1" stroke="#407552" stroke-dasharray="4 3"/>
               <path id="travel" fill="none" stroke="#a45223" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
-              <g id="landed" stroke-linejoin="round">
-                <rect x="-16.25" y="-16.25" width="32.5" height="32.5" rx="2" fill="url(#cube-gold)" stroke="#825024" stroke-width="1.25"/>
-                <g transform="translate(-16.25 -16.25) scale(1.160714 1.203704)" fill="none">
-                  <path d="M1 1H27V26H1Z" stroke="#ffe59a" stroke-width=".8"/>
-                  <path d="M3 3H25V24H3Z" stroke="#975124" stroke-width=".55"/>
-                  <path d="M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8" fill="#ffe18b" stroke="#9e6124" stroke-width=".9"/>
-                </g>
-              </g>
+              <image id="landed" href="/assets/gold-cube.webp" x="-16.25" y="-16.25" width="32.5" height="32.5"/>
               <circle cx="126.7" cy="175.75" r="4.25" fill="#fff8eb" stroke="#a45223" stroke-width="2.7"/>
               <text x="126.7" y="221" text-anchor="middle">Start</text>
               <text x="398.2" y="221" text-anchor="middle">Goal</text>

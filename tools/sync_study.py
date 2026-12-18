@@ -31,7 +31,7 @@ def refresh(html):
     head, body = html.split('</head>')
     head = replace(head, '<style data-source="brand.css">', '</style>', '\n' + typography() + '\n')
     body = replace(body, '<img class="lockup" src="', '"', data_url('logo.svg', 'image/svg+xml'))
-    body = replace(body, '<video id="film" poster="', '"', data_url('assets/lift-wide.webp', 'image/webp'))
+    body = replace(body, '<video id="film" poster="', '"', data_url('assets/stills/lift-wide.webp', 'image/webp'))
     for filename in ('fields.css', 'choices.css', 'media-controls.css', 'choices.js', 'media-controls.js'):
         content = (PUBLIC / filename).read_text().strip()
         tag = 'style' if filename.endswith('.css') else 'script'
