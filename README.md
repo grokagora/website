@@ -24,9 +24,11 @@ The site loads public measurements from the API and falls back to the bundled re
 
 ## Illustrated replays
 
-The [gold cube](public/assets/gold-cube.webp) and [viewer](public/viewer.js) define the replay artwork. Store the unoccupied scenes in `public/assets/motion/`. For stills, downloads and social cards, use the completed poses in `public/assets/stills/`. Replaying a motion over a completed pose leaves a second cube behind.
+The [cube material](public/cube.js) uses the [original engraving](public/assets/gold-cube.webp) as a tone map. The exporter samples highlights, midtones and reflected light around the pickup point in each wide painting. Each scene keeps one finish across crops and frames. The [artwork studio](https://grokagora.com/brand/effects.html#cube) lets you preview a different color or shade and export a transparent PNG. These edits stay in the current page. For a permanent adjustment, edit the finish in `public/cube.js` and regenerate the artwork.
 
-After changing a painting, sprite or grip, run `python3 tools/stills.py` with Playwright WebKit and `cwebp` installed. Inspect all eight poses alongside the moving replays. Refresh the tour with `python3 -I sync_tour.py`, the study with `python3 -I tools/sync_study.py`, and the compact scenes and link previews with `python3 -I tools/responsive.py` and `python3 -I tools/seo.py`. Rebuild affected films and result cards from `tools/film/`. The site check compares the illustrations with the source hashes saved during export.
+The [viewer](public/viewer.js) places the cube behind the fingertips. Store the unoccupied scenes in `public/assets/motion/`. For stills, downloads and social cards, use the completed poses in `public/assets/stills/`. Replaying a motion over a completed pose leaves a second cube behind.
+
+After changing a painting, sprite or grip, run `python3 tools/stills.py` with Pillow, Playwright WebKit and `cwebp` installed. The exporter writes `public/cube-light.js`, the shared textures in `public/assets/cubes/` and the finished stills. Inspect all eight poses alongside the moving replays. Refresh the tour with `python3 -I sync_tour.py`, the study with `python3 -I tools/sync_study.py`, and the compact scenes and link previews with `python3 -I tools/responsive.py` and `python3 -I tools/seo.py`. Rebuild affected films and result cards from `tools/film/`. The site check compares the illustrations with the source hashes saved during export.
 
 ## Research participation
 

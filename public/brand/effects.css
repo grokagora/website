@@ -22,8 +22,48 @@ em{font-weight:400;color:#456e63}
 #apply:hover,#compare:hover,.lab:hover{background:#dce7dc;color:var(--ink)}
 .study{display:grid;grid-template-columns:minmax(0,1fr) clamp(254px,23vw,324px);align-items:stretch;gap:clamp(26px,3.8vw,64px)}
 .print{position:relative;display:block;width:100%;overflow:hidden;aspect-ratio:var(--ratio,2);background:#f1e7d4}
-.print img{width:100%;height:100%;display:block;object-fit:cover}
-.main-print{align-self:center}
+.illustration{align-self:center;container-type:inline-size}
+.print img,.print .pose{width:100%;height:100%;display:block;object-fit:cover}
+.print .pose{position:absolute;inset:0;pointer-events:none}
+.print .pose[hidden]{display:none}
+.cube-source{position:fixed;inset:0 auto auto 0;visibility:hidden;overflow:hidden;pointer-events:none}
+#cube{margin-top:16px;border-block:1px solid var(--hairline);padding:16px 0;align-items:center;gap:clamp(16px,4cqw,56px);grid-template-columns:1fr auto minmax(140px,1fr) auto;scroll-margin-top:38vh}
+#cube:not([hidden]){display:grid}
+.cube-detail,.swatch{display:flex;align-items:center;gap:12px}
+#cube-preview{width:clamp(82px,10cqw,118px);height:auto}
+#cube-title{white-space:nowrap;font-size:clamp(26px,3cqw,34px)}
+#cube-mode{display:block;font-size:10px;margin-top:8px}
+#cube label{display:grid;align-items:center;gap:4px 10px;font-size:14px;cursor:pointer}
+.swatch{height:36px;gap:9px}
+#cube-color{appearance:none;width:40px;height:34px;background:var(--finish);border:1px solid var(--hairline);padding:0}
+#cube-color::-webkit-color-swatch-wrapper{padding:0}
+#cube-color::-webkit-color-swatch{border:0}
+#cube-color::-moz-color-swatch{border:0}
+#cube-hex{letter-spacing:.03em}
+#cube label[for=cube-shade]{grid-template-columns:1fr auto}
+#cube-shade{grid-column:1/-1;appearance:none;margin:0;height:36px;padding:0;background:linear-gradient(to right,#372a1d,var(--finish),#f6dcc0) center/calc(100% - 20px) 4px no-repeat}
+#cube-shade::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--brass);background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+#cube-shade::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:1px solid var(--brass);background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.cube-actions{justify-self:end;font-size:14px}
+#cube-reset{font-size:13px;margin:auto;text-decoration:underline;text-underline-offset:4px}
+#cube-reset:disabled{cursor:default;color:#726d61;text-decoration:none}
+#cube-error:not(:empty){margin-top:12px;color:#805c2e}
+@container (max-width:720px){
+  #cube{grid-template-columns:1fr 1.35fr;gap:12px 24px}
+  .cube-actions{grid-area:1/2}
+}
+@container (max-width:420px){
+  #cube{grid-template-columns:auto 1fr;gap:10px 12px}
+  #cube-preview{width:clamp(56px,18cqw,76px)}
+  #cube-title{font-size:22px}
+  .cube-detail{gap:8px}
+  #cube-mode{font-size:9px;margin-top:5px}
+  .cube-actions,#cube-reset{font-size:12px}
+  #cube-download{gap:4px}
+}
+@media(forced-colors:active){
+  #cube-shade,#cube-color{appearance:auto;background:revert}
+}
 aside{display:flex;flex-direction:column;justify-content:center}
 .title{border-block:1px solid var(--hairline);padding:4px 0}
 #original,#reset{font-size:13px;text-decoration:underline;text-underline-offset:4px}
@@ -45,13 +85,16 @@ input[type=checkbox]{width:17px;height:17px}
 .label:after{content:'';margin-left:auto;width:11px;height:11px;border:1px solid #62877a}
 [aria-pressed=true] .label:after{background:#41695e;box-shadow:inset 0 0 0 2px var(--paper)}
 .effect-actions{border-bottom:0;border-top:1px solid var(--hairline)}
-.compare .study{display:none}
+.compare .study{grid-template-columns:1fr}
+.compare .main-print,.compare aside{display:none}
+.compare #cube{margin-top:0}
 .compare #proofs{grid-template-columns:1fr;gap:24px;padding-top:12px}
 .compare #proofs button{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0}
 .compare #proofs .print{outline:0!important}
 .compare .label{padding:13px 0}
 @media(max-width:920px){
   .study{grid-template-columns:1fr;gap:18px}
+  body:not(.compare) #cube{border-bottom:0;padding-bottom:0}
   aside{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
   .title{grid-column:1/-1}
   .caption{margin:0}

@@ -1,3 +1,5 @@
+import { PaintedCube } from './cube.js';
+
 const clamp = (x, min, max) => Math.max(min, Math.min(x, max));
 
 // Coordinates in the uncropped paintings. Start and target lie on the stone or water.
@@ -138,7 +140,7 @@ function drawArm(pen, atlas, art, { handX, handY }) {
   fitting(pins.wrist, wristX, wristY, reverse ? lowerAngle - Math.PI : lowerAngle, arm.pin ? 48 : 36, reverse);
 }
 
-function project(run, { layout, adapted }, landscape) {
+export function project(run, { layout, adapted }, landscape) {
   const { frames, side } = run;
   const pool = layout === 'bypass';
   const around = pool && side !== 'straight';
@@ -178,22 +180,23 @@ function project(run, { layout, adapted }, landscape) {
     const floor = start[1] + (target[1] - start[1]) * (x - start[0]) / (target[0] - start[0]);
     Object.assign(poster, { x, y, floor, lift: Math.max(0, (floor - y - half) / height) });
   }
-  return { ...art, arm: arms[key], point, poster, width: landscape ? 1774 : 1254, height: landscape ? 887 : 1254 };
+  const scene = {straight:'lift', diagonal:'transfer', left:'detour', right:'detour-right'}[key];
+  return { ...art, scene, arm: arms[key], point, poster, width: landscape ? 1774 : 1254, height: landscape ? 887 : 1254 };
 }
 
-function shadow(pen, { x, floor, water, lift }, size) {
+function shadow(pen, { x, floor, water, lift }, size, cube) {
   pen.save();
   pen.translate(x + size * (.14 + .26 * lift), floor);
   pen.scale(size * (.83 + lift * .35), size * (.23 + lift * .07));
   const shade = pen.createRadialGradient(0, 0, 0, 0, 0, 1);
-  shade.addColorStop(0, '#482608');
-  shade.addColorStop(.52, '#703f197d');
-  shade.addColorStop(1, '#69340700');
+  shade.addColorStop(0, cube.shadow);
+  shade.addColorStop(.52, cube.shadow + '7d');
+  shade.addColorStop(1, cube.shadow + '00');
   pen.fillStyle = shade;
   pen.globalAlpha = .7 / (1 + 1.8 * lift);
   pen.fillRect(-1, -1, 2, 2);
   if (water) {
-    pen.fillStyle = '#ffcf70';
+    pen.fillStyle = cube.color;
     for (let i = 0; i < 6; i++) {
       pen.globalAlpha = (.65 - i * .08) / (1 + lift);
       pen.fillRect(-.65 + Math.sin(i * 4) * .12, .23 + i * .58, .92 - i * .09, .31);
@@ -204,7 +207,8 @@ function shadow(pen, { x, floor, water, lift }, size) {
 
 export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82', gold = '/assets/gold-cube.webp') {
   const atlas = new Image();
-  const cube = new Image();
+  const source = new Image();
+  let cube, finish;
   const painting = el.closest('.stage')?.querySelector('#tableau');
   const canvas = document.createElement('canvas');
   const pen = canvas.getContext('2d', { alpha: true });
@@ -215,7 +219,7 @@ export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82', gold = '/
   let show = false, scale = 1, left = 0, top = 0, drag;
 
   function draw() {
-    if (!trace) return;
+    if (!trace || !cube) return;
     const { pixel, x0, y0, art, route, foreground, divider } = trace;
     const block = sample ? art.point(sample) : art.poster;
     pen.setTransform(density, 0, 0, density, 0, 0);
@@ -242,13 +246,13 @@ export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82', gold = '/
     }
     pen.save();
     if (divider) pen.clip(divider, 'evenodd');
-    shadow(pen, block, art.size);
+    cube.light(art.scene, finish);
+    shadow(pen, block, art.size, cube);
     pen.restore();
-    if (cube.naturalWidth) {
-      const half = art.size / 2;
-      pen.imageSmoothingQuality = 'high';
-      pen.drawImage(cube, block.x - half, block.y - half, art.size, art.size);
-    }
+    const half = art.size / 2;
+    pen.imageSmoothingQuality = 'high';
+    const face = cube.texture(art.size * pixel * scale * density);
+    pen.drawImage(face, block.x - half, block.y - half, art.size, art.size);
     if (moving) drawArm(pen, atlas, art, block);
     pen.restore();
   }
@@ -332,12 +336,17 @@ export function viewer(el, sprites = '/assets/replay.webp?v=56e77d82', gold = '/
     zoom(Math.exp(-e.deltaY * .002), e.offsetX, e.offsetY);
   }, { passive: false });
 
-  cube.src = gold;
+  source.src = gold;
   atlas.src = sprites;
   new ResizeObserver(resize).observe(el);
   resize();
   return {
-    ready: Promise.all([cube.decode(), atlas.decode()]).then(draw),
+    ready: Promise.all([source.decode(), atlas.decode()]).then(() => {
+      cube = new PaintedCube(source);
+      draw();
+    }),
+    setCube(value) { finish = value; draw(); },
+    cubeTexture() { return cube.canvas; },
     load(motion, cm, settings = {}) {
       run = motion;
       geometry = { ...settings, wall_cm: cm, layout: settings.layout ?? 'straight' };

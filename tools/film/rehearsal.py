@@ -125,6 +125,7 @@ def roll(q):
 
 
 ASSETS = PUBLIC / "assets"
+CUBES = ASSETS / "cubes"
 PANEL = (950, 660)
 ATLAS = Image.open(ASSETS / "replay.webp").convert("RGBA")
 UPPER = ImageOps.mirror(ATLAS.crop((576, 1280, 732, 1560)))
@@ -425,7 +426,7 @@ def arm(image, pose, project, scale, divider):
         image.paste(WALL, WALL_POS, WALL)
 
 
-GOLD = Image.open(ASSETS / "gold-cube.webp").convert("RGBA")
+GOLD = Image.open(CUBES / "transfer.webp").convert("RGBA")
 
 
 def gold_face(corners):

@@ -26,11 +26,12 @@ def refresh(html):
         data = (folder / f'{key}.webp').read_bytes()
         paintings[key] = 'data:image/webp;base64,' + base64.b64encode(data).decode('ascii')
 
-    viewer = (PUBLIC / 'viewer.js').read_text().strip()
+    modules = [(PUBLIC / name).read_text() for name in ('cube-light.js', 'cube.js', 'viewer.js')]
     effects = (PUBLIC / 'brand/distortion.js').read_text().strip()
-    if 'export function viewer(' not in viewer or '</script' in (viewer + effects).lower():
+    if 'export function viewer(' not in modules[-1] or any('</script' in code.lower() for code in (*modules, effects)):
         raise ValueError('Viewer and effects must be safe to embed in the tour')
-    viewer = viewer.replace('export function viewer(', 'function viewer(', 1)
+    viewer = '\n'.join(line.removeprefix('export ') for module in modules
+                       for line in module.splitlines() if not line.startswith('import '))
     return (
         head + 'const viewer=(()=>{\n' + viewer + '\nreturn viewer;\n})();\n'
         + icons + effects + '\n\nconst paintings='
