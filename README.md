@@ -36,7 +36,7 @@ The [calibration walkthrough](public/index.html#workflow) uses the recorded [Twi
 
 Before release, run `python3 -I tools/check_workflow.py path/to/research/workflow.json` against the [community record](https://github.com/grokagora/.github/blob/main/research/workflow.json) used for both GitHub diagrams. A maintainer checks the evidence revision, role names, wording and rights to the artwork. If the record is unavailable, keep the historical example and omit any claim of a Grok Bot run.
 
-The [panorama](public/assets/calibration.webp) and [mobile crop](public/assets/compact/calibration.webp) adapt *Correspondence* from [Scenes of Arcadia](https://grokagora.com/brand/#illustrations). Check every stage at 320, 390, 768 and 1440 pixels. Verify that the highlighted object, caption and evidence link agree with keyboard navigation and reduced motion. The section and its links can be reverted independently of the lab.
+The [panorama](public/assets/calibration.webp) and [mobile crop](public/assets/compact/calibration.webp) adapt *Correspondence* from [Scenes of Arcadia](https://grokagora.com/brand/#illustrations). The [engraved cube](public/assets/cubes/diagram.webp) sits above the divider in both crops. Check every stage at 320, 390, 768 and 1440 pixels. Verify that the highlighted object, caption and evidence link agree with keyboard navigation and reduced motion. The section and its links can be reverted independently of the lab.
 
 ## Research participation
 

@@ -1,5 +1,6 @@
 """Reconcile the planned workflow with the recorded trials and the GitHub overview."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -55,8 +56,28 @@ def verify(home, community=None):
         raise ValueError('Website evidence differs from the GitHub workflow record')
 
 
+def verify_assets(manifest):
+    sources = json.loads(manifest.read_text()).get('website')
+    if not isinstance(sources, dict) or not sources:
+        raise ValueError('Missing website inputs for the GitHub diagrams')
+    for name, expected in sources.items():
+        relative = Path(name)
+        if relative.is_absolute() or '..' in relative.parts or relative.as_posix() != name or '\\' in name:
+            raise ValueError('Expected a relative website asset path')
+        asset = (PUBLIC / relative).resolve()
+        if not asset.is_relative_to(PUBLIC) or not asset.is_file():
+            raise ValueError(f'Invalid website input for GitHub diagrams: {name}')
+        if sha256(asset.read_bytes()).hexdigest() != expected:
+            raise ValueError(f'Website input differs from the GitHub diagrams: {name}')
+    return len(sources)
+
+
 if __name__ == '__main__':
     if len(sys.argv) != 2:
         raise SystemExit('Usage: python3 -I tools/check_workflow.py path/to/research/workflow.json')
-    verify((PUBLIC / 'index.html').read_text(), json.loads(Path(sys.argv[1]).read_text()))
+    record = Path(sys.argv[1]).resolve()
+    verify((PUBLIC / 'index.html').read_text(), json.loads(record.read_text()))
+    manifest = record.parent.parent / 'scripts/diagrams/sources.json'
+    if manifest.exists():
+        print(f'{verify_assets(manifest)} website inputs match the GitHub diagrams.')
     print('Calibration roles, evidence and links match the GitHub workflow record.')

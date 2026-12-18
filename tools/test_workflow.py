@@ -26,7 +26,15 @@ class Workflow(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'GitHub workflow record'):
             verify(self.home, {'status': 'Planned workflow'})
 
+    def test_navigation(self):
+        nav = self.home.split('<nav aria-label="Main"', 1)[1].split('</nav>', 1)[0]
+        self.assertIn('<a href="#workflow">Grok Bot teams</a>', nav)
+        self.assertIn('<span class="index">01</span>Grok Bot teams · Planned workflow', self.panel)
+        sections = re.findall(r'<span class="index">([0-9]+)</span>', self.home)
+        self.assertEqual(sections, [f'{n:02d}' for n in range(1, len(sections) + 1)])
+
     def test_native_stage_controls(self):
+        self.assertIn('role="radiogroup" aria-label="Follow the planned research stages"', self.panel)
         styles = (PUBLIC / 'home.css').read_bytes()
         self.assertIn(f'/home.css?v={sha256(styles).hexdigest()[:8]}', self.home)
         steps = self.panel.split('<input type="radio" name="stage" ')[1:]
@@ -42,6 +50,10 @@ class Workflow(unittest.TestCase):
 
     def test_panorama(self):
         self.assertRegex(self.panel, r'<img [^>]+loading="lazy" [^>]+alt="[^"]+"')
+        overlay = re.findall(r'<img [^>]+src="/assets/cubes/diagram.webp"[^>]+>', self.panel)
+        self.assertEqual(len(overlay), 1)
+        self.assertIn('alt=""', overlay[0])
+        self.assertIn('width="384" height="384"', overlay[0])
         for variant in ('assets', 'assets/compact'):
             path = f'{variant}/calibration.webp'
             dimensions = re.search(fr'/{path}" width="(\d+)" height="(\d+)"', self.panel)
