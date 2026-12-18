@@ -19,12 +19,14 @@ for (const button of views) {
   button.addEventListener('click', () => {
     const next = document.getElementById(button.dataset.view)
     if (next === active) return
-    const {currentTime, paused} = active
+    const {currentTime, paused, muted, volume} = active
     const captions = active.textTracks[0].mode
     active.pause()
     active.hidden = true
     active = next
     active.hidden = false
+    active.volume = volume
+    active.muted = muted
     active.textTracks[0].mode = captions
     for (const option of views) option.setAttribute('aria-pressed', option === button)
     seek(active, currentTime, !paused)

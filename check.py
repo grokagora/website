@@ -64,7 +64,7 @@ def check_friction():
         return json.loads(html.split(marker)[1].split('</script>', 1)[0])
 
     digest = hashlib.sha256(FRICTION_KIT.read_bytes()).hexdigest()
-    if digest != 'fe0a88dde09cfad8b214a19ecd0e04d1da25be9ceb9f7783ab7694c682810378':
+    if digest != 'b373188af04f597324f44e07c9487f2d97d4f85984425bfe83b3187acb573a0f':
         raise ValueError('Unexpected friction study archive')
     folder = FRICTION_KIT.parent
     with ZipFile(FRICTION_KIT) as kit:

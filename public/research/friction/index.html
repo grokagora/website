@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/research/research.css?v=ffd8c7e4">
   <link rel="stylesheet" href="/research/friction/study.css?v=f03aa17a">
   <script type="module" src="/brand/scenes.js?v=ab7dca29"></script>
-  <script defer src="/research/friction/study.js?v=99dc394d"></script>
+  <script defer src="/research/friction/study.js?v=6f953428"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -69,16 +69,16 @@
     </div>
     <figure>
       <div class="screen">
-        <video id="friction" src="/research/friction/friction.mp4?v=4a3298a4" controls muted playsinline preload="metadata" poster="/research/friction/crossing.webp?v=7cd530bc" aria-label="Illustrated replay of the two measured cube paths">
+        <video id="friction" src="/research/friction/friction.mp4?v=4d4f8d8a" controls muted playsinline preload="metadata" poster="/research/friction/crossing.webp?v=7cd530bc" aria-label="Illustrated replay of the two measured cube paths">
           <track kind="captions" srclang="en" label="English" src="/research/friction/friction.vtt?v=f88222f8">
         </video>
-        <video hidden id="robot" src="/research/friction/robot.mp4?v=34df04cb" controls muted playsinline preload="metadata" poster="/research/friction/robot.webp?v=8b2ec751" aria-label="Replay of the recorded Fetch robot positions under both friction models">
+        <video hidden id="robot" src="/research/friction/robot.mp4?v=6c438787" controls muted playsinline preload="metadata" poster="/research/friction/robot.webp?v=8b2ec751" aria-label="Replay of the recorded Fetch robot positions under both friction models">
           <track kind="captions" srclang="en" label="English" src="/research/friction/friction.vtt?v=f88222f8">
         </video>
       </div>
-      <figcaption>One of 96 starts, each tested with two height readings. Playback runs at 0.30× speed. The divider is 15.2 cm tall. The robot’s reading was 5 mm low. The illustration follows the recorded cube poses and uses a stylized hand. The robot view shows the simulated gripper.</figcaption>
+      <figcaption>One of 96 starts, each tested with two height readings. Playback runs at 0.30× speed. The divider is 15.2 cm tall. The robot’s reading was 5 mm low. The illustration follows the recorded cube poses and uses a stylized hand. The robot view shows the simulated gripper. Unmute to hear “Cloud Study”.</figcaption>
     </figure>
-    <div class="downloads"><a href="/research/friction/friction.mp4?v=4a3298a4" download="one-lift.mp4">Download illustration ↓</a><a href="/research/friction/robot.mp4?v=34df04cb" download="robot-view.mp4">Download robot view ↓</a><a href="/research/friction/friction.vtt?v=f88222f8" download="one-lift.vtt">Captions ↓</a></div>
+    <div class="downloads"><a href="/research/friction/friction.mp4?v=4d4f8d8a" download="one-lift.mp4">Download illustration ↓</a><a href="/research/friction/robot.mp4?v=6c438787" download="robot-view.mp4">Download robot view ↓</a><a href="/research/friction/friction.vtt?v=f88222f8" download="one-lift.vtt">Captions ↓</a></div>
   </section>
 
   <section class="pair" id="compare">
@@ -161,7 +161,7 @@
     <div><p class="label">Data and code</p><h2>Repeat the <em>lift</em></h2></div>
     <div>
       <p>The study includes both films, the recorded robot targets, 8,064 trials and 768 independent reproductions. Check the records with standard Python or rerun the simulation with the pinned packages.</p>
-      <div class="downloads"><a href="/research/friction/friction-study.zip?v=fe0a88dd" download>Download the study (ZIP, 15 MB) ↓</a><a href="/research/friction/summary.csv?v=ab7914bf" download="grasp-results.csv">Results by condition ↓</a></div>
+      <div class="downloads"><a href="/research/friction/friction-study.zip?v=b373188a" download>Download the study (ZIP, 16 MB) ↓</a><a href="/research/friction/summary.csv?v=ab7914bf" download="grasp-results.csv">Results by condition ↓</a></div>
       <details><summary>Run the checks</summary><p>From the unzipped study folder, use a fresh Python 3.12 environment. The full instructions are in <code>discovery/cone/README.md</code>.</p>
         <pre><code>python -B -m discovery.cone.check
 python -m pip install -r discovery/cone/requirements.txt
