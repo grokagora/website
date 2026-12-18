@@ -471,6 +471,7 @@
       <h2>Finding Apollo with <em>five eclipses</em></h2>
       <p>Each time Earth blocked the Sun, solar cells on the Moon recorded the darkness. With five measured times per site and a model of the sky, we located Apollo 12 and 15 within 73 and 77 km. Remove a date and see the estimate move.</p>
       <p>Timing the first drop to half brightness reduced those distances to 46 and 40 km on the same recordings. On new measurements, <a href="/research/apollo/locate/#forecast">two of five forecasts</a> met our two-minute target.</p>
+      <p>On a separate set of seismic recordings, <a href="/research/apollo/#sampling">ten minutes spread over six hours</a> beat ten consecutive minutes in 273 of 274 eligible windows. Randomizing the timing within each interval gave similar results to a fixed schedule.</p>
       <a href="/research/apollo/locate/">Find the two stations →</a>
     </div>
     <figure><a href="/research/apollo/locate/"><img src="/research/apollo/locate/cover.png?v=7428c909" width="1200" height="630" loading="lazy" alt="The predicted and known sites of the Apollo 12 and Apollo 15 instruments on a map of the Moon."></a></figure>
@@ -558,6 +559,48 @@
       </div>
       <figure><a href="/research/squares/"><img src="/research/squares/cover.png" width="1200" height="630" loading="lazy" alt="A rectangle covered with 56 copies each of squares with side lengths 6, 7 and 8."></a></figure>
     </div>
+    <section class="feature paths" id="quantum">
+      <div>
+        <p class="label">Mathematics · Quantum information</p>
+        <h2>When four copies beat <em>every odd number</em></h2>
+        <p>Two parties share copies of an entangled state. How closely can they match a target state by transforming their own systems?</p>
+        <p>For the two states in our preprint, four copies reach <strong>0.953041</strong> on a scale where one is a perfect match. For any odd number of inputs the upper bound is 2√2/3 (about <strong>0.942809</strong>), even if the parties choose how many target copies to aim for.</p>
+        <p>The parties can apply local unitary operations and add pure local systems. They must keep everything. No measurement, communication or shared catalyst is allowed. Discarding one copy would break the odd-input bound.</p>
+        <a href="https://github.com/grokagora/quantum-conversion/tree/5af2861109d9eea7ca4401c9621d9d62f200238c">Read the preprint and Lean proofs ↗</a>
+      </div>
+      <figure>
+        <svg width="100%" viewBox="0 0 460 288" role="img" aria-labelledby="fidelity-title fidelity-desc" font-size="17" fill="currentColor">
+          <title id="fidelity-title">Root fidelity for equal numbers of source and target copies</title>
+          <desc id="fidelity-desc">Scores for one through eight copies are 0.9281, 0.9395, 0.9307, 0.9530, 0.9301, 0.9572, 0.9301 and 0.9648. Four is the first to exceed the odd-input ceiling.</desc>
+          <text x="0" y="18">Root fidelity</text>
+          <g text-anchor="end">
+            <text x="44" y="50">0.97</text><text x="44" y="126">0.95</text>
+            <text x="44" y="202">0.93</text><text x="44" y="240">0.92</text>
+          </g>
+          <path d="M56 44H449 M56 120H449 M56 196H449 M56 234H449" stroke="currentColor" opacity=".2"/>
+          <path d="M56 147.33H449" stroke="#975122" stroke-dasharray="5 4"/>
+          <text x="449" y="169" fill="#844218" text-anchor="end">Odd-input ceiling</text>
+          <g fill="#975122">
+            <circle cx="80" cy="203.31" r="6"/><circle cx="178" cy="193.46" r="6"/>
+            <circle cx="276" cy="195.60" r="6"/><circle cx="374" cy="195.71" r="6"/>
+          </g>
+          <g fill="#076760">
+            <rect x="123" y="154.08" width="12" height="12"/><rect x="221" y="102.44" width="12" height="12"/>
+            <rect x="319" y="86.68" width="12" height="12"/><rect x="417" y="57.81" width="12" height="12"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="80" y="255">1</text><text x="129" y="255">2</text>
+            <text x="178" y="255">3</text><text x="227" y="255">4</text>
+            <text x="276" y="255">5</text><text x="325" y="255">6</text>
+            <text x="374" y="255">7</text><text x="423" y="255">8</text>
+            <text x="252" y="283">Copies on each side</text>
+          </g>
+        </svg>
+        <figcaption>Root fidelity measures the overlap of the two states. Circles show odd inputs and squares show even inputs. The chart uses equal input and target lengths.</figcaption>
+        <p>When does a different target length help? We checked 36,672 pairs of lengths with exact arithmetic. The first change comes at 191 inputs, where 192 targets score slightly higher than 191.</p>
+        <a href="https://github.com/grokagora/.github/tree/main/research/mathematics/quantum">Reproduce the finite calculation ↗</a>
+      </figure>
+    </section>
     <div class="feature paths">
       <div>
         <p class="label">Mathematics · Research note</p>
