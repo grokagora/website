@@ -23,5 +23,6 @@ jobs:
       - run: node tools/check_dawn.mjs
       - run: node tools/check_locations.mjs
       - run: node tools/check_pairs.mjs
+      - run: node tools/check_reserve.mjs
       - run: node tools/check_stations.mjs
       - run: for file in public/*.js public/research/*.js public/research/apollo/dawn/*.js public/research/apollo/locate/*.js public/research/apollo/pairs/*.js public/research/apollo/shadow/*.js public/participate/*.js public/scout/*.js public/results/*.js public/results/replicate/*.js; do node --input-type=module --check < "$file"; done

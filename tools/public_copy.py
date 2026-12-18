@@ -20,7 +20,7 @@ TICKER = '<span id="reserve-symbol">$GRORA</span>'
 RESERVE_PAGES = {
     'index.html': ('section', 'reserve'),
     'participate/index.html': ('section', 'replicate'),
-    'docs/index.html': ('article', 'holder-rewards'),
+    'docs/index.html': ('article', 'token-utility'),
 }
 
 

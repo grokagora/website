@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/docs/docs.css?v=57568507">
   <script type="module" src="/docs/docs.js?v=8cc6612e"></script>
-  <script type="module" src="/reserve.js?v=e8b49a96"></script>
+  <script type="module" src="/reserve.js?v=1d053bd5"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -65,7 +65,7 @@
         <a href="#exchange"><i data-icon="arrow-left-right"></i>Capacity exchange</a>
         <a href="#simulation-network"><i data-icon="network"></i>Simulation network</a>
         <p>Reference</p>
-        <a href="#holder-rewards"><i data-icon="circle-dot"></i>Holder rewards</a>
+        <a href="#token-utility"><i data-icon="circle-dot"></i>Token utility</a>
         <a href="#research"><i data-icon="flask-conical"></i>Research limits</a>
         <a href="#troubleshooting"><i data-icon="circle-help"></i>Troubleshooting</a>
       </nav>
@@ -291,7 +291,7 @@
         <p>The local ERC-20 emulator starts each session with eight test credits. One credit buys a repeat comparison at different divider heights and seeds. Each completed report pays the simulated operator 0.85 credits and burns 0.15 credits, even if the new method performs worse. If a batch fails to finish, the worker simulates a timeout and requests a refund.</p>
         <p>To qualify, the new method must improve on the baseline in both batches without losing a clean placement. If the two methods succeed on the same placements, the new method must reduce average gripper travel on those placements by at least 0.1 cm. To enter the skill library, it must also succeed on all four placements in each batch. Choose <strong>Review in lab</strong> to inspect the final example before saving it.</p>
         <p>Choose <strong>Export evidence</strong> to download the source, outcomes and receipt, if available. To verify the result, compute the Keccak-256 hash of the unmodified validation file and compare it with the result hash on the receipt. For a released skill, the validation file also includes the skill’s SHA-256 digest. Test balances reset when the emulator stops.</p>
-        <p>This emulator operates independently of the <a href="#exchange">RUN exchange</a> and the <a href="#simulation-network">proposed public network</a>. The emulator simulates all bookings and payments. Its test credits have no public market and cannot earn <a href="#holder-rewards">holder rewards</a>.</p>
+        <p>This emulator operates independently of the <a href="#exchange">RUN exchange</a> and the <a href="#simulation-network">proposed public network</a>. The emulator simulates all bookings and payments. Its test credits have no public market.</p>
         <h2 id="scout-drafts">Review a draft</h2>
         <p>Check the Writer’s draft against the original source and the Reviewer’s measurements. Confirm what the researchers tested, how many placements they ran and which attempts failed. Public reports exclude private drafts.</p>
         <p><strong>Approve drafts</strong> lets the team share a draft manually. To authorize automated publication of private work, the team must separately release the item for X. Our publisher can also post about eligible research that is already public.</p>
@@ -354,7 +354,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <h2 id="peers">Exchange files with a peer</h2>
         <p>Open <strong>Peer exchange</strong> in the <a href="/docs/#installation">local console</a>. Follow the guided exchange on one computer or share signed files between two private installations. Each participant can request one simulation search from the other. The file exchange works without a blockchain balance.</p>
         <h2 id="testnet">Robinhood Chain testnet</h2>
-        <p>The optional <a href="/docs/#installation">wallet interface</a> uses chain ID <strong>46630</strong>. Each participant needs an eligible test wallet and test ETH to pay network fees. RUN is the application’s ERC-1155 capacity token. The app provides no public RUN deployment. The <a href="#holder-rewards">Grokagora token</a> on Robinhood Chain mainnet is separate from these test credits.</p>
+        <p>The optional <a href="/docs/#installation">wallet interface</a> uses chain ID <strong>46630</strong>. Each participant needs an eligible test wallet and test ETH to pay network fees. RUN is the application’s ERC-1155 capacity token. The app provides no public RUN deployment. The <a href="#token-utility">Grokagora token</a> on Robinhood Chain mainnet is separate from these test credits.</p>
         <ol class="steps"><li>Connect both wallets to the same deployment. Hosts issue a series, then offer and accept a swap. Check the host, service and expiration date.</li><li>The customer saves the request JSON before reserving a RUN and shares the file, contract address and booking ID privately with the host.</li><li>The host opens <strong>Run request</strong> in the simulator, runs the request and exports the full result. The host reports that file and sends an identical copy to the customer.</li><li>The customer reviews the result and confirms delivery. Confirmation burns one RUN even if every placement failed. If the booking times out, only unexpired credits can be returned.</li></ol>
         <p>The contract records commitments. It cannot enforce delivery or judge whether a motion is correct. Public wallet transactions require your signature. Keep private keys out of the app.</p>
         <h2 id="worker">Fulfill a request offline</h2>
@@ -391,7 +391,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <p><a href="/results/rehearsal.json" download>Download the recorded request, result and receipt (JSON)</a></p>
         <p>To check the report against the receipt, compute the Keccak-256 hash of the <code>result</code> object and compare it with <code>receipt.resultHash</code>. Include both braces. Reformatting the JSON or adding a newline changes the hash.</p>
         <h2 id="operator-fees">Operator fees and reuse</h2>
-        <p>These examples show how operators and contributors could split a booking fee paid in test credits. The <a href="#holder-rewards">fees on token trades</a> follow different rules. Contributor payments remain a proposal.</p>
+        <p>These examples show how operators and contributors could split a booking fee paid in test credits. The <a href="#trading-fees">fees on token trades</a> follow different rules. Contributor payments remain a proposal.</p>
         <dl>
           <dt>New search</dt><dd>The operator would receive 85% of the booking fee. The contract would burn the remaining 15%.</dd>
           <dt>Skill reuse</dt><dd>The operator would receive 75% of the fee and the eligible contributor 10%. The contract would burn the remaining 15%.</dd>
@@ -403,39 +403,39 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <h2 id="settlement">Why Robinhood Chain?</h2>
         <p>Robinhood Chain supports Ethereum tools, so we could reuse our Solidity contracts and wallet integrations. Operators would run simulations offchain. The <a href="/#network">network</a> would record payments and skill references onchain. We still need to measure the gas cost per booking and how long each transaction takes to become final.</p>
       </article>
-      <article id="holder-rewards">
-        <h1>Holder rewards</h1>
-        <p><strong>Holder rewards are planned.</strong> There is no launch date or reward to claim just for holding tokens. You can <a href="/participate/">take part in research</a> through the three activities in the <a href="https://x.com/grokagora/status/2133714960454721573">launch announcement</a>.</p>
+      <article id="token-utility">
+        <h1 id="holder-rewards">Token utility</h1>
+        <p>Earn <span id="reserve-symbol">$GRORA</span> by <a href="#replication-bounties">checking a published result</a> for a bounty. Use your tokens to <a href="#holder-voting">vote on research priorities</a> or <a href="#research-commissions">commission a new study</a>.</p>
         <h2 id="holder-voting">Vote on research priorities</h2>
         <p>The <a href="/participate/#vote">first advisory vote</a> asks which test should follow our <a href="/results/replicate/#heights">divider experiment</a>. Should we introduce small sensor errors or try unfamiliar divider heights? The vote helps the lab choose the next experiment. Evidence determines the findings.</p>
         <p>Each eligible wallet can sign one final ballot. Its weight equals the token balance at <a href="https://robinhoodchain.blockscout.com/block/140744600">Robinhood Chain block 140744600</a>. Later transfers do not change that weight. The liquidity pool, burn address and launch wallets are excluded. Voting closes on 25 December 2026 at 01:00:57 UTC. The poll shows the number of voters and the total token weight for each choice.</p>
         <h2 id="replication-bounties">Earn tokens for replicating results</h2>
         <p>Check <a href="/participate/#replicate">open bounties</a> before starting work. A funded call lists a task, reward, deadline and review criteria. Submit the study, a public link to your evidence and a summary of what you found. A careful refutation qualifies on the same terms as a confirmation.</p>
         <p>Several funded bounties can run at once. Each result has one award. Select the result you tested before submitting. Each wallet may enter once per bounty. The lab checks the payout wallet’s balance when the call opens and pays the winner directly after review. Funds are not held in escrow. You can also submit a replication for unpaid review, even when no bounty is open.</p>
+        <h2 id="research-commissions">Commission new research</h2>
+        <p><a href="/participate/#commission">Request a private quote</a> for a new study. Tell us what to measure, what to compare it with and which results you need. The lab can decline a request. A quote specifies the token price, recipient, expiry, deadline and refund terms. An investigation can produce a negative or inconclusive result.</p>
+        <p>Only pay a quote you accept. Use the submitting wallet to send the exact token amount directly to the quoted recipient on Robinhood Chain (4663) before expiry. Submit the transaction hash in your <a href="/participate/#inbox">wallet inbox</a> after finality. If verification is pending, check the same transaction again. Do not send a second payment.</p>
         <h2 id="token-reserve">Replication reserve and buybacks</h2>
-        <p>Our first buyback on 18 December 2026 put <strong>2.89M <span id="reserve-symbol">$GRORA</span></strong> into a reserve for future replication bounties. We collected 0.023830305055321209 ETH in creator fees and spent 0.011915152527660604 ETH to buy 2,890,348.726644058364890551 tokens.</p>
-        <p>Later that day, the first automated buyback spent 0.014416742783217678 ETH and added 3,325,553.72 tokens. The two purchases brought the reserve to <strong>6.22M tokens</strong>. We set aside 6M of those tokens for six results, with one award of 1M per result. All six calls share a seven-day window. That left 215,902.44 tokens available. The available reserve excludes funds held separately for awards. The figures below update as new blocks reach finality.</p>
+        <p>Grokagora buys tokens to fund <a href="/participate/#replicate">replication bounties</a>. <strong>Total bought</strong> counts every finalized purchase. <strong>Available reserve</strong> shows what remains after setting aside awards and accounting for transfers and burns.</p>
         <div data-reserve role="status"></div>
+        <p>The <a href="/">homepage</a> rounds the cumulative total. Our <a href="https://grokagora-research.onrender.com/api/participate/reserve">reserve API</a> reports finalized activity on Robinhood Chain. This page checks for updates every five minutes while open and visible.</p>
+        <p><strong>Initial funding · 18 December 2026.</strong> From 0.023830305055321209 ETH in creator fees, we spent 0.011915152527660604 ETH on 2,890,348.73 tokens. Our first automated purchase added 3,325,553.72 tokens for 0.014416742783217678 ETH. We set aside 6M for six bounties of 1M each, leaving 215,902.44 tokens available at the time.</p>
         <p>Each day we check newly collected <a href="#trading-fees">creator fees</a>. We allocate 50% to buybacks and the other 50% to research. Small balances, token prices outside our limits or high gas costs can delay a purchase. Unspent funds carry forward.</p>
-        <p>Buybacks do not pay holders or open a bounty. Check the <a href="/participate/#replicate">current bounty terms</a> before starting work.</p>
         <h2 id="weekly-burns">When do we burn tokens?</h2>
         <p>We count full seven-day periods in each funded bounty’s published window, starting when it opens. An early payout ends entries for that result but leaves the weekly check on its original schedule. A week without a funded call or a window shorter than seven days triggers no burn.</p>
         <p>We wait until we’ve reviewed every funded entry and verified all payments. Each payout reduces the burn by the amount paid. Unpaid submissions have no effect. We return unused awards from closed calls to the reserve and burn all uncommitted buybacks to date, including purchases from earlier weeks. Funds committed to other awards stay protected.</p>
         <p>Of the 6M tokens set aside for the first six calls, we burn all 6M if no one wins, 5M if we pay one award and zero if we pay all six. In every case we also burn any other uncommitted buybacks.</p>
         <p>We send the tokens to the dead address. The contract’s reported total supply stays the same.</p>
-        <h2 id="research-commissions">Commission new research</h2>
-        <p><a href="/participate/#commission">Request a private quote</a> with your question and desired deliverables. The lab can decline a request. A quote specifies the token price, recipient, expiry, deadline and refund terms. An investigation can produce a negative or inconclusive result.</p>
-        <p>Only pay a quote you accept. Use the submitting wallet to send the exact token amount directly to the quoted recipient on Robinhood Chain (4663) before expiry. Submit the transaction hash in your <a href="/participate/#inbox">wallet inbox</a> after finality. If verification is pending, check the same transaction again. Do not send a second payment.</p>
         <h2 id="wallet-inbox">Signatures and privacy</h2>
         <p>Use a browser wallet that signs personal messages with a single account. Contract wallets are not supported. Each signature expires after five minutes and works once. Signing a ballot, submission or inbox request costs no gas and moves no funds. A separate token transfer requires gas.</p>
         <p>The lab receives the wallet address and form contents to prepare a signature. Keep personal details and confidential data out of your submission. Sign with the same wallet to read the lab’s decisions, quotes and receipts. Other visitors see aggregate vote totals and open bounty terms. Blockchain transfers and any evidence you publish are public.</p>
         <h2 id="trading-fees">Where trading fees go</h2>
         <p>On the <a href="https://ripples.run/t/0x4fBA23FDd30f707C515Ea23630bE452616B7360B">Grokagora market on Robinhood Chain</a>, ordinary trades carry a 2% creator fee and a separate 1% trading fee. Grokagora receives only the creator fee in ETH.</p>
         <p>On a 1 ETH purchase, Grokagora receives 0.02 ETH. We allocate 0.01 ETH to <a href="#token-reserve">reserve buybacks</a> and 0.01 ETH to research costs such as computing time, datasets and independent verification. Of the separate trading fee, 0.007 ETH goes to locked liquidity and 0.003 ETH goes to Ripples.</p>
-        <h2 id="reward-claims">Do holders receive trading fees?</h2>
-        <p>No. Grokagora has not enabled <a href="https://ripples.run/docs#holder-rewards">Ripples fee sharing</a> or promised holders a share of trading fees.</p>
+        <h2 id="reward-claims">Does holding tokens earn a payout?</h2>
+        <p>No. We have no plans to offer payouts or a share of trading fees simply for holding tokens. Bounties pay for independent, reproducible work.</p>
         <h2 id="simulation-credits">How simulation credits differ</h2>
-        <p>The <a href="#exchange">RUN exchange</a> uses test credits to book simulation trials. Its <a href="#operator-fees">proposed operator and contributor fees</a> are separate from token rewards and replication bounties.</p>
+        <p>The <a href="#exchange">RUN exchange</a> uses test credits to book simulation trials. Its <a href="#operator-fees">proposed operator and contributor fees</a> are separate from replication bounties and research commissions.</p>
       </article>
       <article id="research">
         <h1>Research limits</h1>
@@ -515,7 +515,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
     <div>
       <h3>Network</h3>
       <a href="/participate/">Participate</a>
-      <a href="/docs/#holder-rewards">Holder rewards</a>
+      <a href="/docs/#token-utility">Token utility</a>
       <a href="/#roadmap">Roadmap</a>
       <a href="/docs/#simulation-network">Network proposal</a>
       <a href="/docs/#exchange">Local exchange</a>

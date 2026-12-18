@@ -1,4 +1,4 @@
-import { api, openBounties } from '/participate/bounties.js?v=bc36a76b';
+import { api, openBounties } from './participate/bounties.js?v=bc36a76b';
 
 const panel = document.querySelector('[data-reserve]');
 const symbol = document.querySelector('#reserve-symbol').textContent;
@@ -22,11 +22,23 @@ function amount(value) {
   return BigInt(whole).toLocaleString('en-US') + (fraction ? '.' + fraction : '');
 }
 
-function validate({ chain, symbol: ticker, balance, bought, burned, spent, count, block, timestamp }) {
+function units(value) {
+  const [whole, fraction = ''] = value.split('.');
+  return BigInt(whole + fraction.padEnd(18, '0'));
+}
+
+function validate(data, previous) {
+  const { chain, symbol: ticker, balance, bought, burned, spent, count, block, timestamp } = data;
   if (chain !== 4663 || '$' + ticker !== symbol || ![balance, bought, burned, spent].every(decimal) ||
       ![count, block, timestamp].every(n => Number.isSafeInteger(n) && n > 0) ||
       timestamp * 1000 > Date.now() + 300000) {
     throw new Error('Unexpected reserve data');
+  }
+  // The available balance can fall as bounties are funded. Purchases are cumulative.
+  const delta = units(bought) - units(previous.bought);
+  const consistent = count === previous.count ? delta === 0n : delta > 0n && block > previous.block;
+  if (block < previous.block || timestamp < previous.timestamp || count < previous.count || !consistent) {
+    throw new Error('Inconsistent buyback history');
   }
 }
 
@@ -98,22 +110,46 @@ function snapshot(data) {
   return rows;
 }
 
+const purchases = panel.querySelector('[data-bought]');
+let latest = recorded;
+let refreshing = false;
+let timer;
+
+function showReserve(unavailable) {
+  if (purchases) {
+    const total = compact.format(latest.bought) + ' tokens';
+    const when = date.format(latest.timestamp * 1000) + ' UTC';
+    const label = unavailable ? 'Bought back · ' + total + ' as of ' + when : 'Total bought back · ' + total;
+    if (purchases.textContent !== label) purchases.textContent = label;
+    purchases.title = amount(latest.bought) + ' ' + symbol + ' · ' + when;
+    return;
+  }
+  panel.replaceChildren(snapshot(latest));
+  if (unavailable) panel.append('Latest totals unavailable. Showing the last verified figures.');
+}
+
 async function loadReserve() {
-  const purchases = panel.querySelector('[data-bought]');
-  if (!purchases) panel.replaceChildren(snapshot(recorded));
+  clearTimeout(timer);
+  if (document.hidden || refreshing) return;
+  refreshing = true;
+  let unavailable = false;
   try {
     const data = await read(api + '/reserve');
-    validate(data);
-    if (data.block < recorded.block) return;
-    if (purchases) {
-      purchases.textContent = 'Total bought back · ' + compact.format(data.bought) + ' tokens';
-    } else {
-      panel.replaceChildren(snapshot(data));
-    }
+    validate(data, latest);
+    latest = data;
   } catch {
-    if (!purchases) panel.append('Latest totals unavailable. Showing the balance after the first six awards were funded.');
+    unavailable = true;
+  } finally {
+    refreshing = false;
+    if (!document.hidden) timer = setTimeout(loadReserve, unavailable ? 60000 : 300000);
   }
+  showReserve(unavailable);
 }
 
 if (panel.dataset.reserve === 'headline') loadBounties();
+document.addEventListener('visibilitychange', loadReserve);
+window.addEventListener('online', loadReserve);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) loadReserve();
+});
 loadReserve();
