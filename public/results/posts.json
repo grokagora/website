@@ -4,7 +4,7 @@
     "holdout": {
       "title": "Lift transfer",
       "text": "In simulation, replaying the original lift placed the cube cleanly 24 times in 48 attempts. The learned lift succeeded in all 48. Two fixed rules matched that result but took longer paths on average.\n\nhttps://grokagora.com/results/?suite=holdout#leaderboard",
-      "alt": "Grokagora. “When replay falls short.” A marble figure with mechanical joints lifts a gold cube over a target ring on a harbor wall. Teal strips of code overlay the scene. grokagora.com",
+      "alt": "Grokagora. “When replay falls short.” A marble figure with mechanical joints lifts a gold cube engraved with a leaf over a target ring on a harbor wall. Teal strips of code overlay the scene. grokagora.com",
       "url": "https://grokagora.com/results/?suite=holdout#leaderboard",
       "weighted_length": 224,
       "media": "/results/cards/holdout.jpg",

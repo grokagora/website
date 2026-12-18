@@ -68,7 +68,7 @@ def holdout(suite):
         f'In simulation, replaying the original lift placed the cube cleanly {replay} times in {n} attempts. '
         f'The learned lift succeeded in all {n}. Two fixed rules matched that result '
         'but took longer paths on average.',
-        '“When replay falls short.” A marble figure with mechanical joints lifts a gold cube over a target ring on a harbor wall.',
+        '“When replay falls short.” A marble figure with mechanical joints lifts a gold cube engraved with a leaf over a target ring on a harbor wall.',
     )
 
 
