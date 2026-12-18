@@ -90,17 +90,21 @@
                   <linearGradient id="stone" x2="1" y2="0">
                     <stop stop-color="#f8e9c2"/><stop offset=".6" stop-color="#fff5d8"/><stop offset="1" stop-color="#d7bb8c"/>
                   </linearGradient>
-                  <linearGradient id="bronze" x2=".8" y2="1">
-                    <stop stop-color="#fff2b0"/><stop offset=".6" stop-color="#c78038"/><stop offset="1" stop-color="#8f5124"/>
+                  <linearGradient id="cube-gold" x2="0" y2="1">
+                    <stop stop-color="#ffe8a5"/><stop offset=".5" stop-color="#edac50"/><stop offset="1" stop-color="#b9762d"/>
                   </linearGradient>
                   <pattern id="bands" width="6" height="6" patternUnits="userSpaceOnUse">
                     <path d="M0 6 6 0" fill="none" stroke="#876235" stroke-opacity=".35" stroke-width=".8"/>
                   </pattern>
-                  <g id="block" stroke="#835929" stroke-width="1">
-                    <path fill="#f3cb81" d="M-13-10 -7-15H14L9-10Z"/>
-                    <path fill="#995520" d="M9-10 14-15V6L9 11Z"/>
-                    <path fill="url(#bronze)" d="M-13-10H9V11H-13Z"/>
-                    <path stroke="#fff1b7" fill="none" d="M-11 9V-8H7M-6 4Q-7-2 2-4Q2 3-6 4Z"/>
+                  <g id="block" stroke="#825024" stroke-width="1" stroke-linejoin="round">
+                    <path fill="#ffe094" d="M-13-10 -7-15H14L9-10Z"/>
+                    <path fill="#946129" d="M9-10 14-15V6L9 11Z"/>
+                    <path fill="url(#cube-gold)" d="M-13-10H9V11H-13Z"/>
+                    <g transform="translate(-13 -10) scale(.785714 .777778)" fill="none">
+                      <path d="M1 1H27V26H1Z" stroke="#ffe59a" stroke-width=".8"/>
+                      <path d="M3 3H25V24H3Z" stroke="#975124" stroke-width=".55"/>
+                      <path d="M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8" fill="#ffe18b" stroke="#9e6124" stroke-width=".9"/>
+                    </g>
                   </g>
                 </defs>
                 <g stroke="#766239" stroke-width="1" fill="none">
