@@ -73,7 +73,11 @@ ImageDraw.Draw(PALM).polygon(
 SHOULDER = r.ATLAS.crop((0, 1728, 128, 1856))
 ELBOW = ImageOps.mirror(r.ATLAS.crop((128, 1728, 256, 1856)))
 WRIST = ImageOps.mirror(r.ATLAS.crop((512, 1728, 640, 1856)))
-GOLD = r.GOLD.resize((34, 34), Image.Resampling.LANCZOS)
+GOLD = (
+    Image.open(r.CUBES / "detour-right.webp")
+    .convert("RGBA")
+    .resize((34, 34), Image.Resampling.LANCZOS)
+)
 
 
 def fountain(image, t):

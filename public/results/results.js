@@ -6,6 +6,7 @@ const limits = {
   bypass: 'We tested six barrier configurations with the same eight seeds. After correcting for multiple comparisons, the difference in path length remains inconclusive.',
 };
 const suiteButtons = [...document.querySelectorAll('[data-suite]')];
+const cardRevision = $('#card-link').search;
 const split = $('#split');
 const pair = $('#comparison');
 const table = $('#rankings');
@@ -84,8 +85,8 @@ function renderStudy(updateURL) {
   $('#limits').textContent = limits[name];
   $('#post').textContent = post;
   $('#copy-post').onclick = () => copy(post, 'Post copied. Attach the matching card when sharing.');
-  const url = story.media;
-  $('#card').src = story.preview;
+  const url = story.media + cardRevision;
+  $('#card').src = story.preview + cardRevision;
   $('#card').alt = story.alt;
   $('#card-link').href = url;
   $('#save-card').href = url;
