@@ -62,6 +62,28 @@ class Workflow(unittest.TestCase):
                 self.assertEqual(image.size, tuple(map(int, dimensions.groups())))
                 image.verify()
 
+    def test_shared_illustration_effects(self):
+        canvas = '<canvas class="digital-effect" aria-hidden="true"></canvas>'
+        self.assertEqual(self.panel.count(canvas), 1)
+        self.assertLess(self.panel.index('</picture>'), self.panel.index(canvas))
+        self.assertLess(self.panel.index(canvas), self.panel.index('class="engraving"'))
+        home_js = (PUBLIC / 'home.js').read_text()
+        self.assertIn("distortion($('.workflow-scene canvas'), $('.workflow-scene picture img'), {alignY:.18})",
+                      home_js)
+        renderer = (PUBLIC / 'brand/distortion.js').read_bytes()
+        self.assertIn(b'intensity: 60, pointerIntensity: 60', renderer)
+        controls = (PUBLIC / 'brand/effects.html').read_text()
+        for slider in ('amount', 'pointer'):
+            self.assertIn(f'value="60" id="{slider}"', controls)
+        version = sha256(renderer).hexdigest()[:8]
+        for module in ('home.js', 'brand/scenes.js', 'brand/effects.js', 'results/shared.js'):
+            self.assertIn(f'distortion.js?v={version}', (PUBLIC / module).read_text())
+        scenes = sha256((PUBLIC / 'brand/scenes.js').read_bytes()).hexdigest()[:8]
+        for folder in ('brand', 'docs', 'participate', 'scout', 'research/friction'):
+            page = (PUBLIC / folder / 'index.html').read_text()
+            self.assertIn(f'/brand/scenes.js?v={scenes}', page)
+            self.assertIn('illustration"><img src="/', page)
+
     def test_historical_experiments(self):
         discovery = self.home.split('<section id="discovery"', 1)[1].split('</section>', 1)[0]
         self.assertEqual(re.findall(r'data-idea="([^"]+)"', discovery),

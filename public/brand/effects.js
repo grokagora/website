@@ -1,4 +1,4 @@
-import { defaultEffect, distortion, saveArtPreferences } from './distortion.js';
+import { defaultEffect, distortion, saveArtPreferences } from './distortion.js?v=c4e3f921';
 import { cubeFinishes } from '/cube.js?v=46ba4168';
 import { viewer } from '/viewer.js?v=5cf9777a';
 

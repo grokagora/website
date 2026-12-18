@@ -1,7 +1,7 @@
 import { measurements } from '/measurements.js';
 import { river } from '/river.js?v=49f02cb1';
 import { viewer } from '/viewer.js?v=5cf9777a';
-import { distortion } from '/brand/distortion.js';
+import { distortion } from '/brand/distortion.js?v=c4e3f921';
 
 const $ = q=>document.querySelector(q);
 const all = q=>[...document.querySelectorAll(q)];
@@ -48,6 +48,7 @@ film.onclick=e=>{
 
 river($('.panorama'));
 distortion($('.plate .digital-effect'), $('.panorama'), {zone:'sky'});
+distortion($('.workflow-scene canvas'), $('.workflow-scene picture img'), {alignY:.18});
 distortion($('.crossing canvas'), $('.crossing img'), {zone:'sky'});
 distortion($('#research canvas'), $('#research img'), {alignX:0});
 

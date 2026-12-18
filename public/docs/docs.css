@@ -397,19 +397,29 @@ h2:hover .permalink,
   border-bottom: 1px solid var(--line);
   padding-bottom: 36px;
 }
-.front::before {
-  content: '';
+.front .illustration {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
   aspect-ratio: 2.4;
   max-height: 100%;
   z-index: -1;
+  transform: scaleX(-1);
+}
+.front .illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 100%;
+}
+.front .illustration::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background:
     linear-gradient(270deg, var(--paper) 48%, transparent 78%),
-    linear-gradient(var(--paper), transparent 13%),
-    url('/assets/forum.webp') left bottom / auto 100% no-repeat;
-  transform: scaleX(-1);
+    linear-gradient(var(--paper), transparent 13%);
 }
 .front h1,
 em {
@@ -847,15 +857,15 @@ figcaption output {
     max-width: none;
     font-size: 16px;
   }
-  .front::before {
-    position: static;
+  .front .illustration {
+    position: relative;
     aspect-ratio: 3;
     margin-top: 18px;
     order: 1;
-    background:
-      linear-gradient(var(--paper), transparent 14%),
-      url('/assets/forum.webp') center / cover no-repeat;
     transform: none;
+  }
+  .front .illustration::after {
+    background: linear-gradient(var(--paper), transparent 14%);
   }
   .permalink {
     display: none;

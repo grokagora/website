@@ -13,6 +13,7 @@ section p:first-child:not(.label){margin-top:0}
 .lead{font-size:clamp(18px,1.48vw,22px);line-height:1.55;padding:6px 0}
 .label,caption{font:500 12px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--brass);margin-bottom:20px}
 .listen{display:inline-block;margin-top:16px}
+.painting .illustration{display:block;position:relative}
 .painting img,video:not([hidden]){display:block;width:100%;height:auto}
 .painting img{border:1px solid var(--hairline)}
 figcaption{margin-top:12px;font-size:14px;color:var(--sea);text-wrap:pretty}

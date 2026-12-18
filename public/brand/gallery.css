@@ -124,10 +124,32 @@ footer {
   min-height: 24px;
 }
 .hero {
-  background:
-    linear-gradient(90deg, var(--paper) 8%, #fff8ebf7 27%, #fff8eb9e 46%, transparent 76%),
-    url('/assets/valley.webp') 49% 53% / cover no-repeat;
+  position: relative;
+  isolation: isolate;
   border-block: 1px solid var(--hairline);
+}
+.hero .illustration,
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.hero .illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 53%;
+}
+.hero::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, var(--paper) 8%, #fff8ebf7 27%, #fff8eb9e 46%, transparent 76%);
+  pointer-events: none;
+}
+.scenes .illustration {
+  display: block;
+  position: relative;
 }
 .spread {
   display: grid;
@@ -456,10 +478,14 @@ footer {
   .spread {
     display: block;
   }
-  .hero {
-    background:
-      linear-gradient(var(--paper) 28%, #fff8ebde 42%, transparent 68%),
-      url('/assets/valley.webp') center bottom / auto 70% no-repeat;
+  .hero .illustration {
+    top: 30%;
+  }
+  .hero .illustration img {
+    object-position: 50% 100%;
+  }
+  .hero::before {
+    background: linear-gradient(var(--paper) 28%, #fff8ebde 42%, transparent 68%);
   }
   .intro {
     padding: 44px 0 0;

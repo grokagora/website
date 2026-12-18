@@ -1,4 +1,4 @@
-import { $, copy, load } from '../shared.js?v=6d5efd1b';
+import { $, copy, load } from '../shared.js?v=51c1ea73';
 
 const storageKey = 'grokagora.replication.1';
 const tasks = [...document.querySelectorAll('[data-task]')];
