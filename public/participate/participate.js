@@ -1,5 +1,5 @@
-const api = 'https://grokagora-research.onrender.com/api/participate';
-const token = '0x4fBA23FDd30f707C515Ea23630bE452616B7360B';
+import { api, openBounties, token } from '/participate/bounties.js?v=bc36a76b';
+
 const explorer = 'https://robinhoodchain.blockscout.com';
 const choices = { sensor: 'Introduce small sensor errors', heights: 'Try unfamiliar divider heights' };
 const $ = selector => document.querySelector(selector);
@@ -86,22 +86,6 @@ function renderPoll() {
     option.querySelector('.tally').textContent = amount(value);
     if (vote) input.checked = vote.choice === input.value;
   }
-}
-
-function openBounties(result) {
-  const calls = result.bounties === undefined ? [result.bounty].filter(Boolean) : result.bounties;
-  if (!Array.isArray(calls)) throw new Error('Invalid bounty list.');
-  const ids = new Set();
-  for (const call of calls) {
-    if (typeof call.id !== 'string' || !/^[0-9a-f]{24}$/.test(call.id) || ids.has(call.id) ||
-        typeof call.title !== 'string' || call.title.trim().length < 3 || call.title.length > 120 ||
-        typeof call.terms !== 'string' || !call.terms.trim() || !Number.isSafeInteger(call.closes) ||
-        !/^\d+(\.\d{1,18})?$/.test(call.amount) || !(Number(call.amount) > 0)) {
-      throw new Error('Invalid bounty terms.');
-    }
-    ids.add(call.id);
-  }
-  return calls.filter(call => call.closes > now());
 }
 
 function entryChanged() {
@@ -221,10 +205,7 @@ async function refresh() {
   status($('#service'), 'Loading the poll and bounty terms…');
   try {
     const result = await request();
-    if (result.chain !== 4663 || result.token?.toLowerCase() !== token.toLowerCase() ||
-        !result.symbol || result.poll?.id !== 'divider-1') {
-      throw new Error('Unexpected token or experiment.');
-    }
+    if (result.poll?.id !== 'divider-1') throw new Error('Unexpected experiment.');
     const previous = info?.bounties;
     result.bounties = openBounties(result);
     info = result;

@@ -97,6 +97,7 @@ h1 em{letter-spacing:-.03em}
 #reserve-title{font-size:clamp(32px,3.2vw,52px);line-height:1;margin-top:.25em;font-variant-numeric:lining-nums}
 #reserve-symbol{font-style:italic;color:var(--sea)}
 #reserve>p{font-size:clamp(15px,1.08vw,18px);line-height:1.55;text-wrap:pretty;max-width:64ch}
+#reserve [data-bought]{display:block;margin-top:6px;color:#4e6159;font-size:.92em;font-variant-numeric:tabular-nums}
 #reserve .resources{margin:0;gap:5px;flex-direction:column;align-items:start}
 @media(max-width:980px){
   #reserve{grid-template-columns:auto 1fr;gap:12px 5vw}
