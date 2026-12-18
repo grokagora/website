@@ -32,7 +32,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/home.css?v=d0657ed2">
+  <link rel="stylesheet" href="/home.css?v=421c653c">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/fields.js?v=20127868"></script>
@@ -57,6 +57,7 @@
   <a class="brand" href="/" aria-label="Grokagora home"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
   <nav aria-label="Main" id="links">
    <a href="#thesis">Thesis</a>
+   <a href="#workflow">Grok Bot teams</a>
    <div class="group">
     <button id="platform" aria-expanded="false" aria-controls="platformLinks">Platform<svg><use href="#down"/></svg></button>
     <div id="platformLinks" hidden>
@@ -98,7 +99,7 @@
     <div class="frame intro">
       <div class="hero-copy">
         <h1>Scientific discovery <br><em>beyond human intuition.</em></h1>
-        <p class="summary">Starting with <strong>physical AI</strong>, we use xAI’s Grokbot to explore new research directions, formulate hypotheses and test them in simulation.</p>
+        <p class="summary">We’re building <a href="#workflow">Grok Bot teams</a> to find questions, run experiments and check the results. Our first field is <strong>physical AI</strong>.</p>
         <div class="call">
           <a class="button" id="explore" href="/results/"><span>View results</span><svg><use href="#ne"/></svg></a>
           <button class="button secondary" id="watch" aria-haspopup="dialog"><span>Watch demo · 20s</span><svg><use href="#play"/></svg></button>
@@ -192,15 +193,75 @@
       </details>
     </div>
   </section>
+  <section id="workflow" aria-labelledby="workflow-title" data-study="twinwm">
+    <div class="frame split">
+      <div class="text-col">
+        <p class="eyebrow"><span class="index">01</span>Grok Bot teams · Planned workflow</p>
+        <h2 id="workflow-title">Can calibration correct <em>a biased height reading?</em></h2>
+        <p>A scheduled search would set a Grok Bot team to work. Codex would handle exceptions. The owner would decide what to publish.</p>
+      </div>
+      <div class="job workflow-result">
+        <table>
+          <caption><span class="eyebrow">Recorded simulation · 4 scenes</span></caption>
+          <thead><tr><th scope="col">Sensor</th><th scope="col"><span aria-hidden="true">✓</span> Clean</th><th scope="col"><span aria-hidden="true">×</span> Contacts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Raw</th><td>2/4</td><td>2</td></tr>
+            <tr><th scope="row">Calibrated</th><td>4/4</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>Our researchers chose the source. These counts come from the original simulation.</p>
+        <a class="inline" href="/scout/?trials=1#twinwm">Inspect all eight trials<svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </div>
+    </div>
+    <div class="workflow-scene">
+      <picture>
+        <source media="(max-width: 740px)" srcset="/assets/compact/calibration.webp" width="1024" height="562">
+        <img src="/assets/calibration.webp" width="1942" height="809" loading="lazy" decoding="async" alt="A marble figure offers a scroll across a bridge. An engraved gold cube clears the divider as a reviewer compares two sheets.">
+      </picture>
+      <img class="engraving" src="/assets/cubes/diagram.webp" width="384" height="384" loading="lazy" decoding="async" alt="">
+      <span class="scroll" aria-hidden="true"></span>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="cube" aria-hidden="true"></span>
+      <span class="sheets" aria-hidden="true"></span>
+      <span class="writer" aria-hidden="true"></span>
+    </div>
+    <div class="frame workflow-stages" role="radiogroup" aria-label="Follow the planned research stages">
+      <input type="radio" name="stage" id="find" aria-describedby="find-note" checked>
+      <label for="find"><span>01</span>Find a question</label>
+      <p id="find-note"><span><strong>Operations</strong> routes the lead. The <strong>Scout</strong> checks what the paper claims. TwinWM used digital twins to train a video model. We borrowed the idea of calibration for a sensor test.</span>
+        <a class="inline" href="https://arxiv.org/abs/2612.08422">Read the TwinWM paper<svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </p>
+      <input type="radio" name="stage" id="design" aria-describedby="design-note">
+      <label for="design"><span>02</span>Design a test</label>
+      <p id="design-note"><span>The <strong>Researcher</strong> sets the comparison before testing. Use raw readings or correct them against a known height. A clean lift must reach the target and avoid the divider.</span>
+        <a class="inline" href="/scout/?role=researcher#twinwm">Read the test plan<svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </p>
+      <input type="radio" name="stage" id="run" aria-describedby="run-note">
+      <label for="run"><span>03</span>Run the trial</label>
+      <p id="run-note"><span>The <strong>Tester</strong> asks the lab to try both readings in the same four scenes. In the recorded trials, every cube reached the target. Raw readings led to contact in scenes one and four.</span>
+        <a class="inline" href="https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/trials.csv">Check the paired trials<svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </p>
+      <input type="radio" name="stage" id="verify" aria-describedby="verify-note">
+      <label for="verify"><span>04</span>Check the evidence</label>
+      <p id="verify-note"><span>The <strong>Reviewer</strong> asks the lab to recalculate the counts from the trial records. Testing the method on fresh placements takes a separate experiment.</span>
+        <a class="inline" href="/scout/?role=reviewer#twinwm">Inspect the checks<svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </p>
+      <input type="radio" name="stage" id="explain" aria-describedby="explain-note">
+      <label for="explain"><span>05</span>Explain the limits</label>
+      <p id="explain-note"><span>The <strong>Writer</strong> prepares a private report for review. Calibration prevented two contacts in simulation. We still need to test whether it helps a physical robot.</span>
+        <a class="inline" href="https://github.com/grokagora/.github/blob/a822edd435f9f75f6736c3b5d3a4510cfd36911b/research/README.md#clean-placements">Read the lab report<svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </p>
+    </div>
+  </section>
   <section id="discovery" aria-labelledby="discovery-title">
     <div class="frame split">
       <div class="text-col">
-        <p class="eyebrow"><span class="index">01</span>Robotics methodology</p>
+        <p class="eyebrow"><span class="index">02</span>Robotics methodology</p>
         <h2 id="discovery-title">How we test<br><em>robot skills.</em></h2>
-        <p>We use xAI’s Grokbot to find robotics research on X. Its five agents check sources, plan tests, run simulations, review results and draft reports. Our team approves each report before publication.</p>
-        <p>Our team selected the sources for the first four experiments. For each experiment, we compared two methods across four simulated scenes. Relative to their baselines, calibration yielded two more collision-free placements and skill transfer yielded one more. Learned clearance and feedback each yielded one fewer.</p>
+        <p>Today, scheduled searches use Grok to find robotics research on X. The lab can run a matching simulation automatically. Our team reviews other leads and approves each report before publication.</p>
+        <p>We chose the sources for the first four experiments. Each compared two methods in four scenes. Calibration added two clean placements and skill transfer added one. Learned clearance and feedback each lost one.</p>
         <div class="resources">
-          <a class="inline" href="/docs/#scout-routing">How Grokbot works<svg><use href="#ne"/></svg></a>
+          <a class="inline" href="/docs/#scout-routing">How the teams would work<svg><use href="#ne"/></svg></a>
           <a class="inline" href="/docs/#scout-validation">Evaluation criteria<svg><use href="#ne"/></svg></a>
         </div>
       </div>
@@ -225,7 +286,7 @@
         </div>
       </div>
     </div>
-    <nav class="frame team" aria-label="Grokbot’s five roles in the selected experiment">
+    <nav class="frame team" aria-label="Five research roles in the selected experiment">
       <a data-role="scout" href="/scout/?role=scout#twinwm"><b>Scout</b><span>Source selection</span><svg><use href="#ne"/></svg></a>
       <a data-role="researcher" href="/scout/?role=researcher#twinwm"><b>Researcher</b><span>Test design</span><svg><use href="#ne"/></svg></a>
       <a data-role="tester" href="/scout/?role=tester#twinwm"><b>Tester</b><span>Paired trials</span><svg><use href="#ne"/></svg></a>
@@ -244,7 +305,7 @@
       <div id="trail" role="img" aria-label="Recorded cube path over the divider"></div>
     </figure>
     <div class="practice-copy">
-      <p class="eyebrow"><span class="index">02</span>Simulation lab</p>
+      <p class="eyebrow"><span class="index">03</span>Simulation lab</p>
       <h2 id="practice-title">One skill across <em>three layouts.</em></h2>
       <p id="motion-caption">Lifting the cube 5 cm higher reduced placement error from 22.7 cm to 0.9 cm.</p>
     </div>
@@ -261,7 +322,7 @@
   <section id="rehearsal" aria-labelledby="job-title">
    <div class="frame split">
     <div class="text-col">
-      <p class="eyebrow"><span class="index">03</span>Motion planning · MuJoCo</p>
+      <p class="eyebrow"><span class="index">04</span>Motion planning · MuJoCo</p>
       <h2 id="job-title">How much lift<br><em>is enough?</em></h2>
       <p>When we raised the divider by 9 cm, the cube struck it. The agent tried four lift heights from two starting positions. For the final test at a third position, it chose the lift that cleared the divider with the shortest average path.</p>
       <div class="errors" aria-label="Placement error on a third starting position">
@@ -317,7 +378,7 @@
       <canvas class="digital-effect" aria-hidden="true"></canvas>
     </div>
     <div class="frame">
-      <p class="eyebrow"><span class="index">04</span>Proposed network</p>
+      <p class="eyebrow"><span class="index">05</span>Proposed network</p>
       <h2>Shared access to<br><em>robot simulators.</em></h2>
       <p>We propose a network where research teams could reserve time on other labs’ simulators and share skills they have tested. Each paid use of a shared skill would compensate the simulator operator and the team that contributed the skill.</p>
       <div class="call">
@@ -358,7 +419,7 @@
   </section>
   <section class="frame split" id="roadmap" aria-labelledby="roadmap-title">
     <div class="text-col">
-      <p class="eyebrow"><span class="index">05</span>Robotics roadmap</p>
+      <p class="eyebrow"><span class="index">06</span>Robotics roadmap</p>
       <h2 id="roadmap-title">Sharing skills<br><em>across labs.</em></h2>
       <p>Our next goal is to see whether a robot can use a technique developed in another lab without repeating the original experiments.</p>
       <p>We plan to vary object shapes and starting positions in simulation before testing the same motion on a physical robot arm. Each target date depends on the results of the preceding tests.</p>
@@ -379,7 +440,7 @@
    <canvas class="digital-effect" aria-hidden="true"></canvas>
    <div class="frame">
     <div class="text-col">
-      <p class="eyebrow"><span class="index">06</span>Video analysis</p>
+      <p class="eyebrow"><span class="index">07</span>Video analysis</p>
       <h2 id="study-title">Learning from<br><em>demonstration.</em></h2>
       <p>Can narration help a robot identify the most useful part of a demonstration? An agent selected two eight-second excerpts from a 48-second video and attempted the lift in a new setting.</p>
       <p>We compared eight selection methods across 288 simulated trials. Comparing video frames alone yielded 24 successful placements in 36 attempts. Adding audio produced the same result. We have proposed a separate study using Meta’s TRIBE v2.</p>

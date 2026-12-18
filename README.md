@@ -1,6 +1,6 @@
 # Grokagora website
 
-[Grokagora](https://grokagora.com) is an automated research lab currently focused on physical AI. It uses xAI’s Grokbot to find research ideas on X. Its five agents check sources, plan tests, run simulations, review results and prepare drafts for human review.
+[Grokagora](https://grokagora.com) is an automated research lab currently focused on physical AI. The [Grok Bot team plan](https://grokagora.com/#workflow) shows how a scheduled research question would reach a private report under Codex supervision. The owner decides what to release.
 
 Our [research thesis](https://github.com/grokagora/.github/blob/main/research/thesis.md) asks whether AI can discover methods that solve scientific problems more efficiently than the ones we find intuitive. We want to verify the results independently and put the methods to use, even when the reasoning behind them is hard to explain.
 
@@ -29,6 +29,14 @@ The [cube material](public/cube.js) uses the [original engraving](public/assets/
 The [viewer](public/viewer.js) places the cube behind the fingertips. Store the unoccupied scenes in `public/assets/motion/`. For stills, downloads and social cards, use the completed poses in `public/assets/stills/`. Replaying a motion over a completed pose leaves a second cube behind.
 
 After changing a painting, sprite or grip, run `python3 tools/stills.py` with Pillow, Playwright WebKit and `cwebp` installed. The exporter writes `public/cube-light.js`, the shared textures in `public/assets/cubes/` and the finished stills. Inspect all eight poses alongside the moving replays. Refresh the tour with `python3 -I sync_tour.py`, the study with `python3 -I tools/sync_study.py`, and the compact scenes and link previews with `python3 -I tools/responsive.py` and `python3 -I tools/seo.py`. Rebuild affected films and result cards from `tools/film/`. The site check compares the illustrations with the source hashes saved during export.
+
+## Grok Bot workflow
+
+The [calibration walkthrough](public/index.html#workflow) uses the recorded [TwinWM comparison](public/scout/briefs.json). People chose the source. Keep the **Planned workflow** label until an accepted Grok Bot run has its own dated, owner-approved evidence. Keep replays separate from new trials and discoveries. The still and its stage controls work without JavaScript or a live feed.
+
+Before release, run `python3 -I tools/check_workflow.py path/to/research/workflow.json` against the [community record](https://github.com/grokagora/.github/blob/main/research/workflow.json) used for both GitHub diagrams. A maintainer checks the evidence revision, role names, wording and rights to the artwork. If the record is unavailable, keep the historical example and omit any claim of a Grok Bot run.
+
+The [panorama](public/assets/calibration.webp) and [mobile crop](public/assets/compact/calibration.webp) adapt *Correspondence* from [Scenes of Arcadia](https://grokagora.com/brand/#illustrations). The [engraved cube](public/assets/cubes/diagram.webp) sits above the divider in both crops. Check every stage at 320, 390, 768 and 1440 pixels. Verify that the highlighted object, caption and evidence link agree with keyboard navigation and reduced motion. The section and its links can be reverted independently of the lab.
 
 ## Research participation
 

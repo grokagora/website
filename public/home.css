@@ -221,6 +221,76 @@ th:last-child{width:40%;text-align:right}
 .questions p{font-size:clamp(16px,1.15vw,20px);line-height:1.55;text-wrap:pretty}
 .questions p a{text-decoration:underline;text-underline-offset:3px}
 .questions .inline{margin:8px 0 18px}
+.summary a{font-weight:550;text-decoration:underline;text-decoration-color:var(--sage-edge);text-underline-offset:4px}
+.summary a:hover{color:var(--brass)}
+#workflow{padding-bottom:clamp(44px,5vw,92px)}
+#workflow .split{grid-template-columns:1.55fr 1fr;align-items:start;border-top:1px solid var(--rule);padding-bottom:clamp(20px,2.4vw,48px)}
+#workflow-title{font-size:clamp(36px,4.95vw,90px)}
+#workflow-title em{display:block}
+#workflow .text-col>p:not(.eyebrow){max-width:35em}
+.workflow-result table{table-layout:fixed}
+.workflow-result :is(th,td){padding:clamp(7px,.75vw,12px) 0}
+.workflow-result thead th{padding-top:clamp(12px,1.1vw,20px)}
+.workflow-result :is(th,td):nth-child(2){text-align:center}
+.workflow-result :is(th,td):last-child{width:30%;text-align:right}
+.workflow-result td{font-weight:400;font-size:1.15em}
+.workflow-result th span{color:#125d4e}
+.workflow-result th:last-child span{color:#93431b}
+.workflow-result p{margin-top:clamp(12px,1vw,18px)}
+#workflow .inline{min-height:44px;border-bottom:1px solid;margin-top:6px}
+.workflow-scene{position:relative;aspect-ratio:3.65;overflow:hidden;mask-image:linear-gradient(transparent,#000 10%,#000 85%,transparent)}
+.workflow-scene picture,.workflow-scene picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.workflow-scene span,.workflow-scene .engraving{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.workflow-scene span{aspect-ratio:1;border:1px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px #fff8ebbb,inset 0 0 0 2px #fff8ebbb,0 0 24px var(--paper);opacity:0}
+.workflow-scene .scroll{left:34.6%;top:37%;width:9%}
+.workflow-scene .divider{left:50%;top:63%;width:3.9%}
+.workflow-scene :is(.cube,.engraving){left:50%;top:49.3%;width:5.5%}
+.workflow-scene .engraving{width:3.1%;height:auto}
+.workflow-scene .sheets{left:73.3%;top:35%;width:8.7%}
+.workflow-scene .writer{left:80.4%;top:43.5%;width:8.6%}
+#workflow:has(#find:checked) .scroll,#workflow:has(#design:checked) .divider,#workflow:has(#run:checked) .cube,
+#workflow:has(#verify:checked) .sheets,#workflow:has(#explain:checked) .writer{opacity:1}
+.workflow-stages{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(12px,1.3vw,26px)}
+.workflow-stages input{position:absolute;width:1px;height:1px;opacity:0}
+.workflow-stages label{grid-row:1;display:flex;align-items:center;justify-content:center;gap:.65em;min-height:56px;padding:14px 5px 16px;border-bottom:1px solid var(--rule);font:300 clamp(19px,1.6vw,29px)/1.15 var(--serif);letter-spacing:-.03em;cursor:pointer}
+.workflow-stages label span{font:500 clamp(11px,.84vw,15px)/1.3 var(--mono);color:var(--brass);letter-spacing:.04em}
+.workflow-stages label:hover{color:var(--brass)}
+.workflow-stages input:focus-visible+label{outline:2px solid #aa4719;outline-offset:3px}
+.workflow-stages input:checked+label{font-weight:400;border-color:var(--ink);box-shadow:inset 0 -1px var(--ink)}
+.workflow-stages p{grid-area:2/1/3/-1;display:flex;justify-content:space-between;align-items:center;gap:32px;padding-top:clamp(22px,2vw,36px);font-size:clamp(16px,1.26vw,21px);line-height:1.6;letter-spacing:-.006em;visibility:hidden}
+.workflow-stages p>span{max-width:75ch;text-wrap:pretty}
+.workflow-stages strong{font-weight:550}
+.workflow-stages a{flex:none}
+.workflow-stages input:checked+label+p{visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+  .workflow-scene span{transition:opacity .22s}
+}
+@media(max-width:1100px){
+  #workflow .split{grid-template-columns:1.35fr 1fr}
+  .workflow-stages label{flex-direction:column;text-align:center;gap:8px;font-size:clamp(16px,2vw,20px)}
+}
+@media(max-width:740px){
+  #workflow .split{gap:30px}
+  #workflow-title{font-size:clamp(30px,9.3vw,60px)}
+  .workflow-result :is(th,td){padding:10px 0}
+  .workflow-result thead th{padding-top:16px}
+  .workflow-result p{margin-top:14px}
+  .workflow-scene{aspect-ratio:1024/562}
+  .workflow-scene .scroll{left:29.7%;top:30.5%;width:13%}
+  .workflow-scene .divider{top:48.6%;width:6.2%}
+  .workflow-scene :is(.cube,.engraving){top:38.5%;width:8%}
+  .workflow-scene .engraving{width:4.2%}
+  .workflow-scene .sheets{left:80.7%;top:29%;width:11.5%}
+  .workflow-scene .writer{left:90%;top:34%;width:11.5%}
+  .workflow-stages{display:block}
+  .workflow-stages label{flex-direction:row;justify-content:start;gap:16px;font-size:clamp(22px,5.8vw,28px);min-height:56px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:0}
+  .workflow-stages input:checked+label{box-shadow:none}
+  .workflow-stages label::after{content:"";width:9px;height:9px;margin-left:auto;margin-right:5px;border-right:1px solid;border-bottom:1px solid;transform:rotate(-45deg)}
+  .workflow-stages input:checked+label::after{transform:rotate(45deg)}
+  .workflow-stages p{display:none;padding:0 0 20px}
+  .workflow-stages input:checked+label+p{display:block}
+  .workflow-stages p>span{display:block}
+}
 #discovery{background:linear-gradient(var(--paper),var(--mist) 30%,var(--mist) 72%,var(--paper))}
 #discovery .split{border-top:1px solid var(--rule);grid-template-columns:1fr 1.14fr;gap:7%;padding-bottom:clamp(36px,4vw,86px)}
 .team{display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:clamp(34px,4.2vw,80px);border-top:1px solid var(--rule)}
@@ -317,10 +387,15 @@ html:has(dialog[open]){overflow:hidden}
   #research .text-col{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
   #research .resources{justify-content:center}
 }
-@media(915px < width <= 1040px){
+@media(915px < width <= 1180px){
+  #links{gap:clamp(12px,10vw - 83px,25px)}
   .bar-actions{gap:10px}
   .bar .button{--pad:.7em}
   .bar .button svg{display:none}
+}
+@media(915px < width <= 1024px){
+  #links{font-size:13px}
+  .socials a{width:36px}
 }
 @media(max-width:840px){
   .call{gap:12px}

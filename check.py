@@ -117,6 +117,7 @@ for file in ROOT.rglob('*'):
 
 research = (ROOT / 'research/index.html').read_text()
 home = (ROOT / 'index.html').read_text()
+runpy.run_path(str(ROOT.parent / 'tools' / 'check_workflow.py'))['verify'](home)
 one_bit = runpy.run_path(str(ROOT.parent / 'tools' / 'check_one_bit.py'))
 one_bit['verify']()
 runpy.run_path(str(ROOT.parent / 'tools' / 'check_transfer.py'))['verify']()
