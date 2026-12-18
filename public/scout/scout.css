@@ -18,7 +18,9 @@ header{height:80px;border-bottom:1px solid var(--hairline)}
 nav{gap:32px;font-size:14px}
 nav a,.meta a{text-decoration:none}
 .banner{position:relative;isolation:isolate;padding:42px 0 46px;overflow:hidden}
-.banner:before{content:'';position:absolute;z-index:-1;inset:0 0 0 34%;background:linear-gradient(to right,var(--paper),transparent 47%),linear-gradient(to top,var(--paper),transparent 18%,transparent 84%,var(--paper)),url('/assets/grove.webp') right 10% / cover no-repeat}
+.banner .illustration{position:absolute;z-index:-1;inset:0 0 0 34%}
+.banner .illustration img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 10%}
+.banner .illustration::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--paper),transparent 47%),linear-gradient(to top,var(--paper),transparent 18%,transparent 84%,var(--paper))}
 h1,h2,h3{font:300 32px/1.07 var(--serif);letter-spacing:-.032em}
 h1{font-size:clamp(54px,6.6vw,96px);margin:12px 0 6px}
 em{font-weight:400;color:var(--sea)}
@@ -87,7 +89,8 @@ td,th{text-align:right;padding:8px 0;border-bottom:1px solid var(--hairline)}
 td:first-child,th:first-child{text-align:left}
 @media(max-width:900px){
  .grid{grid-template-columns:38% 1fr;gap:28px}
- .banner:before{left:36%;background-position:78% center}
+ .banner .illustration{left:36%}
+ .banner .illustration img{object-position:78% 50%}
  .comparison{font-size:14px;gap:8px}
 }
 @media(max-width:740px){
@@ -96,7 +99,8 @@ td:first-child,th:first-child{text-align:left}
  nav{gap:16px}
  .banner{padding:32px 0 52px}
  h1{font-size:clamp(44px,12vw,66px)}
- .banner:before{inset:0 0 0 34%;opacity:.58;background-position:80% center;mask-image:linear-gradient(90deg,transparent 18%,black)}
+ .banner .illustration{left:34%;opacity:.58;mask-image:linear-gradient(90deg,transparent 18%,black)}
+ .banner .illustration img{object-position:80% 50%}
  .banner p{max-width:76%;font-size:15px}
  .reports{gap:12px;padding:16px 0}
  .grid{display:block;padding:28px 0 50px}

@@ -1,6 +1,6 @@
 const patterns = ['tear', 'cipher'];
 const storageKey = 'reprise.engraving.v2';
-export const defaultEffect = { mode: 'mix', intensity: 80, pointerIntensity: 47, motion: true };
+export const defaultEffect = { mode: 'mix', intensity: 60, pointerIntensity: 60, motion: true };
 const paper = '#fff6db';
 const ink = '#163f3d';
 const jade = '#b2e0d1';
@@ -58,6 +58,12 @@ const reserves = {
   crossing: [[.14,.36,.05],[.86,.36,.05]],
   'crossing-mobile': [[.2,.39,.07],[.81,.39,.07]],
   correspondence: [[.18,.18,.06],[.82,.18,.06]],
+  calibration: [[.19,.18,.059],[.81,.18,.059],[.5,.384,.035]],
+  'calibration-mobile': [[.095,.17,.077],[.905,.17,.077],[.5,.384,.044]],
+  courtyard: [[.88,.18,.06]],
+  harbor: [[.185,.29,.056]],
+  grove: [[.82,.14,.057]],
+  valley: [[.875,.14,.069],[.125,.39,.04]],
   forum: [[.11,.26,.055]],
 };
 
@@ -73,11 +79,16 @@ const accents = {
   'transfer-wide': [[.09,.7],[.29,.82],[.47,.38],[.73,.54],[.91,.28]],
   detour: [[.12,.33],[.24,.66],[.77,.76],[.9,.45]],
   'detour-wide': [[.09,.55],[.28,.25],[.33,.81],[.67,.67],[.87,.78]],
+  calibration: [[.08,.56],[.255,.73],[.415,.34],[.59,.67],[.695,.53],[.921,.4]],
+  'calibration-mobile': [[.11,.61],[.305,.52],[.441,.26],[.65,.68],[.787,.52],[.955,.65]],
   forum: [[.13,.66],[.56,.45],[.83,.73]],
 };
 
 function artwork(image) {
-  return image.dataset.art || (image.currentSrc || image.src).split('/').pop().split('.')[0];
+  const source = image.currentSrc || image.src;
+  if (image.dataset.art) return image.dataset.art;
+  if (source.includes('/compact/calibration.webp')) return 'calibration-mobile';
+  return source.split('/').pop().split('.')[0];
 }
 
 // Share the clock so adjacent scenes never change in quick succession.
@@ -98,12 +109,12 @@ function scheduleChange() {
   }
 }
 
-function drawLayer(ctx, image, { mode, zone, alignX = .5 }, { x: cx, y: cy, radius }, seed, intensity, frame = ctx.canvas) {
+function drawLayer(ctx, image, { mode, zone, alignX = .5, alignY = .5 }, { x: cx, y: cy, radius }, seed, intensity, frame = ctx.canvas) {
   const { width: w, height: h } = frame;
   const amount = intensity / 100;
   const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
   const iw = image.naturalWidth * scale, ih = image.naturalHeight * scale;
-  const ox = (w - iw) * alignX, oy = (h - ih) / 2;
+  const ox = (w - iw) * alignX, oy = (h - ih) * alignY;
   const safe = reserves[artwork(image)] || [];
   const random = stream(seed);
   const size = radius / maxRadius;
@@ -271,6 +282,12 @@ export function distortion(canvas, image, options = {}) {
       syncMotion();
       return;
     }
+    if (options.matchPosition) {
+      const [x,y] = getComputedStyle(image).objectPosition.split(' ');
+      settings.alignX = parseFloat(x) / 100;
+      settings.alignY = parseFloat(y) / 100;
+      settings.mirrored = getComputedStyle(surface).transform.startsWith('matrix(-1,');
+    }
     const scale = Math.min(2, devicePixelRatio, 2200 / box.width);
     base.width = Math.round(box.width * scale);
     base.height = Math.round(box.height * scale);
@@ -309,7 +326,7 @@ export function distortion(canvas, image, options = {}) {
       canvas.height = h;
       focus = null;
     }
-    const x = Math.round((event.clientX - box.left) * scale);
+    const x = Math.round((settings.mirrored ? box.right - event.clientX : event.clientX - box.left) * scale);
     const y = Math.round((event.clientY - box.top) * scale);
     if (focus?.x === x && focus.y === y) return;
     const radius = Math.round(Math.min(maxRadius, Math.max(48, box.width * .1), box.height * .36) * scale);

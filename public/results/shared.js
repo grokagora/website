@@ -1,5 +1,5 @@
 import icons from '/vendor/icons.js';
-import { distortion } from '/brand/distortion.js';
+import { distortion } from '/brand/distortion.js?v=c4e3f921';
 
 for (const print of document.querySelectorAll('.print')) {
   distortion(print.querySelector('canvas'), print.querySelector('img'), {zone: 'sky'});
