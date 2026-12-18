@@ -1,0 +1,22 @@
+# Does one contact setting change the verdict on waiting to lift?
+
+Local test plan, 18 December 2026. All earlier [load trials](../robustness.md) and pilot results are development data. This is a targeted sensitivity test selected after seeing a large effect, with new placements for confirmation. No claim about which contact model better describes real hardware.
+
+## Primary contrast
+
+Use the previous 5 cm, 2 kg Fetch cube. The grip has sliding friction coefficient 0.5 and a symmetric 150 N limit per finger position servo. Keep the 40 mm margin, quarter-advance waypoint and 0.85 lift command norm bound. Compare 6 versus 10 grasp commands (0.24 versus 0.40 s) in MuJoCo 3.3.7. Every command lasts 40 ms. The two full episodes last 4 and 4.16 s. Within each wait change only the friction cone between pyramidal (the installed default) and elliptic. Keep the Newton solver, 2 ms timestep and friction impedance ratio 1. Start both from the same saved Fetch state, then apply the settings before reset. Log initial state and input digests.
+
+Use divider heights 6.1, 8.6, 10.8, 12.4, 15.2, 17.4, 20.8 and 23.2 cm in order. At each use straight then diagonal, six starts per layout. Assign seeds 3000 through 3095 in order. Repeat each case with an exact and a 5 mm low reading. A clean delivery requires less than 5 cm final error before rounding and zero divider contact steps. Include any contacting body and check at every physics step. Count misses and contacts separately even when they coincide. Treat the two readings as repeated measurements of 96 starts. Report results for this grid without population extrapolation.
+
+Call the long-wait result strongly model dependent only if the elliptic minus pyramidal clean rate exceeds 50 percentage points at **each** reading. Separately test whether the extra 160 ms helps more under elliptic contact. Require the difference of the two within-cone wait gains to exceed 25 percentage points at each reading. Report exact paired wins and losses and all outcomes even if either condition fails. The standalone script must reproduce success flags, contact step lists and rounded final errors for all 768 primary episodes using independent scene and controller code.
+
+## Challenges and controls
+
+- Repeat both waits in each direction with the two actuator targets and absolute motion-capture position and quaternion copied every tick from the other cone's run. Require identical input digests for every matched pair. This distinguishes changing the dynamics from a controller responding differently. The actions are fixed in the replay. Run both waits again with 1 ms steps and 40 steps per command. Check the same long-wait threshold for each input source and each timestep. Separately try elliptic contact with impedance ratio 10 at 2 ms.
+- Repeat the main 2 ms live comparison for the other three combinations of grip friction 0.5 or 1 and force cap 150 or 300 N. These settings test whether the effect persists with stronger grip or disappears.
+- In every 2 ms live condition with ratio 1, also test 8 ticks and an encoder-triggered lift. The encoder rule reads only the two finger positions after each grasp tick. Once both coordinates are at most 26 mm, wait one more tick, then lift. At 10 ticks lift regardless. Count every tick and every failure. Compare against all three fixed timers and the simple schedule of 8 ticks at 150 N and 6 ticks at 300 N. If the measured policy matches this schedule, report that directly. Identical realized waits should give identical inputs and outcomes. No claims of slip detection from finger position.
+- Run 6,144 standard live episodes (four grip settings, four policies, two cones, two readings, 96 starts), 768 copied-input episodes, 768 finer-step episodes and 384 higher-impedance episodes. Stop at 8,064 rows. No retries for failed deliveries, substitutions or exclusions. Stop on technical errors and disclose reruns. Keep every row.
+
+## Development disclosure
+
+We tried timing, margin and waypoint interpolation on earlier starts. Smoother motion did not consistently fix the weak-grip case. A separate pilot varied the cone and impedance ratio on two old starts at three heights. This motivated the primary condition. We also checked input copying and step sizes on a development start. No holdout start entered these choices. The public question is whether a controller comparison survives a modeling change, not the invention of a new contact controller.

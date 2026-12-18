@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff8eb">
+  <meta name="description" content="A simulated robot carried a cube over a divider. Changing one friction setting flipped all 192 outcomes. Replay the commands and explore the grip tests.">
+  <link rel="canonical" href="https://grokagora.com/research/friction/">
+  <meta name="robots" content="max-image-preview:large" data-seo>
+  <meta property="og:site_name" content="Grokagora">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://grokagora.com/research/friction/">
+  <meta property="og:title" content="One lift, two outcomes · Grokagora">
+  <meta property="og:description" content="A simulated robot carried a cube over a divider. Changing one friction setting flipped all 192 outcomes. Replay the commands and explore the grip tests.">
+  <meta property="og:image" content="https://grokagora.com/og/research/friction/index.jpg?v=be804a31f321">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="One lift, two outcomes. A marble figure lifts a gold cube over a divider. Identical robot commands produced 0 and 192 clean placements in two friction models.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@grokagora">
+  <meta name="twitter:title" content="One lift, two outcomes · Grokagora">
+  <meta name="twitter:description" content="A simulated robot carried a cube over a divider. Changing one friction setting flipped all 192 outcomes. Replay the commands and explore the grip tests.">
+  <meta name="twitter:image" content="https://grokagora.com/og/research/friction/index.jpg?v=be804a31f321">
+  <meta name="twitter:image:alt" content="One lift, two outcomes. A marble figure lifts a gold cube over a divider. Identical robot commands produced 0 and 192 clean placements in two friction models.">
+  <script type="application/ld+json" id="site-schema">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://grokagora.com/#organization","name":"Grokagora","url":"https://grokagora.com/","logo":"https://grokagora.com/brand/files/Grokagora-symbol.png","sameAs":["https://github.com/grokagora","https://x.com/grokagora"]},{"@type":"WebSite","@id":"https://grokagora.com/#website","url":"https://grokagora.com/","name":"Grokagora","publisher":{"@id":"https://grokagora.com/#organization"}},{"@type":"WebPage","@id":"https://grokagora.com/research/friction/#webpage","url":"https://grokagora.com/research/friction/","name":"One lift, two outcomes · Grokagora","description":"A simulated robot carried a cube over a divider. Changing one friction setting flipped all 192 outcomes. Replay the commands and explore the grip tests.","inLanguage":"en","isPartOf":{"@id":"https://grokagora.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://grokagora.com/og/research/friction/index.jpg?v=be804a31f321","width":1200,"height":630,"caption":"One lift, two outcomes. A marble figure lifts a gold cube over a divider. Identical robot commands produced 0 and 192 clean placements in two friction models."},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Grokagora","item":"https://grokagora.com/"},{"@type":"ListItem","position":2,"name":"Research across seven disciplines","item":"https://grokagora.com/research/"},{"@type":"ListItem","position":3,"name":"One lift, two outcomes","item":"https://grokagora.com/research/friction/"}]}},{"@type":"Article","headline":"One lift, two outcomes","description":"A simulated robot carried a cube over a divider. Changing one friction setting flipped all 192 outcomes. Replay the commands and explore the grip tests.","mainEntityOfPage":{"@id":"https://grokagora.com/research/friction/#webpage"},"author":{"@id":"https://grokagora.com/#organization"},"publisher":{"@id":"https://grokagora.com/#organization"},"image":"https://grokagora.com/og/research/friction/index.jpg?v=be804a31f321"}]}</script>
+  <title>One lift, two outcomes · Grokagora</title>
+  <link rel="icon" href="/mark.svg?v=3d0115e3">
+  <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/research/research.css?v=ffd8c7e4">
+  <link rel="stylesheet" href="/research/friction/study.css?v=cdf74ffd">
+  <script defer src="/research/friction/study.js?v=99dc394d"></script>
+<link rel="stylesheet" href="/footer.css?v=47017ea3">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to study</a>
+<header>
+  <a href="/"><img class="lockup" src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+  <nav aria-label="Lab"><a href="/research/">Research</a><a href="/docs/">Docs</a></nav>
+</header>
+<main id="content">
+  <section class="pair opening">
+    <div>
+      <p class="label">Physical AI · <time datetime="2026-12-18">18 December 2026</time></p>
+      <h1>One lift, <em>two outcomes</em></h1>
+      <p class="lead">Can a robot carry a 2 kg cube over a divider? We replayed the same robot commands twice, changing only how the simulator models friction.</p>
+      <p>With pyramidal friction, the cube hit the divider in <strong>all 192 cases</strong>. With elliptic friction, it cleared the divider and reached the target <strong>every time</strong>.</p>
+      <a class="listen" href="#replay">Watch the replay ↓</a>
+    </div>
+    <a class="painting" href="#replay"><img src="/research/friction/lift.webp?v=5e7ef53a" width="950" height="660" alt="Watch the illustrated replay. A marble figure lifts a gold cube toward a divider."></a>
+  </section>
+
+  <section id="replay">
+    <div class="pair">
+      <div>
+        <p class="label">MuJoCo 3.3.7 · Seed 3048</p>
+        <h2>Watch the <em>cube</em></h2>
+      </div>
+      <p>With a 0.40-second grasp, the cube on the left slips, catches the divider and falls short. On the right it stays in the gripper. Switch views to see the simulated robot at the same instant.</p>
+    </div>
+    <div class="toolbar">
+      <div class="switch" role="group" aria-label="Replay view">
+        <button type="button" aria-pressed="true" data-view="friction">Illustration</button>
+        <button type="button" aria-pressed="false" data-view="robot">Robot view</button>
+      </div>
+      <button id="contact" type="button">Jump to contact ↗</button>
+    </div>
+    <figure>
+      <div class="screen">
+        <video id="friction" src="/research/friction/friction.mp4?v=4a3298a4" controls muted playsinline preload="metadata" poster="/research/friction/crossing.webp?v=7cd530bc" aria-label="Illustrated replay of the two measured cube paths">
+          <track kind="captions" srclang="en" label="English" src="/research/friction/friction.vtt?v=f88222f8">
+        </video>
+        <video hidden id="robot" src="/research/friction/robot.mp4?v=34df04cb" controls muted playsinline preload="metadata" poster="/research/friction/robot.webp?v=8b2ec751" aria-label="Replay of the recorded Fetch robot positions under both friction models">
+          <track kind="captions" srclang="en" label="English" src="/research/friction/friction.vtt?v=f88222f8">
+        </video>
+      </div>
+      <figcaption>One of 96 starts, each tested with two height readings. Playback runs at 0.30× speed. The divider is 15.2 cm tall. The robot’s reading was 5 mm low. The illustration follows the recorded cube poses and uses a stylized hand. The robot view shows the simulated gripper.</figcaption>
+    </figure>
+    <div class="downloads"><a href="/research/friction/friction.mp4?v=4a3298a4" download="one-lift.mp4">Download illustration ↓</a><a href="/research/friction/robot.mp4?v=34df04cb" download="robot-view.mp4">Download robot view ↓</a><a href="/research/friction/friction.vtt?v=f88222f8" download="one-lift.vtt">Captions ↓</a></div>
+  </section>
+
+  <section class="pair" id="compare">
+    <div>
+      <p class="label">Grip and timing · Live controller</p>
+      <h2>Does waiting <em>help?</em></h2>
+      <p>We set grip friction to 0.5 and capped each finger actuator at 150 N. Under elliptic friction, 0.32 seconds was enough for all 192 placements. Under pyramidal friction, even 0.40 seconds left the robot with zero clean placements.</p>
+      <p>That split depended on the grip. Raise the friction coefficient to 1 and the force cap to 300 N per finger. Both models clear every case, even with the shortest wait.</p>
+      <p>A clean placement means the cube ended less than 5 cm from the target and nothing touched the divider at any physics step.</p>
+    </div>
+    <figure class="comparison">
+      <div class="filters">
+        <label>Grip friction<select id="mu"><option>0.5</option><option>1</option></select></label>
+        <label>Finger cap<select id="cap"><option value="150">150 N</option><option value="300">300 N</option></select></label>
+        <label>Height reading<select id="reading"><option value="both">Both</option><option value="0">Exact</option><option value="5">5 mm low</option></select></label>
+      </div>
+      <p class="label" id="scale">Clean placements out of 192</p>
+      <table>
+        <thead><tr><th scope="col">Grasp time</th><th scope="col">Pyramidal</th><th scope="col">Elliptic</th></tr></thead>
+        <tbody id="counts">
+          <tr><th scope="row">0.24 s</th><td>0</td><td>25</td></tr>
+          <tr><th scope="row">0.32 s</th><td>0</td><td>192</td></tr>
+          <tr><th scope="row">0.40 s</th><td>0</td><td>192</td></tr>
+        </tbody>
+      </table>
+      <output for="mu cap reading" id="summary" aria-live="polite"></output>
+      <figcaption>Each height reading covers the same 96 starts. The force cap applies to each actuator. Actual contact forces can differ.</figcaption>
+    </figure>
+  </section>
+
+  <section class="pair" id="evidence">
+    <div>
+      <p class="label">At the fingers</p>
+      <h2>Did the grip <em>hold?</em></h2>
+      <p>At the end of the 0.32-second grasp, both pads were touching the cube in every run with the weaker grip. By the end of the crossing, the two models gave opposite answers.</p>
+      <p>We also let finger position decide when to lift. Across 1,536 runs, it matched a simple timer exactly. At 150 N the robot waited 0.32 seconds. At 300 N it waited 0.24 seconds.</p>
+    </div>
+    <figure>
+      <table>
+        <caption>Runs with both pads touching the cube</caption>
+        <thead><tr><th scope="col">Moment</th><th scope="col">Pyramidal</th><th scope="col">Elliptic</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">After grasp</th><td>192 / 192</td><td>192 / 192</td></tr>
+          <tr><th scope="row">After crossing</th><td>0 / 192</td><td>192 / 192</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Grip friction 0.5 · 150 N per finger · 0.32 s grasp. These two observations cannot tell us exactly when the cube slipped.</figcaption>
+    </figure>
+  </section>
+
+  <section id="method">
+    <div class="pair">
+      <div>
+        <p class="label">Methods and limits</p>
+        <h2>What changed <em>in the simulation?</em></h2>
+      </div>
+      <div>
+        <p>We kept the grip friction coefficient at 0.5. The <a href="https://mujoco.readthedocs.io/en/3.3.7/computation/index.html#contact">friction cone</a> changes how MuJoCo constrains the contact forces. It applies to every contact, including the table and fingers.</p>
+        <p>In our earlier test, the robot still lost the cube after a longer grasp. That conclusion depended on the contact model. Which model better predicts a real robot remains open.</p>
+      </div>
+    </div>
+    <details><summary>How we matched the commands</summary>
+      <p>A live controller responds to the robot’s motion. To isolate the physics, we copied the two finger targets and seven arm pose values every 40 ms. We replayed targets from each model in the other one. All 768 copied sequences matched their source hashes.</p>
+      <p>With a 0.40-second grasp, targets from either model produced 0 of 192 clean placements under pyramidal friction and 192 of 192 under elliptic friction. All 192 pyramidal runs hit the divider, including two that finished within 5 cm of the goal.</p>
+      <p>We also replayed the 192 recorded pyramidal sequences without a controller. All 384 outcomes matched the original contact steps and rounded final errors. In the example above, the cube finished 7.24 cm from the target on the left and 0.77 cm away on the right.</p>
+    </details>
+    <details><summary>How we chose and scored the cases</summary>
+      <p>A pilot on other placements showed a large difference. We chose this grip for that reason and froze the local plan before testing 96 new starts at eight divider heights. Each start had two readings, exact and 5 mm low. These repeated measurements cannot estimate field reliability.</p>
+      <p>With the 0.40-second grasp, the gap was 100 percentage points at each reading, above our 50-point threshold. Waiting an extra 160 ms gained 71 placements at the exact reading and 96 at the low reading with elliptic contact, with no losses. Pyramidal contact gained and lost zero. The differences in the gains were 73.96 and 100 points, above the 25-point threshold.</p>
+      <p>The 5 cm cube weighed 2 kg. The lift aimed a quarter of the way to the goal, with a normalized translation command limit of 0.85 and a 40 mm margin above the reported height. All tests used the same forward motion. A fresh comparison against vertical lifting under elliptic contact remains open.</p>
+      <a href="/research/friction/plan.md?v=21ee99b0" download="plan.md">Download the test plan ↓</a>
+    </details>
+    <details><summary>What held up on repeat</summary>
+      <p>At a 1 ms physics step instead of 2 ms, the long-grasp split held. At 0.24 seconds the elliptic count changed from 25 to 26. At 2 ms with an impedance ratio of 10, the corresponding elliptic results were 30 of 192 at 0.24 seconds and 192 of 192 at 0.40 seconds. MuJoCo documents how its contact model can permit <a href="https://mujoco.readthedocs.io/en/3.3.7/modeling.html#preventing-slip">gradual slip</a>.</p>
+      <p>All 8,064 planned runs counted. A full rerun reproduced the file byte for byte. A separate scene and controller implementation matched the target flags, exact contact step lists and final errors rounded to 0.001 cm for the 768 primary runs. Both implementations used the same engine and Fetch asset.</p>
+    </details>
+  </section>
+
+  <section id="kit" class="pair">
+    <div><p class="label">Data and code</p><h2>Repeat the <em>lift</em></h2></div>
+    <div>
+      <p>The study includes both films, the recorded robot targets, 8,064 trials and 768 independent reproductions. Check the records with standard Python or rerun the simulation with the pinned packages.</p>
+      <div class="downloads"><a href="/research/friction/friction-study.zip?v=fe0a88dd" download>Download the study (ZIP, 15 MB) ↓</a><a href="/research/friction/summary.csv?v=ab7914bf" download="grasp-results.csv">Results by condition ↓</a></div>
+      <details><summary>Run the checks</summary><p>From the unzipped study folder, use a fresh Python 3.12 environment. The full instructions are in <code>discovery/cone/README.md</code>.</p>
+        <pre><code>python -B -m discovery.cone.check
+python -m pip install -r discovery/cone/requirements.txt
+python -B -m discovery.cone.replay
+python -B -m unittest -q test_cone</code></pre>
+      </details>
+    </div>
+  </section>
+</main>
+<script id="data" type="application/json">{"0.5/150/400/elliptic": {"0": 96, "5": 96}, "0.5/150/320/elliptic": {"0": 96, "5": 96}, "0.5/150/240/elliptic": {"0": 25, "5": 0}, "0.5/150/400/pyramidal": {"0": 0, "5": 0}, "0.5/150/320/pyramidal": {"0": 0, "5": 0}, "0.5/150/240/pyramidal": {"0": 0, "5": 0}, "0.5/300/400/elliptic": {"0": 96, "5": 96}, "0.5/300/320/elliptic": {"0": 96, "5": 96}, "0.5/300/240/elliptic": {"0": 96, "5": 96}, "0.5/300/400/pyramidal": {"0": 20, "5": 0}, "0.5/300/320/pyramidal": {"0": 11, "5": 0}, "0.5/300/240/pyramidal": {"0": 10, "5": 0}, "1/150/400/elliptic": {"0": 96, "5": 96}, "1/150/320/elliptic": {"0": 96, "5": 96}, "1/150/240/elliptic": {"0": 44, "5": 0}, "1/150/400/pyramidal": {"0": 96, "5": 70}, "1/150/320/pyramidal": {"0": 96, "5": 83}, "1/150/240/pyramidal": {"0": 10, "5": 0}, "1/300/400/elliptic": {"0": 96, "5": 96}, "1/300/320/elliptic": {"0": 96, "5": 96}, "1/300/240/elliptic": {"0": 96, "5": 96}, "1/300/400/pyramidal": {"0": 96, "5": 96}, "1/300/320/pyramidal": {"0": 96, "5": 96}, "1/300/240/pyramidal": {"0": 96, "5": 96}}</script>
+<footer id="site-footer">
+  <div class="directory">
+    <div>
+      <a href="/" aria-label="Grokagora home"><img src="/logo.svg?v=995fca07" width="490" height="102" alt="Grokagora"></a>
+      <p>Building autonomous systems for scientific discovery.</p>
+      <div class="socials">
+        <a href="https://x.com/grokagora" aria-label="Grokagora on X" title="Grokagora on X"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-x" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://github.com/grokagora" aria-label="Grokagora on GitHub" title="Grokagora on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-github" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+        <a href="https://discord.gg/67ywpuNbEj" aria-label="Join Grokagora on Discord" title="Join Grokagora on Discord"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="social-discord" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Platform</h3>
+      <a href="/research/">Research</a>
+      <a href="/results/">Results</a>
+      <a href="/tour/">Simulator</a>
+      <a href="/results/replicate/#skills">Skill library</a>
+      <a href="/results/#leaderboard">Leaderboard</a>
+      <a href="/docs/#installation">Console</a>
+      <a href="/scout/">Robotics lab</a>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="/participate/">Participate</a>
+      <a href="/docs/#token-utility">Token utility</a>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/docs/#simulation-network">Network proposal</a>
+      <a href="/docs/#exchange">Local exchange</a>
+      <a href="/docs/#peers">Peer exchange</a>
+      <a href="/docs/#testnet">Robinhood Chain testnet</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="/#thesis">Research thesis</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/#evidence">Methods and limits</a>
+      <a href="/brand/">Brand assets</a>
+      <a href="/brand/effects.html">Visual effects</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

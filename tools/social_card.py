@@ -145,6 +145,10 @@ def landscape(path):
 
 def render(path: str, title: str, description: str) -> tuple[bytes, str]:
     title = ' '.join(title.split())
+    if path == '/research/friction/':
+        return ((PUBLIC / 'research/friction/cover.jpg').read_bytes(),
+                'One lift, two outcomes. A marble figure lifts a gold cube over a divider. '
+                'Identical robot commands produced 0 and 192 clean placements in two friction models.')
     heading = re.sub(r'^Grokagora · | · Grokagora(?: Docs)?$', '', title) or title
     if path in FIGURES:
         file, crop, section, alt = FIGURES[path]

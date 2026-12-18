@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent / 'public'
+FRICTION_KIT = ROOT / 'research/friction/friction-study.zip'
 KIT_FILES = {
     'logo.svg': 'logos/Grokagora-lockup.svg',
     'mark.svg': 'logos/icon-small.svg',
@@ -55,6 +56,26 @@ def check_clearance():
             raise ValueError(f'Update the clearance results for {name}')
 
 
+def check_friction():
+    def counts(html):
+        marker = '<script id="data" type="application/json">'
+        if html.count(marker) != 1:
+            raise ValueError('Missing or duplicate friction counts')
+        return json.loads(html.split(marker)[1].split('</script>', 1)[0])
+
+    digest = hashlib.sha256(FRICTION_KIT.read_bytes()).hexdigest()
+    if digest != 'fe0a88dde09cfad8b214a19ecd0e04d1da25be9ceb9f7783ab7694c682810378':
+        raise ValueError('Unexpected friction study archive')
+    folder = FRICTION_KIT.parent
+    with ZipFile(FRICTION_KIT) as kit:
+        for name in ('friction.mp4', 'robot.mp4', 'friction.vtt', 'lift.webp', 'plan.md', 'summary.csv'):
+            entry = 'evidence/summary.csv' if name == 'summary.csv' else name
+            if (folder / name).read_bytes() != kit.read('friction-study/discovery/cone/' + entry):
+                raise ValueError(f'Friction study archive differs from {name}')
+        if counts((folder / 'index.html').read_text()) != counts(kit.read('friction-study/index.html').decode()):
+            raise ValueError('Friction counts differ from the study archive')
+
+
 def check_review_queue():
     page = (ROOT / 'research/index.html').read_text()
     panel = page.split('id="upcalls"', 1)[1].split('</section>', 1)[0]
@@ -91,6 +112,7 @@ def check_review_queue():
 
 
 check_clearance()
+check_friction()
 check_review_queue()
 kit_tools = runpy.run_path(str(ROOT.parent / 'tools' / 'kit.py'))
 kit_tools['verify']()
@@ -105,7 +127,7 @@ for file in ROOT.rglob('*'):
         if html != footer_tools['refresh'](file, html):
             raise ValueError(f'Run tools/sync_footer.py to refresh {file.relative_to(ROOT)}')
         Links().feed(html)
-    if file.suffix == '.zip' and file != kit_tools['ARCHIVE']:
+    if file.suffix == '.zip' and file not in (kit_tools['ARCHIVE'], FRICTION_KIT):
         if file.relative_to(ROOT).as_posix() != 'brand/files/Grokagora-identity.zip':
             raise ValueError('Unrecognized public archive')
         with ZipFile(file) as kit:
@@ -116,6 +138,8 @@ for file in ROOT.rglob('*'):
                     raise ValueError(f'Brand kit differs from {asset}')
 
 research = (ROOT / 'research/index.html').read_text()
+if 'href="/research/friction/"' not in research:
+    raise ValueError('Missing research link to the friction study')
 home = (ROOT / 'index.html').read_text()
 runpy.run_path(str(ROOT.parent / 'tools' / 'check_workflow.py'))['verify'](home)
 one_bit = runpy.run_path(str(ROOT.parent / 'tools' / 'check_one_bit.py'))
