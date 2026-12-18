@@ -14,6 +14,8 @@ In a [separate ranking test](https://grokagora.com/research/#short-clips), a tre
 
 This repository contains the public site, recorded simulation replays, research measurements and brand assets.
 
+The [partial eclipse follow-up](https://grokagora.com/research/apollo/locate/#forecast) compares two fitted positions and the mapped site on five eligible records. Only two new forecasts met the 120-second limit. [Recount the timing errors and instrument checks](https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/forecast.md) from the published tables.
+
 ## Local preview
 
 With Python 3.12 on your path, run `sh tools/build.sh`, then `python3 -m http.server 3030 --bind 127.0.0.1 --directory output/site` from the repository root. Open [the site](http://127.0.0.1:3030/) to check the landing page, [simulation replay](http://127.0.0.1:3030/tour/), [research index](http://127.0.0.1:3030/research/) and [robotics reports](http://127.0.0.1:3030/scout/).
