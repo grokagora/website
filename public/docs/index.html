@@ -29,7 +29,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/docs/docs.css?v=50644956">
+  <link rel="stylesheet" href="/docs/docs.css?v=57568507">
   <script type="module" src="/docs/docs.js?v=8cc6612e"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
@@ -64,6 +64,7 @@
         <a href="#exchange"><i data-icon="arrow-left-right"></i>Capacity exchange</a>
         <a href="#simulation-network"><i data-icon="network"></i>Simulation network</a>
         <p>Reference</p>
+        <a href="#holder-rewards"><i data-icon="circle-dot"></i>Holder rewards</a>
         <a href="#research"><i data-icon="flask-conical"></i>Research limits</a>
         <a href="#troubleshooting"><i data-icon="circle-help"></i>Troubleshooting</a>
       </nav>
@@ -276,7 +277,7 @@
         <p>The local ERC-20 emulator starts each session with eight test credits. One credit buys a repeat comparison at different divider heights and seeds. Each completed report pays the simulated operator 0.85 credits and burns 0.15 credits, even if the new method performs worse. If a batch fails to finish, the worker simulates a timeout and requests a refund.</p>
         <p>To qualify, the new method must improve on the baseline in both batches without losing a clean placement. If the two methods succeed on the same placements, the new method must reduce average gripper travel on those placements by at least 0.1 cm. To enter the skill library, it must also succeed on all four placements in each batch. Choose <strong>Review in lab</strong> to inspect the final example before saving it.</p>
         <p>Choose <strong>Export evidence</strong> to download the source, outcomes and receipt, if available. To verify the result, compute the Keccak-256 hash of the unmodified validation file and compare it with the result hash on the receipt. For a released skill, the validation file also includes the skill’s SHA-256 digest. Test balances reset when the emulator stops.</p>
-        <p>This emulator operates independently of the <a href="#exchange">RUN exchange</a> and the <a href="#simulation-network">proposed public network</a>. All bookings and payments are simulated. There is no public market or independent provider.</p>
+        <p>This emulator operates independently of the <a href="#exchange">RUN exchange</a> and the <a href="#simulation-network">proposed public network</a>. The emulator simulates all bookings and payments. Its test credits have no public market and cannot earn <a href="#holder-rewards">holder rewards</a>.</p>
         <h2 id="scout-drafts">Review a draft</h2>
         <p>Check the Writer’s draft against the original source and the Reviewer’s measurements. Confirm what the researchers tested, how many placements they ran and which attempts failed. Public reports exclude private drafts.</p>
         <p><strong>Approve drafts</strong> lets the team share a draft manually. To authorize automated publication of private work, the team must separately release the item for X. Our publisher can also post about eligible research that is already public.</p>
@@ -339,7 +340,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <h2 id="peers">Exchange files with a peer</h2>
         <p>Open <strong>Peer exchange</strong> in the <a href="/docs/#installation">local console</a>. Follow the guided exchange on one computer or share signed files between two private installations. Each participant can request one simulation search from the other. The file exchange works without a blockchain balance.</p>
         <h2 id="testnet">Robinhood Chain testnet</h2>
-        <p>The optional <a href="/docs/#installation">wallet interface</a> uses chain ID <strong>46630</strong>. Each participant needs an eligible test wallet and test ETH to pay network fees. RUN is the application’s ERC-1155 capacity token. The app does not include a public deployment.</p>
+        <p>The optional <a href="/docs/#installation">wallet interface</a> uses chain ID <strong>46630</strong>. Each participant needs an eligible test wallet and test ETH to pay network fees. RUN is the application’s ERC-1155 capacity token. The app provides no public RUN deployment. The <a href="#holder-rewards">Grokagora token</a> on Robinhood Chain mainnet is separate from these test credits.</p>
         <ol class="steps"><li>Connect both wallets to the same deployment. Hosts issue a series, then offer and accept a swap. Check the host, service and expiration date.</li><li>The customer saves the request JSON before reserving a RUN and shares the file, contract address and booking ID privately with the host.</li><li>The host opens <strong>Run request</strong> in the simulator, runs the request and exports the full result. The host reports that file and sends an identical copy to the customer.</li><li>The customer reviews the result and confirms delivery. Confirmation burns one RUN even if every placement failed. If the booking times out, only unexpired credits can be returned.</li></ol>
         <p>The contract records commitments. It cannot enforce delivery or judge whether a motion is correct. Public wallet transactions require your signature. Keep private keys out of the app.</p>
         <h2 id="worker">Fulfill a request offline</h2>
@@ -369,14 +370,14 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <p>The <a href="/results/replicate/#skills">first two skill examples</a> document a simulated Fetch lift, its previous version, the change in height and known failures. Each links to the original measurements. A portable format would also specify hardware requirements. A blockchain registry would link to each skill file and record its version, parent, contributor and terms of reuse.</p>
         <p>Contributors could earn a fee when another team accepts a job that uses their skill. Using your own skill would earn no fee. A sponsored bounty would require a new version to outperform its parent on tasks excluded from training. The <a href="/results/#leaderboard">leaderboard</a> compares clean placements and gripper travel. We have yet to measure independent reuse or cost per correction.</p>
         <p>To move a successful motion between local installations, <a href="#artifacts">export a run</a>. The <a href="/#roadmap">roadmap</a> covers plans for the open-source release and independent trials.</p>
-        <p>The <a href="/results/replicate/#check">verification tool</a> stores a checklist of verified files and trial comparisons in your browser. Points have no monetary value and confer no rights to future tokens, fees or authorship credit.</p>
+        <p>The <a href="/results/replicate/#check">verification tool</a> stores a checklist of verified files and trial comparisons in your browser. Checklist points have no monetary value. They do not qualify you for tokens, trading fees or authorship credit.</p>
         <h2 id="pilot">What the ERC-20 pilot tested</h2>
         <p>In an isolated emulator, a participant traded for one RUN and booked the <a href="#first-result">seed 107 lift</a>. A MuJoCo worker returned the results of eight trials. Accepting the report burned one RUN, reducing the simulated supply from four to three.</p>
         <p>The pilot pays no operator fee. Acceptance confirms receipt of the evaluation even if placement fails. If the delivery or review deadline passes without acceptance, a timeout transaction returns the RUN to its holder.</p>
         <p><a href="/results/rehearsal.json" download>Download the recorded request, result and receipt (JSON)</a></p>
         <p>To check the report against the receipt, compute the Keccak-256 hash of the <code>result</code> object and compare it with <code>receipt.resultHash</code>. Include both braces. Reformatting the JSON or adding a newline changes the hash.</p>
         <h2 id="operator-fees">Operator fees and reuse</h2>
-        <p>The research emulator tests how to divide the fee for a new search once the customer accepts an eight-trial evaluation. Fees for contributors are still a proposal.</p>
+        <p>These examples show how operators and contributors could split a booking fee paid in test credits. The <a href="#holder-rewards">fees on token trades</a> follow different rules. Contributor payments remain a proposal.</p>
         <dl>
           <dt>New search</dt><dd>The operator would receive 85% of the booking fee. The contract would burn the remaining 15%.</dd>
           <dt>Skill reuse</dt><dd>The operator would receive 75% of the fee and the eligible contributor 10%. The contract would burn the remaining 15%.</dd>
@@ -384,9 +385,21 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         </dl>
         <p>If a team accepted ten jobs using another contributor’s skill at one credit each, operators would receive 7.50 credits and the contributor would receive 1.00. The contract would burn 1.50 credits. Fees depend on paid bookings. A reusable skill might reduce demand for simulator time. To measure that effect, we would track repeat bookings and simulator usage.</p>
         <p>Operators would post a refundable bond based on the number of jobs they accept at once. The bond would remain separate from booking payments. Operators would earn fees for completed work.</p>
-        <p>The proposal assumes a fixed supply with no recurring issuance to the team. Total supply and fee rates remain open questions. We have yet to resolve disputes where a customer receives a report but never acknowledges delivery.</p>
+        <p>The proposed simulation network would use a fixed supply of booking credits. The supply, booking price and process for resolving unacknowledged deliveries are still open questions.</p>
         <h2 id="settlement">Why Robinhood Chain?</h2>
         <p>Robinhood Chain supports Ethereum tools, so we could reuse our Solidity contracts and wallet integrations. Operators would run simulations offchain. The <a href="/#network">network</a> would record payments and skill references onchain. We still need to measure the gas cost per booking and how long each transaction takes to become final.</p>
+      </article>
+      <article id="holder-rewards">
+        <h1>Holder rewards</h1>
+        <p><strong>Grokagora has not enabled holder rewards on Ripples.</strong> As of 18 December 2026, holders have no trading fees to claim.</p>
+        <h2 id="trading-fees">Where trading fees go</h2>
+        <p>On the <a href="https://ripples.run/t/0x4fBA23FDd30f707C515Ea23630bE452616B7360B">Grokagora market on Robinhood Chain</a>, each ordinary trade carries a 2% creator fee and a separate 1% trading fee. The creator fee goes to Grokagora in ETH.</p>
+        <p>For example, on a 1 ETH purchase, 0.02 ETH goes to Grokagora, 0.007 ETH goes to locked liquidity and 0.003 ETH goes to Ripples. The creator fee does not guarantee holders a return.</p>
+        <h2 id="reward-claims">When can holders claim?</h2>
+        <p><a href="https://ripples.run/docs#holder-rewards">Ripples holder rewards</a> require a separate, permanent decision to share future creator fees. Fees earned before activation stay with the creator.</p>
+        <p>On participating markets, Ripples uses the number of eligible tokens in each wallet and the time they were held to calculate each wallet’s share. Once Ripples publishes a funded allocation, eligible holders can claim on the token page or in their Ripples account. A period with no fees to distribute pays nothing.</p>
+        <h2 id="simulation-credits">How simulation credits differ</h2>
+        <p>The <a href="#exchange">RUN exchange</a> uses credits to book simulation trials. The <a href="#operator-fees">proposed operator and contributor fees</a> would pay for work. Neither RUN balances nor verification points count toward Ripples holder rewards.</p>
       </article>
       <article id="research">
         <h1>Research limits</h1>
