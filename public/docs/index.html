@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/docs/docs.css?v=57568507">
   <script type="module" src="/docs/docs.js?v=8cc6612e"></script>
-  <script type="module" src="/reserve.js?v=0d1d4861"></script>
+  <script type="module" src="/reserve.js?v=fec7d16f"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -408,13 +408,17 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <p>Each eligible wallet can sign one final ballot. Its weight equals the token balance at <a href="https://robinhoodchain.blockscout.com/block/140744600">Robinhood Chain block 140744600</a>. Later transfers do not change that weight. The liquidity pool, burn address and launch wallets are excluded. Voting closes on 25 December 2026 at 01:00:57 UTC. The poll shows the number of voters and the total token weight for each choice.</p>
         <h2 id="replication-bounties">Earn tokens for replicating results</h2>
         <p>Check <a href="/participate/#replicate">open bounties</a> before starting work. A funded call lists a task, reward, deadline and review criteria. Submit the study, a public link to your evidence and a summary of what you found. A careful refutation qualifies on the same terms as a confirmation.</p>
-        <p>Only the winning entry for a funded bounty earns tokens. The lab checks the payout wallet’s balance when the call opens and pays the winner directly after review. Funds are not held in escrow. You can also submit a replication for unpaid review, even when no bounty is open.</p>
+        <p>Several funded bounties can run at once. Each result has one award. Select the result you tested before submitting. Each wallet may enter once per bounty. The lab checks the payout wallet’s balance when the call opens and pays the winner directly after review. Funds are not held in escrow. You can also submit a replication for unpaid review, even when no bounty is open.</p>
         <h2 id="token-reserve">Replication reserve and buybacks</h2>
         <p>Our first buyback on 18 December 2026 put <strong>2.89M <span id="reserve-symbol">$GRORA</span></strong> into a reserve for future replication bounties. We collected 0.023830305055321209 ETH in creator fees and spent 0.011915152527660604 ETH to buy 2,890,348.726644058364890551 tokens.</p>
-        <p>Later that day, the first automated buyback spent 0.014416742783217678 ETH and added 3,325,553.72 tokens. The two purchases brought the reserve to <strong>6.22M tokens</strong>. The figures below update as new blocks reach finality.</p>
+        <p>Later that day, the first automated buyback spent 0.014416742783217678 ETH and added 3,325,553.72 tokens. The two purchases brought the reserve to <strong>6.22M tokens</strong>. We set aside 6M of those tokens for six results, with one award of 1M per result. All six calls share a seven-day window. That left 215,902.44 tokens available. The available reserve excludes funds held separately for awards. The figures below update as new blocks reach finality.</p>
         <div data-reserve role="status"></div>
         <p>Each day we check newly collected <a href="#trading-fees">creator fees</a>. We allocate 50% to buybacks and the other 50% to research. Small balances, token prices outside our limits or high gas costs can delay a purchase. Unspent funds carry forward.</p>
-        <p>The lab holds the tokens for future awards. Buybacks do not burn tokens, distribute them to holders or open a bounty. Check the <a href="/participate/#replicate">current bounty terms</a> before starting work.</p>
+        <p>Buybacks do not pay holders or open a bounty. Check the <a href="/participate/#replicate">current bounty terms</a> before starting work.</p>
+        <h2 id="weekly-burns">When do we burn tokens?</h2>
+        <p>We count consecutive seven-day periods from the moment a funded bounty opens. The bounty must stay open for the entire period. No burn is due when no bounty is open or when a call closes before completing a full week.</p>
+        <p>A bounty counts as claimed once we verify payment to the winner. One verified award across all calls cancels the entire burn for that week. Unpaid submissions do not count. We defer any burn while a funded entry awaits a decision or a payment remains unconfirmed.</p>
+        <p>If all six calls close without a winner, all 6M tokens return to the reserve once reviews finish. For a qualifying week with no claims, we burn all uncommitted tokens bought back to date, including returned funds and purchases from earlier weeks. We protect any outstanding commitments. A burn sends tokens to the dead address and leaves the contract’s reported total supply unchanged.</p>
         <h2 id="research-commissions">Commission new research</h2>
         <p><a href="/participate/#commission">Request a private quote</a> with your question and desired deliverables. The lab can decline a request. A quote specifies the token price, recipient, expiry, deadline and refund terms. An investigation can produce a negative or inconclusive result.</p>
         <p>Only pay a quote you accept. Use the submitting wallet to send the exact token amount directly to the quoted recipient on Robinhood Chain (4663) before expiry. Submit the transaction hash in your <a href="/participate/#inbox">wallet inbox</a> after finality. If verification is pending, check the same transaction again. Do not send a second payment.</p>

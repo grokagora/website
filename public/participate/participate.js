@@ -53,13 +53,14 @@ function controls() {
   const open = info?.poll.open && info.poll.closes > now();
   $('#connect').disabled = busy;
   $('#close').disabled = busy;
-  $('#reload').disabled = busy || loading;
+  $('#reload-bounties').disabled = $('#reload').disabled = busy || loading;
   $('#refresh').disabled = busy || loading;
   for (const form of document.querySelectorAll('form')) {
     const locked = busy || loading || !info || (form.dataset.action === 'vote' && (!open || vote));
     form.querySelector('button[type="submit"]').disabled = Boolean(locked);
-    const fields = form.querySelector('fieldset, input[name="tx"]');
-    if (fields) fields.disabled = Boolean(locked);
+    for (const fields of form.querySelectorAll('fieldset, input[name="tx"]')) {
+      fields.disabled = Boolean(locked);
+    }
   }
   $('#poll-status').textContent = info ? (open ? 'Voting open' : 'Voting closed') : 'Advisory poll';
   $('#deadline').textContent = open ? 'Closes' : 'Closed';
@@ -87,36 +88,119 @@ function renderPoll() {
   }
 }
 
-function renderBounty() {
-  const reward = info.bounty;
-  const funded = reward && reward.closes > now();
-  const panel = $('#bounty');
-  const options = $('#review-options');
-  panel.replaceChildren();
-  options.replaceChildren();
-  $('#bounty-status').textContent = funded ? 'Funded bounty' : 'No open bounty';
-  if (funded) {
-    panel.append(el('h3', reward.title), el('p', reward.terms),
-      el('p', amount(reward.amount) + ' · Closes ' + when(reward.closes)));
-  } else {
-    panel.append(el('p', 'You can submit evidence for unpaid review.'));
+function openBounties(result) {
+  const calls = result.bounties === undefined ? [result.bounty].filter(Boolean) : result.bounties;
+  if (!Array.isArray(calls)) throw new Error('Invalid bounty list.');
+  const ids = new Set();
+  for (const call of calls) {
+    if (typeof call.id !== 'string' || !/^[0-9a-f]{24}$/.test(call.id) || ids.has(call.id) ||
+        typeof call.title !== 'string' || call.title.trim().length < 3 || call.title.length > 120 ||
+        typeof call.terms !== 'string' || !call.terms.trim() || !Number.isSafeInteger(call.closes) ||
+        !/^\d+(\.\d{1,18})?$/.test(call.amount) || !(Number(call.amount) > 0)) {
+      throw new Error('Invalid bounty terms.');
+    }
+    ids.add(call.id);
   }
-  function option(value, text) {
+  return calls.filter(call => call.closes > now());
+}
+
+function entryChanged() {
+  const id = $('#review-options input:checked')?.value;
+  const call = info?.bounties.find(item => item.id === id);
+  const study = $('#replication input[name=study]');
+  if (call) {
+    if (!study.readOnly) study.dataset.draft = study.value;
+    study.value = call.title;
+  } else if (study.readOnly) {
+    study.value = study.dataset.draft || '';
+    delete study.dataset.draft;
+  }
+  study.readOnly = Boolean(call);
+  status($('#entry-summary'), call ? 'Funded entry · ' + amount(call.amount) :
+    id === '' ? 'Unpaid review · No award' : 'Choose a review option.');
+}
+
+function bountyTerms(call) {
+  const details = el('details');
+  const summary = el('summary', 'Terms');
+  summary.append(el('span', ' for ' + call.title, 'sr'));
+  const text = el('p');
+  for (const part of call.terms.split(/(https:\/\/grokagora\.com\/[^\s]*)/g)) {
+    if (!part.startsWith('https://grokagora.com/')) {
+      text.append(part);
+      continue;
+    }
+    const link = el('a', 'Open study ↗');
+    link.title = part;
+    link.href = part;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    text.append(link);
+  }
+  details.append(summary, text);
+  return details;
+}
+
+function renderBounties(previous = []) {
+  const options = $('#review-options');
+  const selected = options.querySelector('input:checked')?.value;
+  const expanded = new Set([...options.querySelectorAll('details[open]')].map(node =>
+    node.parentElement.querySelector('input').value));
+  options.replaceChildren();
+  const calls = info.bounties;
+  $('#bounty-status').textContent = calls.length ?
+    calls.length + (calls.length === 1 ? ' open bounty' : ' open bounties') : 'No open bounties';
+
+  for (const call of [...calls, null]) {
+    const row = el('div', '', 'call');
     const label = el('label', '', 'choice');
     const input = document.createElement('input');
-    Object.assign(input, { name: 'bounty', type: funded ? 'radio' : 'checkbox', value, required: true });
-    label.append(input, el('span', text));
-    options.append(label);
+    const value = call?.id ?? '';
+    Object.assign(input, { name: 'bounty', type: 'radio', value, required: true });
+    const copy = el('span');
+    label.append(input, copy);
+    row.append(label);
+    if (call) {
+      const old = previous.find(item => item.id === value);
+      const same = old && ['title', 'amount', 'terms', 'created', 'closes'].every(key => call[key] === old[key]);
+      input.checked = value === selected && same;
+      const closes = el('time', 'Closes ' + when(call.closes));
+      closes.dateTime = new Date(call.closes * 1000).toISOString();
+      copy.append(el('strong', call.title), el('span', amount(call.amount), 'reward'), closes);
+      const details = bountyTerms(call);
+      details.open = expanded.has(value);
+      row.append(details);
+    } else {
+      input.checked = selected === '';
+      copy.append(el('strong', 'Unpaid review'), el('span', 'Submit any study without applying for an award.'));
+    }
+    options.append(row);
   }
-  if (funded) option(reward.id, 'Apply for this bounty');
-  option('', 'Submit for unpaid review');
+  entryChanged();
+  if (selected && !options.querySelector('input:checked')) {
+    status($('#entry-summary'), 'Your bounty closed or its terms changed. Choose a review option again.', true);
+  }
+}
+
+function checkEntry(data) {
+  if (data.bounty === '') return;
+  const call = info?.bounties.find(item => item.id === data.bounty);
+  if (!call || call.closes <= now() || call.title !== data.study ||
+      $('#review-options input:checked')?.value !== call.id) {
+    throw new Error('This bounty is unavailable or has changed. Check the terms and select a review option again.');
+  }
 }
 
 function deadlines() {
   clearTimeout(closeTimer);
   const time = now();
-  const expiry = [info?.poll.closes, info?.bounty?.closes];
-  if (info?.bounty?.closes <= time && $('#review-options input[type=radio]')) renderBounty();
+  const expiry = [info?.poll.closes];
+  if (info) {
+    const previous = info.bounties;
+    info.bounties = previous.filter(call => call.closes > time);
+    if (previous.length !== info.bounties.length) renderBounties(previous);
+    for (const call of info.bounties) expiry.push(call.closes);
+  }
   for (const instructions of document.querySelectorAll('[data-expires]')) {
     const end = Number(instructions.dataset.expires);
     if (end > time) {
@@ -141,10 +225,11 @@ async function refresh() {
         !result.symbol || result.poll?.id !== 'divider-1') {
       throw new Error('Unexpected token or experiment.');
     }
-    const previous = info?.bounty;
+    const previous = info?.bounties;
+    result.bounties = openBounties(result);
     info = result;
     renderPoll();
-    if (!$('#review-options input') || JSON.stringify(previous) !== JSON.stringify(info.bounty)) renderBounty();
+    if (JSON.stringify(previous) !== JSON.stringify(info.bounties)) renderBounties(previous);
     status($('#service'), '');
     $('#refresh').hidden = true;
   } catch {
@@ -154,8 +239,9 @@ async function refresh() {
     document.querySelectorAll('.tally').forEach(node => node.textContent = '');
     document.querySelectorAll('.meter').forEach(node => node.hidden = true);
     $('#bounty-status').textContent = 'Bounty status unavailable';
-    $('#bounty').replaceChildren();
     $('#review-options').replaceChildren();
+    entryChanged();
+    status($('#entry-summary'), 'Refresh calls to load the latest terms.', true);
     status($('#service'), 'Live data unavailable. Retry to load voting and submission details.', true);
     $('#refresh').hidden = false;
   } finally {
@@ -216,11 +302,13 @@ async function signed(action, data, output) {
     throw new Error('The signature request did not match your submission or expired. Refresh and retry.');
   }
   if (current !== session) return;
+  if (action === 'replicate') checkEntry(data);
   status(output, 'Check the action and details in your wallet, then sign the message.');
   const hex = Array.from(new TextEncoder().encode(message), byte => byte.toString(16).padStart(2, '0')).join('');
   const signature = await provider.request({ method: 'personal_sign', params: ['0x' + hex, wallet] });
   if (current !== session) return;
   if (expires <= now()) throw new Error('The signature expired. Sign again to submit.');
+  if (action === 'replicate') checkEntry(data);
   status(output, 'Checking the signature with the lab…');
   const result = await request('/submit', { ...payload, nonce, expires, signature });
   if (current === session) return result;
@@ -328,9 +416,7 @@ function submission(form) {
     case 'replicate': {
       const url = new URL(data.evidence);
       if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Use an HTTPS link without credentials.');
-      if (data.bounty && (info.bounty?.id !== data.bounty || info.bounty.closes <= now())) {
-        throw new Error('The bounty has closed. Refresh the terms before submitting.');
-      }
+      checkEntry(data);
       break;
     }
     case 'payment':
@@ -352,6 +438,10 @@ document.addEventListener('submit', async event => {
     controls();
     form.setAttribute('aria-busy', 'true');
     status(output, session ? 'Preparing your message…' : 'Connect a wallet to continue.');
+    if (action === 'replicate' && data.bounty) {
+      await refresh();
+      checkEntry(data);
+    }
     const result = await signed(action, data, output);
     if (!result) return;
     if (action === 'inbox') {
@@ -395,7 +485,12 @@ $('#connect').onclick = async () => {
 };
 
 $('#close').onclick = closeInbox;
-$('#refresh').onclick = $('#reload').onclick = refresh;
+$('#refresh').onclick = $('#reload').onclick = $('#reload-bounties').onclick = refresh;
+$('#review-options').onchange = entryChanged;
+$('#replication').onreset = () => {
+  delete $('#replication input[name=study]').dataset.draft;
+  queueMicrotask(entryChanged);
+};
 window.addEventListener('pagehide', disconnect);
 window.addEventListener('pageshow', deadlines);
 refresh();

@@ -60,7 +60,7 @@ nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:cente
 #privacy,.notice{margin-top:32px;border-top:var(--border);padding-top:22px}
 #privacy h3{margin-top:0;font-size:28px;color:var(--ink)}
 #privacy p{margin-bottom:1em}
-#bounty>p,.notice>p+p,.notice .hint{margin-top:.65em}
+.notice>p+p,.notice .hint{margin-top:.65em}
 [data-reserve] dl{margin-top:16px;padding-top:14px;gap:6px 14px;font-variant-numeric:tabular-nums}
 [data-reserve] dd:first-of-type{font-weight:550;color:var(--ink)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin-top:24px;border-top:var(--border);padding-top:18px}
@@ -92,10 +92,28 @@ form[aria-busy=true] .button{cursor:progress}
 .meter{height:6px;margin-block:17px 7px;background:#d9e3da}
 .meter span{height:100%;background:var(--sea)}
 .tally{font-weight:450;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#review-options .choice{padding:14px 0;gap:11px}
+#replication .heading{padding:0;gap:4px 12px}
+#replication .notice .hint{margin-top:12px}
+#replication .notice>.hint:first-of-type{margin-top:4px}
+#review-options{margin-top:15px}
+#entry-summary{font-weight:500;color:var(--sea);font-size:15px;overflow-wrap:anywhere}
+#replication input[readonly]{background:#e8efe7;border-color:var(--hairline)}
+.call{position:relative;border-top:var(--border);overflow-wrap:anywhere}
+.call:last-child{border-bottom:var(--border)}
+.call:has(input:checked){background:#c5d9cd6b;box-shadow:inset 3px 0 var(--sea)}
+.call .choice{border:0;align-items:flex-start;padding:17px 12px;gap:12px}
+.call strong{font-size:clamp(23px,1.8vw,28px);line-height:1.13}
+.call:has(details) strong{padding-right:70px}
+.call .choice span span,.call time,.call details{font-size:14px;line-height:1.5}
+.call .choice span.reward{display:inline-block;font-variant-numeric:tabular-nums;font-weight:550;margin-right:12px}
+.call time{display:inline-block;font-weight:400;color:#355e54}
+.call summary{cursor:pointer;position:absolute;top:8px;right:5px;padding:11px 6px;font-weight:500}
+.call summary:hover{color:var(--accent-ink)}
+.call details p{padding:0 12px 18px 43px;white-space:pre-wrap}
+.call .choice:hover{background:#dce7dc55}
 #messages>article{border-top:var(--border);margin-top:25px;padding-top:23px}
 #messages h3{font-size:28px}
-#messages p,#bounty p,#messages dd,#bounty h3,form [role=status]{white-space:pre-wrap;overflow-wrap:anywhere}
+#messages p,#messages dd,form [role=status]{white-space:pre-wrap;overflow-wrap:anywhere}
 #messages p:not(.label),#messages dl{margin-top:12px}
 #messages .buttons,#messages form{margin-top:18px}
 #messages .button{margin-top:12px}

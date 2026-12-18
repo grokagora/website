@@ -5,10 +5,10 @@ const date = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC'
 });
 
-// The first two receipts provide a dated snapshot while the finalized feed catches up.
+// The funding receipt anchors the fallback to the post-allocation balance.
 const recorded = {
-  block: 140790439, timestamp: 1797560628, count: 2,
-  balance: '6215902.444863307406681791', bought: '6215902.444863307406681791',
+  block: 140919165, timestamp: 1797574632, count: 2, burned: '0',
+  balance: '215902.444863307406681791', bought: '6215902.444863307406681791',
   spent: '0.026331895310878282'
 };
 
@@ -21,8 +21,8 @@ function amount(value) {
   return BigInt(whole).toLocaleString('en-US') + (fraction ? '.' + fraction : '');
 }
 
-function validate({ chain, symbol: ticker, balance, bought, spent, count, block, timestamp }) {
-  if (chain !== 4663 || '$' + ticker !== symbol || ![balance, bought, spent].every(decimal) ||
+function validate({ chain, symbol: ticker, balance, bought, burned, spent, count, block, timestamp }) {
+  if (chain !== 4663 || '$' + ticker !== symbol || ![balance, bought, burned, spent].every(decimal) ||
       ![count, block, timestamp].every(n => Number.isSafeInteger(n) && n > 0) ||
       timestamp * 1000 > Date.now() + 300000) {
     throw new Error('Unexpected reserve data');
@@ -33,12 +33,12 @@ function headline({ balance, timestamp }) {
   const stamp = new Date(timestamp * 1000);
   const day = stamp.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
   const value = Number(balance).toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 });
-  panel.querySelector('.eyebrow').textContent = 'Bounty reserve · ' + day;
+  panel.querySelector('.eyebrow').textContent = 'Available reserve · ' + day;
   panel.querySelector('[data-balance]').textContent = value;
 }
 
 function snapshot(data) {
-  const { balance, bought, spent, count, block, timestamp } = data;
+  const { balance, bought, burned, spent, count, block, timestamp } = data;
   const rows = document.createElement('dl');
   function row(label, ...values) {
     const term = document.createElement('dt');
@@ -53,8 +53,9 @@ function snapshot(data) {
   const time = document.createElement('time');
   time.dateTime = new Date(timestamp * 1000).toISOString();
   time.textContent = date.format(timestamp * 1000) + ' UTC';
-  row('Reserve balance', amount(balance) + ' ' + symbol);
+  row('Available reserve', amount(balance) + ' ' + symbol);
   row('Total bought', amount(bought) + ' ' + symbol);
+  row('Burned from reserve', amount(burned) + ' ' + symbol);
   row('Total spent', amount(spent) + ' ETH');
   row('Buybacks', count.toLocaleString('en-US'));
   row(data === recorded ? 'Recorded at' : 'Finalized at', link, ' · ', time);
@@ -78,7 +79,7 @@ async function loadReserve() {
       panel.replaceChildren(snapshot(data));
     }
   } catch {
-    if (!compact) panel.append('Latest totals unavailable. Showing the first two purchases.');
+    if (!compact) panel.append('Latest totals unavailable. Showing the balance after the first six awards were funded.');
   }
 }
 
