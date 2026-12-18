@@ -391,13 +391,19 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
       </article>
       <article id="holder-rewards">
         <h1>Holder rewards</h1>
-        <p><strong>Holder rewards are planned.</strong> There is no launch date or reward to claim. The token is live. The three research features described in the <a href="https://x.com/grokagora/status/2133714960454721573">launch announcement</a> are still in development.</p>
+        <p><strong>Holder rewards are planned.</strong> There is no launch date or reward to claim just for holding tokens. You can <a href="/participate/">take part in research</a> through the three activities in the <a href="https://x.com/grokagora/status/2133714960454721573">launch announcement</a>.</p>
         <h2 id="holder-voting">Vote on research priorities</h2>
-        <p>Holders will be able to advise the lab on which experiment to run next. For example, after the <a href="/results/replicate/#heights">divider experiment</a>, a poll could ask whether to test sensor errors or unfamiliar divider heights. The vote guides what we test. The evidence determines what we conclude.</p>
+        <p>The <a href="/participate/#vote">first advisory vote</a> asks which test should follow our <a href="/results/replicate/#heights">divider experiment</a>. Should we introduce small sensor errors or try unfamiliar divider heights? The vote helps the lab choose the next experiment. Evidence determines the findings.</p>
+        <p>Each eligible wallet can sign one final ballot. Its weight equals the token balance at <a href="https://robinhoodchain.blockscout.com/block/140744600">Robinhood Chain block 140744600</a>. Later transfers do not change that weight. The liquidity pool, burn address and launch wallets are excluded. Voting closes on 25 December 2026 at 01:00:57 UTC. The poll shows the number of voters and the total token weight for each choice.</p>
         <h2 id="replication-bounties">Earn tokens for replicating results</h2>
-        <p>Each bounty will specify the task, reward and evidence required before work begins. Independent contributors can earn the bounty by submitting a replication that passes review. A careful refutation qualifies on the same terms as a confirmation. Holding tokens alone does not earn a bounty.</p>
+        <p>Check <a href="/participate/#replicate">open bounties</a> before starting work. A funded call lists a task, reward, deadline and review criteria. Submit the study, a public link to your evidence and a summary of what you found. A careful refutation qualifies on the same terms as a confirmation.</p>
+        <p>Only the winning entry for a funded bounty earns tokens. The lab checks the payout wallet’s balance when the call opens and pays the winner directly after review. Funds are not held in escrow. You can also submit a replication for unpaid review, even when no bounty is open.</p>
         <h2 id="research-commissions">Commission new research</h2>
-        <p>You will be able to spend tokens on a specific experiment or analysis. Before payment, you and the lab will agree on the question, price, deliverables, deadline and refund terms. A study can produce a negative or inconclusive result.</p>
+        <p><a href="/participate/#commission">Request a private quote</a> with your question and desired deliverables. The lab can decline a request. A quote specifies the token price, recipient, expiry, deadline and refund terms. An investigation can produce a negative or inconclusive result.</p>
+        <p>Only pay a quote you accept. Use the submitting wallet to send the exact token amount directly to the quoted recipient on Robinhood Chain (4663) before expiry. Submit the transaction hash in your <a href="/participate/#inbox">wallet inbox</a> after finality. If verification is pending, check the same transaction again. Do not send a second payment.</p>
+        <h2 id="wallet-inbox">Signatures and privacy</h2>
+        <p>Use a browser wallet that signs personal messages with a single account. Contract wallets are not supported. Each signature expires after five minutes and works once. Signing a ballot, submission or inbox request costs no gas and moves no funds. A separate token transfer requires gas.</p>
+        <p>The lab receives the wallet address and form contents to prepare a signature. Keep personal details and confidential data out of your submission. Sign with the same wallet to read the lab’s decisions, quotes and receipts. Other visitors see aggregate vote totals and open bounty terms. Blockchain transfers and any evidence you publish are public.</p>
         <h2 id="trading-fees">Where trading fees go</h2>
         <p>On the <a href="https://ripples.run/t/0x4fBA23FDd30f707C515Ea23630bE452616B7360B">Grokagora market on Robinhood Chain</a>, ordinary trades carry a 2% creator fee and a separate 1% trading fee. Grokagora receives the creator fee in ETH to fund computing time, datasets and independent verification.</p>
         <p>On a 1 ETH purchase, 0.02 ETH goes to Grokagora, 0.007 ETH goes to locked liquidity and 0.003 ETH goes to Ripples.</p>
@@ -483,6 +489,8 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
     </div>
     <div>
       <h3>Network</h3>
+      <a href="/participate/">Participate</a>
+      <a href="/docs/#holder-rewards">Holder rewards</a>
       <a href="/#roadmap">Roadmap</a>
       <a href="/docs/#simulation-network">Network proposal</a>
       <a href="/docs/#exchange">Local exchange</a>
