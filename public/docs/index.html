@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/docs/docs.css?v=57568507">
   <script type="module" src="/docs/docs.js?v=8cc6612e"></script>
+  <script type="module" src="/reserve.js?v=2a7136fa"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -100,6 +101,9 @@
               <title id="graph-title">Cube path across the divider, side view</title>
               <desc id="graph-detail">Adapted lift clears the divider.</desc>
               <defs>
+                <linearGradient id="cube-gold" x2="0" y2="1">
+                  <stop stop-color="#ffe8a5"/><stop offset=".5" stop-color="#edac50"/><stop offset="1" stop-color="#b9762d"/>
+                </linearGradient>
                 <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#141615" opacity=".14"/></pattern>
                 <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#969996" stroke-width="2"/></pattern>
               </defs>
@@ -112,7 +116,14 @@
               <rect x="110.4" y="159.5" width="32.5" height="32.5" rx="2" fill="#eeeeea" stroke="#6b706d" stroke-dasharray="4 3"/>
               <rect x="381.9" y="159.5" width="32.5" height="32.5" rx="2" fill="#cdded1" stroke="#407552" stroke-dasharray="4 3"/>
               <path id="travel" fill="none" stroke="#a45223" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
-              <rect id="landed" x="-16.25" y="-16.25" width="32.5" height="32.5" rx="2" fill="#dd763e" stroke="#904217" stroke-width="1.25"/>
+              <g id="landed" stroke-linejoin="round">
+                <rect x="-16.25" y="-16.25" width="32.5" height="32.5" rx="2" fill="url(#cube-gold)" stroke="#825024" stroke-width="1.25"/>
+                <g transform="translate(-16.25 -16.25) scale(1.160714 1.203704)" fill="none">
+                  <path d="M1 1H27V26H1Z" stroke="#ffe59a" stroke-width=".8"/>
+                  <path d="M3 3H25V24H3Z" stroke="#975124" stroke-width=".55"/>
+                  <path d="M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8" fill="#ffe18b" stroke="#9e6124" stroke-width=".9"/>
+                </g>
+              </g>
               <circle cx="126.7" cy="175.75" r="4.25" fill="#fff8eb" stroke="#a45223" stroke-width="2.7"/>
               <text x="126.7" y="221" text-anchor="middle">Start</text>
               <text x="398.2" y="221" text-anchor="middle">Goal</text>
@@ -398,6 +409,11 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <h2 id="replication-bounties">Earn tokens for replicating results</h2>
         <p>Check <a href="/participate/#replicate">open bounties</a> before starting work. A funded call lists a task, reward, deadline and review criteria. Submit the study, a public link to your evidence and a summary of what you found. A careful refutation qualifies on the same terms as a confirmation.</p>
         <p>Only the winning entry for a funded bounty earns tokens. The lab checks the payout wallet’s balance when the call opens and pays the winner directly after review. Funds are not held in escrow. You can also submit a replication for unpaid review, even when no bounty is open.</p>
+        <h2 id="token-reserve">Replication reserve and buybacks</h2>
+        <p>Our first buyback on 18 December 2026 put <strong>2.89M <span id="reserve-symbol">$GRORA</span></strong> into a reserve for future replication bounties. We collected 0.023830305055321209 ETH in creator fees and spent 0.011915152527660604 ETH to buy 2,890,348.726644058364890551 tokens.</p>
+        <div data-reserve role="status"></div>
+        <p>Each day we check newly collected <a href="#trading-fees">creator fees</a>. We allocate 50% to buybacks and the other 50% to research. Small balances, token prices outside our limits or high gas costs can delay a purchase. Unspent funds carry forward.</p>
+        <p>The lab holds the tokens for future awards. Buybacks do not burn tokens, distribute them to holders or open a bounty. Check the <a href="/participate/#replicate">current bounty terms</a> before starting work.</p>
         <h2 id="research-commissions">Commission new research</h2>
         <p><a href="/participate/#commission">Request a private quote</a> with your question and desired deliverables. The lab can decline a request. A quote specifies the token price, recipient, expiry, deadline and refund terms. An investigation can produce a negative or inconclusive result.</p>
         <p>Only pay a quote you accept. Use the submitting wallet to send the exact token amount directly to the quoted recipient on Robinhood Chain (4663) before expiry. Submit the transaction hash in your <a href="/participate/#inbox">wallet inbox</a> after finality. If verification is pending, check the same transaction again. Do not send a second payment.</p>
@@ -405,8 +421,8 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <p>Use a browser wallet that signs personal messages with a single account. Contract wallets are not supported. Each signature expires after five minutes and works once. Signing a ballot, submission or inbox request costs no gas and moves no funds. A separate token transfer requires gas.</p>
         <p>The lab receives the wallet address and form contents to prepare a signature. Keep personal details and confidential data out of your submission. Sign with the same wallet to read the lab’s decisions, quotes and receipts. Other visitors see aggregate vote totals and open bounty terms. Blockchain transfers and any evidence you publish are public.</p>
         <h2 id="trading-fees">Where trading fees go</h2>
-        <p>On the <a href="https://ripples.run/t/0x4fBA23FDd30f707C515Ea23630bE452616B7360B">Grokagora market on Robinhood Chain</a>, ordinary trades carry a 2% creator fee and a separate 1% trading fee. Grokagora receives the creator fee in ETH to fund computing time, datasets and independent verification.</p>
-        <p>On a 1 ETH purchase, 0.02 ETH goes to Grokagora, 0.007 ETH goes to locked liquidity and 0.003 ETH goes to Ripples.</p>
+        <p>On the <a href="https://ripples.run/t/0x4fBA23FDd30f707C515Ea23630bE452616B7360B">Grokagora market on Robinhood Chain</a>, ordinary trades carry a 2% creator fee and a separate 1% trading fee. Grokagora receives only the creator fee in ETH.</p>
+        <p>On a 1 ETH purchase, Grokagora receives 0.02 ETH. We allocate 0.01 ETH to <a href="#token-reserve">reserve buybacks</a> and 0.01 ETH to research costs such as computing time, datasets and independent verification. Of the separate trading fee, 0.007 ETH goes to locked liquidity and 0.003 ETH goes to Ripples.</p>
         <h2 id="reward-claims">Do holders receive trading fees?</h2>
         <p>No. Grokagora has not enabled <a href="https://ripples.run/docs#holder-rewards">Ripples fee sharing</a> or promised holders a share of trading fees.</p>
         <h2 id="simulation-credits">How simulation credits differ</h2>

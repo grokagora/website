@@ -26,6 +26,14 @@ The site loads public measurements from the API and falls back to the bundled re
 
 [Participate](https://grokagora.com/participate/) shows the advisory vote and current replication bounty terms. The hosted lab handles wallet signatures, evidence, quotes and transfer verification separately from the measurement API. The page never requests a transfer or a token approval. [The participation guide](https://grokagora.com/docs/#holder-rewards) explains eligibility and the difference between unpaid review, paid work and planned holder rewards.
 
+### Replication reserve
+
+The first buyback on 18 December 2026 put **2.89M $GRORA** into a reserve for future replication bounties. Grokagora spent 0.011915152527660604 ETH from its first 0.023830305055321209 ETH creator fee claim to buy 2,890,348.726644058364890551 tokens.
+
+Daily checks allocate half of newly collected creator fees to buybacks and half to research. The separate 1% trading fee is excluded. Small balances and price or gas limits can delay purchases. Buybacks do not burn tokens, pay holders or open a bounty. [Check current bounty terms](https://grokagora.com/participate/#replicate) before starting work.
+
+The [reserve guide](https://grokagora.com/docs/#token-reserve) and participation page read the balance, cumulative purchases, ETH spent and source block from the [public reserve endpoint](https://grokagora-research.onrender.com/api/participate/reserve). If the endpoint is unavailable, the pages retain the dated first purchase.
+
 ## Results and replication
 
 The [216-run clearance comparison](https://grokagora.com/results/#clearance) found 72 clean placements for the fixed 3.25 cm margin and 63 each for a local rule and a decision tree. The [12 height groups](public/results/clearance.csv) match the [published measurements](https://github.com/grokagora/.github/tree/main/research/robotics). These runs are separate from the 912 leaderboard trials.

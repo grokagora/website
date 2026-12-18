@@ -207,31 +207,33 @@ function cube(pen, { x, y }, size) {
   pen.translate(x, y);
   pen.scale(size / 32, size / 32);
   pen.lineJoin = 'round';
-  function face(corners, top, base) {
-    const color = pen.createLinearGradient(-5, -12, 4, 15);
-    color.addColorStop(0, top);
-    color.addColorStop(1, base);
-    pen.beginPath();
-    for (const [a, b] of corners) pen.lineTo(a, b);
-    pen.closePath();
+  pen.lineWidth = 1;
+  pen.strokeStyle = '#825024';
+  function face(path, color) {
+    const outline = new Path2D(path);
     pen.fillStyle = color;
-    pen.fill();
-    pen.strokeStyle = '#8f571cd9';
-    pen.lineWidth = .7;
-    pen.stroke();
+    pen.fill(outline);
+    pen.stroke(outline);
   }
-  face([[-16,-10],[-3,-16],[16,-13],[4,-6]], '#fff5ae', '#e7a036');
-  face([[4,-6],[16,-13],[16,9],[4,16]], '#b97d23', '#905217');
-  face([[-16,-10],[4,-6],[4,16],[-16,12]], '#ffd16a', '#c17d24');
-  pen.strokeStyle = '#fff2b1';
-  pen.lineWidth = 1.1;
-  pen.stroke(new Path2D('M-16 -10L4 -6L16 -13M4 -6V15'));
-  pen.strokeStyle = '#ffdb866e';
+  const gold = pen.createLinearGradient(0, -10, 0, 16);
+  gold.addColorStop(0, '#ffe8a5');
+  gold.addColorStop(.5, '#edac50');
+  gold.addColorStop(1, '#b9762d');
+  face('M-16 -10L-3 -16L16 -13L4 -6Z', '#ffe094');
+  face('M4 -6L16 -13V9L4 16Z', '#946129');
+  face('M-16 -10L4 -6V16L-16 12Z', gold);
+
+  // Map the film's 28 × 27 engraving onto the projected front face.
+  pen.transform(20 / 28, 4 / 28, 0, 22 / 27, -16, -10);
+  pen.strokeStyle = '#ffe59a';
   pen.lineWidth = .8;
-  pen.stroke(new Path2D('M-13 9V-6L1 -3V12ZM-6 7L-10 1L-6 -2L-2 2Z'));
+  pen.strokeRect(1, 1, 26, 25);
+  pen.strokeStyle = '#975124';
   pen.lineWidth = .55;
-  pen.strokeStyle = '#ffd79960';
-  pen.stroke(new Path2D('M6 -5L15 0M6 -2L15 3M6 1L15 6M6 4L15 9M6 7L12 11M6 10L9 12'));
+  pen.strokeRect(3, 3, 22, 21);
+  pen.strokeStyle = '#9e6124';
+  pen.lineWidth = .9;
+  face('M7 20Q7 7 21 6Q21 19 7 20ZM7 20L19 8', '#ffe18b');
   pen.restore();
 }
 

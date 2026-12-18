@@ -60,7 +60,9 @@ nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:cente
 #privacy,.notice{margin-top:32px;border-top:var(--border);padding-top:22px}
 #privacy h3{margin-top:0;font-size:28px;color:var(--ink)}
 #privacy p{margin-bottom:1em}
-#bounty>p,.notice .hint{margin-top:.65em}
+#bounty>p,.notice>p+p,.notice .hint{margin-top:.65em}
+[data-reserve] dl{margin-top:16px;padding-top:14px;gap:6px 14px;font-variant-numeric:tabular-nums}
+[data-reserve] dd:first-of-type{font-weight:550;color:var(--ink)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin-top:24px;border-top:var(--border);padding-top:18px}
 dt{font-weight:550;color:var(--ink)}
 dd{min-width:0;overflow-wrap:anywhere}
