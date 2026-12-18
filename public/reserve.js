@@ -1,5 +1,6 @@
+import { api, openBounties } from '/participate/bounties.js?v=bc36a76b';
+
 const panel = document.querySelector('[data-reserve]');
-const endpoint = 'https://grokagora-research.onrender.com/api/participate/reserve';
 const symbol = document.querySelector('#reserve-symbol').textContent;
 const date = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC'
@@ -29,12 +30,47 @@ function validate({ chain, symbol: ticker, balance, bought, burned, spent, count
   }
 }
 
-function headline({ balance, timestamp }) {
-  const stamp = new Date(timestamp * 1000);
-  const day = stamp.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
-  const value = Number(balance).toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 });
-  panel.querySelector('.eyebrow').textContent = 'Available reserve · ' + day;
-  panel.querySelector('[data-balance]').textContent = value;
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+
+async function read(url) {
+  const response = await fetch(url, {
+    cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error('Live data unavailable');
+  return response.json();
+}
+
+function showBounties(calls) {
+  const count = calls.length;
+  const total = calls.reduce((sum, call) => sum + Number(call.amount), 0);
+  panel.querySelector('.eyebrow').textContent = count === 1 ? '1 open research bounty' :
+    count ? count + ' open research bounties' : 'No open research bounties';
+  panel.querySelector('[data-awards]').textContent = compact.format(total);
+  const terms = panel.querySelector('[data-terms]');
+  if (!count) {
+    terms.textContent = 'You can still submit an independent check for unpaid review.';
+  } else {
+    const uniform = calls.every(call => call.amount === calls[0].amount);
+    const prize = uniform ? compact.format(calls[0].amount) : 'the listed award';
+    terms.textContent = 'Confirm or refute a result. The first independent, reproducible entry for each study earns ' + prize + '.';
+  }
+}
+
+async function loadBounties() {
+  try {
+    const result = await read(api);
+    if ('$' + result.symbol !== symbol) throw new Error('Unexpected symbol');
+    const calls = openBounties(result);
+    showBounties(calls);
+    if (calls.length) {
+      const closes = Math.min(...calls.map(call => call.closes));
+      setTimeout(loadBounties, Math.min(2147483647, closes * 1000 - Date.now()));
+    }
+  } catch {
+    panel.querySelector('.eyebrow').textContent = 'Research bounties';
+    panel.querySelector('[data-awards]').textContent = '—';
+    panel.querySelector('[data-terms]').textContent = 'Live awards are unavailable. Check current calls before starting a replication.';
+  }
 }
 
 function snapshot(data) {
@@ -63,24 +99,21 @@ function snapshot(data) {
 }
 
 async function loadReserve() {
-  const compact = panel.dataset.reserve === 'headline';
-  if (!compact) panel.replaceChildren(snapshot(recorded));
+  const purchases = panel.querySelector('[data-bought]');
+  if (!purchases) panel.replaceChildren(snapshot(recorded));
   try {
-    const response = await fetch(endpoint, {
-      cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000)
-    });
-    if (!response.ok) throw new Error('Reserve unavailable');
-    const data = await response.json();
+    const data = await read(api + '/reserve');
     validate(data);
     if (data.block < recorded.block) return;
-    if (compact) {
-      headline(data);
+    if (purchases) {
+      purchases.textContent = 'Total bought back · ' + compact.format(data.bought) + ' tokens';
     } else {
       panel.replaceChildren(snapshot(data));
     }
   } catch {
-    if (!compact) panel.append('Latest totals unavailable. Showing the balance after the first six awards were funded.');
+    if (!purchases) panel.append('Latest totals unavailable. Showing the balance after the first six awards were funded.');
   }
 }
 
+if (panel.dataset.reserve === 'headline') loadBounties();
 loadReserve();
