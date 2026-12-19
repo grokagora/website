@@ -41,19 +41,44 @@ class Links(HTMLParser):
 
 
 def check_clearance():
-    with (ROOT / 'results/clearance.csv').open(newline='') as source:
-        rows = list(csv.DictReader(source))
-    cases = sum(int(row['cases']) for row in rows)
-    shared = sum(int(row['jointly_clean']) for row in rows)
-    if cases != 72 or shared != 61 or any(int(r['within_target_runs']) != 3 * int(r['cases']) for r in rows):
+    def read(name):
+        with (ROOT / 'results' / name).open(newline='') as source:
+            return list(csv.DictReader(source))
+
+    coarse = read('clearance.csv')
+    audit = read('contact-audit.csv')
+    travel = read('travel.csv')
+    cases = sum(int(r['cases']) for r in audit)
+    shared = sum(int(r['jointly_clean']) for r in audit)
+    if cases != 72 or shared != 36 or sum(int(r['jointly_clean']) for r in travel) != shared:
         raise ValueError('Check the clearance placements and common subset')
+    for before, after in zip(coarse, audit, strict=True):
+        if before['height_cm'] != after['height_cm'] or int(after['within_target_runs']) != 3 * int(after['cases']):
+            raise ValueError('Mismatched contact audit')
     results = (ROOT / 'results/index.html').read_text()
     for key, name in [('fixed', 'Fixed margin'), ('local', 'Nearest heights'), ('tree', 'Learned tree')]:
-        hits = sum(int(r[f'{key}_contacts']) for r in rows)
-        path = sum(float(r[f'{key}_total_cm']) for r in rows) / shared
-        cells = f'<th scope="row">{name}</th><td>{cases - hits}/{cases}</td><td>{hits}</td><td>{path:.3f} cm</td>'
+        old = sum(int(r[f'{key}_contacts']) for r in coarse)
+        hits = sum(int(r[f'{key}_contacts']) for r in audit)
+        path = sum(float(r[f'{key}_total_cm']) for r in travel) / shared
+        cells = f'<th scope="row">{name}</th><td>{cases - old}/{cases}</td><td>{cases - hits}/{cases}</td><td>{path:.3f} cm</td>'
         if cells not in results:
             raise ValueError(f'Update the clearance results for {name}')
+
+    rows = read('waypoints.csv')
+    for offset, label in [('0', 'Exact'), ('5', '5 mm low')]:
+        matched = [r for r in rows if r['under_mm'] == offset]
+        for field in ('pairs', 'vertical_clean', 'forward_clean', 'forward_shorter'):
+            if sum(int(r[field]) for r in matched) != 96:
+                raise ValueError(f'Check the matched waypoint runs for {label}')
+        up, forward = (sum(float(r[k + '_total_cm']) for r in matched) / 96 for k in ('vertical', 'forward'))
+        cells = f'<th scope="row">{label}</th><td>{up:.2f}</td><td>{forward:.2f}</td><td>{up - forward:.2f}</td>'
+        if cells not in results:
+            raise ValueError(f'Update the paired distances for {label}')
+    settings = read('grip.csv')
+    passed = sum(int(r['both_clean']) == 96 and min(float(r['exact_saved_total_cm']),
+                 float(r['low_saved_total_cm'])) >= 48 * 0.5 for r in settings)
+    if len(settings) != 54 or passed != 12 or f'{passed} of {len(settings)}' not in results:
+        raise ValueError('Check the load and grip comparison')
 
 
 def check_friction():

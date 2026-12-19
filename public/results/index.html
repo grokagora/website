@@ -29,7 +29,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=3641de37">
+  <link rel="stylesheet" href="/results/results.css?v=871eea7d">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
@@ -48,25 +48,47 @@
   <section id="clearance" class="wrap section" aria-labelledby="clearance-title">
     <div class="section-head">
       <div>
-        <p class="label">Robotics <span>·</span> 216 runs <span>·</span> 16 Dec 2026</p>
+        <p class="label">Robotics <span>·</span> 216 runs <span>·</span> Corrected 19 Dec 2026</p>
         <h1 id="clearance-title">One margin, <em>72 clean lifts.</em></h1>
       </div>
-      <p>All three rules landed the cube within 5 cm of its target on every placement. Only the rule that lifted it 3.25 cm above the divider avoided contact every time. We kept that rule.</p>
+      <p>Every cube reached its target. Our original check caught divider contact in 18 runs. Checking all 20 physics steps between commands raised the count to 60. The fixed 3.25 cm margin still cleared every placement.</p>
     </div>
     <table aria-describedby="clearance-note">
-      <caption class="sr">Three rules tested on the same 72 placements in MuJoCo</caption>
-      <thead><tr><th scope="col">Rule</th><th scope="col">Clean</th><th scope="col">Contacts</th><th scope="col">Mean path</th></tr></thead>
+      <caption class="sr">Clean placements at each sampling rate and travel on the 36 placements all rules cleared at 500 Hz</caption>
+      <thead><tr><th scope="col">Rule</th><th scope="col">25 Hz</th><th scope="col">500 Hz</th><th scope="col">Mean path</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Fixed margin</th><td>72/72</td><td>0</td><td>115.108 cm</td></tr>
-        <tr><th scope="row">Nearest heights</th><td>63/72</td><td>9</td><td>114.919 cm</td></tr>
-        <tr><th scope="row">Learned tree</th><td>63/72</td><td>9</td><td>114.846 cm</td></tr>
+        <tr><th scope="row">Fixed margin</th><td>72/72</td><td>72/72</td><td>114.963 cm</td></tr>
+        <tr><th scope="row">Nearest heights</th><td>63/72</td><td>45/72</td><td>114.922 cm</td></tr>
+        <tr><th scope="row">Learned tree</th><td>63/72</td><td>39/72</td><td>114.922 cm</td></tr>
       </tbody>
     </table>
-    <p id="clearance-note" class="hint">We tested 12 new divider heights in two layouts with three starts each. Mean travel uses the 61 placements all three rules completed cleanly. The tree saved 0.262 cm on those placements but touched the divider in nine others.</p>
+    <p id="clearance-note" class="hint">Clean placements on 12 new divider heights, two layouts and three starts per layout. At 500 Hz, the cube touched the divider in 27 runs with the nearest-height rule and 33 with the tree. Mean travel uses the 36 placements all three cleared at 500 Hz. The original 25 Hz comparison used 61.</p>
     <div class="actions">
       <a href="https://github.com/grokagora/.github/tree/main/research/robotics">Check the comparison <i data-icon="arrow-up-right"></i></a>
-      <a href="/results/clearance.csv?v=3e525482" download><i data-icon="download"></i>Counts by height</a>
-      <a href="/downloads/report.pdf?v=f45cc842">Research report (PDF) <i data-icon="arrow-up-right"></i></a>
+      <a href="/results/contact-audit.csv" download><i data-icon="download"></i>500 Hz counts</a>
+      <a href="/results/clearance.csv?v=3e525482" download><i data-icon="download"></i>Original 25 Hz counts</a>
+      <a href="/downloads/report.pdf?v=4ec5b990">Research report (PDF) <i data-icon="arrow-up-right"></i></a>
+    </div>
+  </section>
+  <section class="wrap analysis" id="waypoint" aria-labelledby="waypoint-title">
+    <div>
+      <p class="label">Motion planning <span>·</span> MuJoCo</p>
+      <h2 id="waypoint-title">A shorter path <em>over the divider</em></h2>
+      <p>We let the gripper move a quarter of the way toward the target as it rose. We compared it with a vertical lift using the same 4 cm margin, command limit and four-second duration.</p>
+      <p>Both motions cleared 96 new starts twice, once with the exact height and once with a reading 5 mm low. Starting forward shortened every path.</p>
+    </div>
+    <div>
+      <table aria-describedby="waypoint-note">
+        <caption class="sr">Mean gripper travel in centimeters across 96 paired starts per reading</caption>
+        <thead><tr><th scope="col">Reading</th><th scope="col">Vertical</th><th scope="col">Forward</th><th scope="col">Saved</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Exact</th><td>117.15</td><td>109.49</td><td>7.67</td></tr>
+          <tr><th scope="row">5 mm low</th><td>116.15</td><td>108.60</td><td>7.55</td></tr>
+        </tbody>
+      </table>
+      <p id="waypoint-note" class="hint">Mean travel in centimeters. We calculated the savings before rounding. The forward lift had a slightly higher peak speed.</p>
+      <p>Only 12 of 54 load and grip settings passed a broader test. Both motions had to stay clean and the shorter route had to save at least 0.5 cm on average at each reading. Energy use and physical performance remain open.</p>
+      <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics#starting-forward-during-the-lift">Check the search and its failures <i data-icon="arrow-up-right"></i></a>
     </div>
   </section>
   <div class="band">

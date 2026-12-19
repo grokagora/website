@@ -45,9 +45,9 @@
 </header>
 <main id="content">
   <div class="intro">
-    <p class="label">Research reports · <time datetime="2026-12-18">18 December 2026</time></p>
+    <p class="label">Research reports · <time datetime="2026-12-19">19 December 2026</time></p>
     <h1>Research across <em>seven disciplines.</em></h1>
-    <p>In <a href="/research/friction/">One lift, two outcomes</a>, changing a single friction setting flipped all 192 simulated placements. On <a href="/research/clock/#receivers">new dates in the Azores</a>, a recording search declined 119 of 120 queries. A separate <a href="#upcalls">right whale study</a> tested how many clips need a second model. <a href="/downloads/report.pdf?v=f45cc842">Read the research report (PDF)</a>.</p>
+    <p>In <a href="/research/friction/">One lift, two outcomes</a>, changing a single friction setting flipped all 192 simulated placements. On <a href="/research/clock/#receivers">new dates in the Azores</a>, a recording search declined 119 of 120 queries. A separate <a href="#upcalls">right whale study</a> tested how many clips need a second model. <a href="/downloads/report.pdf?v=4ec5b990">Read the research report (PDF)</a>.</p>
     <p><a href="/research/clock/">Try the Antarctic search</a>, <a href="/research/apollo/dawn/">find sunrise in the Apollo tapes</a>, <a href="/research/squares/">test two tiling proofs</a>, <a href="/research/one-bit/">score a month of ocean sound</a> or <a href="/research/backwards/">listen to a pulse in reverse</a>.</p>
   </div>
   <nav class="index" aria-label="Fields">
@@ -358,6 +358,39 @@
       </div>
       <figure><a href="/research/eclipses.png?v=d67af907"><img src="/research/eclipses.png?v=d67af907" width="1705" height="976" loading="lazy" alt="Palomar brightness measurements, TESS eclipse profiles and the location of the missing light for two candidate systems."></a><figcaption>Top row · TIC 233159149. Bottom row · TIC 236763654. Open the plot for detail.</figcaption></figure>
     </div>
+    <section class="feature paths" id="kepler136">
+      <div>
+        <p class="label">Astronomy · Kepler-136</p>
+        <h2>Which star sets the <em>four-hour rhythm?</em></h2>
+        <p>A faint pair of stars lies just 6.9 arcseconds from Kepler-136. Light from the pair can enter measurements of the two planets crossing the brighter star.</p>
+        <p>We fitted a brightness wave to 205 Palomar images from 2018–20. We kept its frequency and phase fixed and compared it with Gaia’s measurements of both sources. The wave tracked the faint pair much more closely.</p>
+        <p>The fitted cycle was <strong>0.94 seconds longer</strong> in 205 images from 2021–25 matched for observing conditions. The Gaia scans end in 2019. Changes in eclipse shape or overlapping light could move the fitted cycle. Whether the orbit changed remains open.</p>
+        <a href="https://github.com/grokagora/.github/tree/main/research/astronomy/kepler136">Recalculate the correlations and period difference ↗</a>
+      </div>
+      <figure>
+        <svg viewBox="0 0 540 286" width="100%" role="img" aria-labelledby="gaia-title gaia-desc">
+          <title id="gaia-title">How closely did the two sources follow the Palomar wave?</title>
+          <desc id="gaia-desc">Pearson correlation across 27 paired Gaia scans. The eclipsing binary scored positive 0.893, with a central 95 percent range from 0.672 to 0.968. Kepler-136 scored negative 0.209, with a range from negative 0.491 to positive 0.288.</desc>
+          <g font-family="var(--sans)" font-size="21" fill="var(--ink)">
+            <text x="12" y="24" font-family="var(--mono)" font-size="15" fill="var(--brass)" letter-spacing="1">CORRELATION WITH THE PREDICTED WAVE</text>
+            <path d="M24 111H516 M24 204H516 M24 234H516" fill="none" stroke="var(--sage-edge)" stroke-width="1.2"/>
+            <path d="M270 50V234" stroke="var(--sea)" stroke-dasharray="3 5"/>
+            <text x="12" y="82">Eclipsing pair</text>
+            <text x="528" y="82" text-anchor="end" font-family="var(--mono)">+0.893</text>
+            <path d="M435.4 111H508.2" stroke="var(--sea)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="489.7" cy="111" r="10" fill="var(--ink)" stroke="var(--paper)" stroke-width="2"/>
+            <text x="12" y="175">Kepler-136</text>
+            <text x="528" y="175" text-anchor="end" font-family="var(--mono)">−0.209</text>
+            <path d="M149.3 204H340.7" stroke="var(--brass)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="218.5" cy="204" r="10" fill="var(--ink)" stroke="var(--paper)" stroke-width="2"/>
+            <g text-anchor="middle" fill="var(--sea)" font-size="18" font-family="var(--mono)">
+              <text x="24" y="265">−1</text><text x="147" y="265">−0.5</text><text x="270" y="265">0</text><text x="393" y="265">+0.5</text><text x="516" y="265">+1</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption>Gaia measured both sources within 1.55 seconds of each other on 27 visits across 17 dates. Dots show Pearson correlations. Lines span the central 95% of 3,000 resampled fits. We already knew the target, frequency range and earlier Gaia averages.</figcaption>
+      </figure>
+    </section>
     <div class="feature">
       <div>
         <p class="label">Astronomy · Archival observations</p>
@@ -467,12 +500,12 @@
   </article>
   <article id="lunar" class="feature paths">
     <div>
-      <p class="label">Lunar instruments · 18 December 2026</p>
+      <p class="label">Lunar instruments · 19 December 2026</p>
       <h2>Finding Apollo with <em>five eclipses</em></h2>
       <p>Each time Earth blocked the Sun, solar cells on the Moon recorded the darkness. With five measured times per site and a model of the sky, we located Apollo 12 and 15 within 73 and 77 km. Remove a date and see the estimate move.</p>
       <p>Timing the first drop to half brightness reduced those distances to 46 and 40 km on the same recordings. On new measurements, <a href="/research/apollo/locate/#forecast">two of five forecasts</a> met our two-minute target.</p>
       <p>On a separate set of seismic recordings, <a href="/research/apollo/#sampling">ten minutes spread over six hours</a> beat ten consecutive minutes in 273 of 274 eligible windows. Randomizing the timing within each interval gave similar results to a fixed schedule.</p>
-      <p>A <a href="/research/apollo/#night-forecast">calendar forecast at Apollo 15</a> beat time of night alone on 21 of 31 nights. At Apollo 17, the <a href="/research/apollo/#waves">delays between four sensors</a> matched their spacing more closely during two eclipses than on four ordinary full moons.</p>
+      <p>A <a href="/research/apollo/#night-forecast">calendar forecast at Apollo 15</a> beat time of night alone on 21 of 31 nights. In a separate test, adding <a href="/research/apollo/#soil">simulated soil temperatures</a> made predictions worse. At Apollo 17, the <a href="/research/apollo/#waves">delays between four sensors</a> matched their spacing more closely during two eclipses than on four ordinary full moons.</p>
       <p>At Apollo 15, one thermometer tracked an <a href="/research/apollo/#power">eight-minute power cycle</a>. A separate test of <a href="/research/apollo/#recovery">the crew’s efforts to free a drill stem</a> found no consistent drop in pitch.</p>
       <a href="/research/apollo/locate/">Find the two stations →</a>
     </div>
@@ -666,8 +699,11 @@
       <p>We replayed the same commands to carry a 2 kg cube over a divider. With pyramidal friction, the cube hit the divider in all 192 cases. With elliptic friction, every placement was clean. With a stronger grip, both models cleared all 192 cases.</p>
       <a href="/research/friction/">Watch the two lifts and try the grip settings</a>
       <h3>Which lift cleared every divider?</h3>
-      <p>A 3.25 cm margin worked on all 72 new placements. Both a learned tree and a rule based on nearby heights cleared 63. We kept the fixed margin.</p>
+      <p>Checking all 20 physics steps per command caught 42 more runs with contact. A fixed 3.25 cm margin cleared all 72 placements. The nearest-height rule cleared 45 and the learned tree cleared 39.</p>
       <a href="/results/#clearance">Compare the three rules</a>
+      <h3>When did a shorter path work?</h3>
+      <p>Starting forward during the lift shortened all 192 matched paths at a common command limit. Just 12 of 54 settings passed a later test across loads and grip conditions.</p>
+      <a href="/results/#waypoint">Compare the two motions</a>
       <h3>Earlier simulations</h3>
       <p>The gripper placed the cube near the target in all 32 trials, with five recorded collisions. In four scenes with a biased sensor, calibrating against a known height increased the number of collision-free placements from two to four.</p>
       <a href="/scout/?trials=1#twinwm">Replay the calibration test</a>
