@@ -1,3 +1,4 @@
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -70,6 +71,39 @@ class Publication(unittest.TestCase):
         seo.build(self.root)
         self.assertNotIn(url, self.urls())
         self.assertFalse(card.exists())
+
+    def test_link_previews_use_the_study_comparisons(self):
+        friction = self.page('research/friction/index.html', 'One lift, two outcomes', 'Robot trial')
+        locate = self.page('research/apollo/locate/index.html', 'Apollo locations', 'Eclipse timing')
+        seo.build(self.root)
+
+        with (seo.PUBLIC / 'research/friction/summary.csv').open() as stream:
+            rows = [r for r in csv.DictReader(stream)
+                    if r['grip_mu'] == '0.5' and r['force_n'] == '150' and float(r['grasp_ms']) == 400
+                    and r['step_ms'] == '2' and r['impratio'] == '1' and r['source'] == 'live']
+        for cone in ('pyramidal', 'elliptic'):
+            subset = [r for r in rows if r['cone'] == cone]
+            total = sum(int(r['n']) for r in subset)
+            clean = sum(int(r['clean']) for r in subset)
+            self.assertEqual(total, 192)
+            self.assertIn(f'{cone} friction gave {clean} of {total}', friction.read_text().lower())
+        self.assertIn('Apollo 15 location error with a one-minute clock correction', locate.read_text())
+        self.assertIn('All five eclipses gave 77 km. Omitting November 1974 gave 161 km. '
+                      'Omitting November 1975 gave 23 km.', locate.read_text())
+
+        # The legacy study thumbnails were also attached to the original posts.
+        for file, old_version in [(friction, 'be804a31f321'), (locate, '14089c731a2f')]:
+            path = file.relative_to(self.root)
+            card = Path('og') / path.with_suffix('.jpg')
+            jpeg = (self.root / card).read_bytes()
+            version = sha256(jpeg).hexdigest()[:12]
+            self.assertNotEqual(version, old_version)
+            image = f'{seo.ORIGIN}/{card.as_posix()}?v={version}'
+            html = file.read_text()
+            self.assertIn(f'property="og:image" content="{image}"', html)
+            self.assertIn(f'name="twitter:image" content="{image}"', html)
+            alt = re.search(r'property="og:image:alt" content="([^"]+)"', html)[1]
+            self.assertIn(f'name="twitter:image:alt" content="{alt}"', html)
 
     def test_robots_and_error_pages(self):
         self.page('index.html', 'Grokagora', 'Home')
