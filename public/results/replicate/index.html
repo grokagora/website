@@ -28,10 +28,10 @@
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/results/results.css?v=3641de37">
-  <link rel="stylesheet" href="/results/replicate/replicate.css?v=591e44f4">
+  <link rel="stylesheet" href="/results/replicate/replicate.css?v=c97a8214">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <script defer src="/fields.js?v=20127868"></script>
-  <script type="module" src="/results/replicate/replicate.js?v=92e8bf05"></script>
+  <script type="module" src="/results/replicate/replicate.js?v=e35b202f"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -136,16 +136,18 @@
             <label for="height">Divider height</label>
             <output id="wall" for="height">20.5 cm</output>
           </div>
-          <input type="range" min="0" max="5" value="3" step="1" id="height" aria-valuetext="20.5 cm" disabled>
+          <input type="range" min="0" max="5" value="3" step="1" id="height" tabindex="0" aria-valuetext="20.5 cm" disabled>
           <div class="range-ends"><span>16.5 cm</span><span>23.5 cm</span></div>
 
         </div>
         <div>
-          <div id="runs" aria-label="Results for the selected divider"></div>
+          <p id="trial-guide" class="hint">Select a mark to inspect a trial. Use the arrow keys to move between trials.</p>
+          <div id="runs" role="radiogroup" aria-label="Trials by lift method" aria-describedby="trial-guide"></div>
+          <div id="trial-detail"></div>
           <p id="outcome" aria-live="polite"></p>
         </div>
       </div>
-      <p class="hint">Each mark represents one trial. A check indicates a clean placement, an exclamation mark indicates contact and a cross indicates a miss. A miss can also involve contact. The simulator checks for contact 25 times per second (25 Hz), so brief collisions may go undetected.</p>
+      <p class="hint">A check marks a clean placement. An exclamation mark means the cube reached the target but hit the divider. A cross marks a miss, with a final error of 5 cm or more. A trial can include both a miss and a collision. The simulator checks for contact 25 times per second (25 Hz), so brief collisions may go undetected.</p>
       <p>Our <a href="/results/#clearance">separate test of a learned rule</a> uses 72 different placements.</p>
       <p class="summary">The fixed 22.75 cm lift made 36 clean placements in 72 trials. Both the fixed 27 cm lift and the adjusted lift made all 72 placements cleanly. Setting the lift 3.25 cm above the known divider height reduced average gripper travel from 126.03 cm to 118.87 cm compared with the 27 cm lift.</p>
       <div class="actions">

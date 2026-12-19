@@ -19,10 +19,23 @@ code{font:500 14px var(--mono);overflow-wrap:anywhere}
 #wall{font:300 32px var(--serif)}
 input[type=range]{width:100%;margin:16px 0 0;accent-color:var(--ink);cursor:pointer}
 .range-ends,.command span,.run small,#tasks span{font:500 13px/1.6 var(--mono);color:var(--sea);letter-spacing:0;text-transform:none}
+#trial-guide{margin:0 0 16px}
+#runs{container-type:inline-size}
+#trial-detail{margin-top:20px;padding-top:16px;border-top:1px solid var(--hairline);display:grid;gap:4px;font-size:15px}
+#trial-detail span:first-child{font:500 13px/1.6 var(--mono);color:var(--sea)}
+#trial-detail strong{font:300 26px/1.2 var(--serif);font-variant-numeric:tabular-nums}
 #outcome{margin-top:20px}
 .run+.run{margin-top:22px}
-.marks{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:6px 0}
-.marks span{text-align:center;background:#dfeadf;color:#124c41;border:1px solid #799a83;font-weight:500;font-size:16px;line-height:1.75}
+.marks{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0}
+.marks label{position:relative}
+.marks input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.marks input:hover+span{border-color:var(--ink)}
+.marks input:checked+span{border:3px solid var(--ink)}
+.marks input:focus-visible+span{outline:2px solid var(--brass);outline-offset:2px}
+@container (min-width:461px){
+  .marks{grid-template-columns:repeat(12,1fr)}
+}
+.marks span{display:grid;place-items:center;min-height:38px;background:#dfeadf;color:#124c41;border:1px solid #799a83;font-weight:500;font-size:16px;line-height:1.75}
 .marks .contact{background:#f9e3bb;border-color:#bc8b52;color:#7a4916}
 .marks .miss{background:#f8d7c6;border-color:#ad694c;color:#832f16}
 .summary{max-width:79ch;margin-block:35px 20px}
@@ -53,7 +66,8 @@ details a{margin-top:10px}
   .experiment,.checker{margin-top:28px}
   .experiment{padding:20px}
   .command,.command span{font-size:14px}
-  .marks{gap:3px}
+  .run+.run{margin-top:12px}
+  #trial-detail{margin-top:14px;padding-top:12px}
   pre{font-size:12px;padding:13px}
   .invitation .actions{margin-top:10px}
   .invitation .actions .cta{margin-right:14px}
