@@ -16,7 +16,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 PUBLIC = Path(__file__).resolve().parents[1] / 'public'
 SITE = 'https://grokagora.com'
-DATE = datetime(2026, 12, 16, tzinfo=timezone.utc)
+DATE = datetime(2026, 12, 19, tzinfo=timezone.utc)
 PAPER, INK, SEA, BRASS, RULE, MIST = map(HexColor, (
     '#fffaf1', '#103f3d', '#31594e', '#855619', '#acbeb4', '#e1ebe4',
 ))
@@ -91,9 +91,9 @@ def robotics(pdf):
     pdf.rect(LEFT, HEIGHT - 286, RIGHT - LEFT, 32, fill=1, stroke=0)
     rows = [
         ('CLEARANCE RULE', 'CLEAN RUNS', 'CONTACTS', 'MEAN TRAVEL'),
-        ('Fixed 3.25 cm', '72 / 72', '0', '115.108 cm'),
-        ('Two nearest training heights', '63 / 72', '9', '114.919 cm'),
-        ('Learned decision tree', '63 / 72', '9', '114.846 cm'),
+        ('Fixed 3.25 cm', '72 / 72', '0', '114.963 cm'),
+        ('Two nearest training heights', '45 / 72', '27', '114.922 cm'),
+        ('Learned decision tree', '39 / 72', '33', '114.922 cm'),
     ]
     for i, row in enumerate(rows):
         y = 242 + i * 32
@@ -101,10 +101,11 @@ def robotics(pdf):
             font = 'dm-sans' if i and not j else 'mono'
             text(pdf, x, y, value, font, 11.5 if i else 9.5, INK if i else SEA, right=j > 0)
         rule(pdf, y + 12)
-    paragraph(pdf, 369, 'We compared gripper travel on the 61 placements all three rules completed cleanly. The tree '
-              'saved 0.262 cm per lift against the fixed margin on those placements. We kept the fixed rule '
-              'because the shorter path did not justify nine contacts.', size=11)
+    paragraph(pdf, 369, 'Correction. Our original 25 Hz check found 18 runs with contact. Checking every physics '
+              'step at 500 Hz found 60. Mean travel covers the 36 placements that all three rules cleared at '
+              '500 Hz. The separate benchmarks below retain their original sampling.', size=11)
     link(pdf, 421, 'Review the clearance test', '/results/#clearance')
+    link(pdf, 421, 'Compare two lift paths', '/results/#waypoint', right=True)
 
     rule(pdf, 445)
     text(pdf, LEFT, 477, 'Three earlier benchmarks', 'newsreader', 24)
@@ -172,14 +173,14 @@ def sections(pdf, start, step, studies):
 def other_fields(pdf):
     page(pdf, 3, 'FIVE MORE FIELDS', 'Predictions, proofs and trade-offs')
     studies = [
-        ('Astronomy', 'Check the observations', '#astronomy',
-         'TESS saw all 60 dips predicted from Palomar data for the variable star TIC 233159149. In '
-         'a separate test, C024’s predicted path beat all controls on 275 later images. A new fit to '
-         'those images missed two thresholds. The source remains unidentified.'),
-        ('Lunar seismology', 'Listen to the Apollo tapes', 'apollo/',
-         'Two signals from 1976 and 1977 matched the A74 deep moonquake pattern at five Apollo sites. '
-         'The expanded long-period catalog lists neither time. A short-period survey logged activity in '
-         'both windows, so the two matches remain candidates.'),
+        ('Astronomy', 'Check the observations', '#kepler136',
+         'A four-hour wave fitted to 205 Palomar images tracked the faint eclipsing pair beside Kepler-136. '
+         'On 27 paired Gaia scans, the correlations were +0.893 for the pair and −0.209 for the planet host. '
+         'These observations cannot establish a change in the orbit.'),
+        ('Lunar seismology', 'Check the forecast', 'apollo/#soil',
+         'At Apollo 15, adding a simulated soil temperature gradient to a calendar model raised prediction '
+         'error by 35.5% on 34 later nights. We measured the ratio of power in two frequency bands. '
+         'The source of the vibrations remains open.'),
         ('Mathematics', 'Explore both tilings', 'squares/',
          'How many sets of squares fill a rectangle? With one square each of sides 6, 7 and 8 per set, '
          'the minimum is 56 sets. With sides 9 through 14, it is 48. Both constructions appeared in a '

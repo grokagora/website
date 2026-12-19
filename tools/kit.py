@@ -13,6 +13,7 @@ FILES = {
     **{name: name for name in (
         'rehearsal.json', 'skill.schema.json', 'skills.json', 'leaderboard.json', 'verify.py.txt',
         'holdout.csv', 'bypass_trials.csv', 'stress.csv', 'clearance.csv', 'protocol.md',
+        'contact-audit.csv', 'travel.csv', 'waypoints.csv', 'grip.csv',
     )},
 }
 

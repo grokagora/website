@@ -39,3 +39,9 @@ The [height challenge](challenge.md) shows how the cube can reach the target aft
 The separate [leaderboard protocol](https://grokagora.com/results/protocol.md) explains the 912 archived trials. Run `python3.12 -I verify.py.txt` in the unzipped kit to check all three CSVs and recompute the statistics without starting MuJoCo.
 
 The file `skills.json` contains two examples. Each entry must match `skill.schema.json`. To inspect a local candidate, keep its original, unmodified report as `comparison.json` beside the draft. The SHA-256 digest covers the entire report. The JSON pointer identifies the first additional placement. Use the complete report to evaluate performance across all placements.
+
+## Separate clearance comparison
+
+The height challenge above and the [three-rule comparison](https://grokagora.com/results/#clearance) each contain 216 runs. They use different placements and rules. The challenge retains its original 25 Hz sampling.
+
+For the three-rule comparison, `clearance.csv` gives the original counts at 25 Hz. Use `contact-audit.csv` for the corrected 500 Hz counts and `travel.csv` for travel on the 36 placements that all three rules cleared. The separate waypoint and grip tests use `waypoints.csv` and `grip.csv`. The [offline checker and method](https://github.com/grokagora/.github/tree/main/research/robotics) explain how to reproduce these results.

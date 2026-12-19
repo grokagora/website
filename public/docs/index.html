@@ -125,7 +125,7 @@
         </figure>
         <p>Direct replay leaves the cube 22.665 cm from the target. The adapted strategy chooses the lift with the <a href="#methods">shortest average gripper path</a> among those that succeed on both practice placements. On seed 107, that lift brings the cube within 0.856 cm of the target. <a href="#measurements">How to read the measurements</a></p>
         <h2 id="reuse">Can another placement use the same lift?</h2>
-        <p>In a separate <a href="/results/#clearance">test of three clearance rules</a>, every placement finished within 5 cm of the target. The fixed margin cleared the divider on all 72 placements. Each adaptive rule made contact nine times.</p>
+        <p>In a <a href="/results/#clearance">test of three clearance rules</a>, every placement finished within 5 cm of the target. At 500 Hz the fixed margin cleared all 72 placements, the nearest-height rule cleared 45 and the decision tree cleared 39.</p>
         <p>Can a second robot reuse the correction with just one calibration reading? <a href="#calibration">Compare six new heights</a>.</p>
       </article>
       <article id="installation">
@@ -137,7 +137,7 @@
         <p>In a separate <a href="/research/friction/">friction study</a>, we replayed identical commands under two contact models. With a weak grip and a 0.40-second grasp, the cube hit the divider in all 192 cases under pyramidal friction and cleared it every time under elliptic friction. A stronger grip erased the difference. <a href="https://github.com/grokagora/.github/tree/main/research/robotics/friction">Check the grouped counts</a> or use the study package to verify all 8,064 simulated runs.</p>
         <p>Start with the <a href="/results/#leaderboard">placement results</a>. The <a href="/results/replicate/">replication guide</a> lists the inputs, scoring rule and downloads for the seed 107 study and the six-height challenge.</p>
         <h2 id="manual">Download the trial records</h2>
-        <p>Inspect the <a href="/results/holdout.csv" download>placement records</a> or the separate <a href="/results/clearance.csv" download>clearance comparison</a>. The second file groups results by divider height. A clean placement must reach the target without hitting the divider.</p>
+        <p>Inspect the <a href="/results/holdout.csv" download>placement records</a>. For the separate clearance study, compare <a href="/results/clearance.csv" download>25 Hz</a> with <a href="/results/contact-audit.csv" download>500 Hz</a> by divider height. Divide the sums in the <a href="/results/travel.csv" download>travel table</a> by the number of placements all three rules cleared.</p>
         <h2 id="site-mode">Preview the website locally</h2>
         <p>From the root of the <a href="https://github.com/grokagora/website">website repository</a>, start a local preview using Python 3.</p>
         <pre data-lang="Shell"><code>python3 -m http.server 3030 --bind 127.0.0.1 --directory public</code></pre>
@@ -190,11 +190,11 @@
         <pre data-lang="JSON"><code>{"action":"detour","side":"right","clearance_cm":7}</code></pre>
         <p>Grokagora simulates the action once and saves the comparison. It never executes generated code. You can use this feature without connecting a model.</p>
         <h2 id="suggestions">Choose a baseline</h2>
-        <p>For a divider of known height, try lifting 3.25 cm above it. In the 96-placement benchmark, this rule matched the original model’s clean count and reduced average travel by 0.38 cm. In a <a href="/results/#clearance">separate 72-placement test</a>, it avoided nine contacts made by a newly trained tree. For detours, try the nearer edge with a 7 cm gap.</p>
+        <p>For a divider of known height, try lifting 3.25 cm above it. In the 96-placement benchmark, this rule matched the original model’s clean count and reduced average travel by 0.38 cm. In a <a href="/results/#clearance">separate 72-placement test</a>, it avoided contact on all 72 placements. The tree touched the divider in 33 runs at 500 Hz. For detours, try the nearer edge with a 7 cm gap.</p>
       </article>
       <article id="measurements">
         <h1>Measurements</h1>
-        <p>Check where the cube lands, whether it touches the divider and how far the gripper travels. Each recording covers four simulated seconds, or 100 steps at 25 Hz.</p>
+        <p>Check where the cube lands, whether it touches the divider and how far the gripper travels. Each four-second replay has 100 commands at 25 Hz. The clearance audit also checked contact after each 2 ms physics step. Other benchmarks retain their original sampling rates.</p>
         <h2 id="metrics">Read a result</h2>
         <dl>
           <dt>Clean placement</dt><dd>The cube finishes less than 5 cm from the center of the target, and no sample shows contact with the divider. Brief collisions can occur between samples.</dd>
@@ -228,6 +228,7 @@
       <article id="grok">
         <h1>Research Lab</h1>
         <p>Our <a href="/research/">research index</a> covers seven fields. In <a href="/research/#bioacoustics">First Signal</a>, we tested how much marked whale audio a reviewer could reach in a fixed listening time. Our <a href="/research/backwards/">time reversal test</a> shows why two similar scores can lead to different lists of sounds. <a href="https://github.com/grokagora/.github/tree/main/research/bioacoustics/backwards">Replay the Azores test</a> from public hydrophone recordings.</p>
+        <p>For <a href="/research/#kepler136">Kepler-136 and its neighbor</a>, use the <a href="https://github.com/grokagora/.github/tree/main/research/astronomy/kepler136">aggregate tables and checker</a> to recompute the correlations with Gaia measurements. The paired observations test which source varied. They end before the later period comparison.</p>
         <p><a href="/research/apollo/locate/">Finding Apollo with five eclipses</a> estimates the two positions from <a href="/research/apollo/locate/times.bin" download>six timing bytes per station</a> and a shared sky model. The <a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse/independent">full study</a> checks the solution with a second method and shows the effect of removing a date.</p>
         <p>The <a href="/research/apollo/locate/#forecast">partial eclipse comparison</a> uses a different timing rule. It keeps fractional seconds and uses readings after the eclipse to estimate daylight. The six-byte claim applies only to the original calculation. We have yet to measure the full cost of discovering and reusing either method.</p>
         <p>Compare the <a href="/research/apollo/locate/#visits">solar readings during station visits</a> and the <a href="/research/apollo/calendar/#gaps">gaps shared by three stations</a>. The <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/forecast.md">research notes and offline check</a> cover both studies and the limits of the instrument comparisons.</p>
@@ -235,6 +236,7 @@
         <p><a href="/research/apollo/dawn/">Sunrise on the Moon, bit by bit</a> runs the timing experiment in your browser. The <a href="/research/apollo/dawn/dawn.bin" download>packed signal and masks</a> cover 823 days at each of three sites. The <a href="/research/apollo/shadow/#archive">continuous eclipse test</a> includes every day from January 1974 through September 1977.</p>
         <p>In <a href="/research/apollo/shadow/">Earth’s shadow in the Apollo tapes</a>, rank 47 recordings, inspect the three total eclipses and replay the partial eclipse at each site. The <a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse">research files</a> include the original tests, all scores and checks on the cost of each method.</p>
         <p>Recalculate the <a href="/research/apollo/#night-forecast">Apollo 15 forecast</a> from <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/night.md">204 predictions and hourly summaries</a>. For Apollo 17, compare <a href="/research/apollo/#waves">two eclipses</a> with four other full moons using the <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/waves.md">sensor timing checks</a>.</p>
+        <p>The <a href="/research/apollo/#soil">soil temperature test</a> predicts a different quantity, the ratio of power in two frequency bands. Its <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/soil_midnights.csv">76 nightly summaries</a> include the 42 used for fitting.</p>
         <p>Compare the <a href="/research/apollo/#power">power monitor and thermometer</a> on six Apollo 15 recordings. The <a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/README.md#the-eight-minute-cycle">offline check</a> refits the seasonal contrast and checks 28 versions of a <a href="/research/apollo/#recovery">failed prediction about drill vibration</a>.</p>
         <p>The <a href="/research/apollo/#sampling">lunar sampling study</a> compares two schedules with the same budget of 60 ten-second blocks. The <a href="https://github.com/grokagora/.github/tree/main/research/lunar/eclipse/independent/controls">replay</a> distinguishes wins across whole windows from wins at individual starting positions.</p>
         <p>For <a href="/research/#quantum">quantum state conversion</a>, the <a href="https://github.com/grokagora/.github/tree/main/research/mathematics/quantum">finite check</a> uses exact arithmetic for 36,672 pairs of lengths. The <a href="https://github.com/grokagora/quantum-conversion/tree/5af2861109d9eea7ca4401c9621d9d62f200238c/lean">Lean proofs</a> address the general mathematical statements. The finite calculation alone cannot establish a limit over infinitely many lengths.</p>
@@ -438,7 +440,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
       <article id="research">
         <h1>Research limits</h1>
         <p>Can a robot adapt a familiar motion to a new placement? Our first robotics study tested that question entirely in MuJoCo simulations.</p>
-        <div class="buttons"><a class="cta secondary" href="/downloads/report.pdf?v=f45cc842">Read report<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/downloads/study.html">Explore study<i data-icon="arrow-up-right"></i></a></div>
+        <div class="buttons"><a class="cta secondary" href="/downloads/report.pdf?v=4ec5b990">Read report<i data-icon="arrow-up-right"></i></a><a class="cta secondary" href="/downloads/study.html">Explore study<i data-icon="arrow-up-right"></i></a></div>
         <h2 id="evidence">What the tests show</h2>
         <p>The <a href="/results/#leaderboard">912 recorded trials</a> span three benchmarks. Select a strategy to see its failure counts and 95% confidence interval. We group repeated placements by seed and adjust the paired comparisons for 24 tests. If the results differ on only a few seeds, a small change in path length offers little evidence of an advantage.</p>
         <p>The <a href="/results/replicate/">replication kit</a> runs a separate demonstration on seed 107, including all eight practice trials, and compares your measurements with the recorded result. The <a href="/results/replicate/#heights">height challenge</a> compares a fixed lift with a rule that accounts for divider height. Both tests run in simulation.</p>
@@ -447,7 +449,8 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
           <dt>Detour</dt><dd>Search and a rule that takes the nearer edge each achieved 48 clean placements out of 48. Gripper travel averaged 109.12 cm for search, 109.08 cm for the rule and 149.37 cm for a lift over the divider.</dd>
           <dt>New heights</dt><dd>The original learned lift and the 3.25 cm rule each achieved 96 clean placements out of 96. Mean travel was 119.29 cm for the learned lift and 118.91 cm for the rule.</dd>
         </dl>
-        <p>In a <a href="/results/#clearance">separate 216-run test</a>, we compared the 3.25 cm rule with a local rule and a new decision tree. The fixed margin cleared 72 of 72 placements. Each alternative cleared 63. On the 61 placements all three cleared, the tree saved 0.262 cm on average. We kept the fixed rule because clean placements take priority over path length. <a href="https://github.com/grokagora/.github/tree/main/research/robotics">Check the grouped measurements</a>.</p>
+        <p>In a <a href="/results/#clearance">separate 216-run test</a>, the original 25 Hz check missed 42 runs with contact. At 500 Hz the fixed margin cleared all 72 placements. The local rule cleared 45 and the tree cleared 39. We kept the fixed rule. <a href="https://github.com/grokagora/.github/tree/main/research/robotics">Check the grouped measurements</a>.</p>
+        <p>In the <a href="/results/#waypoint">waypoint study</a>, the team specified the candidate motions and a search chose the forward distance. The selected motion saved 7.55–7.67 cm on average against a vertical lift at the same command limit. Just 12 of 54 settings passed the load and grip test.</p>
         <p>We used a single object, known dimensions and a scripted grasp. Changing the object, gripper or sensor accuracy could change the outcome. These trials cannot establish how a physical robot would perform.</p>
         <h2 id="narration">Narrated demonstrations</h2>
         <p>In a separate study, we asked which two excerpts of a narrated demonstration would help a robot adapt its motion. The 288 simulated cases included repeated placements with controlled changes to the audio. Loudness alone helped identify useful excerpts because the synthetic speech gave away the timing.</p>
@@ -483,7 +486,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
       <section>
         <p>Resources</p>
         
-        <a href="/downloads/report.pdf?v=f45cc842"><i data-icon="arrow-up-right"></i>Research report</a>
+        <a href="/downloads/report.pdf?v=4ec5b990"><i data-icon="arrow-up-right"></i>Research report</a>
         <a href="/downloads/study.html"><i data-icon="arrow-up-right"></i>Interactive study</a>
         <a href="/brand/"><i data-icon="arrow-up-right"></i>Brand assets</a>
       </section>

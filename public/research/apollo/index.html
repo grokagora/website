@@ -213,6 +213,28 @@
       <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/night.md">Check the forecasts and calibration ↗</a></p>
     </div>
   </section>
+  <section class="pair" id="soil">
+    <div>
+      <p class="label">Apollo 15 · Testing a possible cause</p>
+      <h2>Could soil temperatures <em>improve the forecast?</em></h2>
+      <p>We tested a different measurement from the hourly forecast. For each lunar midnight we compared the power in two frequency bands, 3–8 Hz and 10–26.5 Hz, over six hours.</p>
+      <p>We fitted a trend and a yearly cycle on 42 nights through 1974. On 34 later nights, adding the simulated temperature gradient in the top 5 cm of soil <strong>raised error by 35.5%</strong>. Adding the previous day’s surface cooling instead raised it by 14.2%.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Prediction error · 34 nights in 1975–77</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Log RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Trend and yearly cycle</th><td>0.18916</td></tr>
+          <tr><th scope="row">Add temperature gradient</th><td>0.25626</td></tr>
+          <tr><th scope="row">Add surface cooling</th><td>0.21593</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Lower is better. The score measures error in the log power ratio. We had studied these dates before.</p>
+      <p>The calendar could already capture some effects of heating. These results leave the source of the vibrations open.</p>
+      <p><a href="https://github.com/grokagora/.github/blob/main/research/lunar/eclipse/independent/controls/night.md#did-simulated-soil-temperatures-help">Refit the models on all 76 nightly summaries ↗</a></p>
+    </div>
+  </section>
   <section class="pair" id="waves">
     <div>
       <p class="label">Apollo 17 · Four ground sensors</p>
