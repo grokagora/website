@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 PUBLIC = Path(__file__).resolve().parents[1] / 'public'
 INK = '#103f3d'
 SEA = '#3f685e'
+BRASS = '#965730'
 PAPER = '#fff8eb'
 SIZE = (1200, 630)
 SCALE = 2
@@ -23,8 +24,6 @@ FIGURES = {
                                    'A grid compares the order of pairs of moonquake recordings.'),
     '/research/apollo/dawn/': ('cover.png', (605, 188, 1140, 517), 'Lunar seismology',
                                'Sunlight reaches a ridge above the Apollo 15 station.'),
-    '/research/apollo/locate/': ('cover.png', (612, 112, 1140, 584), 'Lunar field notes',
-                                 'A lunar map compares estimated and known Apollo station locations.'),
     '/research/apollo/pairs/': ('cover.png', (600, 165, 1120, 520), 'Lunar seismology',
                                 'Two Apollo stations record the same eclipse.'),
     '/research/apollo/shadow/': ('cover.png', (584, 110, 1150, 580), 'Lunar seismology',
@@ -143,16 +142,62 @@ def landscape(path):
     return image, alt
 
 
+def friction(draw, label):
+    label(58, 194, 'Clean placements', 'newsreader', 77, INK, 'ls')
+    label(637, 194, 'by friction model', 'newsreader-italic', 77, SEA, 'ls')
+    label(60, 242, '0.40-second grasp    ·    Grip friction 0.5    ·    150 N per finger', 'dm-sans', 31)
+    draw.line((600 * SCALE, 312 * SCALE, 600 * SCALE, 543 * SCALE), '#b3c2b9', SCALE)
+    total = 192
+    pyramidal, elliptic = 0, 192
+    for x, name, clean, color in [(60, 'Pyramidal', pyramidal, BRASS), (646, 'Elliptic', elliptic, INK)]:
+        label(x, 336, name, 'dm-sans', 37)
+        label(x + 493, 341, f'{clean} / {total}', 'newsreader', 61, color, 'rm')
+        radius = 6 * SCALE
+        for i in range(total):
+            cx = (x + 6 + 21 * (i % 24)) * SCALE
+            cy = (396 + 20 * (i // 24)) * SCALE
+            draw.circle((cx, cy), radius, fill=color if i < clean else None, outline=color, width=2 * SCALE)
+    return ('Simulated clean placements with a 0.40-second grasp, grip friction 0.5 and a 150 N cap '
+            f'per finger. Pyramidal friction gave {pyramidal} of {total} and elliptic friction gave '
+            f'{elliptic} of {total}.')
+
+
+def location(draw, label):
+    label(58, 194, 'Apollo 15', 'newsreader', 79, INK, 'ls')
+    label(406, 194, 'location error', 'newsreader-italic', 79, SEA, 'ls')
+    label(60, 242, 'Eclipse timings with a one-minute clock correction', 'dm-sans', 31)
+    # The corrected distances are independently checked in check_locations.mjs.
+    all_five, omit_1974, omit_1975 = 77, 161, 23
+    rows = [('All five eclipses', all_five, INK), ('Omit Nov 1974', omit_1974, BRASS), ('Omit Nov 1975', omit_1975, SEA)]
+    for i, (name, km, color) in enumerate(rows):
+        y = 336 + 89 * i
+        end = 385 + km * 3.4
+        label(60, y, name, 'dm-sans', 36)
+        draw.line((385 * SCALE, y * SCALE, end * SCALE, y * SCALE), color, 6 * SCALE)
+        draw.circle((end * SCALE, y * SCALE), 11 * SCALE, color)
+        label(end + 32, y + 4, f'{km} km', 'newsreader', 55, color)
+    return ('Apollo 15 location error with a one-minute clock correction. '
+            f'All five eclipses gave {all_five} km. Omitting November 1974 gave {omit_1974} km. '
+            f'Omitting November 1975 gave {omit_1975} km.')
+
+
+COMPARISONS = {
+    '/research/friction/': ('MuJoCo simulation', friction),
+    '/research/apollo/locate/': ('Lunar seismology', location),
+}
+
+
 def render(path: str, title: str, description: str) -> tuple[bytes, str]:
     title = ' '.join(title.split())
-    if path == '/research/friction/':
-        return ((PUBLIC / 'research/friction/cover.jpg').read_bytes(),
-                'One lift, two outcomes. A marble figure lifts a gold cube over a divider. '
-                'Identical robot commands produced 0 and 192 clean placements in two friction models.')
     heading = re.sub(r'^Grokagora · | · Grokagora(?: Docs)?$', '', title) or title
+    section, comparison = COMPARISONS.get(path, (None, None))
+    if comparison or path in FIGURES:
+        image = Image.new('RGB', (SIZE[0] * SCALE, SIZE[1] * SCALE), PAPER)
+    else:
+        image, alt = landscape(path)
+
     if path in FIGURES:
         file, crop, section, alt = FIGURES[path]
-        image = Image.new('RGB', (SIZE[0] * SCALE, SIZE[1] * SCALE), PAPER)
         with Image.open(PUBLIC / path.strip('/') / file) as source:
             chart = ImageOps.contain(source.crop(crop), (546 * SCALE, 464 * SCALE), Image.Resampling.LANCZOS)
         image.paste(chart, (876 * SCALE - chart.width // 2, 355 * SCALE - chart.height // 2))
@@ -161,7 +206,6 @@ def render(path: str, title: str, description: str) -> tuple[bytes, str]:
             body = []
         width, center, height = 506, 354, 424
     else:
-        image, alt = landscape(path)
         body = []
         width, center, height = 570, 294, 300
 
@@ -174,25 +218,28 @@ def render(path: str, title: str, description: str) -> tuple[bytes, str]:
         coin = coin.resize((45 * SCALE, 45 * SCALE), Image.Resampling.LANCZOS)
         image.paste(coin, (58 * SCALE, 35 * SCALE), coin)
     label(110, 59, 'Grokagora', 'wordmark', 35)
-    if path in FIGURES:
+    if section:
         label(1140, 59, section.upper(), 'mono', 18, SEA, 'rm')
         draw.line((60 * SCALE, 101 * SCALE, 1140 * SCALE, 101 * SCALE), '#b3c2b9', SCALE)
     else:
         draw.line((287 * SCALE, 42 * SCALE, 287 * SCALE, 72 * SCALE), '#bfaf93', SCALE)
         label(308, 58, 'grokagora.com', 'dm-sans', 22, SEA)
 
-    body_height = 33 * len(body) + 25 if body else 0
-    lines, size = headline(heading, width, height - body_height)
-    y = center - (len(lines) * size + body_height) // 2
-    for i, line in enumerate(lines):
-        italic = i > 0 and i == len(lines) - 1
-        label(58, y + size * .77, line, 'newsreader-italic' if italic else 'newsreader',
-              size, SEA if italic else INK, 'ls')
-        y += size
-    y += 17
-    for line in body:
-        y += 33
-        label(60, y, line, 'dm-sans', 24, INK, 'ls')
+    if comparison:
+        alt = comparison(draw, label)
+    else:
+        body_height = 33 * len(body) + 25 if body else 0
+        lines, size = headline(heading, width, height - body_height)
+        y = center - (len(lines) * size + body_height) // 2
+        for i, line in enumerate(lines):
+            italic = i > 0 and i == len(lines) - 1
+            label(58, y + size * .77, line, 'newsreader-italic' if italic else 'newsreader',
+                  size, SEA if italic else INK, 'ls')
+            y += size
+        y += 17
+        for line in body:
+            y += 33
+            label(60, y, line, 'dm-sans', 24, INK, 'ls')
 
     jpeg = BytesIO()
     image.resize(SIZE, Image.Resampling.LANCZOS).save(jpeg, 'JPEG', quality=91, optimize=True)
