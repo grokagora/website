@@ -34,6 +34,47 @@ function drawProfile(wall, sample) {
   $('#adaptive-value').textContent = sample.adaptive.carry_cm.toFixed(2);
 }
 
+function revealTrial(input) {
+  // Leave the selected mark in view even if the screen is shorter than the results.
+  const room = input.getBoundingClientRect().top - 8;
+  const overflow = $('#trial-detail').getBoundingClientRect().bottom + 8 - innerHeight;
+  if (room > 0 && overflow > 0) window.scrollBy(0, Math.min(room, overflow));
+}
+
+function trialMark(row, method, selected) {
+  const trial = row[method];
+  const lift = method === 'adaptive' ? 'Adjusted' : 'Fixed';
+  const name = `Seed ${row.seed} · ${lift} ${trial.carry_cm} cm`;
+  const error = trial.final_error_cm.toFixed(3) + ' cm final error';
+  const target = !trial.success ? 'Target missed' : trial.contact_sample ? 'Target reached' : 'Clean placement';
+  const contact = trial.contact_sample ? 'Divider contact detected' : 'No contact detected';
+  const result = target + '. ' + contact + '.';
+
+  const mark = element('label', '');
+  const input = document.createElement('input');
+  input.type = 'radio';
+  input.name = 'trial';
+  // WebKit can skip radio groups during Tab navigation without an explicit tab stop.
+  input.tabIndex = 0;
+  input.value = method + '-' + row.seed;
+  input.checked = input.value === selected;
+  mark.title = name + ' · ' + error + '. ' + result;
+  input.setAttribute('aria-label', mark.title);
+  const inspect = () => {
+    $('#trial-detail').replaceChildren(element('span', name), element('strong', error), element('span', result));
+  };
+  input.onchange = inspect;
+  input.onclick = () => requestAnimationFrame(() => revealTrial(input));
+  input.onfocus = () => {
+    if (input.matches(':focus-visible')) revealTrial(input);
+  };
+  if (input.checked) inspect();
+  const symbol = !trial.success ? element('span', '×', 'miss') :
+    trial.contact_sample ? element('span', '!', 'contact') : element('span', '✓');
+  mark.append(input, symbol);
+  return mark;
+}
+
 function renderHeight() {
   const wall = challenge.walls_mm[Number(slider.value)];
   const rows = challenge.trials.filter(row => row.wall_mm === wall);
@@ -44,6 +85,7 @@ function renderHeight() {
   const results = challenge.by_height[wall];
   const names = { frozen: 'Fixed 22.75 cm', adaptive: 'Height + 3.25 cm', control: 'Fixed 27 cm' };
   const output = $('#runs');
+  const selected = output.querySelector(':checked')?.value ?? 'frozen-' + rows[0].seed;
   output.replaceChildren();
   for (const [id, label] of Object.entries(names)) {
     const data = results[id];
@@ -51,14 +93,7 @@ function renderHeight() {
     const heading = element('div', label, 'command');
     heading.append(element('span', data.clean + ' / ' + data.cases + ' clean'));
     const marks = element('div', '', 'marks');
-    marks.setAttribute('aria-hidden', 'true');
-    for (const row of rows) {
-      const trial = row[id];
-      const mark = !trial.success ? element('span', '×', 'miss') :
-        trial.contact_sample ? element('span', '!', 'contact') : element('span', '✓');
-      mark.title = 'Seed ' + row.seed + ' · ' + trial.final_error_cm + ' cm error' + (trial.contact_sample ? ' · contact' : '');
-      marks.append(mark);
-    }
+    for (const row of rows) marks.append(trialMark(row, id, selected));
     item.append(heading, marks, element('small', data.contacts + ' with contact · ' + data.misses + ' missed'));
     output.append(item);
   }
