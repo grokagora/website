@@ -428,6 +428,40 @@
         <figcaption>Shorter bars mean closer predictions. Each TESS sector counts equally. Both predictions use only Palomar data. We already knew the variation in total light before we tested its direction. The 2019 result depends on how many pixels we include.</figcaption>
       </figure>
     </section>
+    <section class="feature paths" id="steady-clock" aria-labelledby="steady-heading">
+      <div>
+        <p class="label">Astronomy · Kepler-136</p>
+        <h2 id="steady-heading">Can a steady clock <em>appear to slow?</em></h2>
+        <p>As a star moves away from Earth, each flash has farther to travel. Even a perfectly regular signal can arrive at longer intervals.</p>
+        <p>We fitted a changing travel time to observations from Kepler, Gaia and TESS. At the times of 410 Palomar images, our simulated cycle appeared to lengthen by <strong>0.904 seconds</strong>. The images gave 0.940 seconds.</p>
+        <p>We knew the Palomar result before choosing this test. A model with two different rates also came close. Neither fit tells us what caused the shift.</p>
+        <a href="https://github.com/grokagora/.github/blob/main/research/astronomy/kepler136/README.md#can-a-steady-clock-explain-the-shift">Check the models and the timing errors ↗</a>
+      </div>
+      <figure>
+        <svg viewBox="0 0 540 283" width="100%" role="img" aria-labelledby="delay-title delay-desc">
+          <title id="delay-title">Apparent increase in seconds per brightness cycle</title>
+          <desc id="delay-desc">Palomar observations gave 0.940 seconds. In simulation the steady clock gave zero without a delay and 0.904 seconds with a varying delay. A two-rate model gave 0.960 seconds.</desc>
+          <g font-family="var(--sans)" font-size="21" fill="var(--ink)">
+            <text x="12" y="23" font-family="var(--mono)" font-size="16" fill="var(--brass)" letter-spacing="1">CHANGE PER CYCLE · SECONDS</text>
+            <text x="12" y="68">Palomar data</text>
+            <text x="12" y="128">No delay</text>
+            <text x="12" y="188">Varying delay</text>
+            <text x="12" y="248">Two rates</text>
+            <path d="M170 61h270M170 121h270M170 181h270M170 241h270" fill="none" stroke="var(--hairline)" stroke-width="2"/>
+            <path d="M170 61h253.8" stroke="var(--sea)" stroke-width="12"/>
+            <circle cx="170" cy="121" r="5" fill="var(--brass)"/>
+            <path d="M170 181h244.08M170 241h259.2" fill="none" stroke="var(--brass)" stroke-width="12"/>
+            <g text-anchor="end" font-family="var(--mono)" font-size="20">
+              <text x="528" y="68">0.940</text>
+              <text x="528" y="128">0.000</text>
+              <text x="528" y="188">0.904</text>
+              <text x="528" y="248">0.960</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption>Each row uses the same 205 pairs of observing times. Only the first uses measured Palomar brightness. When we fitted the delay using just Kepler and Gaia through 2019, its predictions missed six later TESS measurements by 31.5 minutes on average.</figcaption>
+      </figure>
+    </section>
     <div class="feature">
       <div>
         <p class="label">Astronomy · Archival observations</p>
