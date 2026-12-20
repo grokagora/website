@@ -1,4 +1,56 @@
 import { $, copy, icon, load } from './shared.js?v=51c1ea73';
+import { compare, levels, parseGrip } from './grip.js?v=a7079891';
+
+async function loadGrip() {
+  const filters = $('#grip-filters');
+  const response = await fetch($('#grip a[download]').href);
+  if (!response.ok) throw new Error('Grip data unavailable');
+  const rows = parseGrip(await response.text());
+  const selects = filters.querySelectorAll('select');
+  const numbers = new Intl.NumberFormat('en-US');
+  const cells = $('#grip-outcomes').querySelectorAll('[data-count]');
+
+  function update() {
+    const result = compare(rows, Object.fromEntries(new FormData(filters)));
+    const settings = result.settings === 1 ? '1 setting' : result.settings + ' settings';
+    const splitCount = result.vertical_only + result.forward_only;
+    $('#grip-status').textContent = settings + ' · ' + numbers.format(result.pairs) + ' pairs · ' +
+      numbers.format(splitCount) + ' clean only one way';
+    for (const cell of cells) {
+      const count = result[cell.dataset.count];
+      cell.textContent = numbers.format(count);
+      cell.style.setProperty('--share', 100 * count / result.pairs + '%');
+    }
+  }
+
+  for (const select of selects) {
+    for (const value of levels[select.name]) {
+      let label = value;
+      if (select.name === 'mass_kg') label += ' kg';
+      if (select.name === 'force_n') label = value === '0' ? 'No cap' : value + ' N';
+      select.add(new Option(label, value));
+    }
+  }
+
+  function show(values) {
+    for (const select of selects) {
+      select.value = values[select.name] ?? '';
+      select.dispatchEvent(new Event('input'));
+    }
+    update();
+  }
+
+  const tie = {mass_kg: '1', grip_mu: '0.25', force_n: '0', command_limit: '0.85'};
+  filters.onchange = update;
+  $('#grip-all').onclick = () => show({});
+  $('#grip-tie').onclick = () => show(tie);
+  show(tie);
+  filters.hidden = $('#grip-outcomes').hidden = false;
+}
+
+loadGrip().catch(() => {
+  $('#grip-status').textContent = 'The comparison could not load. Download the data table to check the counts.';
+});
 
 const limits = {
   holdout: 'We used different placements for practice and evaluation. These results measure transfer within this simulation only.',
