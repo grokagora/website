@@ -29,13 +29,13 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=871eea7d">
+  <link rel="stylesheet" href="/results/results.css?v=f3ed9cea">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/choices.js?v=9a02f6cd"></script>
   <script defer src="/media-controls.js?v=7d65ef8a"></script>
-  <script type="module" src="/results/results.js?v=3817899f"></script>
+  <script type="module" src="/results/results.js?v=b7e1fff4"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -89,6 +89,59 @@
       <p id="waypoint-note" class="hint">Mean travel in centimeters. We calculated the savings before rounding. The forward lift had a slightly higher peak speed.</p>
       <p>Only 12 of 54 load and grip settings passed a broader test. Both motions had to stay clean and the shorter route had to save at least 0.5 cm on average at each reading. Energy use and physical performance remain open.</p>
       <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics#starting-forward-during-the-lift">Check the search and its failures <i data-icon="arrow-up-right"></i></a>
+    </div>
+  </section>
+  <section class="wrap analysis" id="grip" aria-labelledby="grip-title">
+    <div>
+      <p class="label">Load and grip <span>·</span> 54 settings</p>
+      <h2 id="grip-title">Same score, <em>different lifts</em></h2>
+      <p>In one setting, each motion made 39 clean placements in 96 trials. Only 33 were clean both ways. Six favored the vertical lift and six favored the forward lift.</p>
+      <form id="grip-filters" aria-label="Filter paired lifts" hidden>
+        <div>
+          <label for="cube-mass">Cube mass</label>
+          <select id="cube-mass" name="mass_kg"><option value="">All masses</option></select>
+        </div>
+        <div>
+          <label for="grip-friction">Grip friction</label>
+          <select id="grip-friction" name="grip_mu"><option value="">All levels</option></select>
+        </div>
+        <div>
+          <label for="force-cap">Finger force cap</label>
+          <select id="force-cap" name="force_n"><option value="">All caps</option></select>
+        </div>
+        <div>
+          <label for="action-limit">Command limit</label>
+          <select id="action-limit" name="command_limit"><option value="">All limits</option></select>
+        </div>
+        <div class="actions">
+          <button type="button" id="grip-all">All 54 settings</button>
+          <button type="button" id="grip-tie">Show the tie</button>
+        </div>
+      </form>
+      <p class="hint">The command limit caps the size of each lift command in action units. Zero in the force column of the <a href="/results/grip.csv?v=d7691fad" download>data table (CSV)</a> means no explicit cap.</p>
+    </div>
+    <div>
+      <p id="grip-status" class="label" role="status">Compare the paired outcomes in the data table.</p>
+      <div id="grip-outcomes" hidden>
+        <table aria-describedby="grip-status">
+          <caption class="sr">Clean placements for each pair of motions</caption>
+          <tbody>
+            <tr><th scope="row">Both clean</th><td data-count="both_clean"></td></tr>
+            <tr><th scope="row">Vertical only</th><td data-count="vertical_only"></td></tr>
+            <tr><th scope="row">Forward only</th><td data-count="forward_only"></td></tr>
+            <tr><th scope="row">Neither clean</th><td data-count="both_failed"></td></tr>
+          </tbody>
+        </table>
+        <table aria-describedby="grip-note">
+          <caption class="sr">Runs by motion</caption>
+          <thead><tr><th scope="col">Runs</th><th scope="col">Vertical</th><th scope="col">Forward</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Clean placements</th><td data-count="vertical"></td><td data-count="forward"></td></tr>
+            <tr><th scope="row">Divider contact</th><td data-count="vertical_contacts"></td><td data-count="forward_contacts"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="grip-note" class="hint">Each setting reuses 48 starts with two height readings, exact and 5 mm low. A pair compares both lifts on the same start and reading. We used pyramidal friction and checked for divider contact 500 times per second. A run can miss the target without touching the divider.</p>
     </div>
   </section>
   <div class="band">
