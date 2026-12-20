@@ -29,7 +29,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=f3ed9cea">
+  <link rel="stylesheet" href="/results/results.css?v=6dea2554">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
@@ -89,6 +89,57 @@
       <p id="waypoint-note" class="hint">Mean travel in centimeters. We calculated the savings before rounding. The forward lift had a slightly higher peak speed.</p>
       <p>Only 12 of 54 load and grip settings passed a broader test. Both motions had to stay clean and the shorter route had to save at least 0.5 cm on average at each reading. Energy use and physical performance remain open.</p>
       <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics#starting-forward-during-the-lift">Check the search and its failures <i data-icon="arrow-up-right"></i></a>
+    </div>
+  </section>
+  <section class="wrap analysis comparison" id="early-grip" aria-labelledby="early-title">
+    <div>
+      <p class="label">MuJoCo <span>·</span> 1 kg <span>·</span> Four seconds</p>
+      <h2 id="early-title">Close the fingers <em>160 ms earlier</em></h2>
+      <p>While the gripper was still lining up with the cube, we started closing its fingers. That gave it 400 milliseconds to close instead of 240. The arm still lifted at 1.20 seconds.</p>
+      <p>With the original timing, the cube landed near the goal 365 times. On 289 of those runs it also hit the divider. That left <strong>76 clean placements</strong>. Earlier closure cleared all 768 cases.</p>
+      <a class="arrow" href="https://github.com/grokagora/.github/blob/main/research/robotics/four-seconds/timing.csv">Inspect the timing counts <i data-icon="arrow-up-right"></i></a>
+    </div>
+    <div>
+      <p class="label">Clean placements out of 192</p>
+      <table aria-describedby="timing-note">
+        <caption class="sr">Clean placements by contact model, physics step and closing time</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Step</th><th scope="col">Original</th><th scope="col">Earlier</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pyramidal</th><td>2 ms</td><td style="--share:9.375%">18</td><td>192</td></tr>
+          <tr><th scope="row">Elliptic</th><td>2 ms</td><td style="--share:9.896%">19</td><td>192</td></tr>
+          <tr><th scope="row">Pyramidal</th><td>1 ms</td><td style="--share:8.333%">16</td><td>192</td></tr>
+          <tr><th scope="row">Elliptic</th><td>1 ms</td><td style="--share:11.979%">23</td><td>192</td></tr>
+        </tbody>
+      </table>
+      <p id="timing-note" class="hint">We selected one grip setting during an exploratory test. Each row repeats the same 48 new starts with two paths and two height readings. A clean lift finishes within 5 cm of the goal without touching the divider at any physics step.</p>
+    </div>
+  </section>
+  <section class="wrap analysis comparison" id="recovery" aria-labelledby="recovery-title">
+    <div>
+      <p class="label">MuJoCo <span>·</span> 2 kg <span>·</span> Four seconds</p>
+      <h2 id="recovery-title">A good landing <em>can hide a drop</em></h2>
+      <p>In an early test, the cube hit the table at 1.95 m/s and stopped just 16 mm from the target. We added checks for impact, support and release.</p>
+      <p>Changing the grasp, route and release accounted for 425 of the 432 extra controlled placements. Two wrist commands recovered the last seven. A three-command correction with brief finger easing tied that score and raised minimum clearance from <strong>0.15 to 11.32 mm</strong> at a cost of 3.55 mm more wrist travel on average.</p>
+      <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics/four-seconds">Check the evidence and limits <i data-icon="arrow-up-right"></i></a>
+    </div>
+    <div>
+      <p class="label">Placements out of 1,536</p>
+      <table aria-describedby="recovery-note">
+        <caption class="sr">Clean and controlled placements on 96 new starts under 16 conditions each</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Clean</th><th scope="col">Controlled</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Earlier lift</th><td>1,116</td><td>1,104</td></tr>
+          <tr><th scope="row">Revised route</th><td>1,536</td><td>1,529</td></tr>
+          <tr><th scope="row">Two commands</th><td>1,536</td><td>1,536</td></tr>
+          <tr><th scope="row">Three, full grip</th><td>1,536</td><td>1,506</td></tr>
+          <tr><th scope="row">Three, grip eased</th><td>1,536</td><td>1,536</td></tr>
+        </tbody>
+      </table>
+      <p id="recovery-note" class="hint">Each of 96 new starts appears under 16 conditions. With the same three wrist movements, easing the fingers for 40 ms recovered 30 placements compared with continued closure.</p>
+      <details>
+        <summary>How long could the cube lose support?</summary>
+        <p>We allowed up to 40 consecutive milliseconds with both pads unloaded. With brief easing, both pads unloaded before release in 905 cases. The longest interruption was 38 ms. At 2.5 kg, the longer correction passed 90 of 96 separate tests and the shorter one passed 92. These were simulations. We have no hardware test.</p>
+      </details>
     </div>
   </section>
   <section class="wrap analysis" id="grip" aria-labelledby="grip-title">

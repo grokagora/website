@@ -108,6 +108,23 @@ blockquote{font-size:clamp(18px,1.64vw,23px);line-height:1.4;margin:16px 0 24px;
 #waypoint th:first-child{text-align:left}
 #waypoint table{margin-top:0}
 #waypoint td:last-child{color:var(--sea)}
+.comparison{border-top:1px solid var(--hairline);margin-block:0;padding-block:clamp(34px,4vw,54px)}
+.comparison h2{font-size:clamp(36px,3.55vw,52px);margin:.35em 0}
+.comparison :is(th,td){width:auto;text-align:right;padding:12px 0}
+.comparison th:first-child{text-align:left}
+.comparison :is(th,td)+:is(th,td){padding-left:clamp(10px,1.3vw,20px)}
+.comparison :is(td,thead th){white-space:nowrap}
+#early-grip th:nth-last-child(-n+2){width:25%}
+#early-grip td:not(:first-of-type){background:linear-gradient(to right,var(--sea) var(--share),var(--sky) var(--share)) right bottom 6px / calc(100% - 14px) 3px no-repeat}
+#early-grip td:last-child{--share:100%}
+.comparison td:last-child,.comparison summary{color:var(--sea)}
+.comparison .hint{margin-top:16px}
+.comparison details{margin-top:16px;font-size:15px}
+.comparison summary{cursor:pointer;font-weight:400}
+@media(max-width:600px){
+  .comparison :is(th,td){font-size:clamp(12px,3.5vw,14px)}
+  .comparison thead th{font-size:10px;letter-spacing:.04em}
+}
 #grip{padding-block:clamp(34px,4vw,54px);border-top:1px solid var(--hairline);margin-block:0}
 #grip h2{font-size:clamp(36px,3.55vw,52px);margin:.35em 0}
 #grip-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;font-size:15px;margin-top:24px}
