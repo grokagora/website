@@ -16,7 +16,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 PUBLIC = Path(__file__).resolve().parents[1] / 'public'
 SITE = 'https://grokagora.com'
-DATE = datetime(2026, 12, 19, tzinfo=timezone.utc)
+DATE = datetime(2026, 12, 20, tzinfo=timezone.utc)
 PAPER, INK, SEA, BRASS, RULE, MIST = map(HexColor, (
     '#fffaf1', '#103f3d', '#31594e', '#855619', '#acbeb4', '#e1ebe4',
 ))
@@ -174,9 +174,9 @@ def other_fields(pdf):
     page(pdf, 3, 'FIVE MORE FIELDS', 'Predictions, proofs and trade-offs')
     studies = [
         ('Astronomy', 'Check the observations', '#kepler136',
-         'A four-hour wave fitted to 205 Palomar images tracked the faint eclipsing pair beside Kepler-136. '
-         'On 27 paired Gaia scans, the correlations were +0.893 for the pair and −0.209 for the planet host. '
-         'These observations cannot establish a change in the orbit.'),
+         'In 27 paired Gaia visits, a four-hour wave tracked the faint pair beside Kepler-136 more closely '
+         'than the planet host. All eight TESS sectors favored the Palomar prediction from the same years. '
+         'A shift in phase could explain the timing without an orbital change.'),
         ('Lunar seismology', 'Check the forecast', 'apollo/#soil',
          'At Apollo 15, adding a simulated soil temperature gradient to a calendar model raised prediction '
          'error by 35.5% on 34 later nights. We measured the ratio of power in two frequency bands. '
