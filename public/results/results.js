@@ -1,5 +1,71 @@
 import { $, copy, icon, load } from './shared.js?v=51c1ea73';
 import { compare, levels, parseGrip } from './grip.js?v=a7079891';
+import { parseRecovery, compareRecovery } from './recovery.js?v=6bf83db4';
+
+async function loadRecovery() {
+  const response = await fetch($('#recovery a[download]').href);
+  if (!response.ok) throw new Error('Recovery data unavailable');
+  const rows = parseRecovery(await response.text());
+  const form = $('#recovery-filters');
+  const table = $('#recovery table');
+  const counts = $('#recovery-counts');
+  const motion = $('#recovery-motion');
+  const number = new Intl.NumberFormat('en-US');
+  const mm = new Intl.NumberFormat('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  function update() {
+    const result = compareRecovery(rows, Object.fromEntries(new FormData(form)));
+    const distance = motion.getAttribute('aria-pressed') === 'true';
+    const cases = result.ease.cases;
+    $('#recovery-status').textContent = number.format(cases) + ' cases per method · 96 starts × ' + cases / 96 + ' conditions';
+    table.caption.textContent = distance ? 'Minimum clearance and mean wrist travel in millimeters' : 'Clean and controlled placements';
+    const headers = table.tHead.rows[0].cells;
+    headers[1].textContent = distance ? 'Min. gap (mm)' : 'Clean';
+    headers[2].textContent = distance ? 'Mean travel (mm)' : 'Controlled';
+    for (const row of table.tBodies[0].rows) {
+      const item = result[row.dataset.method];
+      row.cells[1].textContent = distance ? mm.format(item.min_clearance_mm) : number.format(item.clean);
+      row.cells[2].textContent = distance ? mm.format(item.mean_path_mm) : number.format(item.controlled);
+    }
+    const gain = result.ease.controlled - result.full.controlled;
+    const extra = result.ease.mean_path_mm - result.two.mean_path_mm;
+    const note = $('#recovery-note');
+    if (distance) {
+      const change = extra === 0 ? 'Mean travel matched the two-command correction.'
+        : 'With grip eased, the wrist traveled ' + mm.format(extra) + ' mm farther on average than with two commands.';
+      note.textContent = change + ' A negative gap means the projected shapes overlap. The simulator checks divider contact separately.';
+    } else {
+      const change = gain ? 'Easing the grip added ' + gain + ' controlled placements over continued closure.'
+        : 'Both three-command methods had the same controlled placement count.';
+      note.textContent = change + ' Each start uses two height readings per setting.';
+    }
+  }
+
+  function preset(values) {
+    for (const select of form.querySelectorAll('select')) {
+      select.value = values[select.name] ?? '';
+      select.dispatchEvent(new Event('input'));
+    }
+    update();
+  }
+
+  $('#recovery-all').onclick = () => preset({});
+  $('#recovery-weak').onclick = () => preset({cone: 'pyramidal', mu: '0.5'});
+  for (const button of [counts, motion]) {
+    button.onclick = () => {
+      counts.setAttribute('aria-pressed', String(button === counts));
+      motion.setAttribute('aria-pressed', String(button === motion));
+      update();
+    };
+  }
+  form.onchange = update;
+  update();
+  form.hidden = false;
+}
+
+loadRecovery().catch(() => {
+  $('#recovery-note').textContent = 'Showing all 1,536 cases per method. The filters could not load. Download the CSV to inspect individual settings.';
+});
 
 async function loadGrip() {
   const filters = $('#grip-filters');

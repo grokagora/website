@@ -29,13 +29,13 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=6dea2554">
+  <link rel="stylesheet" href="/results/results.css?v=a2adf139">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/choices.js?v=9a02f6cd"></script>
   <script defer src="/media-controls.js?v=7d65ef8a"></script>
-  <script type="module" src="/results/results.js?v=b7e1fff4"></script>
+  <script type="module" src="/results/results.js?v=d2304dd9"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -119,27 +119,63 @@
       <p class="label">MuJoCo <span>·</span> 2 kg <span>·</span> Four seconds</p>
       <h2 id="recovery-title">A good landing <em>can hide a drop</em></h2>
       <p>In an early test, the cube hit the table at 1.95 m/s and stopped just 16 mm from the target. We added checks for impact, support and release.</p>
-      <p>Changing the grasp, route and release accounted for 425 of the 432 extra controlled placements. Two wrist commands recovered the last seven. A three-command correction with brief finger easing tied that score and raised minimum clearance from <strong>0.15 to 11.32 mm</strong> at a cost of 3.55 mm more wrist travel on average.</p>
-      <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics/four-seconds">Check the evidence and limits <i data-icon="arrow-up-right"></i></a>
-    </div>
-    <div>
-      <p class="label">Placements out of 1,536</p>
-      <table aria-describedby="recovery-note">
-        <caption class="sr">Clean and controlled placements on 96 new starts under 16 conditions each</caption>
-        <thead><tr><th scope="col">Method</th><th scope="col">Clean</th><th scope="col">Controlled</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Earlier lift</th><td>1,116</td><td>1,104</td></tr>
-          <tr><th scope="row">Revised route</th><td>1,536</td><td>1,529</td></tr>
-          <tr><th scope="row">Two commands</th><td>1,536</td><td>1,536</td></tr>
-          <tr><th scope="row">Three, full grip</th><td>1,536</td><td>1,506</td></tr>
-          <tr><th scope="row">Three, grip eased</th><td>1,536</td><td>1,536</td></tr>
-        </tbody>
-      </table>
-      <p id="recovery-note" class="hint">Each of 96 new starts appears under 16 conditions. With the same three wrist movements, easing the fingers for 40 ms recovered 30 placements compared with continued closure.</p>
+      <p>Across all 1,536 cases, changing the grasp, route and release accounted for 425 of the 432 extra controlled placements. Two wrist commands recovered the last seven. A three-command correction with brief finger easing tied that score and raised minimum clearance from <strong>0.15 to 11.32 mm</strong> at a cost of 3.55 mm more wrist travel on average.</p>
+      <p>With the same three wrist movements, easing the fingers for 40 ms recovered 30 placements compared with continued closure. All 30 came from the pyramidal contact model at grip friction 0.5.</p>
+      <details>
+        <summary>What counts as a controlled placement?</summary>
+        <p>A clean placement finishes less than 50 mm from the target without touching the divider. A controlled placement must also keep horizontal error at first touchdown and final error below 25 mm. Downward speed at touchdown must stay below 0.5 m/s and simulated table penetration below 3 mm. The robot must avoid the table and leave the cube resting on it with both pads unloaded. We also check support during the lift.</p>
+      </details>
       <details>
         <summary>How long could the cube lose support?</summary>
-        <p>We allowed up to 40 consecutive milliseconds with both pads unloaded. With brief easing, both pads unloaded before release in 905 cases. The longest interruption was 38 ms. At 2.5 kg, the longer correction passed 90 of 96 separate tests and the shorter one passed 92. These were simulations. We have no hardware test.</p>
+        <p>From lift-off above 5 mm until touchdown, we allowed up to 40 consecutive milliseconds with both pads unloaded. That means each pad registered less than 0.01 N. With brief easing, both pads unloaded before release in 905 cases. The longest interruption was 38 ms. A separate 2.5 kg test reused earlier conditions. The longer correction passed 90 of 96 cases and the shorter one passed 92. These were simulations. We have no hardware test.</p>
       </details>
+      <div class="actions">
+        <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics/four-seconds">Check the evidence and limits <i data-icon="arrow-up-right"></i></a>
+        <a class="arrow" href="/results/recovery.csv?v=5da51565" download>Download CSV <i data-icon="download"></i></a>
+      </div>
+    </div>
+    <div>
+      <form id="recovery-filters" aria-label="Filter the 2 kg lifts" hidden>
+        <div>
+          <label for="recovery-cone">Contact model</label>
+          <select id="recovery-cone" name="cone">
+            <option value="">Both</option><option value="pyramidal">Pyramidal</option><option value="elliptic">Elliptic</option>
+          </select>
+        </div>
+        <div>
+          <label for="recovery-friction">Grip friction</label>
+          <select id="recovery-friction" name="mu">
+            <option value="">Both</option><option value="0.5">0.5</option><option value="1">1</option>
+          </select>
+        </div>
+        <div>
+          <label for="recovery-step">Physics step</label>
+          <select id="recovery-step" name="step_ms">
+            <option value="">Both</option><option value="1">1 ms</option><option value="2">2 ms</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="button" id="recovery-weak">Show pyramidal at 0.5</button>
+          <button type="button" id="recovery-all">Reset filters</button>
+        </div>
+        <div class="tabs" role="group" aria-label="Measurements">
+          <button type="button" id="recovery-counts" aria-pressed="true">Placements</button>
+          <button type="button" id="recovery-motion" aria-pressed="false">Clearance and travel</button>
+        </div>
+      </form>
+      <p id="recovery-status" class="label" role="status">1,536 cases per method · 96 starts × 16 conditions</p>
+      <table aria-describedby="recovery-status recovery-note">
+        <caption class="sr">Clean and controlled placements</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Clean</th><th scope="col">Controlled</th></tr></thead>
+        <tbody>
+          <tr data-method="earlier"><th scope="row">Earlier lift</th><td>1,116</td><td>1,104</td></tr>
+          <tr data-method="route"><th scope="row">Revised route</th><td>1,536</td><td>1,529</td></tr>
+          <tr data-method="two"><th scope="row">Two commands</th><td>1,536</td><td>1,536</td></tr>
+          <tr data-method="full"><th scope="row">Three, full grip</th><td>1,536</td><td>1,506</td></tr>
+          <tr data-method="ease"><th scope="row">Three, grip eased</th><td>1,536</td><td>1,536</td></tr>
+        </tbody>
+      </table>
+      <p id="recovery-note" class="hint" aria-live="polite" aria-atomic="true">Each of 96 new starts appears under 16 conditions. We tested two height readings for every combination of contact model, friction and physics step.</p>
     </div>
   </section>
   <section class="wrap analysis" id="grip" aria-labelledby="grip-title">
