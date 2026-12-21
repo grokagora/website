@@ -125,12 +125,29 @@ blockquote{font-size:clamp(18px,1.64vw,23px);line-height:1.4;margin:16px 0 24px;
   .comparison :is(th,td){font-size:clamp(12px,3.5vw,14px)}
   .comparison thead th{font-size:10px;letter-spacing:.04em}
 }
+#recovery-filters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2px 14px;font-size:15px}
+#recovery-filters :is(.actions,.tabs){grid-column:1/-1}
+#recovery-filters .tabs{border-bottom:1px solid var(--hairline);margin-bottom:18px}
+#recovery-filters .tabs button{padding-block:12px;font-size:16px}
+#recovery-status{text-wrap:balance}
+#recovery table{margin-top:7px}
+#recovery summary+p{margin-top:8px}
+#recovery .actions{row-gap:0}
+#recovery :is(td,th):not(:first-child){width:26%}
+@media(max-width:500px),(min-width:801px) and (max-width:1000px){
+  #recovery-filters{gap:2px 8px;font-size:14px}
+  #recovery-filters .choice{padding-inline:8px;font-size:14px;gap:4px}
+  #recovery-filters .tabs button{font-size:15px}
+  #recovery :is(td,th):not(:first-child){padding-left:6px}
+  #recovery thead th{white-space:normal;font-size:10px;letter-spacing:.04em}
+  #recovery tbody :is(td,th){font-size:clamp(12px,3.5vw,14px)}
+}
 #grip{padding-block:clamp(34px,4vw,54px);border-top:1px solid var(--hairline);margin-block:0}
 #grip h2{font-size:clamp(36px,3.55vw,52px);margin:.35em 0}
 #grip-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;font-size:15px;margin-top:24px}
-#grip-filters :is(.choice,select){width:100%;margin:5px 0 0}
+:is(#grip-filters,#recovery-filters) :is(.choice,select){width:100%;margin:5px 0 0}
 #grip-filters .actions{grid-column:1/-1}
-#grip-filters .actions button{text-decoration:underline;text-decoration-color:var(--sage-edge);text-underline-offset:5px;min-height:44px}
+:is(#grip-filters,#recovery-filters) .actions button{text-decoration:underline;text-decoration-color:var(--sage-edge);text-underline-offset:5px;min-height:44px}
 #grip-filters+.hint{margin-top:4px}
 #grip :is(td,th){width:auto;text-align:right;padding:12px 0}
 #grip th:first-child{text-align:left}
