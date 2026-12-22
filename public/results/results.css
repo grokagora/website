@@ -131,8 +131,9 @@ blockquote{font-size:clamp(18px,1.64vw,23px);line-height:1.4;margin:16px 0 24px;
 .comparison th:first-child{text-align:left}
 .comparison :is(th,td)+:is(th,td){padding-left:clamp(10px,1.3vw,20px)}
 .comparison :is(td,thead th){white-space:nowrap}
-#early-grip th:nth-last-child(-n+2){width:25%}
-#early-grip td:not(:first-of-type){background:linear-gradient(to right,var(--sea) var(--share),var(--sky) var(--share)) right bottom 6px / calc(100% - 14px) 3px no-repeat}
+:is(#early-grip,#grip-agreement) th:nth-last-child(-n+2){width:25%}
+#grip-agreement td{--share:calc(100% * var(--count) / 54)}
+#early-grip td:not(:first-of-type),#grip-agreement td{background:linear-gradient(to right,var(--sea) var(--share),var(--sky) var(--share)) right bottom 6px / calc(100% - 14px) 3px no-repeat}
 #early-grip td:last-child{--share:100%}
 .comparison td:last-child,.comparison summary{color:var(--sea)}
 .comparison .hint{margin-top:16px}
