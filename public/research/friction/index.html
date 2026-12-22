@@ -138,6 +138,7 @@
       <div>
         <p>We kept the grip friction coefficient at 0.5. The <a href="https://mujoco.readthedocs.io/en/3.3.7/computation/index.html#contact">friction cone</a> changes how MuJoCo constrains the contact forces. It applies to every contact, including the table and fingers.</p>
         <p>In our earlier test, the robot still lost the cube after a longer grasp. That conclusion depended on the contact model. Which model better predicts a real robot remains open.</p>
+        <p>We later <a href="/results/#grip-agreement">compared forward and vertical lifts</a> with the controller responding to each motion. For the 2 kg cube at a 0.85 command limit, we kept the 150 N cap per finger and the 0.40-second grasp. Each path made 96 clean placements out of 96 under elliptic friction and none under pyramidal friction.</p>
       </div>
     </div>
     <details><summary>How we matched the commands</summary>
@@ -148,7 +149,7 @@
     <details><summary>How we chose and scored the cases</summary>
       <p>A pilot on other placements showed a large difference. We chose this grip for that reason and froze the local plan before testing 96 new starts at eight divider heights. Each start had two readings, exact and 5 mm low. These repeated measurements cannot estimate field reliability.</p>
       <p>With the 0.40-second grasp, the gap was 100 percentage points at each reading, above our 50-point threshold. Waiting an extra 160 ms gained 71 placements at the exact reading and 96 at the low reading with elliptic contact, with no losses. Pyramidal contact gained and lost zero. The differences in the gains were 73.96 and 100 points, above the 25-point threshold.</p>
-      <p>The 5 cm cube weighed 2 kg. The lift aimed a quarter of the way to the goal, with a normalized translation command limit of 0.85 and a 40 mm margin above the reported height. All tests used the same forward motion. A fresh comparison against vertical lifting under elliptic contact remains open.</p>
+      <p>The 5 cm cube weighed 2 kg. The lift aimed a quarter of the way to the goal, with a normalized translation command limit of 0.85 and a 40 mm margin above the reported height. All tests in this study used the same forward motion.</p>
       <a href="/research/friction/plan.md?v=21ee99b0" download="plan.md">Download the test plan ↓</a>
     </details>
     <details><summary>What held up on repeat</summary>

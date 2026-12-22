@@ -29,7 +29,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=94669fcd">
+  <link rel="stylesheet" href="/results/results.css?v=abebedcb">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
@@ -124,7 +124,7 @@
         </tbody>
       </table>
       <p id="waypoint-note" class="hint">Mean travel in centimeters. We calculated the savings before rounding. The forward lift had a slightly higher peak speed.</p>
-      <p>Only 12 of 54 load and grip settings passed a broader test. Both motions had to stay clean and the shorter route had to save at least 0.5 cm on average at each reading. Energy use and physical performance remain open.</p>
+      <p>Only 12 of 54 load and grip settings passed a broader test with pyramidal friction. We then <a href="#grip-agreement">compared both motions under two friction models</a>. Energy use and physical performance remain open.</p>
       <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics#starting-forward-during-the-lift">Check the search and its failures <i data-icon="arrow-up-right"></i></a>
     </div>
   </section>
@@ -266,6 +266,29 @@
         </table>
       </div>
       <p id="grip-note" class="hint">Each setting reuses 48 starts with two height readings, exact and 5 mm low. A pair compares both lifts on the same start and reading. We used pyramidal friction and checked for divider contact 500 times per second. A run can miss the target without touching the divider.</p>
+    </div>
+  </section>
+  <section class="wrap analysis comparison" id="grip-agreement" aria-labelledby="agreement-title">
+    <div>
+      <p class="label">MuJoCo <span>·</span> 41,472 simulated lifts</p>
+      <h2 id="agreement-title">When does the shorter path <em>hold up?</em></h2>
+      <p>With a 0.40-second grasp, 44 of 54 settings passed under elliptic friction. Only <strong>14 of those 44</strong> also passed under pyramidal friction.</p>
+      <p>The longer grasp added 160 ms to the cycle. All 12 settings that passed both models at 0.24 seconds passed again, along with two more. Both new settings used a 1 kg cube, grip friction 1 and a 150 N limit per finger.</p>
+      <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics/grip-agreement">Check the counts by setting <i data-icon="arrow-up-right"></i></a>
+    </div>
+    <div>
+      <p class="label">Settings out of 54 <span>·</span> Grasp time</p>
+      <table aria-describedby="agreement-note">
+        <caption class="sr">Number of settings passing the shorter path test by friction model and grasp time</caption>
+        <thead><tr><th scope="col">Passed under</th><th scope="col">0.24 s</th><th scope="col">0.40 s</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Both models</th><td style="--count:12">12</td><td style="--count:14">14</td></tr>
+          <tr><th scope="row">Elliptic only</th><td style="--count:22">22</td><td style="--count:30">30</td></tr>
+          <tr><th scope="row">Pyramidal only</th><td style="--count:0">0</td><td style="--count:0">0</td></tr>
+          <tr><th scope="row">Neither</th><td style="--count:20">20</td><td style="--count:10">10</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" id="agreement-note">We tested vertical and forward lifts with feedback on 48 new starts, each with an exact height reading and one 5 mm low. At each reading, both lifts had to place every cube cleanly. Moving forward also had to save at least 0.5 cm of travel on average.</p>
     </div>
   </section>
   <div class="band">
