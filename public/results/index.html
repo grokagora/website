@@ -29,7 +29,7 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=a2adf139">
+  <link rel="stylesheet" href="/results/results.css?v=94669fcd">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
@@ -63,6 +63,43 @@
       </tbody>
     </table>
     <p id="clearance-note" class="hint">Clean placements on 12 new divider heights, two layouts and three starts per layout. At 500 Hz, the cube touched the divider in 27 runs with the nearest-height rule and 33 with the tree. Mean travel uses the 36 placements all three cleared at 500 Hz. The original 25 Hz comparison used 61.</p>
+    <details id="contact-heights">
+      <summary>Compare contact by divider height</summary>
+      <div class="height-grid">
+        <div>
+          <p class="label">MuJoCo <span>·</span> 18 runs per height</p>
+          <h2>What did <em>25 Hz miss?</em></h2>
+          <p>At 9.8, 12.8 and 15.6 cm, the original check found no contact. These three heights accounted for <strong>24 of the 42 additional runs</strong> with contact at 500 Hz.</p>
+          <p id="height-note" class="hint">Each row combines six placements under each of three rules. A run counts once even if the cube touched the divider several times. Both checks sample discrete moments, 40&nbsp;ms apart at 25&nbsp;Hz and 2&nbsp;ms apart at 500&nbsp;Hz.</p>
+        </div>
+        <div>
+          <input id="new-contact" type="checkbox" aria-controls="height-contacts">
+          <label for="new-contact">Show only heights with contact at 500 Hz but none detected at 25 Hz</label>
+          <table id="height-contacts" aria-describedby="height-note">
+            <caption class="sr">Runs with divider contact out of 18 per height. The last column counts runs missed at 25 Hz.</caption>
+            <thead><tr><th scope="col">Height</th><th scope="col">25 Hz</th><th scope="col">500 Hz</th><th scope="col">Missed</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">6.2 cm</th><td>0</td><td>0</td><td style="--extra:0">0</td></tr>
+              <tr><th scope="row">6.8 cm</th><td>0</td><td>0</td><td style="--extra:0">0</td></tr>
+              <tr><th scope="row">9.2 cm</th><td>0</td><td>0</td><td style="--extra:0">0</td></tr>
+              <tr class="new-contact"><th scope="row">9.8 cm</th><td>0</td><td>6</td><td style="--extra:6">6</td></tr>
+              <tr><th scope="row">12.2 cm</th><td>4</td><td>12</td><td style="--extra:8">8</td></tr>
+              <tr class="new-contact"><th scope="row">12.8 cm</th><td>0</td><td>10</td><td style="--extra:10">10</td></tr>
+              <tr class="new-contact"><th scope="row">15.6 cm</th><td>0</td><td>8</td><td style="--extra:8">8</td></tr>
+              <tr><th scope="row">16.4 cm</th><td>6</td><td>12</td><td style="--extra:6">6</td></tr>
+              <tr><th scope="row">19.2 cm</th><td>6</td><td>9</td><td style="--extra:3">3</td></tr>
+              <tr><th scope="row">19.8 cm</th><td>2</td><td>3</td><td style="--extra:1">1</td></tr>
+              <tr><th scope="row">22.2 cm</th><td>0</td><td>0</td><td style="--extra:0">0</td></tr>
+              <tr><th scope="row">22.8 cm</th><td>0</td><td>0</td><td style="--extra:0">0</td></tr>
+            </tbody>
+            <tfoot aria-live="polite" aria-atomic="true">
+              <tr class="all"><th scope="row">216 runs</th><td>18</td><td>60</td><td>42</td></tr>
+              <tr class="new"><th scope="row">54 runs</th><td>0</td><td>24</td><td>24</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </details>
     <div class="actions">
       <a href="https://github.com/grokagora/.github/tree/main/research/robotics">Check the comparison <i data-icon="arrow-up-right"></i></a>
       <a href="/results/contact-audit.csv" download><i data-icon="download"></i>500 Hz counts</a>
