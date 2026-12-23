@@ -29,9 +29,9 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/research/research.css?v=ffd8c7e4">
-  <link rel="stylesheet" href="/research/friction/study.css?v=f03aa17a">
+  <link rel="stylesheet" href="/research/friction/study.css?v=2040d25d">
   <script type="module" src="/brand/scenes.js?v=ab7dca29"></script>
-  <script defer src="/research/friction/study.js?v=6f953428"></script>
+  <script defer src="/research/friction/study.js?v=8604d319"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -90,7 +90,7 @@
       <p>A clean placement means the cube ended less than 5 cm from the target and nothing touched the divider at any physics step.</p>
     </div>
     <figure class="comparison">
-      <div class="filters">
+      <div class="filters" hidden="hidden">
         <label>Grip friction<select id="mu"><option>0.5</option><option>1</option></select></label>
         <label>Finger cap<select id="cap"><option value="150">150 N</option><option value="300">300 N</option></select></label>
         <label>Height reading<select id="reading"><option value="both">Both</option><option value="0">Exact</option><option value="5">5 mm low</option></select></label>
@@ -112,20 +112,29 @@
   <section class="pair" id="evidence">
     <div>
       <p class="label">At the fingers</p>
-      <h2>Did the grip <em>hold?</em></h2>
-      <p>At the end of the 0.32-second grasp, both pads were touching the cube in every run with the weaker grip. By the end of the crossing, the two models gave opposite answers.</p>
+      <h2>Contact at <em>two moments</em></h2>
+      <p>With grip friction at 0.5 and a 150 N cap per finger, both pads touched the cube at the end of every 0.32-second grasp. At the end of the crossing, they touched in all 192 elliptic runs and none of the pyramidal runs.</p>
+      <p>With a 0.24-second grasp under elliptic friction, both pads touched the cube in 0 of 192 runs at the end of the grasp and 132 at the end of the crossing. Only 25 placements were clean.</p>
       <p>We also let finger position decide when to lift. Across 1,536 runs, it matched a simple timer exactly. At 150 N the robot waited 0.32 seconds. At 300 N it waited 0.24 seconds.</p>
     </div>
     <figure>
-      <table>
-        <caption>Runs with both pads touching the cube</caption>
-        <thead><tr><th scope="col">Moment</th><th scope="col">Pyramidal</th><th scope="col">Elliptic</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">After grasp</th><td>192 / 192</td><td>192 / 192</td></tr>
-          <tr><th scope="row">After crossing</th><td>0 / 192</td><td>192 / 192</td></tr>
+      <div class="filters" hidden="hidden">
+        <label>Grasp time<select id="grasp">
+          <option value="240">0.24 s</option>
+          <option value="320" selected="selected">0.32 s</option>
+          <option value="400">0.40 s</option>
+        </select></label>
+      </div>
+      <table aria-live="off" aria-atomic="true">
+        <caption>Runs out of 192 · 0.32 s grasp</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Pyramidal</th><th scope="col">Elliptic</th></tr></thead>
+        <tbody id="stages">
+          <tr><th scope="row">Both pads at end of grasp</th><td>192</td><td>192</td></tr>
+          <tr><th scope="row">Both pads at end of crossing</th><td>0</td><td>192</td></tr>
+          <tr><th scope="row">Clean placement</th><td>0</td><td>192</td></tr>
         </tbody>
       </table>
-      <figcaption>Grip friction 0.5 · 150 N per finger · 0.32 s grasp. These two observations cannot tell us exactly when the cube slipped.</figcaption>
+      <figcaption>Each contact count is a snapshot. The totals cannot tell us which runs changed between observations or when the cube slipped.</figcaption>
     </figure>
   </section>
 
@@ -172,6 +181,7 @@ python -B -m unittest -q test_cone</code></pre>
     </div>
   </section>
 </main>
+<script id="pad-counts" type="application/json">{"0.5/150/240/elliptic":{"0":[0,84],"5":[0,48]},"0.5/150/240/pyramidal":{"0":[0,0],"5":[0,0]},"0.5/150/320/elliptic":{"0":[96,96],"5":[96,96]},"0.5/150/320/pyramidal":{"0":[96,0],"5":[96,0]},"0.5/150/400/elliptic":{"0":[96,96],"5":[96,96]},"0.5/150/400/pyramidal":{"0":[52,0],"5":[52,0]},"0.5/300/240/elliptic":{"0":[96,96],"5":[96,96]},"0.5/300/240/pyramidal":{"0":[96,82],"5":[96,59]},"0.5/300/320/elliptic":{"0":[96,96],"5":[96,96]},"0.5/300/320/pyramidal":{"0":[76,81],"5":[76,58]},"0.5/300/400/elliptic":{"0":[96,96],"5":[96,96]},"0.5/300/400/pyramidal":{"0":[72,82],"5":[72,60]},"1/150/240/elliptic":{"0":[0,88],"5":[0,47]},"1/150/240/pyramidal":{"0":[0,62],"5":[0,22]},"1/150/320/elliptic":{"0":[96,96],"5":[96,96]},"1/150/320/pyramidal":{"0":[96,93],"5":[96,89]},"1/150/400/elliptic":{"0":[96,96],"5":[96,96]},"1/150/400/pyramidal":{"0":[96,90],"5":[96,92]},"1/300/240/elliptic":{"0":[96,96],"5":[96,96]},"1/300/240/pyramidal":{"0":[96,96],"5":[96,96]},"1/300/320/elliptic":{"0":[96,96],"5":[96,96]},"1/300/320/pyramidal":{"0":[96,96],"5":[96,96]},"1/300/400/elliptic":{"0":[96,96],"5":[96,96]},"1/300/400/pyramidal":{"0":[96,96],"5":[96,96]}}</script>
 <script id="data" type="application/json">{"0.5/150/400/elliptic": {"0": 96, "5": 96}, "0.5/150/320/elliptic": {"0": 96, "5": 96}, "0.5/150/240/elliptic": {"0": 25, "5": 0}, "0.5/150/400/pyramidal": {"0": 0, "5": 0}, "0.5/150/320/pyramidal": {"0": 0, "5": 0}, "0.5/150/240/pyramidal": {"0": 0, "5": 0}, "0.5/300/400/elliptic": {"0": 96, "5": 96}, "0.5/300/320/elliptic": {"0": 96, "5": 96}, "0.5/300/240/elliptic": {"0": 96, "5": 96}, "0.5/300/400/pyramidal": {"0": 20, "5": 0}, "0.5/300/320/pyramidal": {"0": 11, "5": 0}, "0.5/300/240/pyramidal": {"0": 10, "5": 0}, "1/150/400/elliptic": {"0": 96, "5": 96}, "1/150/320/elliptic": {"0": 96, "5": 96}, "1/150/240/elliptic": {"0": 44, "5": 0}, "1/150/400/pyramidal": {"0": 96, "5": 70}, "1/150/320/pyramidal": {"0": 96, "5": 83}, "1/150/240/pyramidal": {"0": 10, "5": 0}, "1/300/400/elliptic": {"0": 96, "5": 96}, "1/300/320/elliptic": {"0": 96, "5": 96}, "1/300/240/elliptic": {"0": 96, "5": 96}, "1/300/400/pyramidal": {"0": 96, "5": 96}, "1/300/320/pyramidal": {"0": 96, "5": 96}, "1/300/240/pyramidal": {"0": 96, "5": 96}}</script>
 <footer id="site-footer">
   <div class="directory">
