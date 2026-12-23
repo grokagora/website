@@ -39,8 +39,35 @@ document.querySelector('#contact').addEventListener('click', () => {
 })
 
 const data = JSON.parse(document.querySelector('#data').textContent)
-const filters = [...document.querySelectorAll('.filters select')]
+const pads = JSON.parse(document.querySelector('#pad-counts').textContent)
+const grip = document.querySelector('#compare .filters')
+const evidence = document.querySelector('#evidence .filters')
+const grasp = document.querySelector('#grasp')
+const filters = [...grip.querySelectorAll('select')]
 const counts = document.querySelector('#counts')
+const summary = document.querySelector('#summary')
+const stages = document.querySelector('#stages')
+const stageTable = stages.closest('table')
+
+function showStages() {
+  const [mu, cap, reading] = filters.map(filter => filter.value)
+  const n = reading === 'both' ? 192 : 96
+  stageTable.caption.textContent = 'Runs out of ' + n + ' · ' + grasp.selectedOptions[0].textContent + ' grasp'
+  const readings = reading === 'both' ? ['0', '5'] : [reading]
+  for (const [column, cone] of ['pyramidal', 'elliptic'].entries()) {
+    const key = [mu, cap, grasp.value, cone].join('/')
+    const totals = [0, 0, 0]
+    for (const height of readings) {
+      const [endGrasp, endCrossing] = pads[key][height]
+      totals[0] += endGrasp
+      totals[1] += endCrossing
+      totals[2] += data[key][height]
+    }
+    totals.forEach((value, row) => {
+      stages.rows[row].cells[column + 1].textContent = value
+    })
+  }
+}
 
 function compare() {
   const [mu, cap, reading] = filters.map(filter => filter.value)
@@ -71,9 +98,34 @@ function compare() {
   const duration = ['0.24', '0.32', '0.40'][index]
   const model = totals[index][0] === best ? 'Pyramidal' : 'Elliptic'
   const perfect = totals.every(pair => pair.every(value => value === n))
-  document.querySelector('#summary').textContent = perfect
+  summary.textContent = perfect
     ? 'Both models cleared every case at all three grasp durations.'
     : model + ' friction reached ' + best + ' of ' + n + ' clean placements with a ' + duration + '-second grasp.'
 }
-for (const filter of filters) filter.addEventListener('change', compare)
+
+// Keep both tables on the same settings, including visits directly to #evidence.
+for (const filter of filters) {
+  const label = filter.closest('label').cloneNode(true)
+  const copy = label.querySelector('select')
+  copy.id = 'stage-' + filter.id
+  copy.value = filter.value
+  evidence.insertBefore(label, grasp.closest('label'))
+  for (const control of [filter, copy]) {
+    control.addEventListener('change', () => {
+      filter.value = copy.value = control.value
+      compare()
+      showStages()
+    })
+  }
+}
+// Announce only the results beside the active controls.
+for (const group of [grip, evidence]) {
+  group.addEventListener('focusin', () => {
+    summary.setAttribute('aria-live', group === grip ? 'polite' : 'off')
+    stageTable.setAttribute('aria-live', group === evidence ? 'polite' : 'off')
+  })
+}
+grasp.addEventListener('change', showStages)
 compare()
+showStages()
+grip.hidden = evidence.hidden = false
