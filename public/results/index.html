@@ -166,6 +166,12 @@
         <summary>How long could the cube lose support?</summary>
         <p>From lift-off above 5 mm until touchdown, we allowed up to 40 consecutive milliseconds with both pads unloaded. That means each pad registered less than 0.01 N. With brief easing, both pads unloaded before release in 905 cases. The longest interruption was 38 ms. A separate 2.5 kg test reused earlier conditions. The longer correction passed 90 of 96 cases and the shorter one passed 92. These were simulations. We have no hardware test.</p>
       </details>
+      <details id="grip-width">
+        <summary>What changed when the box was 2 mm wider or narrower?</summary>
+        <p>In a separate Drake simulation, we slowed the fingers just before they touched a 50 mm cube. With full closure, both pads briefly lost contact in 96 of 144 transfers. With braking, that fell to zero.</p>
+        <p>We kept the brake setting and changed the width to 48 or 52 mm. At each width, both methods lost contact in 12 of 18 transfers. All cleared the divider. On the wider box, the worst slip during crossing rose from 1.03 to 5.06 mm with braking.</p>
+        <p>After seeing the failures, we supplied the exact width and recalculated the finger positions for braking. All 36 reruns kept contact. We did not test whether a robot could estimate the width. <a href="https://github.com/grokagora/.github/tree/main/research/robotics/four-seconds#how-much-did-the-brake-depend-on-box-width">Check the paired simulations</a>.</p>
+      </details>
       <div class="actions">
         <a class="arrow" href="https://github.com/grokagora/.github/tree/main/research/robotics/four-seconds">Check the evidence and limits <i data-icon="arrow-up-right"></i></a>
         <a class="arrow" href="/results/recovery.csv?v=5da51565" download>Download CSV <i data-icon="download"></i></a>
