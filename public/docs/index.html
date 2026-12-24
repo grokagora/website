@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/docs/docs.css?v=e9865bd7">
   <script type="module" src="/docs/docs.js?v=8cc6612e"></script>
-  <script type="module" src="/reserve.js?v=1d053bd5"></script>
+  <script type="module" src="/reserve.js?v=34e12dfb"></script>
   <script type="module" src="/brand/scenes.js?v=ab7dca29"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
@@ -409,7 +409,7 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
       </article>
       <article id="token-utility">
         <h1 id="holder-rewards">Token utility</h1>
-        <p>Earn <span id="reserve-symbol">$GRORA</span> by <a href="#replication-bounties">checking a published result</a> for a bounty. Use your tokens to <a href="#holder-voting">vote on research priorities</a> or <a href="#research-commissions">commission a new study</a>.</p>
+        <p>Earn tokens by <a href="#replication-bounties">checking a published result</a> for a bounty. Use your tokens to <a href="#holder-voting">vote on research priorities</a> or <a href="#research-commissions">commission a new study</a>.</p>
         <h2 id="holder-voting">Vote on research priorities</h2>
         <p>The <a href="/participate/#vote">first advisory vote</a> asks which test should follow our <a href="/results/replicate/#heights">divider experiment</a>. Should we introduce small sensor errors or try unfamiliar divider heights? The vote helps the lab choose the next experiment. Evidence determines the findings.</p>
         <p>Each eligible wallet can sign one final ballot. Its weight equals the token balance at <a href="https://robinhoodchain.blockscout.com/block/140744600">Robinhood Chain block 140744600</a>. Later transfers do not change that weight. The liquidity pool, burn address and launch wallets are excluded. Voting closes on 25 December 2026 at 01:00:57 UTC. The poll shows the number of voters and the total token weight for each choice.</p>
@@ -419,23 +419,22 @@ curl -sS http://127.0.0.1:3000/api/benchmarks</code></pre>
         <h2 id="research-commissions">Commission new research</h2>
         <p><a href="/participate/#commission">Request a private quote</a> for a new study. Tell us what to measure, what to compare it with and which results you need. The lab can decline a request. A quote specifies the token price, recipient, expiry, deadline and refund terms. An investigation can produce a negative or inconclusive result.</p>
         <p>Only pay a quote you accept. Use the submitting wallet to send the exact token amount directly to the quoted recipient on Robinhood Chain (4663) before expiry. Submit the transaction hash in your <a href="/participate/#inbox">wallet inbox</a> after finality. If verification is pending, check the same transaction again. Do not send a second payment.</p>
-        <h2 id="token-reserve">Replication reserve and buybacks</h2>
-        <p>Grokagora buys tokens to fund <a href="/participate/#replicate">replication bounties</a>. <strong>Total bought</strong> counts every finalized purchase. <strong>Available reserve</strong> shows what remains after setting aside awards and accounting for transfers and burns.</p>
+        <h2 id="token-reserve">Reserve transfer and replication prizes</h2>
+        <p><strong>Effective 24 December 2026.</strong> Grokagora has stopped buybacks and cancelled the planned burn of the unassigned reserve. The owner has authorized a direct transfer of approximately 31.77M <span id="reserve-symbol">$GRORA</span>, the treasury ETH and accrued creator fees to an owner-designated wallet. The 50/50 fee allocation has ended. The transfer is pending. The 6M bounty tokens remain separate.</p>
+        <p>Each of the <a href="/participate/#replicate">six replication bounties</a> carries a prize of 1M tokens. The original deadline and review criteria still apply. The lab will review all entries submitted on time.</p>
+        <p><strong>Reserve balance</strong> excludes the six prizes and reflects finalized transfers and burns. <strong>Total bought</strong> counts all finalized buybacks, including tokens that have since left the reserve.</p>
         <div data-reserve role="status"></div>
         <p>The <a href="/">homepage</a> rounds the cumulative total. Our <a href="https://grokagora-research.onrender.com/api/participate/reserve">reserve API</a> reports finalized activity on Robinhood Chain. This page checks for updates every five minutes while open and visible.</p>
         <p><strong>Initial funding · 18 December 2026.</strong> From 0.023830305055321209 ETH in creator fees, we spent 0.011915152527660604 ETH on 2,890,348.73 tokens. Our first automated purchase added 3,325,553.72 tokens for 0.014416742783217678 ETH. We set aside 6M for six bounties of 1M each, leaving 215,902.44 tokens available at the time.</p>
-        <p>Each day we check newly collected <a href="#trading-fees">creator fees</a>. We allocate 50% to buybacks and the other 50% to research. Small balances, token prices outside our limits or high gas costs can delay a purchase. Unspent funds carry forward.</p>
-        <h2 id="weekly-burns">When do we burn tokens?</h2>
-        <p>We count full seven-day periods in each funded bounty’s published window, starting when it opens. An early payout ends entries for that result but leaves the weekly check on its original schedule. A week without a funded call or a window shorter than seven days triggers no burn.</p>
-        <p>We wait until we’ve reviewed every funded entry and verified all payments. Each payout reduces the burn by the amount paid. Unpaid submissions have no effect. We return unused awards from closed calls to the reserve and burn all uncommitted buybacks to date, including purchases from earlier weeks. Funds committed to other awards stay protected.</p>
-        <p>Of the 6M tokens set aside for the first six calls, we burn all 6M if no one wins, 5M if we pay one award and zero if we pay all six. In every case we also burn any other uncommitted buybacks.</p>
-        <p>We send the tokens to the dead address. The contract’s reported total supply stays the same.</p>
+        <h2 id="weekly-burns">What changed about the burn?</h2>
+        <p>We previously committed to burning all unassigned buybacks after the funded entries were reviewed and payments verified. The change on 24 December 2026 cancels that burn for the unassigned reserve. The transfer excludes all six prizes.</p>
         <h2 id="wallet-inbox">Signatures and privacy</h2>
         <p>Use a browser wallet that signs personal messages with a single account. Contract wallets are not supported. Each signature expires after five minutes and works once. Signing a ballot, submission or inbox request costs no gas and moves no funds. A separate token transfer requires gas.</p>
         <p>The lab receives the wallet address and form contents to prepare a signature. Keep personal details and confidential data out of your submission. Sign with the same wallet to read the lab’s decisions, quotes and receipts. Other visitors see aggregate vote totals and open bounty terms. Blockchain transfers and any evidence you publish are public.</p>
         <h2 id="trading-fees">Where trading fees go</h2>
         <p>On the <a href="https://ripples.run/t/0x4fBA23FDd30f707C515Ea23630bE452616B7360B">Grokagora market on Robinhood Chain</a>, ordinary trades carry a 2% creator fee and a separate 1% trading fee. Grokagora receives only the creator fee in ETH.</p>
-        <p>On a 1 ETH purchase, Grokagora receives 0.02 ETH. We allocate 0.01 ETH to <a href="#token-reserve">reserve buybacks</a> and 0.01 ETH to research costs such as computing time, datasets and independent verification. Of the separate trading fee, 0.007 ETH goes to locked liquidity and 0.003 ETH goes to Ripples.</p>
+        <p>We stopped splitting creator fees equally between buybacks and research on 24 December 2026. The owner authorized a <a href="#token-reserve">one-time transfer</a> of accrued fees and treasury ETH. Automated buybacks are paused.</p>
+        <p>On a 1 ETH purchase, the creator fee is 0.02 ETH. Of the separate trading fee, 0.007 ETH goes to locked liquidity and 0.003 ETH goes to Ripples.</p>
         <h2 id="reward-claims">Does holding tokens earn a payout?</h2>
         <p>No. We have no plans to offer payouts or a share of trading fees simply for holding tokens. Bounties pay for independent, reproducible work.</p>
         <h2 id="simulation-credits">How simulation credits differ</h2>
