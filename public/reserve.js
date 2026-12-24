@@ -101,7 +101,7 @@ function snapshot(data) {
   const time = document.createElement('time');
   time.dateTime = new Date(timestamp * 1000).toISOString();
   time.textContent = date.format(timestamp * 1000) + ' UTC';
-  row('Available reserve', amount(balance) + ' ' + symbol);
+  row('Reserve balance', amount(balance) + ' ' + symbol);
   row('Total bought', amount(bought) + ' ' + symbol);
   row('Burned from reserve', amount(burned) + ' ' + symbol);
   row('Total spent', amount(spent) + ' ETH');
