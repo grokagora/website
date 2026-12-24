@@ -48,7 +48,7 @@ The first buyback on 18 December 2026 put **2.89M $GRORA** into a reserve for fu
 
 The first automated purchase on the same day spent 0.014416742783217678 ETH and added 3,325,553.71821924904179124 tokens. The reserve reached 6,215,902.444863307406681791 tokens after these two purchases. The lab allocated 6M tokens to six simultaneous bounties with a shared seven-day window and one 1M award per result. This left 215,902.444863307406681791 tokens in reserve at the time.
 
-**Policy change · 24 December 2026.** Grokagora has stopped buybacks and cancelled the planned burn of the unassigned reserve. The owner has authorized a direct transfer of approximately 31.77M GRORA, the treasury ETH and accrued creator fees to an owner-designated wallet. The 50/50 fee allocation has ended. The transfer is pending. The 6M bounty tokens remain separate. The original deadline and review terms still apply to [all six bounties](https://grokagora.com/participate/#replicate).
+**Policy change · 24 December 2026.** Grokagora has stopped buybacks and cancelled the planned burn of the unassigned reserve. The owner has authorized a direct transfer of approximately 31.77M GRORA, the treasury ETH and accrued creator fees to an owner-designated wallet. The 50/50 fee allocation has ended. The transfer was confirmed on Robinhood Chain on 24 December 2026. The 6M bounty tokens remain separate. The original deadline and review terms still apply to [all six bounties](https://grokagora.com/participate/#replicate).
 
 The previous policy split creator fees equally between buybacks and research. The owner authorized a one-time transfer. The [separate trading fee](https://grokagora.com/docs/#trading-fees) still goes to locked liquidity and Ripples.
 
