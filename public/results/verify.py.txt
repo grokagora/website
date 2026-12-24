@@ -160,10 +160,10 @@ def sign_test(differences):
     return counts, min(1.0, 2 * tail / 2**n)
 
 
-def compare(cases, candidate, reference):
+def compare(cases, candidate, reference, *, inference=True):
     clean = defaultdict(int)
     paths = defaultdict(Decimal)
-    gains = losses = both = 0
+    gains = losses = both = shorter = longer = 0
     for case, group in cases.items():
         a, b = group[candidate], group[reference]
         gains += a.clean and not b.clean
@@ -171,17 +171,22 @@ def compare(cases, candidate, reference):
         clean[case.seed] += a.clean - b.clean
         if a.clean and b.clean:
             both += 1
+            shorter += a.path < b.path
+            longer += a.path > b.path
             paths[case.seed] += a.path - b.path
-    clean_signs, clean_p = sign_test(clean.values())
-    path_signs, path_p = sign_test(paths.values())
-    return {
+    result = {
         'candidate': candidate, 'reference': reference, 'count': len(cases), 'seeds': len(clean),
         'gains': gains, 'losses': losses, 'both_clean': both, 'neither_clean': len(cases) - gains - losses - both,
         'delta_pp': round(100 * (gains - losses) / len(cases), 4),
-        'clean_signs': clean_signs, 'clean_p': clean_p,
+        'shorter': shorter, 'tied': both - shorter - longer, 'longer': longer,
         'path_delta_cm': float(round(sum(paths.values()) / both, 6)) if both else None,
-        'path_seeds': len(paths), 'path_signs': path_signs, 'path_p': path_p,
     }
+    # Count individual placements above. Only full suites get a test, with one vote per seed.
+    if inference:
+        result['clean_signs'], result['clean_p'] = sign_test(clean.values())
+        result['path_seeds'] = len(paths)
+        result['path_signs'], result['path_p'] = sign_test(paths.values())
+    return result
 
 
 def adjust(comparisons):
@@ -207,7 +212,9 @@ def leaderboard(directory):
         suites[name] = dict(
             file=filename, sha256=sha256(data).hexdigest(), rows=sum(map(len, cases.values())),
             **ranking(cases),
-            splits=[dict(label=label, **ranking(subset)) for label, subset in groups.items()],
+            splits=[dict(label=label, **ranking(subset),
+                         comparisons=[compare(subset, candidate, ref, inference=False) for ref in references])
+                    for label, subset in groups.items()],
             comparisons=[compare(cases, candidate, ref) for ref in references],
         )
     tests = adjust(row for suite in suites.values() for row in suite['comparisons'])

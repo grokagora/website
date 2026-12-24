@@ -29,13 +29,13 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=abebedcb">
+  <link rel="stylesheet" href="/results/results.css?v=bbeb894a">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/choices.js?v=9a02f6cd"></script>
   <script defer src="/media-controls.js?v=7d65ef8a"></script>
-  <script type="module" src="/results/results.js?v=d2304dd9"></script>
+  <script type="module" src="/results/results.js?v=e820c884"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -342,7 +342,7 @@
           <p class="label">Three separate benchmarks <span>·</span> 912 trials</p>
           <h2>Skill <em>leaderboard</em></h2>
         </div>
-        <p>Each strategy faces the same placements within a benchmark. We rank strategies by the number of clean placements and break ties using the shortest average gripper path on clean runs.</p>
+        <p>Each strategy faces the same placements within a benchmark. We rank strategies by clean placements, then by mean travel on clean runs. Choose a layout to compare two strategies on the same starts.</p>
       </div>
       <div class="switches">
         <div class="tabs" role="group" aria-label="Benchmark">
@@ -352,14 +352,14 @@
         </div>
         <label class="picker">Layout <select id="split"><option>All placements</option></select></label>
       </div>
-      <p class="case-note" id="cases" aria-live="polite">Loading the benchmark…</p>
+      <p class="case-note" id="cases" aria-live="polite">Download the rankings below to check the results offline.</p>
       <div id="board" hidden>
         <table>
           <caption class="sr">Performance of each approach on the selected cases</caption>
           <thead><tr><th scope="col">Rank</th><th scope="col">Strategy</th><th scope="col">Clean runs</th><th scope="col">Mean path</th><th scope="col"><span class="sr">Details</span></th></tr></thead>
           <tbody id="rankings"></tbody>
         </table>
-        <p class="hint">A placement counts as clean when the cube finishes less than 5 cm from the target and the simulator detects no contact with the divider. Brief collisions may go undetected. Select a row to see misses, contacts and the 95% confidence interval.</p>
+        <p class="hint">A placement counts as clean when the cube finishes less than 5 cm from the target and the simulator detects no contact with the divider. Brief collisions may go undetected. Paired travel counts include only placements both strategies finished cleanly. Select a row to see misses, contacts and the 95% confidence interval.</p>
         <div class="analysis">
           <div>
             <p class="label">Key finding <span>·</span> All placements</p>
@@ -368,10 +368,18 @@
             <p class="hint" id="limits"></p>
           </div>
           <div>
-            <label class="label" for="comparison">Paired comparison · All placements</label>
-            <select id="comparison"></select>
-            <p id="paired"></p>
-            <p id="significance"></p>
+            <label class="label" for="comparison">Paired comparison <span>·</span> <span id="pair-layout">All placements</span></label>
+            <select id="comparison" aria-label="Paired comparison"></select>
+            <div id="paired" aria-live="polite" aria-atomic="true">
+              <p id="outcomes"></p>
+              <p id="distance"></p>
+              <dl id="travel-counts">
+                <div><dt>Shorter</dt><dd></dd></div>
+                <div><dt>Same length</dt><dd></dd></div>
+                <div><dt>Longer</dt><dd></dd></div>
+              </dl>
+              <p id="significance"></p>
+            </div>
             <a href="/results/protocol.md" class="arrow">Read the protocol <i data-icon="arrow-up-right"></i></a>
           </div>
         </div>
