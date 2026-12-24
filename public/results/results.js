@@ -132,8 +132,12 @@ let suites, studies, name;
 const percent = n => (n * 100).toFixed(1) + '%';
 const pValue = p => p === null ? 'no directional differences' : p < .001 ? 'p < 0.001' : 'p = ' + p.toFixed(3);
 
+function selection() {
+  return suites[name].splits[Number(split.value)] || suites[name];
+}
+
 function renderRankings() {
-  const view = suites[name].splits[Number(split.value)] || suites[name];
+  const view = selection();
   const geometry = name === 'bypass' ? ' Layouts show height × width and lateral offset in centimeters.' : '';
   $('#cases').textContent = view.count + ' placements per strategy · ' + view.seeds + ' distinct seeds.' + geometry;
   table.replaceChildren();
@@ -173,21 +177,42 @@ function renderRankings() {
   }
 }
 
-function renderTest() {
-  const test = suites[name].comparisons[pair.selectedIndex];
-  const change = test.delta_pp > 0 ? '+' : '';
-  const travel = test.path_delta_cm === null ? 'No placement was clean for both strategies, so we cannot compare gripper travel.'
-    : 'On the ' + test.both_clean + ' placements both strategies completed cleanly, the gripper traveled ' +
-      Math.abs(test.path_delta_cm).toFixed(3) + ' cm ' + (test.path_delta_cm < 0 ? 'less' : 'more') + ' on average with the first strategy.';
-  const difference = !test.gains && !test.losses ? 'Both strategies completed the same placements cleanly.' :
-    'The first strategy gained ' + test.gains + ' clean placements and lost ' + test.losses +
-    ' relative to the second. The difference in clean placement rates was ' + change + test.delta_pp.toFixed(1) + ' percentage points.';
-  $('#paired').textContent = difference + ' ' + travel;
-  $('#significance').textContent = 'We used two-sided sign tests by seed with a Holm correction. Clean placement rate · ' + pValue(test.clean_p_holm) +
-    '. Gripper travel · ' + (test.path_delta_cm === null ? 'unavailable' : pValue(test.path_p_holm)) + '.';
+function renderComparison() {
+  const view = selection();
+  const test = view.comparisons[pair.selectedIndex];
+  const subject = name === 'bypass' ? 'The agent detour' : 'The learned lift';
+  $('#pair-layout').textContent = view.label || 'All placements';
+  const difference = test.gains || test.losses
+    ? ' ' + subject + ' gained ' + test.gains + ' and lost ' + test.losses + ' clean placements (' +
+      (test.delta_pp > 0 ? '+' : '') + test.delta_pp.toFixed(1) + ' percentage points).'
+    : '';
+  $('#outcomes').textContent = test.both_clean + ' of ' + test.count + ' placements were clean with both strategies.' + difference;
+
+  const counts = $('#travel-counts');
+  counts.hidden = test.both_clean === 0;
+  counts.setAttribute('aria-label', subject + ' compared with the reference on shared clean placements');
+  const delta = test.path_delta_cm;
+  if (counts.hidden) {
+    $('#distance').textContent = 'Travel cannot be compared because no placement was clean with both strategies.';
+  } else {
+    const values = [test.shorter, test.tied, test.longer];
+    counts.querySelectorAll('dd').forEach((cell, i) => { cell.textContent = values[i]; });
+    $('#distance').textContent = delta === 0 ? 'Mean travel was the same for both strategies.' :
+      subject + ' traveled ' + Math.abs(delta).toFixed(3) + ' cm ' + (delta < 0 ? 'less' : 'farther') +
+      ' on average across these clean pairs.';
+  }
+  $('#significance').textContent = view.label
+    ? 'Select All placements to see the statistical tests for the full benchmark.'
+    : 'Two-sided sign tests by seed, with Holm correction across 24 tests. Clean placement rate · ' +
+      pValue(test.clean_p_holm) + '. Gripper travel · ' + (delta === null ? 'unavailable' : pValue(test.path_p_holm)) + '.';
 }
 
-function renderStudy(updateURL) {
+function renderLayout() {
+  renderRankings();
+  renderComparison();
+}
+
+function renderStudy(params) {
   const data = suites[name];
   const story = studies[name];
   suiteButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.suite === name)));
@@ -195,6 +220,8 @@ function renderStudy(updateURL) {
   split.replaceChildren(new Option('All placements', '-1'), ...data.splits.map((s, i) => new Option(s.label, i)));
   pair.replaceChildren(...data.comparisons.map(t => new Option(labels[t.candidate] + ' vs ' + labels[t.reference])));
   if (name === 'holdout') pair.selectedIndex = data.comparisons.findIndex(t => t.reference === 'replay');
+  if (params && data.splits[params.get('split')]?.methods) split.value = params.get('split');
+  if (params && data.comparisons[params.get('pair')]?.reference) pair.selectedIndex = Number(params.get('pair'));
   $('#raw').href = '/results/' + data.file;
   $('#finding').textContent = story.heading;
   $('#interpretation').textContent = story.finding;
@@ -216,36 +243,27 @@ function renderStudy(updateURL) {
     url.searchParams.set('pair', String(pair.selectedIndex));
     copy(url.href, 'Benchmark link copied.');
   };
-  if (updateURL) history.replaceState(null, '', '?suite=' + name + '#leaderboard');
-  renderRankings();
-  renderTest();
+  if (!params) history.replaceState(null, '', '?suite=' + name + '#leaderboard');
+  renderLayout();
 }
 
 try {
-  const [data, posts] = await Promise.all([load('leaderboard.json'), load('posts.json')]);
+  const [data, posts] = await Promise.all([load('leaderboard.json?v=df95c53e'), load('posts.json')]);
   studies = posts.studies;
   $('#copy-replay').onclick = () => copy(posts.replay.text, 'Replay post copied. Attach the MP4 when sharing.');
   suites = data.suites;
   const params = new URLSearchParams(location.search);
   name = Object.hasOwn(studies, params.get('suite')) ? params.get('suite') : 'holdout';
-  renderStudy(false);
-  if (suites[name].splits[params.get('split')]?.methods) {
-    split.value = params.get('split');
-    renderRankings();
-  }
-  if (suites[name].comparisons[params.get('pair')]?.reference) {
-    pair.selectedIndex = Number(params.get('pair'));
-    renderTest();
-  }
+  renderStudy(params);
   $('#board').hidden = false;
   suiteButtons.forEach(button => {
     button.onclick = () => {
       name = button.dataset.suite;
-      renderStudy(true);
+      renderStudy();
     };
   });
-  split.onchange = renderRankings;
-  pair.onchange = renderTest;
+  split.onchange = renderLayout;
+  pair.onchange = renderComparison;
 } catch {
   $('#cases').textContent = 'The leaderboard could not load. Download the full rankings below to review the results.';
   $('#copy-replay').hidden = $('.switches').hidden = $('#share').hidden = $('#copy-link').hidden = true;

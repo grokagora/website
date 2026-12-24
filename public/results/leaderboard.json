@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "verifier_sha256": "725d5869d0d38c49fe70190639bcc9964f772d567f1bfd8ef3531e8621ade9fe",
+  "verifier_sha256": "134964f99eaa1771bc08458e4567202b1c1f2693f3c299b4e36aaa4d2054759d",
   "holm_tests": 24,
   "suites": {
     "holdout": {
@@ -233,6 +233,83 @@
               "clean_path_total_cm": 1342.53,
               "rank": 6
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "learned",
+              "reference": "uncorrected",
+              "count": 24,
+              "seeds": 24,
+              "gains": 10,
+              "losses": 0,
+              "both_clean": 14,
+              "neither_clean": 0,
+              "delta_pp": 41.6667,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 14,
+              "path_delta_cm": 1.000714
+            },
+            {
+              "candidate": "learned",
+              "reference": "replay",
+              "count": 24,
+              "seeds": 24,
+              "gains": 12,
+              "losses": 0,
+              "both_clean": 12,
+              "neither_clean": 0,
+              "delta_pp": 50.0,
+              "shorter": 12,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -10.463333
+            },
+            {
+              "candidate": "learned",
+              "reference": "geometry",
+              "count": 24,
+              "seeds": 24,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 24,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 24,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -2.247917
+            },
+            {
+              "candidate": "learned",
+              "reference": "tight_geometry",
+              "count": 24,
+              "seeds": 24,
+              "gains": 4,
+              "losses": 0,
+              "both_clean": 20,
+              "neither_clean": 0,
+              "delta_pp": 16.6667,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 20,
+              "path_delta_cm": 0.7755
+            },
+            {
+              "candidate": "learned",
+              "reference": "fixed_high",
+              "count": 24,
+              "seeds": 24,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 24,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 24,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -18.980417
+            }
           ]
         },
         {
@@ -348,6 +425,83 @@
               "clean_path_total_cm": 1522.14,
               "rank": 6
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "learned",
+              "reference": "uncorrected",
+              "count": 24,
+              "seeds": 24,
+              "gains": 1,
+              "losses": 0,
+              "both_clean": 23,
+              "neither_clean": 0,
+              "delta_pp": 4.1667,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 23,
+              "path_delta_cm": 0.49913
+            },
+            {
+              "candidate": "learned",
+              "reference": "replay",
+              "count": 24,
+              "seeds": 24,
+              "gains": 12,
+              "losses": 0,
+              "both_clean": 12,
+              "neither_clean": 0,
+              "delta_pp": 50.0,
+              "shorter": 12,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -10.1875
+            },
+            {
+              "candidate": "learned",
+              "reference": "geometry",
+              "count": 24,
+              "seeds": 24,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 24,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 24,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -2.0075
+            },
+            {
+              "candidate": "learned",
+              "reference": "tight_geometry",
+              "count": 24,
+              "seeds": 24,
+              "gains": 4,
+              "losses": 0,
+              "both_clean": 20,
+              "neither_clean": 0,
+              "delta_pp": 16.6667,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 20,
+              "path_delta_cm": 0.9975
+            },
+            {
+              "candidate": "learned",
+              "reference": "fixed_high",
+              "count": 24,
+              "seeds": 24,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 24,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 24,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -18.8625
+            }
           ]
         }
       ],
@@ -362,13 +516,16 @@
           "both_clean": 37,
           "neither_clean": 0,
           "delta_pp": 22.9167,
+          "shorter": 0,
+          "tied": 0,
+          "longer": 37,
+          "path_delta_cm": 0.688919,
           "clean_signs": {
             "positive": 11,
             "negative": 0,
             "tied": 37
           },
           "clean_p": 0.0009765625,
-          "path_delta_cm": 0.688919,
           "path_seeds": 37,
           "path_signs": {
             "positive": 37,
@@ -389,13 +546,16 @@
           "both_clean": 24,
           "neither_clean": 0,
           "delta_pp": 50.0,
+          "shorter": 24,
+          "tied": 0,
+          "longer": 0,
+          "path_delta_cm": -10.325417,
           "clean_signs": {
             "positive": 24,
             "negative": 0,
             "tied": 24
           },
           "clean_p": 1.1920928955078125e-07,
-          "path_delta_cm": -10.325417,
           "path_seeds": 24,
           "path_signs": {
             "positive": 0,
@@ -416,13 +576,16 @@
           "both_clean": 48,
           "neither_clean": 0,
           "delta_pp": 0.0,
+          "shorter": 48,
+          "tied": 0,
+          "longer": 0,
+          "path_delta_cm": -2.127708,
           "clean_signs": {
             "positive": 0,
             "negative": 0,
             "tied": 48
           },
           "clean_p": null,
-          "path_delta_cm": -2.127708,
           "path_seeds": 48,
           "path_signs": {
             "positive": 0,
@@ -443,13 +606,16 @@
           "both_clean": 40,
           "neither_clean": 0,
           "delta_pp": 16.6667,
+          "shorter": 0,
+          "tied": 0,
+          "longer": 40,
+          "path_delta_cm": 0.8865,
           "clean_signs": {
             "positive": 8,
             "negative": 0,
             "tied": 40
           },
           "clean_p": 0.0078125,
-          "path_delta_cm": 0.8865,
           "path_seeds": 40,
           "path_signs": {
             "positive": 40,
@@ -470,13 +636,16 @@
           "both_clean": 48,
           "neither_clean": 0,
           "delta_pp": 0.0,
+          "shorter": 48,
+          "tied": 0,
+          "longer": 0,
+          "path_delta_cm": -18.921458,
           "clean_signs": {
             "positive": 0,
             "negative": 0,
             "tied": 48
           },
           "clean_p": null,
-          "path_delta_cm": -18.921458,
           "path_seeds": 48,
           "path_signs": {
             "positive": 0,
@@ -647,6 +816,53 @@
               "clean_path_total_cm": 5441.19,
               "rank": 4
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "learned",
+              "reference": "empirical",
+              "count": 48,
+              "seeds": 48,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 48,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 16,
+              "tied": 0,
+              "longer": 32,
+              "path_delta_cm": 0.17
+            },
+            {
+              "candidate": "learned",
+              "reference": "extra_quarter",
+              "count": 48,
+              "seeds": 48,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 48,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 36,
+              "tied": 0,
+              "longer": 12,
+              "path_delta_cm": -0.330208
+            },
+            {
+              "candidate": "learned",
+              "reference": "fixed_margin",
+              "count": 48,
+              "seeds": 48,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 48,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 48,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -2.328958
+            }
           ]
         },
         {
@@ -726,6 +942,53 @@
               "clean_path_total_cm": 6214.96,
               "rank": 4
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "learned",
+              "reference": "empirical",
+              "count": 48,
+              "seeds": 48,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 48,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 48,
+              "path_delta_cm": 0.5875
+            },
+            {
+              "candidate": "learned",
+              "reference": "extra_quarter",
+              "count": 48,
+              "seeds": 48,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 48,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 16,
+              "tied": 0,
+              "longer": 32,
+              "path_delta_cm": 0.086875
+            },
+            {
+              "candidate": "learned",
+              "reference": "fixed_margin",
+              "count": 48,
+              "seeds": 48,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 48,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 48,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -1.921458
+            }
           ]
         }
       ],
@@ -740,13 +1003,16 @@
           "both_clean": 96,
           "neither_clean": 0,
           "delta_pp": 0.0,
+          "shorter": 16,
+          "tied": 0,
+          "longer": 80,
+          "path_delta_cm": 0.37875,
           "clean_signs": {
             "positive": 0,
             "negative": 0,
             "tied": 96
           },
           "clean_p": null,
-          "path_delta_cm": 0.37875,
           "path_seeds": 96,
           "path_signs": {
             "positive": 80,
@@ -767,13 +1033,16 @@
           "both_clean": 96,
           "neither_clean": 0,
           "delta_pp": 0.0,
+          "shorter": 52,
+          "tied": 0,
+          "longer": 44,
+          "path_delta_cm": -0.121667,
           "clean_signs": {
             "positive": 0,
             "negative": 0,
             "tied": 96
           },
           "clean_p": null,
-          "path_delta_cm": -0.121667,
           "path_seeds": 96,
           "path_signs": {
             "positive": 44,
@@ -794,13 +1063,16 @@
           "both_clean": 96,
           "neither_clean": 0,
           "delta_pp": 0.0,
+          "shorter": 96,
+          "tied": 0,
+          "longer": 0,
+          "path_delta_cm": -2.125208,
           "clean_signs": {
             "positive": 0,
             "negative": 0,
             "tied": 96
           },
           "clean_p": null,
-          "path_delta_cm": -2.125208,
           "path_seeds": 96,
           "path_signs": {
             "positive": 0,
@@ -1007,6 +1279,68 @@
               "clean_path_total_cm": 0.0,
               "rank": 5
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "search",
+              "reference": "near_end",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 8,
+              "path_delta_cm": 0.04875
+            },
+            {
+              "candidate": "search",
+              "reference": "replay_x",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -5.02375
+            },
+            {
+              "candidate": "search",
+              "reference": "over",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -33.0375
+            },
+            {
+              "candidate": "search",
+              "reference": "high",
+              "count": 8,
+              "seeds": 8,
+              "gains": 8,
+              "losses": 0,
+              "both_clean": 0,
+              "neither_clean": 0,
+              "delta_pp": 100.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": null
+            }
           ]
         },
         {
@@ -1103,6 +1437,68 @@
               ],
               "clean_path_total_cm": 0.0,
               "rank": 5
+            }
+          ],
+          "comparisons": [
+            {
+              "candidate": "search",
+              "reference": "near_end",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 8,
+              "path_delta_cm": 0.04125
+            },
+            {
+              "candidate": "search",
+              "reference": "replay_x",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 7,
+              "tied": 0,
+              "longer": 1,
+              "path_delta_cm": -9.02125
+            },
+            {
+              "candidate": "search",
+              "reference": "over",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -39.0325
+            },
+            {
+              "candidate": "search",
+              "reference": "high",
+              "count": 8,
+              "seeds": 8,
+              "gains": 8,
+              "losses": 0,
+              "both_clean": 0,
+              "neither_clean": 0,
+              "delta_pp": 100.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": null
             }
           ]
         },
@@ -1201,6 +1597,68 @@
               "clean_path_total_cm": 0.0,
               "rank": 5
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "search",
+              "reference": "near_end",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 8,
+              "path_delta_cm": 0.04875
+            },
+            {
+              "candidate": "search",
+              "reference": "replay_x",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -5.02375
+            },
+            {
+              "candidate": "search",
+              "reference": "over",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -39.03125
+            },
+            {
+              "candidate": "search",
+              "reference": "high",
+              "count": 8,
+              "seeds": 8,
+              "gains": 8,
+              "losses": 0,
+              "both_clean": 0,
+              "neither_clean": 0,
+              "delta_pp": 100.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": null
+            }
           ]
         },
         {
@@ -1297,6 +1755,68 @@
               ],
               "clean_path_total_cm": 0.0,
               "rank": 5
+            }
+          ],
+          "comparisons": [
+            {
+              "candidate": "search",
+              "reference": "near_end",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 8,
+              "path_delta_cm": 0.055
+            },
+            {
+              "candidate": "search",
+              "reference": "replay_x",
+              "count": 8,
+              "seeds": 8,
+              "gains": 1,
+              "losses": 0,
+              "both_clean": 7,
+              "neither_clean": 0,
+              "delta_pp": 12.5,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 7,
+              "path_delta_cm": 3.612857
+            },
+            {
+              "candidate": "search",
+              "reference": "over",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -34.39875
+            },
+            {
+              "candidate": "search",
+              "reference": "high",
+              "count": 8,
+              "seeds": 8,
+              "gains": 8,
+              "losses": 0,
+              "both_clean": 0,
+              "neither_clean": 0,
+              "delta_pp": 100.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": null
             }
           ]
         },
@@ -1395,6 +1915,68 @@
               "clean_path_total_cm": 0.0,
               "rank": 4
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "search",
+              "reference": "near_end",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 8,
+              "path_delta_cm": 0.045
+            },
+            {
+              "candidate": "search",
+              "reference": "replay_x",
+              "count": 8,
+              "seeds": 8,
+              "gains": 8,
+              "losses": 0,
+              "both_clean": 0,
+              "neither_clean": 0,
+              "delta_pp": 100.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": null
+            },
+            {
+              "candidate": "search",
+              "reference": "over",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -48.59125
+            },
+            {
+              "candidate": "search",
+              "reference": "high",
+              "count": 8,
+              "seeds": 8,
+              "gains": 8,
+              "losses": 0,
+              "both_clean": 0,
+              "neither_clean": 0,
+              "delta_pp": 100.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": null
+            }
           ]
         },
         {
@@ -1492,6 +2074,68 @@
               "clean_path_total_cm": 0.0,
               "rank": 5
             }
+          ],
+          "comparisons": [
+            {
+              "candidate": "search",
+              "reference": "near_end",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 8,
+              "path_delta_cm": 0.05
+            },
+            {
+              "candidate": "search",
+              "reference": "replay_x",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -3.38
+            },
+            {
+              "candidate": "search",
+              "reference": "over",
+              "count": 8,
+              "seeds": 8,
+              "gains": 0,
+              "losses": 0,
+              "both_clean": 8,
+              "neither_clean": 0,
+              "delta_pp": 0.0,
+              "shorter": 8,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": -47.37875
+            },
+            {
+              "candidate": "search",
+              "reference": "high",
+              "count": 8,
+              "seeds": 8,
+              "gains": 8,
+              "losses": 0,
+              "both_clean": 0,
+              "neither_clean": 0,
+              "delta_pp": 100.0,
+              "shorter": 0,
+              "tied": 0,
+              "longer": 0,
+              "path_delta_cm": null
+            }
           ]
         }
       ],
@@ -1506,13 +2150,16 @@
           "both_clean": 48,
           "neither_clean": 0,
           "delta_pp": 0.0,
+          "shorter": 0,
+          "tied": 0,
+          "longer": 48,
+          "path_delta_cm": 0.048125,
           "clean_signs": {
             "positive": 0,
             "negative": 0,
             "tied": 8
           },
           "clean_p": null,
-          "path_delta_cm": 0.048125,
           "path_seeds": 8,
           "path_signs": {
             "positive": 8,
@@ -1533,13 +2180,16 @@
           "both_clean": 39,
           "neither_clean": 0,
           "delta_pp": 18.75,
+          "shorter": 31,
+          "tied": 0,
+          "longer": 8,
+          "path_delta_cm": -3.95641,
           "clean_signs": {
             "positive": 8,
             "negative": 0,
             "tied": 0
           },
           "clean_p": 0.0078125,
-          "path_delta_cm": -3.95641,
           "path_seeds": 8,
           "path_signs": {
             "positive": 0,
@@ -1560,13 +2210,16 @@
           "both_clean": 48,
           "neither_clean": 0,
           "delta_pp": 0.0,
+          "shorter": 48,
+          "tied": 0,
+          "longer": 0,
+          "path_delta_cm": -40.245,
           "clean_signs": {
             "positive": 0,
             "negative": 0,
             "tied": 8
           },
           "clean_p": null,
-          "path_delta_cm": -40.245,
           "path_seeds": 8,
           "path_signs": {
             "positive": 0,
@@ -1587,13 +2240,16 @@
           "both_clean": 0,
           "neither_clean": 0,
           "delta_pp": 100.0,
+          "shorter": 0,
+          "tied": 0,
+          "longer": 0,
+          "path_delta_cm": null,
           "clean_signs": {
             "positive": 8,
             "negative": 0,
             "tied": 0
           },
           "clean_p": 0.0078125,
-          "path_delta_cm": null,
           "path_seeds": 0,
           "path_signs": {
             "positive": 0,

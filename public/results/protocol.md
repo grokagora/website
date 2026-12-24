@@ -36,6 +36,8 @@ For lift trials, we match the seed, divider height and layout across strategies.
 
 The candidate is the learned lift on both lift suites and the search policy on detours. Each is compared against every other method in its suite. Gains and losses count placements clean only for the candidate or only for the reference. The clean difference in percentage points is 100 × (gains − losses) / matched placements. The path difference averages candidate minus reference only where both finished cleanly. Positive path differences mean longer travel for the candidate.
 
+Each layout has its own paired summary in `splits[].comparisons`. Shorter, tied and longer count individual placements where both strategies finished cleanly. The direction compares the candidate with the reference using the recorded path lengths. A seed can contribute several placements to those counts in the full detour benchmark. The sign tests below use one vote per seed and apply only to the full benchmark.
+
 The holdout comparison with the first model (`uncorrected`) checks what changed with the corrected model. The recorded differences do not isolate the causal effect of a particular training change. The corrected model gained 11 clean placements and lost none, but traveled 0.689 cm farther on average across the 37 common clean cases. Against replay it gained 24 placements and traveled 10.325 cm less on the 24 common clean cases. Subtracting separate table means would mix different sets of placements.
 
 ## Uncertainty and interpretation

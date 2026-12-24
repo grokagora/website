@@ -85,6 +85,10 @@ tbody tr:first-child .meter span{background:var(--ink)}
 .hint,#significance{font-size:14px;color:var(--sea);margin-top:16px}
 .analysis{margin:60px auto 28px;align-items:start}
 .analysis select{margin:14px 0;width:100%}
+#travel-counts{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;padding:14px 0;border-block:1px solid var(--hairline);text-align:center}
+#travel-counts div+div{border-left:1px solid var(--hairline)}
+#travel-counts dt{font-size:14px;color:var(--sea)}
+#travel-counts dd{margin:4px 0 0;font:400 28px/1.1 var(--serif);font-variant-numeric:tabular-nums}
 .analysis .arrow,.invitation .cta{margin-top:18px}
 .links{border-top:1px solid var(--hairline);padding-top:16px}
 .publish{grid-template-columns:49% 45%}
