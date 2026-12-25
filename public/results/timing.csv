@@ -1,0 +1,17 @@
+cone,step_ms,under_mm,motion,cases,baseline_on_target,baseline_contact,baseline_clean,early_clean,early_mean_path_cm
+elliptic,1,0,advance,48,48,25,23,48,111.612753
+elliptic,1,0,vertical,48,10,48,0,48,119.548071
+elliptic,1,5,advance,48,42,48,0,48,110.723372
+elliptic,1,5,vertical,48,0,48,0,48,118.547375
+elliptic,2,0,advance,48,48,29,19,48,111.613309
+elliptic,2,0,vertical,48,9,48,0,48,119.549751
+elliptic,2,5,advance,48,35,48,0,48,110.724024
+elliptic,2,5,vertical,48,0,48,0,48,118.549127
+pyramidal,1,0,advance,48,47,32,16,48,111.610985
+pyramidal,1,0,vertical,48,5,48,0,48,119.546418
+pyramidal,1,5,advance,48,34,48,0,48,110.721592
+pyramidal,1,5,vertical,48,2,48,0,48,118.545712
+pyramidal,2,0,advance,48,47,30,18,48,111.611008
+pyramidal,2,0,vertical,48,3,48,0,48,119.547749
+pyramidal,2,5,advance,48,32,48,0,48,110.721727
+pyramidal,2,5,vertical,48,3,48,0,48,118.546888
