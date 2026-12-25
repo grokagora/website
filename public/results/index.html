@@ -29,13 +29,13 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/vendor/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/results/results.css?v=bbeb894a">
+  <link rel="stylesheet" href="/results/results.css?v=616feaae">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <link rel="stylesheet" href="/media-controls.css?v=0f7b854d">
   <script defer src="/choices.js?v=9a02f6cd"></script>
   <script defer src="/media-controls.js?v=7d65ef8a"></script>
-  <script type="module" src="/results/results.js?v=e820c884"></script>
+  <script type="module" src="/results/results.js?v=3b657fcc"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -132,23 +132,61 @@
     <div>
       <p class="label">MuJoCo <span>·</span> 1 kg <span>·</span> Four seconds</p>
       <h2 id="early-title">Close the fingers <em>160 ms earlier</em></h2>
-      <p>While the gripper was still lining up with the cube, we started closing its fingers. That gave it 400 milliseconds to close instead of 240. The arm still lifted at 1.20 seconds.</p>
-      <p>With the original timing, the cube landed near the goal 365 times. On 289 of those runs it also hit the divider. That left <strong>76 clean placements</strong>. Earlier closure cleared all 768 cases.</p>
-      <a class="arrow" href="https://github.com/grokagora/.github/blob/main/research/robotics/four-seconds/timing.csv">Inspect the timing counts <i data-icon="arrow-up-right"></i></a>
+      <p>We started closing the fingers while the gripper was still lining up with the cube. Both schedules began lifting at 1.20 seconds and finished in four seconds.</p>
+      <figure class="timing-chart">
+        <figcaption class="label">Close command <span>→</span> Lift at 1.20 s</figcaption>
+        <div><span>Original · 0.96 s</span><span class="timing-track"><span>240 ms</span></span></div>
+        <div><span>Earlier · 0.80 s</span><span class="timing-track"><span>400 ms</span></span></div>
+      </figure>
+      <p>With the original timing, all 76 clean placements came from forward lifts with an exact height reading. When the reading was 5 mm low, 143 of 192 forward lifts ended near the goal. All 192 recorded divider contact.</p>
+      <p class="hint">We selected one grip setting in an exploratory test. Each condition repeats the same 48 new starts. The chart shows command times. Actual finger contact can vary.</p>
+      <div class="actions">
+        <a class="arrow" href="https://github.com/grokagora/.github/blob/main/research/robotics/four-seconds/timing.csv">Inspect the timing counts <i data-icon="arrow-up-right"></i></a>
+        <a class="arrow" href="/results/timing.csv?v=dcc27227" download>Download CSV <i data-icon="download"></i></a>
+      </div>
     </div>
     <div>
-      <p class="label">Clean placements out of 192</p>
-      <table aria-describedby="timing-note">
-        <caption class="sr">Clean placements by contact model, physics step and closing time</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">Step</th><th scope="col">Original</th><th scope="col">Earlier</th></tr></thead>
+      <form id="timing-filters" aria-label="Compare the 1 kg lifts" hidden>
+        <div>
+          <label for="timing-motion">Lift motion</label>
+          <select id="timing-motion" name="motion">
+            <option value="">Both</option><option value="advance">Forward</option><option value="vertical">Vertical</option>
+          </select>
+        </div>
+        <div>
+          <label for="timing-reading">Height reading</label>
+          <select id="timing-reading" name="under_mm">
+            <option value="">Both</option><option value="0">Exact</option><option value="5">5 mm low</option>
+          </select>
+        </div>
+        <button id="timing-reset" type="button">Reset</button>
+      </form>
+      <p class="label" id="timing-status">768 runs per schedule · 48 starts × 16 conditions</p>
+      <table id="timing-outcomes" aria-describedby="timing-status timing-note">
+        <caption class="sr">Placement and contact counts by closing schedule</caption>
+        <thead><tr><th scope="col">Outcome</th><th scope="col">Original</th><th scope="col">Earlier</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Pyramidal</th><td>2 ms</td><td style="--share:9.375%">18</td><td>192</td></tr>
-          <tr><th scope="row">Elliptic</th><td>2 ms</td><td style="--share:9.896%">19</td><td>192</td></tr>
-          <tr><th scope="row">Pyramidal</th><td>1 ms</td><td style="--share:8.333%">16</td><td>192</td></tr>
-          <tr><th scope="row">Elliptic</th><td>1 ms</td><td style="--share:11.979%">23</td><td>192</td></tr>
+          <tr data-outcome="target"><th scope="row">Near goal</th><td>365</td><td>768</td></tr>
+          <tr data-outcome="contact"><th scope="row">Divider contact</th><td>692</td><td>0</td></tr>
+          <tr data-outcome="both"><th scope="row">Near goal with contact</th><td>289</td><td>0</td></tr>
+          <tr data-outcome="clean"><th scope="row">Clean placements</th><td>76</td><td>768</td></tr>
         </tbody>
       </table>
-      <p id="timing-note" class="hint">We selected one grip setting during an exploratory test. Each row repeats the same 48 new starts with two paths and two height readings. A clean lift finishes within 5 cm of the goal without touching the divider at any physics step.</p>
+      <p id="timing-summary" role="status" aria-atomic="true">With the original timing, 289 of 365 runs near the goal also recorded divider contact. Earlier closure cleared all 768 cases.</p>
+      <p id="timing-note" class="hint">A clean placement ends less than 5 cm from the goal without divider contact at any physics step. Each run counts once per row and can appear in several rows.</p>
+      <details open>
+        <summary>Clean placements by contact model and step</summary>
+        <table id="timing-models">
+          <caption class="label">Clean placements out of 192 per row</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Step</th><th scope="col">Original</th><th scope="col">Earlier</th></tr></thead>
+          <tbody>
+            <tr data-model="pyramidal/2"><th scope="row">Pyramidal</th><td>2 ms</td><td style="--share:9.375%">18</td><td>192</td></tr>
+            <tr data-model="elliptic/2"><th scope="row">Elliptic</th><td>2 ms</td><td style="--share:9.896%">19</td><td>192</td></tr>
+            <tr data-model="pyramidal/1"><th scope="row">Pyramidal</th><td>1 ms</td><td style="--share:8.333%">16</td><td>192</td></tr>
+            <tr data-model="elliptic/1"><th scope="row">Elliptic</th><td>1 ms</td><td style="--share:11.979%">23</td><td>192</td></tr>
+          </tbody>
+        </table>
+      </details>
     </div>
   </section>
   <section class="wrap analysis comparison" id="recovery" aria-labelledby="recovery-title">

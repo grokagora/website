@@ -2,6 +2,48 @@ import { $, copy, icon, load } from './shared.js?v=51c1ea73';
 import { compare, levels, parseGrip } from './grip.js?v=a7079891';
 import { parseRecovery, compareRecovery } from './recovery.js?v=6bf83db4';
 
+async function loadTiming() {
+  const { parseTiming, compareTiming } = await import('./timing.js?v=537dee04');
+  const response = await fetch($('#early-grip a[download]').href);
+  if (!response.ok) throw new Error('Timing data unavailable');
+  const rows = parseTiming(await response.text());
+  const form = $('#timing-filters');
+  const table = $('#timing-models');
+
+  function update() {
+    const {cases, models, outcomes} = compareTiming(rows, Object.fromEntries(new FormData(form)));
+    $('#timing-status').textContent = cases + ' runs per schedule · 48 starts × ' + cases / 48 + ' conditions';
+    for (const row of $('#timing-outcomes').tBodies[0].rows) {
+      const [original, earlier] = outcomes[row.dataset.outcome];
+      row.cells[1].textContent = original;
+      row.cells[2].textContent = earlier;
+    }
+    table.caption.textContent = 'Clean placements out of ' + cases / 4 + ' per row';
+    for (const row of table.tBodies[0].rows) {
+      const [original, earlier] = models[row.dataset.model];
+      row.cells[2].textContent = original;
+      row.cells[2].style.setProperty('--share', 100 * original / earlier + '%');
+      row.cells[3].textContent = earlier;
+    }
+    $('#timing-summary').textContent = 'With the original timing, ' + outcomes.both[0] + ' of ' +
+      outcomes.target[0] + ' runs near the goal also recorded divider contact. Earlier closure cleared all ' + cases + ' cases.';
+  }
+
+  $('#timing-reset').onclick = () => {
+    form.reset();
+    for (const select of form.querySelectorAll('select')) select.dispatchEvent(new Event('input'));
+    update();
+  };
+  form.onchange = update;
+  update();
+  table.closest('details').open = false;
+  form.hidden = false;
+}
+
+loadTiming().catch(() => {
+  $('#timing-status').textContent = 'All 768 runs per schedule · Filters unavailable';
+});
+
 async function loadRecovery() {
   const response = await fetch($('#recovery a[download]').href);
   if (!response.ok) throw new Error('Recovery data unavailable');
