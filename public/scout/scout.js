@@ -124,6 +124,47 @@ function render() {
   showRole();
 }
 
+async function showCalibration(report) {
+  const section = $('#calibration');
+  section.hidden = true;
+  if (selected !== 'twinwm') return;
+
+  const module = await import('./calibration.js?v=bf8e3169').catch(error => {
+    console.warn('Calibration comparison unavailable.', error);
+  });
+  if (!module || selected !== 'twinwm') return;
+  const pairs = module.calibrationPairs(report);
+  if (!pairs.length) return;
+  section.hidden = false;
+
+  const table = section.querySelector('table');
+  const buttons = section.querySelectorAll('[data-bias]');
+  function filter(bias) {
+    const visible = pairs.filter(pair => bias === 'all' || pair.bias === bias);
+    for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.bias === bias);
+    for (const body of [...table.tBodies]) body.remove();
+    for (const pair of visible) {
+      const body = table.createTBody();
+      const title = node('th', 'Seed ' + pair.seed + ' · Reference ' + pair.reference + ' cm');
+      title.scope = 'rowgroup';
+      title.colSpan = 4;
+      body.insertRow().append(title);
+      pair.lifts.forEach((lift, i) => {
+        const label = node('th', i ? 'Corrected' : 'Raw');
+        label.scope = 'row';
+        body.insertRow().append(label, node('td', lift.divider + ' cm'), node('td', lift.error + ' mm'),
+          node('td', lift.contact ? 'Yes' : 'No', lift.contact ? 'contact' : ''));
+      });
+    }
+    const lifts = visible.flatMap(pair => pair.lifts);
+    const reached = lifts.filter(lift => lift.reached).length;
+    const contacts = lifts.filter(lift => lift.contact).length;
+    $('#calibration-status').textContent = reached + ' of ' + lifts.length + ' reached the target · ' + contacts + ' touched the divider';
+  }
+  for (const button of buttons) button.onclick = () => filter(button.dataset.bias);
+  filter('all');
+}
+
 function comparison(report) {
   $('#trials').textContent = (report.trials.length * 2) + ' trials';
   $('#protocol').textContent = report.title;
@@ -143,7 +184,8 @@ function comparison(report) {
     chart.append(row);
   }
   const score = trial => trial.final_error_cm.toFixed(2) + (trial.clean ? ' ✓' : ' ×');
-  $('tbody').replaceChildren(...report.trials.map(pair => {
+  showCalibration(report);
+  $('#details tbody').replaceChildren(...report.trials.map(pair => {
     const row = node('tr');
     for (const cell of [pair.seed, pair.wall_cm+' cm', score(pair.baseline), score(pair.candidate)]) row.append(node('td',cell));
     return row;
@@ -171,7 +213,7 @@ try {
   if (requested && requested === selected) {
     $('#details').open = showTrials;
     await document.fonts.ready;
-    showExperiment(showTrials || params.has('role'));
+    showExperiment(showTrials || params.has('role') || requested === 'twinwm');
   }
 } catch (error) {
   const message = node('p', error.message, 'error');

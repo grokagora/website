@@ -27,7 +27,7 @@
   <meta name="theme-color" content="#fff8eb">
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/scout/scout.css?v=44c021b9">
+  <link rel="stylesheet" href="/scout/scout.css?v=3534af17">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <script defer src="/choices.js?v=9a02f6cd"></script>
@@ -123,6 +123,20 @@
           <p id="method"></p>
           <div class="row result"><b id="verdict"></b><span>Clean placements</span></div>
           <div id="chart"></div>
+          <section id="calibration" aria-labelledby="calibration-title" hidden>
+            <h3 id="calibration-title">Why did the closer lift fail?</h3>
+            <p>All eight lifts reached the target. With readings 15 mm low, the cube touched the divider on both uncorrected lifts. Correcting the reading cleared the divider both times, even though the cube landed slightly farther from the target.</p>
+            <p>We subtracted the error on the 19.5 cm reference from the divider reading. Final error is the distance from the cube to the target.</p>
+            <div class="bias" role="group" aria-label="Filter pairs by sensor error">
+              <button type="button" data-bias="all" aria-pressed="true">All pairs</button>
+              <button type="button" data-bias="low" aria-pressed="false">15 mm low</button>
+              <button type="button" data-bias="high" aria-pressed="false">15 mm high</button>
+            </div>
+            <p id="calibration-status" role="status"></p>
+            <table aria-label="Raw and corrected lifts by placement">
+              <thead><tr><th scope="col">Reading</th><th scope="col">Divider</th><th scope="col">Final error</th><th scope="col">Contact</th></tr></thead>
+            </table>
+          </section>
           <details id="details">
             <summary>View all eight trials</summary>
             <table><thead><tr><th>Seed</th><th>Divider</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody></tbody></table>
@@ -192,6 +206,6 @@
   </div>
   <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script type="module" src="/scout/scout.js?v=ec73d9ed"></script>
+<script type="module" src="/scout/scout.js?v=9218f3c0"></script>
 </body>
 </html>
