@@ -81,6 +81,15 @@ h3{font-size:clamp(26px,2.2vw,34px);line-height:1.13;text-wrap:pretty}
 .bars i{height:15px;flex:1;background:#e4ddce}
 .bars .clean{background:var(--sage-edge)}
 .comparison:last-child .clean{background:var(--ink)}
+#calibration{border-top:1px solid var(--hairline);margin-top:24px;padding-top:12px}
+#calibration p{margin:8px 0 14px;text-wrap:pretty}
+#calibration p+p,#calibration-status{color:var(--sea);font-size:14px}
+.bias{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 12px}
+.bias button{min-height:44px;padding-inline:clamp(7px,2vw,14px)}
+.bias button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#calibration table{font-size:14px}
+#calibration th[scope=rowgroup]{background:var(--sage);padding:7px 10px}
+#calibration .contact{color:#923e1c;font-weight:500}
 details{font-size:14px;margin:18px 0}
 summary{cursor:pointer;font-weight:400;padding:7px 0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0}

@@ -20,6 +20,7 @@ jobs:
       - run: python3 -I tools/benchmark.py
       - run: python3 -I tools/posts.py --check
       - run: output/build-env/bin/python -I -m unittest discover -s tools
+      - run: node tools/check_calibration.mjs
       - run: node tools/check_dawn.mjs
       - run: node tools/check_grip.mjs
       - run: node tools/check_locations.mjs
