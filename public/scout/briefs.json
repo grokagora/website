@@ -60,10 +60,10 @@
             "carry_cm": 15.1,
             "lift_peak_cm": 15.079,
             "path_cm": 127.99,
-            "contact_sample": 0,
+            "contact_sample": 1,
             "final_error_cm": 0.854,
             "success": 1,
-            "clean": true
+            "clean": false
           }
         },
         {
@@ -125,9 +125,11 @@
       },
       "candidate": {
         "name": "Local clearance",
-        "clean": 3,
-        "mean_clean_path_cm": 122.96
-      }
+        "clean": 2,
+        "mean_clean_path_cm": 120.45
+      },
+      "contact_hz": 500,
+      "replayed_on": "2026-12-27"
     },
     "team": {
       "plan": {
@@ -142,7 +144,7 @@
         "status": "regressed",
         "headline": "The fixed margin cleared the divider more consistently.",
         "findings": [
-          "The proposed method completed 3 of 4 placements cleanly, compared with 4 of 4 for the baseline."
+          "The fixed margin cleared all four placements. The local rule cleared two. The original check missed contact at the 12.1 cm divider."
         ],
         "checks": [
           {
@@ -303,7 +305,9 @@
         "name": "Calibrated reading",
         "clean": 4,
         "mean_clean_path_cm": 114.78
-      }
+      },
+      "contact_hz": 500,
+      "replayed_on": "2026-12-27"
     },
     "team": {
       "plan": {
@@ -471,7 +475,9 @@
         "name": "Relative lift",
         "clean": 4,
         "mean_clean_path_cm": 123.38
-      }
+      },
+      "contact_hz": 500,
+      "replayed_on": "2026-12-27"
     },
     "team": {
       "plan": {
@@ -524,8 +530,8 @@
       "title": "Adjusting clearance after each trial",
       "replication": false,
       "hypothesis": "Can feedback shorten the gripper’s path without increasing collisions?",
-      "method": "Both methods start with 3.25 cm of clearance. The adaptive method lowers the margin by 0.25 cm after a clean placement and raises it by 0.5 cm otherwise. The margin stays between 2.5 and 4.5 cm and resets at the start of each batch.",
-      "limitation": "We tested four placements in MuJoCo using our own methods. We did not run the source models, replicate the original studies or test physical robots.",
+      "method": "Both methods started 3.25 cm above the divider. The adaptive controller lowered that margin by 0.25 cm after each placement it scored as clean and would raise it by 0.5 cm after a failure. The original readings led it to use margins of 3.25, 3, 2.75 and 2.5 cm.",
+      "limitation": "The original controller checked contact every 40 ms. We replayed its commands unchanged. Detecting contact on lift two would have changed the next lift. We have not tested that alternative.",
       "count": 4,
       "trials": [
         {
@@ -572,10 +578,10 @@
             "carry_cm": 16.7,
             "lift_peak_cm": 16.671,
             "path_cm": 131.02,
-            "contact_sample": 0,
+            "contact_sample": 1,
             "final_error_cm": 0.924,
             "success": 1,
-            "clean": true
+            "clean": false
           }
         },
         {
@@ -597,10 +603,10 @@
             "carry_cm": 20.25,
             "lift_peak_cm": 20.23,
             "path_cm": 112.7,
-            "contact_sample": 0,
+            "contact_sample": 1,
             "final_error_cm": 0.729,
             "success": 1,
-            "clean": true
+            "clean": false
           }
         },
         {
@@ -637,24 +643,26 @@
       },
       "candidate": {
         "name": "Adaptive clearance",
-        "clean": 3,
-        "mean_clean_path_cm": 115.37
-      }
+        "clean": 1,
+        "mean_clean_path_cm": 102.4
+      },
+      "contact_hz": 500,
+      "replayed_on": "2026-12-27"
     },
     "team": {
       "plan": {
         "track": "feedback",
         "question": "Can feedback shorten the gripper’s path without increasing collisions?",
-        "design": "Both methods start with 3.25 cm of clearance. The adaptive method lowers the margin by 0.25 cm after a clean placement and raises it by 0.5 cm otherwise. The margin stays between 2.5 and 4.5 cm and resets at the start of each batch.",
+        "design": "Both methods started 3.25 cm above the divider. The adaptive controller lowered that margin by 0.25 cm after each placement it scored as clean and would raise it by 0.5 cm after a failure. The original readings led it to use margins of 3.25, 3, 2.75 and 2.5 cm.",
         "baseline": "Fixed clearance",
         "candidate": "Adaptive clearance",
         "metric": "We compare the number of clean placements first. If both methods succeed on exactly the same placements, we compare average gripper travel on those trials."
       },
       "audit": {
         "status": "regressed",
-        "headline": "The fixed margin produced more clean placements than the adaptive method.",
+        "headline": "Only the first lift in the recorded feedback sequence cleared the divider.",
         "findings": [
-          "The proposed method completed 3 of 4 placements cleanly, compared with 4 of 4 for the baseline."
+          "The fixed margin cleared all four placements. Checking every physics step caught two more contacts in the recorded sequence, on lifts two and three."
         ],
         "checks": [
           {
@@ -671,7 +679,7 @@
           }
         ],
         "limitations": [
-          "This initial comparison covers four simulated placements per method.",
+          "The replay kept all four recorded lift heights. A controller using finer feedback would have chosen a different third lift.",
           "It does not establish how the original models or physical robots would perform.",
           "The results await independent replication."
         ],
