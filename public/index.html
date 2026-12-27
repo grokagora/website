@@ -212,7 +212,7 @@
             <tr><th scope="row">Calibrated</th><td>4/4</td><td>0</td></tr>
           </tbody>
         </table>
-        <p>Our researchers chose the source. These counts come from the original simulation.</p>
+        <p>Our researchers chose the source. Checking every physics step confirmed both scores.</p>
         <a class="inline" href="/scout/?trials=1#twinwm">Inspect all eight trials<svg aria-hidden="true"><use href="#ne"/></svg></a>
       </div>
     </div>
@@ -263,18 +263,18 @@
         <p class="eyebrow"><span class="index">02</span>Robotics methodology</p>
         <h2 id="discovery-title">How we test<br><em>robot skills.</em></h2>
         <p>Our team selected the first four studies. The lab can also search X for robotics research through the xAI API. The lab can run a matching simulation automatically. Our team reviews other leads and approves each report before publication.</p>
-        <p>We chose the sources for the first four experiments. Each compared two methods in four scenes. Calibration added two clean placements and skill transfer added one. Learned clearance and feedback each lost one.</p>
+        <p>The cube landed on target in all 32 simulations. Checking the divider every 2 milliseconds revealed contact in eight runs. Our original check, every 40 milliseconds, caught five.</p>
         <div class="resources">
           <a class="inline" href="/docs/#scout-routing">How the teams would work<svg><use href="#ne"/></svg></a>
-          <a class="inline" href="/docs/#scout-validation">Evaluation criteria<svg><use href="#ne"/></svg></a>
+          <a class="inline" href="/scout/#contact-audit">How we checked contact<svg><use href="#ne"/></svg></a>
         </div>
       </div>
       <div class="findings">
         <div class="tabs" role="group" aria-label="Recorded experiment" hidden>
           <button data-idea="twinwm" data-question="Can calibration correct a biased height reading?" aria-pressed="true">Sensor bias</button>
           <button data-idea="robotskills" data-question="Can a robot reuse a lift at a new height?" aria-pressed="false">Skill transfer</button>
-          <button data-idea="egoexowm" data-question="Does learned clearance outperform a fixed margin?" aria-pressed="false">Clearance</button>
-          <button data-idea="live-imitation" data-question="Can feedback from one lift improve the next?" aria-pressed="false">Feedback</button>
+          <button data-idea="egoexowm" data-question="Did the local rule beat a fixed margin?" aria-pressed="false">Clearance</button>
+          <button data-idea="live-imitation" data-question="How did the recorded feedback sequence perform?" aria-pressed="false">Feedback</button>
         </div>
         <div id="comparison" aria-live="polite" hidden>
           <h3></h3>
@@ -282,7 +282,7 @@
             <thead></thead>
             <tbody></tbody>
           </table>
-          <div class="key"><span>✓ Clean placement</span><span>× Contact or miss</span></div>
+          <div class="key"><span>✓ Clean at 500 Hz</span><span>× Contact or miss</span></div>
         </div>
         <div class="resources">
           <a class="inline" id="report-link" href="/scout/"><span>View experiment reports</span><svg><use href="#ne"/></svg></a>

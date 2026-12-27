@@ -270,8 +270,9 @@
         <ol class="steps">
           <li>Open <a href="/scout/#twinwm">TwinWM</a>. The paper describes how to train a video model using digital twins. We tested whether a single reference measurement could correct a biased sensor.</li>
           <li>Review the eight trials. We tested both methods in the same four scenes. Calibration increased clean placements from two to four.</li>
-          <li>Compare the other three experiments. <a href="/scout/#robotskills">Bounded skill transfer</a> gained one clean placement. <a href="/scout/#egoexowm">Learned clearance</a> and <a href="/scout/#live-imitation">feedback control</a> each lost one. These findings apply only to the simulated placements. We did not run the original models.</li>
+          <li>Compare the other three experiments. <a href="/scout/#robotskills">Bounded skill transfer</a> gained one clean placement. The fixed margin cleared all four placements in each of the other comparisons. The <a href="/scout/#egoexowm">local rule</a> cleared two. The <a href="/scout/#live-imitation">recorded feedback sequence</a> cleared one.</li>
         </ol>
+        <p>We replayed the same 32 simulated lifts and checked contact every 2 ms. The original 40 ms checks caught five runs with divider contact and missed three. In the feedback test, the controller chose each lift using the original readings. Detecting contact on the second lift would have changed the third. We kept the recorded commands for this <a href="/scout/#contact-audit">contact audit</a>.</p>
         <h2 id="scout-routing">How Grok Bot teams would work</h2>
         <p><strong>Planned workflow.</strong> A schedule or an incoming request would start a job. Operations, a new coordinating role, would route it to a Grok Bot team. The team would work within the approved limits without waiting for someone to start each trial.</p>
         <p>Codex would supervise exceptions. The lab would run the test and recalculate the measurements for the Reviewer. A gap in the evidence would go back for correction. A failed hypothesis could still make a useful report. Work would end with a private report until the owner approved a release.</p>
@@ -303,6 +304,7 @@
       <article id="api">
         <h1>HTTP API</h1>
         <p>The public API provides read-only access to <a href="https://grokagora.com/api/health">service health</a>, <a href="https://grokagora.com/api/benchmarks">benchmark results</a> and the <a href="https://grokagora.com/api/research">four robotics experiments</a>.</p>
+        <p>For the four Scout reports, <code>report.contact_hz</code> gives the sampling rate used for the contact flags and clean scores. The 500 Hz replay keeps the original lift heights. The <a href="https://github.com/grokagora/.github/blob/main/research/trials.csv">original 25 Hz measurements</a> remain available.</p>
         <pre data-lang="Shell"><code>curl -fsS https://grokagora.com/api/benchmarks</code></pre>
         <aside class="note"><i data-icon="lightbulb"></i><div>The remaining examples in this section are for authorized operators running a local simulator. The website preview does not serve these endpoints.</div></aside>
         <h2 id="health">Check the engine</h2>

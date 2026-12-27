@@ -97,7 +97,7 @@ function render() {
   }
   const changed = current.id !== selected;
   selected = current.id;
-  if (changed && location.hash) updateLink();
+  if (changed && location.hash && location.hash !== '#contact-audit') updateLink();
   $('#leads').replaceChildren(...leads.map(lead => {
     const button = node('button', null, 'lead');
     button.setAttribute('aria-pressed', lead.id === selected);

@@ -779,9 +779,9 @@
       <h3>When did a shorter path work?</h3>
       <p>Starting forward during the lift shortened <a href="/results/#waypoint">all 192 matched paths</a> at a common command limit. With a 0.40-second grasp in a later test, 44 of 54 settings passed under elliptic friction. Only 14 passed under both models.</p>
       <a href="/results/#grip-agreement">Compare the models at two grasp times</a>
-      <h3>Earlier simulations</h3>
-      <p>The gripper placed the cube near the target in all 32 trials, with five recorded collisions. In four scenes with a biased sensor, calibrating against a known height increased the number of collision-free placements from two to four.</p>
-      <a href="/scout/?trials=1#twinwm">Replay the calibration test</a>
+      <h3>Which contacts fell between samples?</h3>
+      <p>All 32 simulated lifts landed within 5 cm of the target. Checking every 2 ms caught eight runs with divider contact. The original 40 ms checks missed one with the local rule and two in the recorded feedback sequence. The calibration result held at two clean placements before correction and four after.</p>
+      <a href="/scout/#contact-audit">Inspect the contact audit</a>
       <p>In a separate study, a learned lift and two fixed rules each completed all 48 placements without recorded contact. The learned lift required less travel on average.</p>
       <a href="/results/#leaderboard">Compare the three benchmarks</a>
     </article>
