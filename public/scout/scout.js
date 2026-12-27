@@ -192,12 +192,18 @@ function comparison(report) {
   }));
 }
 
+if (location.hash === '#contact-audit') $('#timing').open = true;
+import('./sampling.js?v=46f50114')
+  .then(module => module.showSampling($('#sampling')))
+  .catch(error => console.warn('Contact timing comparison unavailable.', error));
+
 $('#filter').onchange = render;
 $('#back').onclick = () => {
   $('#workspace').scrollIntoView();
   ($('#filter-choice') || $('#filter')).focus({preventScroll:true});
 };
 window.addEventListener('hashchange', () => {
+  if (location.hash === '#contact-audit') $('#timing').open = true;
   const lead = experiments.find(item => item.id === location.hash.slice(1));
   if (!lead) return;
   $('#filter').value = 'all';
