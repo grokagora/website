@@ -27,7 +27,7 @@
   <meta name="theme-color" content="#fff8eb">
   <link rel="icon" href="/mark.svg?v=3d0115e3">
   <link rel="stylesheet" href="/brand.css">
-  <link rel="stylesheet" href="/scout/scout.css?v=3534af17">
+  <link rel="stylesheet" href="/scout/scout.css?v=c09a4468">
   <link rel="stylesheet" href="/fields.css?v=14e92f16">
   <link rel="stylesheet" href="/choices.css?v=5b20ec69">
   <script defer src="/choices.js?v=9a02f6cd"></script>
@@ -50,12 +50,38 @@
     </div>
   </section>
   <div class="wrap">
-    <section class="reports" id="contact-audit" aria-label="Contact audit">
-      <div>
-        <b>Contact audit · 27 December 2026</b>
-        <p>We replayed the same 32 lifts. Checking every 2 ms caught eight runs with divider contact. Our original 40 ms checks caught five. Each report compares two methods on the same four placements. <a href="https://github.com/grokagora/.github/blob/main/research/README.md#contact-audit">Check the steps and scores ↗</a></p>
+    <section id="contact-audit" aria-label="Contact audit">
+      <div class="reports">
+        <div>
+          <b>Contact audit · 27 December 2026</b>
+          <p>We replayed the same 32 lifts. Checking every 2 ms caught eight runs with divider contact. Our original 40 ms checks caught five. Each report compares two methods on the same four placements. <a href="https://github.com/grokagora/.github/blob/main/research/README.md#contact-audit">Check the steps and scores ↗</a></p>
+        </div>
+        <a class="button" id="download" href="/scout/briefs.json" download>Download four reports (JSON) ↓</a>
       </div>
-      <a class="button" id="download" href="/scout/briefs.json" download>Download four reports (JSON) ↓</a>
+      <details id="timing">
+        <summary>What can <em>25 Hz</em> miss?</summary>
+        <div id="sampling" hidden>
+          <div>
+            <p>Choose when to check for contact within each 40 ms command. Each bar shows how many of the eight runs with contact we detect. Every lift gets 100 checks.</p>
+            <div class="row">
+              <label for="sample-time">Check time <strong class="instant" aria-hidden="true"></strong></label>
+              <button type="button">Reset to 40 ms</button>
+            </div>
+            <div class="samples" aria-hidden="true"></div>
+            <input id="sample-time" type="range" min="2" max="40" step="2" value="40" aria-describedby="timing-guide">
+            <div class="row" aria-hidden="true"><span>2 ms</span><span>40 ms</span></div>
+            <output for="sample-time" aria-live="polite"></output>
+          </div>
+          <div>
+            <table>
+              <caption>Clean lifts out of four</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">25 Hz</th><th scope="col">500 Hz</th></tr></thead>
+            </table>
+            <p>All 32 lifts reached the target. A lift scores as clean if the checks detect no divider contact. At 500 Hz we check every physics step.</p>
+          </div>
+        </div>
+        <p id="timing-guide">Checking 38 ms into each command caught three runs. Checking at 16 ms caught all eight. We kept the recorded lift heights fixed. These timings describe this replay only. <a href="https://github.com/grokagora/.github/blob/ccde5cc65db6f2cf22176d00655c17a108e967f9/research/scout-contact.csv">Contact intervals ↗</a></p>
+      </details>
     </section>
     <div class="grid" id="workspace">
       <section class="queue" aria-label="Experiment reports">
@@ -206,6 +232,6 @@
   </div>
   <div class="legal"><span>© 2026 Grokagora</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script type="module" src="/scout/scout.js?v=cc6f40aa"></script>
+<script type="module" src="/scout/scout.js?v=8e22122e"></script>
 </body>
 </html>
