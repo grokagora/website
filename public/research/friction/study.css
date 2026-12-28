@@ -29,7 +29,7 @@ button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
 video{aspect-ratio:16/9}
 .downloads{justify-content:flex-start;gap:12px 24px;flex-wrap:wrap;margin-top:18px}
 .filters[hidden]{display:none}
-#evidence .filters:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+:is(#evidence,#matched) .filters:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
 #evidence th:first-child{width:42%}
 .filters{gap:18px;align-items:end;margin-bottom:32px}
 .filters label{flex:1;font-size:14px;color:var(--sea)}
@@ -48,6 +48,11 @@ output{display:block;margin-top:20px;font-weight:400}
 details{border-top:1px solid var(--hairline);padding:18px 0}
 details a{display:inline-block;margin-top:15px}
 #method .pair{margin-bottom:34px}
+#matched{border-bottom:1px solid var(--hairline);padding-bottom:clamp(38px,5vw,72px)}
+#matched th:first-child{width:32%}
+#matched th{line-height:1.35;vertical-align:bottom}
+#matched tr:first-child td{color:var(--sea)}
+#pair-reset{justify-self:end;padding:0;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--sage-edge)}
 summary{cursor:pointer;font-weight:400}
 summary:hover{color:var(--sea)}
 #kit details{margin-top:24px;padding-bottom:0}
@@ -76,4 +81,6 @@ code{font:500 13px/1.7 var(--mono)}
   .switch button{padding:0 7px}
   .filters label:last-child{flex:1.25}
   th{font-size:13px}
+  #matched th:first-child{width:29%}
+  #matched th,#matched td{font-size:12px;padding-inline:1px}
 }

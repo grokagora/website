@@ -129,3 +129,39 @@ grasp.addEventListener('change', showStages)
 compare()
 showStages()
 grip.hidden = evidence.hidden = false
+
+const matched = document.querySelector('#matched')
+const pairs = JSON.parse(document.querySelector('#matched-counts').textContent)
+const pairFilters = matched.querySelector('.filters')
+const [model, duration, height] = pairFilters.querySelectorAll('select')
+
+function showPairs() {
+  const readings = height.value === 'both' ? ['0', '5'] : [height.value]
+  const groups = readings.map(mm => pairs[[model.value, duration.value, mm].join('/')])
+  const n = readings.length * 96
+  const reading = height.value === 'both' ? 'Both readings' : height.selectedOptions[0].textContent
+  const label = [n + ' pairs', model.selectedOptions[0].textContent, duration.selectedOptions[0].textContent, reading]
+  matched.querySelector('caption').textContent = label.join(' · ')
+
+  for (const row of matched.querySelectorAll('[data-outcome]')) {
+    const key = row.dataset.outcome
+    const values = [0, 1, 2, 3].map(i => groups.reduce((sum, group) => sum + group[key][i], 0))
+    values.forEach((value, i) => { row.cells[i + 1].textContent = value })
+    if (key === 'hit') {
+      const [both, live, replay] = values
+      matched.querySelector('output').textContent =
+        'Within 5 cm · ' + (both + live) + ' live, ' + (both + replay) + ' on replay. ' +
+        'In ' + (live + replay) + ' of ' + n + ' pairs, only one run reached the goal.'
+    }
+  }
+}
+
+pairFilters.addEventListener('change', showPairs)
+document.querySelector('#pair-reset').addEventListener('click', () => {
+  model.value = 'pyramidal'
+  duration.value = 'long'
+  height.value = 'both'
+  showPairs()
+})
+showPairs()
+pairFilters.hidden = false

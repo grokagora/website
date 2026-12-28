@@ -29,9 +29,9 @@
   <link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/research/research.css?v=ffd8c7e4">
-  <link rel="stylesheet" href="/research/friction/study.css?v=2040d25d">
+  <link rel="stylesheet" href="/research/friction/study.css?v=1405986e">
   <script type="module" src="/brand/scenes.js?v=ab7dca29"></script>
-  <script defer src="/research/friction/study.js?v=8604d319"></script>
+  <script defer src="/research/friction/study.js?v=62e69de2"></script>
 <link rel="stylesheet" href="/footer.css?v=47017ea3">
 </head>
 <body id="top">
@@ -88,6 +88,7 @@
       <p>We set grip friction to 0.5 and capped each finger actuator at 150 N. Under elliptic friction, 0.32 seconds was enough for all 192 placements. Under pyramidal friction, even 0.40 seconds left the robot with zero clean placements.</p>
       <p>That split depended on the grip. Raise the friction coefficient to 1 and the force cap to 300 N per finger. Both models clear every case, even with the shortest wait.</p>
       <p>A clean placement means the cube ended less than 5 cm from the target and nothing touched the divider at any physics step.</p>
+      <a class="listen" href="#method">Compare live and replayed commands ↓</a>
     </div>
     <figure class="comparison">
       <div class="filters" hidden="hidden">
@@ -139,6 +140,35 @@
   </section>
 
   <section id="method">
+    <div class="pair" id="matched">
+      <div>
+        <p class="label">Live control and replay</p>
+        <h2>Did the same lifts <em>reach the goal?</em></h2>
+        <p>With a 0.40-second grasp under pyramidal friction, the live controller put the cube within 5 cm of the goal in 2 of 192 cases. Replaying commands from the elliptic model did the same in <strong>two different cases</strong>. All four lifts hit the divider.</p>
+        <p>Both runs in a pair use the same starting position, height reading and friction model. The live controller responds to the motion. The replay follows commands recorded under the other model.</p>
+        <p>In 11 of the 768 simulated pairs, only one run reached the goal. Divider contact differed in just one pair. Both sets of commands produced clean placements in exactly the same 217 cases.</p>
+      </div>
+      <figure>
+        <div class="filters" hidden="hidden">
+          <label>Friction model<select id="pair-model"><option value="pyramidal">Pyramidal</option><option value="elliptic">Elliptic</option></select></label>
+          <label>Grasp time<select id="pair-time"><option value="short">0.24 s</option><option value="long" selected="selected">0.40 s</option></select></label>
+          <label>Height reading<select id="pair-reading"><option value="both">Both</option><option value="0">Exact</option><option value="5">5 mm low</option></select></label>
+          <button type="button" id="pair-reset">Reset comparison</button>
+        </div>
+        <table>
+          <caption>192 pairs · Pyramidal · 0.40 s · Both readings</caption>
+          <thead><tr><th scope="col">Outcome</th><th scope="col">Both</th><th scope="col">Live only</th><th scope="col">Replay only</th><th scope="col">Neither</th></tr></thead>
+          <tbody>
+            <tr data-outcome="hit"><th scope="row">Within 5 cm</th><td>0</td><td>2</td><td>2</td><td>188</td></tr>
+            <tr data-outcome="touched"><th scope="row">Hit divider</th><td>192</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr data-outcome="clean"><th scope="row">Clean placement</th><td>0</td><td>0</td><td>0</td><td>192</td></tr>
+            <tr data-outcome="pads"><th scope="row">Both pads at end of crossing</th><td>0</td><td>0</td><td>0</td><td>192</td></tr>
+          </tbody>
+        </table>
+        <output for="pair-model pair-time pair-reading" aria-live="polite" aria-atomic="true"></output>
+        <figcaption>Each reading uses the same 96 starts. This comparison fixes grip friction at 0.5 and the cap at 150 N per finger. The cube must finish less than 5 cm from the goal without hitting the divider for a clean placement.</figcaption>
+      </figure>
+    </div>
     <div class="pair">
       <div>
         <p class="label">Methods and limits</p>
@@ -152,7 +182,7 @@
     </div>
     <details><summary>How we matched the commands</summary>
       <p>A live controller responds to the robot’s motion. To isolate the physics, we copied the two finger targets and seven arm pose values every 40 ms. We replayed targets from each model in the other one. All 768 copied sequences matched their source hashes.</p>
-      <p>With a 0.40-second grasp, targets from either model produced 0 of 192 clean placements under pyramidal friction and 192 of 192 under elliptic friction. All 192 pyramidal runs hit the divider, including two that finished within 5 cm of the goal.</p>
+      <p>With a 0.40-second grasp, targets from either model produced 0 of 192 clean placements under pyramidal friction and 192 of 192 under elliptic friction. Under pyramidal friction, all 192 runs in each set hit the divider. Two runs in each set finished less than 5 cm from the goal.</p>
       <p>We also replayed the 192 recorded pyramidal sequences without a controller. All 384 outcomes matched the original contact steps and rounded final errors. In the example above, the cube finished 7.24 cm from the target on the left and 0.77 cm away on the right.</p>
     </details>
     <details><summary>How we chose and scored the cases</summary>
@@ -181,6 +211,7 @@ python -B -m unittest -q test_cone</code></pre>
     </div>
   </section>
 </main>
+<script id="matched-counts" type="application/json">{"pyramidal/short/0":{"hit":[1,0,0,95],"touched":[95,0,0,1],"clean":[0,0,0,96],"pads":[0,0,0,96]},"pyramidal/short/5":{"hit":[0,0,0,96],"touched":[92,0,1,3],"clean":[0,0,0,96],"pads":[0,0,0,96]},"pyramidal/long/0":{"hit":[0,0,1,95],"touched":[96,0,0,0],"clean":[0,0,0,96],"pads":[0,0,0,96]},"pyramidal/long/5":{"hit":[0,2,1,93],"touched":[96,0,0,0],"clean":[0,0,0,96],"pads":[0,0,0,96]},"elliptic/short/0":{"hit":[85,0,1,10],"touched":[71,0,0,25],"clean":[25,0,0,71],"pads":[82,2,1,11]},"elliptic/short/5":{"hit":[47,3,3,43],"touched":[96,0,0,0],"clean":[0,0,0,96],"pads":[45,3,2,46]},"elliptic/long/0":{"hit":[96,0,0,0],"touched":[0,0,0,96],"clean":[96,0,0,0],"pads":[96,0,0,0]},"elliptic/long/5":{"hit":[96,0,0,0],"touched":[0,0,0,96],"clean":[96,0,0,0],"pads":[96,0,0,0]}}</script>
 <script id="pad-counts" type="application/json">{"0.5/150/240/elliptic":{"0":[0,84],"5":[0,48]},"0.5/150/240/pyramidal":{"0":[0,0],"5":[0,0]},"0.5/150/320/elliptic":{"0":[96,96],"5":[96,96]},"0.5/150/320/pyramidal":{"0":[96,0],"5":[96,0]},"0.5/150/400/elliptic":{"0":[96,96],"5":[96,96]},"0.5/150/400/pyramidal":{"0":[52,0],"5":[52,0]},"0.5/300/240/elliptic":{"0":[96,96],"5":[96,96]},"0.5/300/240/pyramidal":{"0":[96,82],"5":[96,59]},"0.5/300/320/elliptic":{"0":[96,96],"5":[96,96]},"0.5/300/320/pyramidal":{"0":[76,81],"5":[76,58]},"0.5/300/400/elliptic":{"0":[96,96],"5":[96,96]},"0.5/300/400/pyramidal":{"0":[72,82],"5":[72,60]},"1/150/240/elliptic":{"0":[0,88],"5":[0,47]},"1/150/240/pyramidal":{"0":[0,62],"5":[0,22]},"1/150/320/elliptic":{"0":[96,96],"5":[96,96]},"1/150/320/pyramidal":{"0":[96,93],"5":[96,89]},"1/150/400/elliptic":{"0":[96,96],"5":[96,96]},"1/150/400/pyramidal":{"0":[96,90],"5":[96,92]},"1/300/240/elliptic":{"0":[96,96],"5":[96,96]},"1/300/240/pyramidal":{"0":[96,96],"5":[96,96]},"1/300/320/elliptic":{"0":[96,96],"5":[96,96]},"1/300/320/pyramidal":{"0":[96,96],"5":[96,96]},"1/300/400/elliptic":{"0":[96,96],"5":[96,96]},"1/300/400/pyramidal":{"0":[96,96],"5":[96,96]}}</script>
 <script id="data" type="application/json">{"0.5/150/400/elliptic": {"0": 96, "5": 96}, "0.5/150/320/elliptic": {"0": 96, "5": 96}, "0.5/150/240/elliptic": {"0": 25, "5": 0}, "0.5/150/400/pyramidal": {"0": 0, "5": 0}, "0.5/150/320/pyramidal": {"0": 0, "5": 0}, "0.5/150/240/pyramidal": {"0": 0, "5": 0}, "0.5/300/400/elliptic": {"0": 96, "5": 96}, "0.5/300/320/elliptic": {"0": 96, "5": 96}, "0.5/300/240/elliptic": {"0": 96, "5": 96}, "0.5/300/400/pyramidal": {"0": 20, "5": 0}, "0.5/300/320/pyramidal": {"0": 11, "5": 0}, "0.5/300/240/pyramidal": {"0": 10, "5": 0}, "1/150/400/elliptic": {"0": 96, "5": 96}, "1/150/320/elliptic": {"0": 96, "5": 96}, "1/150/240/elliptic": {"0": 44, "5": 0}, "1/150/400/pyramidal": {"0": 96, "5": 70}, "1/150/320/pyramidal": {"0": 96, "5": 83}, "1/150/240/pyramidal": {"0": 10, "5": 0}, "1/300/400/elliptic": {"0": 96, "5": 96}, "1/300/320/elliptic": {"0": 96, "5": 96}, "1/300/240/elliptic": {"0": 96, "5": 96}, "1/300/400/pyramidal": {"0": 96, "5": 96}, "1/300/320/pyramidal": {"0": 96, "5": 96}, "1/300/240/pyramidal": {"0": 96, "5": 96}}</script>
 <footer id="site-footer">
